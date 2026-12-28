@@ -1,0 +1,23 @@
+# Toolchain versions
+
+Single source for the pinned tool/extension versions. Bump entries
+**together** — see "coupling" below.
+
+| Component | Version | Pin / verification |
+|---|---|---|
+| Godot editor | 3.6.x stable (CI: **3.6.3.stable**) | `docs/development/ci.md`; local `godot` on PATH |
+| Export templates | official **3.6.3.stable** | `godot/export_presets.cfg`; CI installs to `~/.local/share/godot/templates/3.6.3.stable` |
+| FRT (Pi template) | **3.6.3-1-trixie** arm64 | `VERSION` in `scripts/fetch-frt.sh` → `templates/frt/` (gitignored) |
+| GUT (test addon) | **7.4.3** | vendored at `godot/addons/gut/` — see `docs/testing/gut.md` |
+
+## Coupling
+
+- Editor version, official export templates, and the FRT pin move
+  together — FRT releases track Godot 3.x patch releases.
+- GUT 9.x is Godot 4-only; this project stays on the 7.4.x line while
+  it remains on Godot 3.
+
+## Extensions
+
+- `godot/addons/gut` — the only editor addon (enabled in
+  `project.godot`). Everything else is vanilla Godot 3.6 + GLES2.

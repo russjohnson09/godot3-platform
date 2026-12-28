@@ -12,6 +12,7 @@ Small, single-topic files grouped by category. Update this index when adding or 
 | `design/audio.md` | WAV SFX rules and playback nodes |
 | `development/builds.md` | Export/verify commands per platform |
 | `development/ci.md` | GitHub Actions workflow (tests + exports) |
+| `development/toolchain.md` | Pinned Godot/FRT/GUT versions and coupling rules |
 | `development/conventions.md` | GDScript style and project layout |
 | `platforms/game-hat.md` | Waveshare Game HAT display/input specs |
 | `platforms/raspberry-pi.md` | Pi 3B constraints and the FRT/KMS decision |
