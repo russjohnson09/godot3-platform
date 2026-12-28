@@ -7,6 +7,7 @@ extends Node2D
 
 const TOUCH_CONTROLS := preload("res://scenes/touch_controls.tscn")
 const TOUCH_CONTROLS_GD := preload("res://scenes/touch_controls.gd")
+const PAUSE_MENU := preload("res://scenes/pause_menu.tscn")
 const PongSim := preload("res://gdnative/pong_sim.gdns")
 
 # mirror rust/pong-sim/src/sim.rs constants (input mask + event flags)
@@ -28,6 +29,7 @@ onready var _score_r: Label = $Scores/Right
 onready var _banner: Label = $Banner
 
 var _sim: Reference
+var _pause: CanvasLayer
 var _ai := true
 var _last_score := [0, 0]
 var _shot_path := ""
@@ -36,6 +38,10 @@ var _shot_frames := 30
 func _ready() -> void:
 	_sim = PongSim.new()
 	_sim.set_ai(1)
+	_pause = PAUSE_MENU.instance()
+	_pause.title_scene = "res://scenes/raspberry_pi_startup.tscn"
+	_pause.controls_text = "arrows/W-S move - 1 toggles AI"
+	add_child(_pause)
 	# .fnt can't be a tscn ext_resource - load + apply here instead.
 	_score_l.add_font_override("font", load("res://assets/fonts/score-blue.fnt"))
 	_score_r.add_font_override("font", load("res://assets/fonts/score-red.fnt"))
@@ -73,12 +79,17 @@ func _physics_process(delta: float) -> void:
 	_sync()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_pressed():
+	if not event.is_pressed() or _pause.visible:
 		return
-	if event.is_action_pressed("quit") or event.is_action_pressed("select"):
+	if event.is_action_pressed("start"):
+		if _sim.phase() == PHASE_WIN:
+			_restart()
+		else:
+			_pause.open()
+	elif event.is_action_pressed("select"):
+		_pause.open()
+	elif event.is_action_pressed("quit"):
 		get_tree().quit()
-	elif event.is_action_pressed("start") and _sim.phase() == PHASE_WIN:
-		_restart()
 	elif event is InputEventKey and event.scancode == KEY_1:
 		_ai = not _ai
 		_sim.set_ai(1 if _ai else 0)

@@ -7,6 +7,7 @@ extends Node2D
 
 const TOUCH_CONTROLS := preload("res://scenes/touch_controls.tscn")
 const TOUCH_CONTROLS_GD := preload("res://scenes/touch_controls.gd")
+const PAUSE_MENU := preload("res://scenes/pause_menu.tscn")
 const Pong := preload("res://scenes/pong_shared.gd")
 
 enum Phase { SERVE, PLAY, WIN }
@@ -23,12 +24,17 @@ var _vel := Vector2.ZERO
 var _score := [0, 0]
 var _serve_timer := 0.0
 var _serve_dir := 1.0 # serve toward the player who was just scored on
+var _pause: CanvasLayer
 var _ai := true
 var _shot_path := ""
 var _shot_frames := 30
 
 func _ready() -> void:
 	_serve_timer = Pong.SERVE_DELAY
+	_pause = PAUSE_MENU.instance()
+	_pause.title_scene = "res://scenes/raspberry_pi_startup.tscn"
+	_pause.controls_text = "arrows/W-S move - 1 toggles AI"
+	add_child(_pause)
 	# .fnt can't be a tscn ext_resource - load + apply here instead.
 	_score_l.add_font_override("font", load("res://assets/fonts/score-blue.fnt"))
 	_score_r.add_font_override("font", load("res://assets/fonts/score-red.fnt"))
@@ -137,12 +143,17 @@ func _restart() -> void:
 	_reset_serve()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_pressed():
+	if not event.is_pressed() or _pause.visible:
 		return
-	if event.is_action_pressed("quit") or event.is_action_pressed("select"):
+	if event.is_action_pressed("start"):
+		if _phase == Phase.WIN:
+			_restart()
+		else:
+			_pause.open()
+	elif event.is_action_pressed("select"):
+		_pause.open()
+	elif event.is_action_pressed("quit"):
 		get_tree().quit()
-	elif event.is_action_pressed("start") and _phase == Phase.WIN:
-		_restart()
 	elif event is InputEventKey and event.scancode == KEY_1:
 		_ai = not _ai
 		_banner.visible = false

@@ -13,6 +13,30 @@ var _s: Node2D = null
 func before_each() -> void:
 	_s = add_child_autofree(load(SCENE).instance())
 
+func after_each() -> void:
+	get_tree().paused = false
+
+func _press(action: String) -> InputEventAction:
+	var ev := InputEventAction.new()
+	ev.action = action
+	ev.pressed = true
+	return ev
+
+func test_pause_menu_wired():
+	assert_not_null(_s._pause)
+	_s._unhandled_input(_press("start"))
+	assert_true(get_tree().paused)
+	assert_true(_s._pause.visible)
+	_s._pause.close()
+
+func test_pause_menu_shows_controls_and_pi_target():
+	assert_eq(_s._pause.title_scene, "res://scenes/raspberry_pi_startup.tscn")
+	_s._pause.open()
+	var controls: Label = _s._pause.get_node("Center/Panel/VBox/Controls")
+	assert_true(controls.visible)
+	assert_ne(controls.text, "")
+	_s._pause.close()
+
 func test_scene_loads_with_bodies():
 	assert_is(_s.get_node("Ball"), KinematicBody2D, "ball is KinematicBody2D")
 	assert_true(_s.get_node("WallTop") is StaticBody2D)

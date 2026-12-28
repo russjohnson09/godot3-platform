@@ -61,14 +61,6 @@ margin_bottom = 90.0
 text = "BLUE WINS"
 align = 1
 
-[node name="Hint" type="Label" parent="."]
-margin_top = 148.0
-margin_right = 240.0
-margin_bottom = 160.0
-custom_colors/font_color = Color( 0.45, 0.45, 0.5, 1 )
-text = "arrows/W-S move - 1 toggles AI - q quits"
-align = 1
-
 [node name="SFX" type="Node" parent="."]
 
 [node name="Paddle" type="AudioStreamPlayer" parent="SFX"]

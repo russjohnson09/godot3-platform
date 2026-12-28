@@ -28,6 +28,11 @@ custom_fonts/font = ExtResource( 2 )
 text = "PAUSED"
 align = 1
 
+[node name="Controls" type="Label" parent="Center/Panel/VBox"]
+visible = false
+custom_colors/font_color = Color( 0.55, 0.55, 0.6, 1 )
+align = 1
+
 [node name="Options" type="VBoxContainer" parent="Center/Panel/VBox"]
 
 [node name="Resume" type="Label" parent="Center/Panel/VBox/Options"]

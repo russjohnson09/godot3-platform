@@ -31,7 +31,10 @@ same sounds. Only the simulation backend differs.
 - P2 (right): AI by default - tracks the ball with a capped speed so
   it is beatable. `1` toggles 2P mode: P1 takes W/S keys, P2 takes
   the arrow keys (raw scancodes, no input-map changes)
-- `start`: restart after win; `select`/`quit`: back
+- `start`/`select`: opens the shared pause menu (instructions shown
+  there via `controls_text`, hidden during play); its `title_scene`
+  points at `raspberry_pi_startup.tscn` so it returns to the Pi boot
+  menu. `start` also restarts after a win; `quit` exits directly
 
 ## Fixed update
 
