@@ -25,23 +25,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Cache Godot headless
+      # Tests simulate input via Input.parse_input_event — the headless
+      # server build doesn't dispatch those events, so use the regular
+      # editor binary under xvfb (same setup as the export job).
+      - name: Install xvfb
+        run: sudo apt-get update && sudo apt-get install -y xvfb
+
+      - name: Cache Godot editor
         uses: actions/cache@v4
         with:
           path: ~/.local/share/godot-ci
-          key: godot-${{ env.GODOT_VERSION }}-headless-${{ runner.os }}
+          key: godot-${{ env.GODOT_VERSION }}-x11-${{ runner.os }}
 
-      - name: Install Godot headless
+      - name: Install Godot editor
         run: |
           set -euo pipefail
           mkdir -p ~/.local/share/godot-ci ~/.local/bin
-          if [ ! -x ~/.local/share/godot-ci/godot-headless ]; then
-            curl -fSL -o /tmp/godot.zip "$GODOT_DL/Godot_v${GODOT_VERSION}-stable_linux_headless.64.zip"
-            unzip -o /tmp/godot.zip -d /tmp
-            mv "/tmp/Godot_v${GODOT_VERSION}-stable_linux_headless.64" ~/.local/share/godot-ci/godot-headless
-            chmod +x ~/.local/share/godot-ci/godot-headless
+          if [ ! -x ~/.local/share/godot-ci/godot ]; then
+            curl -fSL -o /tmp/godot.zip "$GODOT_DL/Godot_v${GODOT_VERSION}-stable_x11.64.zip"
+            unzip -o /tmp/godot.zip -d /tmp/godot
+            mv "/tmp/godot/Godot_v${GODOT_VERSION}-stable_x11.64" ~/.local/share/godot-ci/godot
+            chmod +x ~/.local/share/godot-ci/godot
           fi
-          ln -sf ~/.local/share/godot-ci/godot-headless ~/.local/bin/godot
+          ln -sf ~/.local/share/godot-ci/godot ~/.local/bin/godot
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           godot --version
 
@@ -51,11 +57,11 @@ jobs:
       - name: Import project assets
         run: |
           cd godot
-          timeout -k 10 120 godot -e --no-window || [ $? -eq 124 ]
+          xvfb-run -a timeout -k 10 120 godot -e --no-window || [ $? -eq 124 ]
           [ -n "$(ls -A .import)" ]
 
       - name: Run GUT tests
-        run: ./scripts/run-tests.sh
+        run: xvfb-run -a ./scripts/run-tests.sh
 
   build:
     name: Export all presets
@@ -127,12 +133,18 @@ jobs:
             mkdir -p "$(dirname "$cfg")"
             printf '[gd_resource type="EditorSettings" format=2]\n\n[resource]\n' > "$cfg"
           fi
-          printf 'export/android/android_sdk_path = "%s"\n' "$ANDROID_SDK_ROOT" >> "$cfg"
           mkdir -p "$HOME/.android"
           keytool -genkeypair -keystore "$HOME/.android/debug.keystore" \
             -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10950 \
             -storepass android -keypass android \
             -dname "CN=Android Debug,O=Android,C=US"
+          # Godot 3 validates the debug keystore even for release exports, and
+          # only reads it from editor settings or the preset — not the default
+          # ~/.android/debug.keystore path.
+          printf 'export/android/android_sdk_path = "%s"\n' "$ANDROID_SDK_ROOT" >> "$cfg"
+          printf 'export/android/debug_keystore = "%s"\n' "$HOME/.android/debug.keystore" >> "$cfg"
+          printf 'export/android/debug_user = "androiddebugkey"\n' >> "$cfg"
+          printf 'export/android/debug_password = "android"\n' >> "$cfg"
 
       # Optional: when ANDROID_KEYSTORE_BASE64 / ANDROID_KEY_ALIAS /
       # ANDROID_KEY_PASSWORD secrets exist, patch the Android preset to
