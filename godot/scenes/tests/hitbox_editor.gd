@@ -9,7 +9,7 @@ extends Control
 
 const FRAMES_BUILDER: Script = preload("res://scripts/player_frames.gd")
 const PLAYER_SCRIPT: Script = preload("res://scripts/player.gd")
-const WINDOW_SIZE := Vector2(900, 720)
+const WINDOW_SIZE := Vector2(1200, 800)
 const ORIGIN := Vector2(120, 130)  # feet pivot in preview space
 const SPRITE_SCALE := 2.0
 
