@@ -11,9 +11,14 @@ Damage, i-frames, commit windows live in gameplay timers.
    frame - `player.gd::_update_animation`. Game code never names
    frames, only states.
 2. **Asset-facing anim table.** Strip files -> frame ranges/fps/loop
-   live in `player_frames.gd::ANIMS`. Swapping art touches the table,
-   never gameplay. `SpriteFrames` built in code (not `.tres`) so one
-   table serves Player, viewer, and gallery.
+   live in `player_frames.gd::ANIMS`. Right fit for *these* packs
+   because every anim is a uniform-cell strip and gameplay wants
+   frame subsets (jump strip splits into jump/fall, crouch -> dash) -
+   index arithmetic in code, diffable in git, swappable without the
+   editor. A `.tres` SpriteFrames authored in the editor is the better
+   tool when frames are hand-picked from irregular sheets (live
+   preview, per-frame regions); sharing works the same via `preload`.
+   Revisit if future art arrives as non-uniform sheets.
 3. **Frame-keyed events** (only accepted exception). Effects that must
    fire on a frame - projectile on the muzzle frame, hitbox open
    frames 2-4 - belong in the ANIMS table as data
