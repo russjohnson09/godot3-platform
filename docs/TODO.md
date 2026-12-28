@@ -1,6 +1,7 @@
 # TODO
 
 - [x] Windows installer - `scripts/build-windows-installer.sh` packages the Windows export into `godot3-platform-setup.exe` via NSIS (`installer/godot3-platform.nsi`); CI uploads it as `godot3-platform-windows-installer`. See docs/development/builds.md.
+- [x] Linux installer - `scripts/build-linux-installer.sh` packages the Linux export into a self-extracting `godot3-platform-installer.run` (`installer/godot3-platform-linux-installer.sh` + tar.gz); CI uploads it as `godot3-platform-linux-installer`. See docs/development/builds.md.
 - [x] FRT templates for Pi - `scripts/fetch-frt.sh` downloads FRT 3.6.3-1-trixie arm64 into `templates/frt/`; the `Raspberry Pi` preset uses them as `custom_template/*`. Verified running via KMS/DRM. See docs/platforms/raspberry-pi.md.
 - [x] CI - `.github/workflows/build.yml` runs `scripts/run-tests.sh` + `scripts/build-all.sh` on pushes/PRs. See docs/development/ci.md.
 - [x] CREDITS file - `godot/CREDITS.txt` ships with builds; first CC-BY asset (GothicVania Cemetery pack) landed. See docs/assets/licensing.md.

@@ -176,6 +176,9 @@ jobs:
       - name: Build Windows installer
         run: ./scripts/build-windows-installer.sh
 
+      - name: Build Linux installer
+        run: ./scripts/build-linux-installer.sh
+
       - name: Print export logs on failure
         if: failure()
         run: find godot/builds -name '*.log' -print -exec cat {} +
@@ -187,6 +190,7 @@ jobs:
           path: |
             godot/builds/windows/
             !godot/builds/**/*.log
+            !godot/builds/windows/godot3-platform-setup.exe
           if-no-files-found: error
 
       - name: Upload Windows installer
@@ -203,6 +207,14 @@ jobs:
           path: |
             godot/builds/linux/
             !godot/builds/**/*.log
+            !godot/builds/linux/godot3-platform-installer.run
+          if-no-files-found: error
+
+      - name: Upload Linux installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot3-platform-linux-installer
+          path: godot/builds/linux/godot3-platform-installer.run
           if-no-files-found: error
 
       - name: Upload Raspberry Pi build

@@ -18,7 +18,9 @@
 Each `godot/builds/<platform>/` dir uploads as a `godot3-platform-<platform>`
 artifact (binary + `.pck` sidecar, logs excluded). The Windows NSIS
 installer (`builds/windows/godot3-platform-setup.exe`) uploads as
-`godot3-platform-windows-installer`.
+`godot3-platform-windows-installer`; the self-extracting Linux
+installer (`builds/linux/godot3-platform-installer.run`) uploads as
+`godot3-platform-linux-installer`.
 
 ## Android
 
