@@ -1,31 +1,43 @@
 extends Node2D
 
-# Anim offset editor: tune per-frame sprite.offset ("axis" data, like
-# MUGEN's per-sprite axes) with live preview. Saves to
-# assets/characters/anim_offsets.json, merged by player_frames.gd.
+# Anim editor: tune per-frame sprite.offset ("axis" data, like
+# MUGEN's per-sprite axes) and frame-keyed events with live preview.
+# Axes save to assets/characters/anim_offsets.json, events save into
+# assets/characters/characters.json - merged/loaded by player_frames.gd.
 # Keys: ,/. anim, space next frame, A autoplay, arrows nudge 1px
-#       (shift = 5px), R reset frame, F flip, V character, W save, q quit.
+#       (shift = 5px), R reset frame, E edit frame event, F flip,
+#       V character, W save, q quit.
 
 const FRAMES_BUILDER: Script = preload("res://scripts/player_frames.gd")
+const PLAYER_SCRIPT: Script = preload("res://scripts/player.gd")
+const FONT: DynamicFont = preload("res://assets/fonts/dogica_pixel_8.tres")
 const BIG_SCALE := 3.0
 const GROUND_Y := 140.0
 
 var save_path: String = FRAMES_BUILDER.OFFSETS_PATH
+var chars_path: String = FRAMES_BUILDER.CHARACTERS_PATH
 
 var _character := FRAMES_BUILDER.DEFAULT
 var _anims := []
 var _anim_i := 0
 var _offs := {}
+var _events := {}
 var _sprite: AnimatedSprite = null
+var _target: Object = null
 var _flipped := false
 var _autoplay := false
 var _saved := false
 var _markers := []
+var _editing_event := false
+var _edit: LineEdit = null
+var _warn: Label = null
 
 onready var _label: Label = $HUD/Label
 
 func _ready() -> void:
 	_floor_band()
+	_target = PLAYER_SCRIPT.new()
+	_make_event_ui()
 	_sprite = AnimatedSprite.new()
 	_sprite.scale = Vector2(BIG_SCALE, BIG_SCALE)
 	_sprite.connect("frame_changed", self, "_apply_offset")
@@ -33,8 +45,17 @@ func _ready() -> void:
 	_load_character()
 	_show(0)
 
+func _exit_tree() -> void:
+	_target.free()
+
 func _unhandled_key_input(event: InputEventKey) -> void:
 	if not event.pressed:
+		return
+	if _editing_event:
+		match event.scancode:
+			KEY_ESCAPE: _cancel_event_edit()
+			KEY_ENTER, KEY_KP_ENTER: _commit_event(_edit.text)
+		get_tree().set_input_as_handled()
 		return
 	if event.is_action_pressed("quit"):
 		get_tree().quit()
@@ -50,6 +71,7 @@ func _unhandled_key_input(event: InputEventKey) -> void:
 		KEY_UP: _nudge(Vector2(0, -step))
 		KEY_DOWN: _nudge(Vector2(0, step))
 		KEY_R: _reset_frame()
+		KEY_E: _begin_event_edit()
 		KEY_F: _flip()
 		KEY_V: _swap_character()
 		KEY_W: _save()
@@ -57,7 +79,7 @@ func _unhandled_key_input(event: InputEventKey) -> void:
 	get_tree().set_input_as_handled()
 
 func get_status() -> String:
-	return "OFFSET EDITOR | %s" % _sprite.animation
+	return "ANIM EDITOR | %s" % _sprite.animation
 
 func _floor_band() -> void:
 	var band := Polygon2D.new()
@@ -66,11 +88,27 @@ func _floor_band() -> void:
 	band.color = Color(0.2, 0.22, 0.3)
 	add_child(band)
 
+func _make_event_ui() -> void:
+	_edit = LineEdit.new()
+	_edit.rect_position = Vector2(4, 114)
+	_edit.rect_size = Vector2(160, 12)
+	_edit.add_font_override("font", FONT)
+	_edit.visible = false
+	_edit.connect("text_entered", self, "_commit_event")
+	_edit.connect("text_changed", self, "_on_event_text_changed")
+	$HUD.add_child(_edit)
+	_warn = Label.new()
+	_warn.rect_position = Vector2(4, 128)
+	_warn.add_font_override("font", FONT)
+	_warn.add_color_override("font_color", Color(1.0, 0.45, 0.35))
+	$HUD.add_child(_warn)
+
 func _load_character() -> void:
 	for m in _markers:
 		m.queue_free()
 	_markers.clear()
 	_offs = FRAMES_BUILDER.anim_offs(_character)
+	_events = FRAMES_BUILDER.anim_events(_character, chars_path)
 	_sprite.frames = FRAMES_BUILDER.build(_character)
 	var cell: Vector2 = FRAMES_BUILDER.cell_size(_character)
 	_sprite.position = Vector2(120, GROUND_Y - cell.y * BIG_SCALE / 2.0)
@@ -149,8 +187,51 @@ func _swap_character() -> void:
 
 func _save() -> void:
 	FRAMES_BUILDER.save_offsets(_character, _offs, save_path)
+	FRAMES_BUILDER.save_events(_character, _events, chars_path)
 	_saved = true
 	_update_label()
+
+func _current_event() -> String:
+	return _events.get(_sprite.animation, {}).get(_sprite.frame, "")
+
+func _begin_event_edit() -> void:
+	_editing_event = true
+	_edit.text = _current_event()
+	_edit.visible = true
+	_edit.grab_focus()
+	_edit.caret_position = _edit.text.length()
+	_update_label()
+
+func _commit_event(text: String) -> void:
+	var anim: String = _sprite.animation
+	if not _events.has(anim):
+		_events[anim] = {}
+	if text.empty():
+		_events[anim].erase(_sprite.frame)
+	else:
+		_events[anim][_sprite.frame] = text
+	_saved = false
+	_editing_event = false
+	_edit.visible = false
+	_edit.release_focus()
+	_update_label()
+
+func _cancel_event_edit() -> void:
+	_editing_event = false
+	_edit.visible = false
+	_edit.release_focus()
+	_update_label()
+
+func _on_event_text_changed(_text: String) -> void:
+	_update_label()
+
+# Method names resolve at runtime on the player instance - a name
+# that does not exist still saves, but shows a warning.
+func _event_warning() -> String:
+	var method := _edit.text if _editing_event else _current_event()
+	if method == "" or _target.has_method(method):
+		return ""
+	return 'warn: "%s" is not a method on player.gd' % method
 
 func _apply_offset() -> void:
 	var a: Dictionary = _offs.get(_sprite.animation, {})
@@ -164,8 +245,13 @@ func _update_label() -> void:
 	var off: Vector2 = a.get(_sprite.frame, Vector2.ZERO)
 	var cell: Vector2 = FRAMES_BUILDER.cell_size(_character)
 	var axis := Vector2(cell.x / 2 - off.x, cell.y - off.y)
-	_label.text = "%s | %s %d/%d | axis(%.0f,%.0f)%s\n" % [
+	var ev := _current_event()
+	var warn := _event_warning()
+	_warn.text = warn
+	_label.text = "%s | %s %d/%d | axis(%.0f,%.0f) | ev:%s%s%s\n" % [
 		_character, anim, _sprite.frame + 1,
 		_sprite.frames.get_frame_count(anim), axis.x, axis.y,
+		ev if ev != "" else "-",
+		"!" if warn != "" and not _editing_event else "",
 		" saved" if _saved else ""] + \
-		",/. anim  space frame  arrows nudge(shift 5)  A play  R reset  F flip  V char  W save"
+		",/. anim  space frame  arrows nudge(shift 5)  A play  R reset  E event  F flip  V char  W save"

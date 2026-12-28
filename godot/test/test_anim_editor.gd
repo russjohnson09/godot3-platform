@@ -6,12 +6,25 @@ extends "res://addons/gut/test.gd"
 const EDITOR_SCENE := "res://scenes/tests/anim_editor.tscn"
 const FRAMES_BUILDER: Script = preload("res://scripts/player_frames.gd")
 const TEST_PATH := "user://test_anim_offsets.json"
+const CHARS_TEST_PATH := "user://test_characters.json"
 
 var _editor: Node2D = null
 
 func before_each() -> void:
 	_editor = add_child_autofree(load(EDITOR_SCENE).instance())
 	_editor.save_path = TEST_PATH
+	_editor.chars_path = CHARS_TEST_PATH
+	_copy_chars_file()
+
+func _copy_chars_file() -> void:
+	var src := File.new()
+	src.open(FRAMES_BUILDER.CHARACTERS_PATH, File.READ)
+	var text := src.get_as_text()
+	src.close()
+	var dst := File.new()
+	dst.open(CHARS_TEST_PATH, File.WRITE)
+	dst.store_string(text)
+	dst.close()
 
 func test_scene_loads():
 	assert_not_null(load(EDITOR_SCENE))
@@ -52,3 +65,52 @@ func test_swap_character_reloads_offsets():
 	_editor._swap_character()
 	assert_eq(_editor._character, "hero")
 	assert_true(_editor._offs.has("attack"), "hero attack default offs loaded")
+
+func test_commit_event_binds_frame():
+	_editor._commit_event("foo")
+	var anim: String = _editor._sprite.animation
+	assert_eq(_editor._events[anim][_editor._sprite.frame], "foo")
+
+func test_save_events_roundtrip():
+	_editor._commit_event("fire_projectile")
+	_editor._save()
+	var merged: Dictionary = FRAMES_BUILDER.anim_events("hunter", CHARS_TEST_PATH)
+	var anim: String = _editor._sprite.animation
+	assert_eq(merged[anim][_editor._sprite.frame], "fire_projectile")
+
+func test_invalid_method_warns_but_saves():
+	_editor._editing_event = true
+	_editor._edit.text = "not_a_real_method"
+	assert_ne(_editor._event_warning(), "", "warns on unknown method")
+	_editor._commit_event("not_a_real_method")
+	_editor._save()
+	var merged: Dictionary = FRAMES_BUILDER.anim_events("hunter", CHARS_TEST_PATH)
+	var anim: String = _editor._sprite.animation
+	assert_eq(merged[anim][_editor._sprite.frame], "not_a_real_method",
+		"invalid method still saves")
+
+func test_valid_method_no_warning():
+	_editor._editing_event = true
+	_editor._edit.text = "fire_projectile"
+	assert_eq(_editor._event_warning(), "")
+
+func test_clearing_event_removes_from_file():
+	# hunter attack frame 1 carries fire_projectile in characters.json
+	_editor._show(_editor._anims.find("attack"))
+	_editor._step_frame(1)
+	assert_eq(_editor._current_event(), "fire_projectile")
+	_editor._commit_event("")
+	_editor._save()
+	var merged: Dictionary = FRAMES_BUILDER.anim_events("hunter", CHARS_TEST_PATH)
+	assert_false(merged.get("attack", {}).has(1), "cleared event gone from file")
+
+func test_save_events_preserves_other_data():
+	_editor._commit_event("foo")
+	_editor._save()
+	var f := File.new()
+	f.open(CHARS_TEST_PATH, File.READ)
+	var data: Dictionary = parse_json(f.get_as_text())
+	f.close()
+	assert_eq(str(data.characters.hunter.cell), "[62, 54]", "cell untouched")
+	assert_eq(data.characters.hero.anims.attack.events["2"], "melee_contact",
+		"other character's events untouched")

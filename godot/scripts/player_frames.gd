@@ -115,19 +115,47 @@ static func save_offsets(character: String, offs: Dictionary, path := OFFSETS_PA
 			entry[anim] = a
 	data[character] = entry
 	if f.open(path, File.WRITE) == OK:
-		f.store_line(to_json(data))
+		f.store_string(JSON.print(data, "  ", false))
 		f.close()
 
 # Frame-keyed events, {anim: {frame_idx: "method"}} - gameplay
 # constants in characters.json, dispatched on frame_changed.
-static func anim_events(character := DEFAULT) -> Dictionary:
+static func anim_events(character := DEFAULT, path := CHARACTERS_PATH) -> Dictionary:
 	var out := {}
-	var cfg: Dictionary = _data().characters[character]
+	var f := File.new()
+	f.open(path, File.READ)
+	var data: Dictionary = parse_json(f.get_as_text())
+	f.close()
+	var cfg: Dictionary = data.characters[character]
 	for anim in cfg.anims:
 		var a: Dictionary = cfg.anims[anim]
 		if a.has("events"):
-			out[anim] = a.events.duplicate()
+			var events := {}
+			for fi in a.events:
+				events[int(fi)] = a.events[fi]
+			out[anim] = events
 	return out
+
+# Event writer for anim_editor: mirrors the events map into
+# characters.json for every anim of the character (absent/empty
+# anims get no "events" key). Everything else is preserved.
+static func save_events(character: String, events: Dictionary, path := CHARACTERS_PATH) -> void:
+	var f := File.new()
+	f.open(path, File.READ)
+	var data: Dictionary = parse_json(f.get_as_text())
+	f.close()
+	for anim in data.characters[character].anims:
+		var a: Dictionary = data.characters[character].anims[anim]
+		var e := {}
+		for fi in events.get(anim, {}):
+			e[str(fi)] = events[anim][fi]
+		if e.empty():
+			a.erase("events")
+		else:
+			a["events"] = e
+	if f.open(path, File.WRITE) == OK:
+		f.store_string(JSON.print(data, "  ", false))
+		f.close()
 
 static func char_meta(character := DEFAULT) -> Dictionary:
 	return _data().characters[character]

@@ -25,7 +25,7 @@ directly only gets quit via `FRT_EXIT_SHORTCUT` (Pi) or window close.
 | 5 | `anim_viewer.tscn` | Player animation viewer (1x + 2x preview) | <-/-> cycle anim, Space replay, F flip, S sfx |
 | 6 | `credits.tscn` | CREDITS.txt slow vertical scroll | - |
 | 7 | `sprite_gallery.tscn` | All asset strips/images on one pannable canvas | arrows pan, ,/. zoom, R reset |
-| 8 | `anim_editor.tscn` | Per-frame sprite.offset editor (saves `anim_offsets.json`) | ,/. anim, Space frame, arrows nudge (Shift x5), A play, R reset, F flip, V char, W save |
+| 8 | `anim_editor.tscn` | Per-frame axis + frame-event editor (saves `anim_offsets.json` + `characters.json`) | ,/. anim, Space frame, arrows nudge (Shift x5), A play, R reset, E edit frame event (Enter commit, Esc cancel), F flip, V char, W save |
 
 HUD shows live fps + worst fps per 0.5 s window.
 

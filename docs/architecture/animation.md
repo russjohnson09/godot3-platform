@@ -29,8 +29,12 @@ Damage, i-frames, commit windows live in gameplay timers.
    (`"events": {frame: "method"}`), dispatched on
    `AnimatedSprite.frame_changed` - hunter `fire_projectile` on the
    muzzle frame, hero `melee_contact` on the strike frame.
+   Editable in `anim_editor.tscn` (E key on the target frame);
+   names resolve via `has_method` at dispatch time - the editor
+   warns on unknown methods but still saves them (validating
+   against `player.gd`, the current dispatch target).
    Ownership boundary: **events are gameplay constants** - they stay
-   in the table, never in `anim_offsets.json` (which is art data,
+   in `characters.json`, never in `anim_offsets.json` (art data,
    editor-writable). Next tier if per-frame hitboxes get complex:
    `AnimationPlayer` call-method tracks.
 
