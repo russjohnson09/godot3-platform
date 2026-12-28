@@ -5,7 +5,18 @@
 #   ./scripts/build-pi.sh
 set -uo pipefail
 
-cd "$(dirname "$0")/../godot"
+cd "$(dirname "$0")/.."
+
+# pong_ext's GDNative sim must be staged before the export packs it.
+# Needs cargo on the Pi; not fatal - pong_phys works without it.
+if command -v cargo >/dev/null; then
+	echo "== pong GDNative (cargo)"
+	./scripts/build-pong-sim.sh || echo "   WARN: pong-sim build failed - pong_ext won't run"
+else
+	echo "== skipping pong GDNative build (no cargo) - pong_ext needs libpong_sim_arm64.so"
+fi
+
+cd godot
 GODOT=("${GODOT:-godot}")
 
 # The official editor binary needs X even for --no-window exports;
