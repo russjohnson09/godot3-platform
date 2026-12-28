@@ -1,0 +1,25 @@
+# Test lab
+
+Capability/perf scenes to find platform limits early. `main.tscn` is the
+lab — run the project and switch tests with **1 / 2 / 3**.
+
+| Key | Scene | Stress | Controls |
+|---|---|---|---|
+| 1 | `graphics_test.tscn` | N scripted sprites bouncing | Up/Down = ±50 |
+| 2 | `physics_test.tscn` | N `RigidBody2D` balls in a walled box | Up/Down = ±10 |
+| 3 | `audio_test.tscn` | WAV voices, overlap, positional pan | A = beep, S = ×10, L = loop |
+
+HUD shows live fps + worst fps per 0.5 s window.
+
+## Targets
+
+- Graphics: start at 200 sprites; on the Pi, watch where fps drops below 60
+- Physics: start at 100 bodies; RigidBody2D count is the likely Pi limiter
+- Audio: confirms WAV decode, ~10+ simultaneous voices, AudioStreamPlayer2D panning
+
+## Notes
+
+- Test assets are generated (`test_sprite.png`, `beep.wav`), CC0 — see
+  `docs/assets/manifest.md`
+- GUT smoke-covers the scenes (`godot/test/test_test_lab.gd`): loads each,
+  runs a frame, checks `get_status()`

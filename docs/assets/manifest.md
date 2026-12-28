@@ -6,7 +6,8 @@ not later.
 
 | File | Source | Author | License | Attribution required |
 |---|---|---|---|---|
-| *(none yet)* | | | | |
+| `godot/assets/test_sprite.png` | generated in-repo (python) | Devin | CC0 | no |
+| `godot/audio/beep.wav` | generated in-repo (python) | Devin | CC0 | no |
 
 ## Reference-only (never shipped)
 

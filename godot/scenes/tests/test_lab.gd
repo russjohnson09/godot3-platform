@@ -1,0 +1,47 @@
+extends Node2D
+
+# Test lab: switchable capability/perf scenes.
+# Keys: 1 graphics, 2 physics, 3 audio.
+
+const SCENES := {
+	KEY_1: preload("res://scenes/tests/graphics_test.tscn"),
+	KEY_2: preload("res://scenes/tests/physics_test.tscn"),
+	KEY_3: preload("res://scenes/tests/audio_test.tscn"),
+}
+
+onready var _container: Node2D = $TestContainer
+onready var _label: Label = $HUD/Label
+
+var _current: Node = null
+var _fps_min := 999.0
+var _fps_timer := 0.0
+
+func _ready() -> void:
+	_load_test(KEY_1)
+
+func _unhandled_key_input(event: InputEventKey) -> void:
+	if not event.pressed:
+		return
+	if SCENES.has(event.scancode):
+		_load_test(event.scancode)
+	elif _current != null and _current.has_method("on_key"):
+		_current.on_key(event.scancode)
+
+func _process(delta: float) -> void:
+	_fps_timer += delta
+	_fps_min = min(_fps_min, float(Engine.get_frames_per_second()))
+	if _fps_timer >= 0.5:
+		_label.text = "fps: %d (min %d) | %s" % [Engine.get_frames_per_second(), _fps_min, _status()]
+		_fps_min = 999.0
+		_fps_timer = 0.0
+
+func _load_test(key: int) -> void:
+	if _current != null:
+		_current.queue_free()
+	_current = SCENES[key].instance()
+	_container.add_child(_current)
+
+func _status() -> String:
+	if _current != null and _current.has_method("get_status"):
+		return _current.get_status()
+	return ""

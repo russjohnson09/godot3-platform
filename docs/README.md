@@ -16,4 +16,5 @@ Small, single-topic files grouped by category. Update this index when adding or 
 | `platforms/raspberry-pi.md` | Pi 3B constraints and the FRT/KMS decision |
 | `quality/goals.md` | Measurable quality requirements (arc42 model) |
 | `testing/gut.md` | GUT test framework, layout, commands |
+| `testing/test-lab.md` | Graphics/physics/audio capability scenes |
 | `TODO.md` | Outstanding tasks |
