@@ -48,7 +48,7 @@ func _apply_character() -> void:
 	_anim_events = FRAMES_BUILDER.anim_events(character)
 
 func _swap_character() -> void:
-	var ids := FRAMES_BUILDER.character_ids()
+	var ids := FRAMES_BUILDER.playable_ids()
 	character = ids[(ids.find(character) + 1) % ids.size()]
 	_apply_character()
 
@@ -99,7 +99,7 @@ func fire_projectile() -> void:
 	var meta: Dictionary = FRAMES_BUILDER.char_meta(character)
 	var shot: Node2D = SHOT_SCRIPT.new()
 	shot.dir = facing
-	var off: Vector2 = meta.shot_offset
+	var off: Vector2 = meta.get("shot_offset", Vector2.ZERO)
 	shot.position = position + Vector2(off.x * facing, off.y)
 	get_parent().add_child(shot)
 

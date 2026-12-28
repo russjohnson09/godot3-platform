@@ -9,8 +9,9 @@ characteristics in data; keep brains in code.
 Both a player character and an enemy need:
 
 - `SpriteFrames` built from strip assets - `characters.json` holds
-  every character's data (cell size, sprite offset, anim table,
-  attack kind). Adding a character means adding a row, not a script.
+  every character's data, players and enemies alike (cell size,
+  sprite offset, anim table, boxes). Adding a character means
+  adding a row, not a script - see `data/characters-json.md`.
 - Pivot/registration contract - see `architecture/pivot.md`.
 - Physics: `KinematicBody2D` + `move_and_slide` + `CollisionShape2D`
   (flyers skip gravity, still share the body shape).

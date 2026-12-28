@@ -260,3 +260,13 @@ static func cell_size(character := DEFAULT) -> Vector2:
 
 static func character_ids() -> Array:
 	return _data().order
+
+# Characters the player swap (V) may cycle through - enemies live in
+# the same table but are AI-driven.
+static func playable_ids() -> Array:
+	var data := _data()
+	var out := []
+	for cid in data.order:
+		if data.characters[cid].get("playable", false):
+			out.append(cid)
+	return out
