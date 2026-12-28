@@ -90,6 +90,7 @@ fire={
 [rendering]
 
 quality/driver/driver_name="GLES2"
+textures/vram_compression/import_etc=true
 2d/snapping/use_gpu_pixel_snap=true
 environment/default_clear_color=Color( 0.15, 0.15, 0.2, 1 )
 quality/2d/use_pixel_snap=true
