@@ -1,7 +1,7 @@
 extends Node2D
 
 # Test lab: switchable capability/perf scenes.
-# Keys: 1 graphics, 2 physics, 3 audio.
+# Keys: 1 graphics, 2 physics, 3 audio, q quit.
 
 const SCENES := {
 	KEY_1: preload("res://scenes/tests/graphics_test.tscn"),
@@ -22,7 +22,9 @@ func _ready() -> void:
 func _unhandled_key_input(event: InputEventKey) -> void:
 	if not event.pressed:
 		return
-	if SCENES.has(event.scancode):
+	if event.is_action_pressed("quit"):
+		get_tree().quit()
+	elif SCENES.has(event.scancode):
 		_load_test(event.scancode)
 	elif _current != null and _current.has_method("on_key"):
 		_current.on_key(event.scancode)
