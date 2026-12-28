@@ -1,0 +1,16 @@
+* text=auto
+
+# Scripts must stay LF — they run on Linux/Pi/Android too
+*.sh text eol=lf
+
+# Godot text formats
+*.gd   text eol=lf
+*.cfg  text eol=lf
+*.tscn text eol=lf
+*.tres text eol=lf
+*.godot text eol=lf
+
+# Binary
+*.png      binary
+*.wav      binary
+*.keystore binary
