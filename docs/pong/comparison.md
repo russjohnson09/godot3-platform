@@ -17,7 +17,7 @@ Same game, two backends - the deltas are the point.
 ## Expected differences to verify, not assume
 
 - Ball speed ceiling before tunneling (physics backend);
-  the C sim has no ceiling but also no swept collision - check its
+  the Rust sim has no ceiling but also no swept collision - check its
   step behavior at the same speeds for fairness.
 - Physics server jitter vs exact arithmetic.
-- What a Pi build costs per backend (native lib compile vs nothing).
+- What a Pi build costs per backend (cargo aarch64 toolchain vs nothing).

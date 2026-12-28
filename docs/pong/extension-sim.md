@@ -1,45 +1,54 @@
-# Pong via GDNative extension
+# Pong via GDNative extension (Rust)
 
-**All game state and movement logic lives in a C library. Godot owns
+**All game state and movement logic lives in Rust. Godot owns
 rendering, input capture, and audio - nothing else.**
+
+Binding: the `gdnative` crate (Godot 3.x native interface) - NOT
+`gdext`, which is Godot 4 only. Pinned in Cargo.toml.
 
 ## Architecture
 
 ```
-scripts/pong_sim.c            pure C, no Godot headers in the sim core
-  state: ball/paddle positions + velocities, scores, serve timer
-  pong_step(state*, input_mask, dt) -> event flags
-                                   (paddle hit, wall hit, score l/r)
-godot/gdnative/pong_sim_nativescript.c   thin GDNative binding
-  exposes: create(), step(input:int, dt:float), positions, score
-godot/pong.tscn + pong.gd     view layer only
+rust/pong-sim/
+  src/sim.rs    pure Rust, zero godot deps - ball/paddle positions +
+                velocities, scores, serve timer;
+                step(input_mask, dt) -> event bitflags
+                (paddle hit, wall hit, score l/r)
+                cargo test exercises this without any engine
+  src/godot.rs  #[derive(NativeClass)] wrapper exposing:
+                step(input:int, dt:float), positions, score
+godot/scenes/pong_ext.tscn + pong_ext.gd   view layer only
   each _physics_process: read input -> sim.step() -> move sprites
-                       -> play SFX for returned event flags
+                         -> play SFX for returned event flags
+godot/gdnative/pong_sim.gdnlib   lib path per OS/arch
+godot/gdnative/pong_sim.gdns     NativeScript the scene references
 ```
 
-- The sim core is deliberately engine-free plain C - it could be unit
-  tested or reused without Godot. The GDNative binding is the only
-  Godot-aware file.
+- `sim.rs` knows nothing about Godot - the `NativeClass` wrapper in
+  `godot.rs` is the only engine-aware file. Same separation the C
+  design had, kept deliberately so the sim is a plain rust lib.
 - Events come back as bitflags so audio stays engine-side (the sim
   must not know what a WAV is).
-- Determinism: sim uses fixed dt passed in; no wall-clock reads.
+- Determinism: sim uses the dt passed in; no wall-clock reads.
 
 ## Build
 
-- `scripts/build-pong-sim.sh` compiles `pong_sim.c` +
-  nativescript shim -> `godot/gdnative/bin/pong_sim.{dll,so}`
-  per platform (gcc; Pi target needs `aarch64-linux-gnu-gcc` or
-  build on-device).
-- `godot/gdnative/pong_sim.gdnlib` maps library names per OS/arch;
-  `pong_sim.gdns` is the NativeScript the scene references.
-- godot_headers is fetched once into `godot/gdnative/godot_headers/`
-  (gitignored, pinned tag).
+- `scripts/build-pong-sim.sh` -> `cargo build --release` ->
+  `target/<triple>/release/libpong_sim.{so,dll}` copied into
+  `godot/gdnative/bin/`.
+- Dev targets: `x86_64-pc-windows-msvc` (this machine),
+  `x86_64-unknown-linux-gnu`; Pi needs
+  `rustup target add aarch64-unknown-linux-gnu` + an aarch64 linker,
+  or build on-device.
+- `gdnative` API == Godot 3.x `godot_headers` ABI under the hood.
 
 ## What it buys / costs
 
-- **Buys**: game logic is portable C - testable without the engine,
-  reusable in other engines, immune to GDScript surprises; state is
-  inspectable as a plain struct.
-- **Costs**: a C toolchain per target, the GDNative API surface
-  (3.x `godot_headers`, *not* Godot 4 GDExtension), marshalling code
-  per exposed method, and a second debugger when something is wrong.
+- **Buys**: `cargo test` on the sim with no engine running; memory
+  safety without GC; game logic reusable in anything that can call
+  Rust; state inspectable as a plain struct.
+- **Costs**: cargo + per-target toolchain, the `gdnative` crate's
+  macro layer (`godot_init!`, `NativeClass` derive, method exports),
+  and a second debugger when something is wrong. API deltas between
+  godot-rust 3.x and 4.x docs are a known AI-bug source - verify
+  against the pinned crate's own docs.
