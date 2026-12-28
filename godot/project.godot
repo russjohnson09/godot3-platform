@@ -13,6 +13,10 @@ config_version=4
 config/name="godot3-platform"
 run/main_scene="res://main.tscn"
 
+[editor_plugins]
+
+enabled=PoolStringArray( "gut" )
+
 [display]
 
 window/size/width=384

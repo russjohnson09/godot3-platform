@@ -16,3 +16,4 @@
 - Export presets are committed: `godot/export_presets.cfg` (official 3.6.stable templates).
 - Headless export: `godot --no-window --path godot --export "<preset name>" <output>` (`--export-debug` for debug).
 - Release keystore: `scripts/create-release-keystore.sh` → `keystores/` (gitignored, intentionally outside `godot/`).
+- Tests: GUT 7.4.3, run `./scripts/run-tests.sh` — see `docs/testing/gut.md`.
