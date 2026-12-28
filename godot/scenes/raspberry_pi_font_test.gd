@@ -48,7 +48,8 @@ func _ready() -> void:
 	call_deferred("_fit_window")
 
 func _fit_window() -> void:
-	TOUCH_CONTROLS_GD.fit_desktop_window()
+	if get_tree().current_scene == self:
+		TOUCH_CONTROLS_GD.fit_desktop_window()
 
 func _add_touch_controls() -> void:
 	if not TOUCH_CONTROLS_GD.wants_touch_ui():

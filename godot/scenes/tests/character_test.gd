@@ -4,6 +4,8 @@ extends Node2D
 # Controls: arrows or A/D move, Z/Space jump, X fire, C/Shift dash.
 
 const PLAYER: PackedScene = preload("res://scenes/player.tscn")
+const TOUCH_CONTROLS := preload("res://scenes/touch_controls.tscn")
+const TOUCH_CONTROLS_GD := preload("res://scenes/touch_controls.gd")
 # ansimuz "GothicVania Swamp" layers (CC0) - see docs/assets/manifest.md.
 const BG_LAYERS := [
 	{"tex": "res://assets/environment/swamp/background.png", "scale": 0.0},
@@ -20,6 +22,29 @@ func _ready() -> void:
 	_player = PLAYER.instance()
 	_player.position = Vector2(40, 100)
 	add_child(_player)
+	_add_touch_controls()
+	# current_scene is not set during _ready - resize deferred.
+	call_deferred("_fit_window")
+
+func _fit_window() -> void:
+	if get_tree().current_scene == self:
+		TOUCH_CONTROLS_GD.fit_desktop_window()
+
+func _add_touch_controls() -> void:
+	if not TOUCH_CONTROLS_GD.wants_touch_ui():
+		return
+	var tc := TOUCH_CONTROLS.instance()
+	tc.visibility_mode = TouchScreenButton.VISIBILITY_ALWAYS
+	tc.connect("game_area_changed", self, "_on_game_area_changed")
+	add_child(tc)
+
+# Shift the whole world into the centered 240x160 game area so the pad
+# margins stay clear. The parallax CanvasLayer ignores the Node2D
+# transform, so it needs its own offset.
+func _on_game_area_changed(area: Rect2) -> void:
+	position = area.position
+	if _parallax != null:
+		_parallax.offset = area.position
 
 func _process(_delta: float) -> void:
 	if _parallax != null and _player != null:

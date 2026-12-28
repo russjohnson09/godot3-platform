@@ -8,7 +8,7 @@ const TOUCH_CONTROLS := preload("res://scenes/touch_controls.tscn")
 const TOUCH_CONTROLS_GD := preload("res://scenes/touch_controls.gd")
 
 const OPTIONS := [
-	{"label": "Start", "scene": "res://scenes/raspberry_pi_start.tscn"},
+	{"label": "Start", "scene": "res://scenes/game_start.tscn"},
 	{"label": "RetroArch", "command": "retroarch"},
 ]
 const QUIT_OPTION_COUNT := 10
@@ -35,7 +35,8 @@ func _ready() -> void:
 	call_deferred("_fit_window")
 
 func _fit_window() -> void:
-	TOUCH_CONTROLS_GD.fit_desktop_window()
+	if get_tree().current_scene == self:
+		TOUCH_CONTROLS_GD.fit_desktop_window()
 
 func _add_touch_controls() -> void:
 	if not TOUCH_CONTROLS_GD.wants_touch_ui():

@@ -137,5 +137,8 @@ instancing entirely, and equal aspect on 480x320 keeps the canvas at
       `is_action_pressed`) so d-pad/buttons and keys both navigate.
 - [x] `raspberry_pi_font_test` instances the overlay the same way;
       `select` quits back out so touch users can leave the scene.
-- [ ] Instance the overlay in gameplay scenes (same pattern).
+- [x] `game_start` (title screen, first Pi-menu option) and
+      `scenes/tests/character_test.tscn` have the overlay. Gameplay
+      scenes shift their world root (and parallax `CanvasLayer.offset`)
+      into `game_area` so margins stay clear.
 - [ ] Dim backdrop panels behind clusters.
