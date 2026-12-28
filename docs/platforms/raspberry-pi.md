@@ -23,6 +23,17 @@ Lite has **no display server**. The stock `Linux/X11` arm64 template requires X1
 - Needs `video`, `render` and `input` group membership and no display server running.
 - Pi-specific scenes live in `scenes/` - e.g. `raspberry_pi_startup.tscn`, a boot menu that launches external programs (`retroarch`, ...). Run it directly: `./godot3-platform.arm64 "res://scenes/raspberry_pi_startup.tscn"`.
 
+## Playtest logging
+
+`./scripts/pi-playtest.sh [--no-build]` builds the Pi export, runs the
+game, and records the session to `godot/builds/playtest-logs/`
+(gitignored). The log captures game stdout/stderr plus two perf
+streams: `perf[engine]` (fps + static memory every 5s, enabled via
+`PLAYTEST_PERF` read by the `Pi` autoload) and `perf[os]` (process
+cpu%/mem%, SoC temp, throttle flags every 2s via `vcgencmd`). Quit
+the game normally and a summary footer is appended. Watch for
+`throttled=0x50005` (thermal/undervoltage bits) next to fps dips.
+
 ## Gotchas
 
 - The GLES2 setting Godot 3 actually reads is `rendering/quality/driver/driver_name` - the similar-looking `rendering/driver/driver_name` is ignored and silently falls back to GLES3, which fails on the VC4 (`SDL_CreateWindow failed: Can't window GBM/EGL surfaces on window creation`).
