@@ -28,6 +28,18 @@ Damage, i-frames, commit windows live in gameplay timers.
 
 ## Anchoring / pivot
 
+The layers only stay clean if transforms are **anim-agnostic** -
+`flip_h`, `position`, and `rotation` must mean the same thing no
+matter which strip is playing. The pivot convention is what makes
+that true: every cell registers content to the same point, so the
+anim table can swap strips without gameplay knowing the difference.
+A biased anim breaks the abstraction (the game's `flip_h` produces a
+slide, fixable only with per-anim offsets in gameplay - asset layout
+leaking into the game layer). Frame events inherit the dependency
+("spawn on the muzzle frame" assumes the muzzle sits where the pivot
+convention puts it), and bottom-anchored feet are what let one
+`CollisionShape2D` serve every anim.
+
 `AnimatedSprite` is `centered` - flips and rotations pivot on the node
 origin (sprite cell center). Feet are bottom-anchored inside each
 cell. Per-frame content offsets measured against cell center:
