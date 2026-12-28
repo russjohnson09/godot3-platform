@@ -1,0 +1,16 @@
+# Godot 3
+.import/
+export.cfg
+*.translation
+.mono/
+
+# Export output
+builds/
+
+# Signing keys — never commit
+keystores/
+*.keystore
+
+# OS cruft
+Thumbs.db
+.DS_Store
