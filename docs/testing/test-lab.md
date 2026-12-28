@@ -26,6 +26,7 @@ directly only gets quit via `FRT_EXIT_SHORTCUT` (Pi) or window close.
 | 6 | `credits.tscn` | CREDITS.txt slow vertical scroll | - |
 | 7 | `sprite_gallery.tscn` | All asset strips/images on one pannable canvas | arrows pan, ,/. zoom, R reset |
 | 8 | `anim_editor.tscn` | Per-frame axis + frame-event editor (saves `anim_offsets.json` + `characters.json`; dirty edits autosave on exit so 8<->4 round-trips stay live). Widens the window - left 240x160 is the exact in-game render, right panel holds the UI | ,/. anim, Space frame, arrows nudge (Shift x5), A play, R reset, E edit frame event (Enter commit, Esc cancel), F flip, V char, W save |
+| 9 | `hitbox_editor.tscn` | Mouse-driven hit/hurt box + event workbench (writes `characters.json`). Standalone-friendly: opens its own 900x720 window at native UI resolution with a 240x160-accurate preview viewport | drag empty = draw box, drag inside box = move, panel: char/anim/frame pickers, hit/hurt kind, apply-to-all-frames, clear, event assign; W save |
 
 HUD shows live fps + worst fps per 0.5 s window.
 

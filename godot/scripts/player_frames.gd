@@ -223,6 +223,29 @@ static func anim_boxes(character := DEFAULT, path := CHARACTERS_PATH) -> Diction
 			out[anim] = entry
 	return out
 
+# Box writer for hitbox_editor: mirrors per-anim hit/hurt maps into
+# characters.json (char-level boxes preserved). Rect2 -> [x1,y1,x2,y2].
+static func save_boxes(character: String, boxes: Dictionary, path := CHARACTERS_PATH) -> void:
+	var f := File.new()
+	f.open(path, File.READ)
+	var data: Dictionary = parse_json(f.get_as_text())
+	f.close()
+	for anim in data.characters[character].anims:
+		var a: Dictionary = data.characters[character].anims[anim]
+		for kind in ["hit", "hurt"]:
+			var src: Dictionary = boxes.get(anim, {}).get(kind, {})
+			var out := {}
+			for fi in src:
+				var r: Rect2 = src[fi]
+				out[str(fi)] = [r.position.x, r.position.y, r.end.x, r.end.y]
+			if out.empty():
+				a.erase(kind)
+			else:
+				a[kind] = out
+	if f.open(path, File.WRITE) == OK:
+		f.store_string(json_pretty(data) + "\n")
+		f.close()
+
 static func _box_key(fi):
 	return "default" if fi == "default" else int(fi)
 
