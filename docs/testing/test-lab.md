@@ -1,7 +1,7 @@
 # Test lab
 
 Capability/perf scenes to find platform limits early. `main.tscn` is the
-lab — run the project and switch tests with **1 / 2 / 3**; **q** quits.
+lab — run the project and switch tests with **1–5**; **q** quits.
 
 ## Run a single scene directly
 
@@ -21,6 +21,8 @@ directly only gets quit via `FRT_EXIT_SHORTCUT` (Pi) or window close.
 | 1 | `graphics_test.tscn` | N scripted sprites bouncing | Up/Down = ±50 |
 | 2 | `physics_test.tscn` | N `RigidBody2D` balls in a walled box | Up/Down = ±10 |
 | 3 | `audio_test.tscn` | WAV voices, overlap, positional pan | A = beep, S = ×10, L = loop |
+| 4 | `character_test.tscn` | Player anim/SFX example (`scenes/player.tscn`) | arrows/A,D move, Z/Space jump, X fire, C/Shift dash |
+| 5 | `anim_viewer.tscn` | Player animation viewer (1× + 4× preview) | ←/→ cycle anim, Space replay, F flip, S sfx |
 
 HUD shows live fps + worst fps per 0.5 s window.
 
@@ -32,7 +34,7 @@ HUD shows live fps + worst fps per 0.5 s window.
 
 ## Notes
 
-- Test assets are generated (`test_sprite.png`, `beep.wav`), CC0 — see
+- Test assets are generated (`test_sprite.png`, `beep.wav`, `characters/player_sheet.png`, `audio/sfx/*`), CC0 — see
   `docs/assets/manifest.md`
 - GUT smoke-covers the scenes (`godot/test/test_test_lab.gd`): loads each,
   runs a frame, checks `get_status()`

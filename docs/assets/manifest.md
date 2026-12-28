@@ -29,6 +29,8 @@ not later.
 | `godot/assets/fonts/EarlyGameBoy-license.txt` | written in-repo from font metadata | Devin | n/a | n/a |
 | `godot/assets/parallax/industrial/{bg,far,mid,fg}.png` | [OpenGameArt industrial parallax pack](https://opengameart.org/content/industrial-parallax-background) | Luis Zuno (ansimuz) | CC0 | no |
 | `godot/assets/parallax/industrial/license.txt` | bundled in the pack | Luis Zuno (ansimuz) | CC0 (license text) | n/a |
+| `godot/assets/characters/player_sheet.png` | generated in-repo (`scripts/gen-player-assets.py`) | Devin | CC0 | no |
+| `godot/audio/sfx/{jump,land,dash,shoot,hit}.wav` | generated in-repo (`scripts/gen-player-assets.py`) | Devin | CC0 | no |
 
 ## Reference-only (never shipped)
 

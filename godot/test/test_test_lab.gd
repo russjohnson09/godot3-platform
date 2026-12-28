@@ -4,6 +4,8 @@ const TEST_SCENES := [
 	"res://scenes/tests/graphics_test.tscn",
 	"res://scenes/tests/physics_test.tscn",
 	"res://scenes/tests/audio_test.tscn",
+	"res://scenes/tests/character_test.tscn",
+	"res://scenes/tests/anim_viewer.tscn",
 ]
 
 func test_main_scene_loads_and_starts_graphics():
