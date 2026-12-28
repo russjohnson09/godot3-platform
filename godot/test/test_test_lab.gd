@@ -6,6 +6,7 @@ const TEST_SCENES := [
 	"res://scenes/tests/audio_test.tscn",
 	"res://scenes/tests/character_test.tscn",
 	"res://scenes/tests/anim_viewer.tscn",
+	"res://scenes/credits.tscn",
 ]
 
 func test_main_scene_loads_and_starts_graphics():

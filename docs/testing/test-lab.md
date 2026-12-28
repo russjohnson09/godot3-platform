@@ -22,7 +22,8 @@ directly only gets quit via `FRT_EXIT_SHORTCUT` (Pi) or window close.
 | 2 | `physics_test.tscn` | N `RigidBody2D` balls in a walled box | Up/Down = ±10 |
 | 3 | `audio_test.tscn` | WAV voices, overlap, positional pan | A = beep, S = ×10, L = loop |
 | 4 | `character_test.tscn` | Player anim/SFX example (`scenes/player.tscn`) | arrows/A,D move, Z/Space jump, X fire, C/Shift dash |
-| 5 | `anim_viewer.tscn` | Player animation viewer (1× + 3× preview) | ←/→ cycle anim, Space replay, F flip, S sfx |
+| 5 | `anim_viewer.tscn` | Player animation viewer (1× + 2× preview) | ←/→ cycle anim, Space replay, F flip, S sfx |
+| 6 | `credits.tscn` | CREDITS.txt slow vertical scroll | — |
 
 HUD shows live fps + worst fps per 0.5 s window.
 
