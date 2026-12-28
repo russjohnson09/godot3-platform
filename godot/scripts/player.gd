@@ -18,7 +18,7 @@ const RUN_SPEED := 70.0
 const JUMP_SPEED := 260.0
 const DASH_SPEED := 170.0
 const DASH_TIME := 0.18
-const ATTACK_TIME := 0.25
+const ATTACK_TIME := 0.3
 const JUMP_BUFFER := 0.12
 
 var velocity := Vector2.ZERO
@@ -75,7 +75,7 @@ func _attack() -> void:
 	_play_sfx("shoot")
 	var shot: Node2D = SHOT_SCRIPT.new()
 	shot.dir = facing
-	shot.position = position + Vector2(16 * facing, -12)
+	shot.position = position + Vector2(16 * facing, -14)
 	get_parent().add_child(shot)
 
 func _check_landed() -> void:
@@ -95,18 +95,17 @@ func _update_animation() -> void:
 	elif _dash_timer > 0:
 		_set_anim("dash")
 	elif not is_on_floor():
-		_set_anim("jump", true)
-		_sprite.frame = 0 if velocity.y < 0 else 1
+		_set_anim("jump" if velocity.y < 0 else "fall")
 	elif velocity.x != 0:
 		_set_anim("run")
 	else:
 		_set_anim("idle")
 
-func _set_anim(anim_name: String, manual := false) -> void:
+func _set_anim(anim_name: String) -> void:
 	if _sprite.animation != anim_name:
 		_sprite.animation = anim_name
 		_sprite.frame = 0
-	_sprite.playing = not manual
+	_sprite.playing = true
 
 func _play_sfx(sfx_name: String) -> void:
 	var p := AudioStreamPlayer2D.new()

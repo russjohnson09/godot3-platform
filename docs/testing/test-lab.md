@@ -22,7 +22,7 @@ directly only gets quit via `FRT_EXIT_SHORTCUT` (Pi) or window close.
 | 2 | `physics_test.tscn` | N `RigidBody2D` balls in a walled box | Up/Down = ±10 |
 | 3 | `audio_test.tscn` | WAV voices, overlap, positional pan | A = beep, S = ×10, L = loop |
 | 4 | `character_test.tscn` | Player anim/SFX example (`scenes/player.tscn`) | arrows/A,D move, Z/Space jump, X fire, C/Shift dash |
-| 5 | `anim_viewer.tscn` | Player animation viewer (1× + 4× preview) | ←/→ cycle anim, Space replay, F flip, S sfx |
+| 5 | `anim_viewer.tscn` | Player animation viewer (1× + 3× preview) | ←/→ cycle anim, Space replay, F flip, S sfx |
 
 HUD shows live fps + worst fps per 0.5 s window.
 
@@ -34,7 +34,7 @@ HUD shows live fps + worst fps per 0.5 s window.
 
 ## Notes
 
-- Test assets are generated (`test_sprite.png`, `beep.wav`, `characters/player_sheet.png`, `audio/sfx/*`), CC0 — see
-  `docs/assets/manifest.md`
+- Test assets are generated (`test_sprite.png`, `beep.wav`), CC0; the player
+  sprites and SFX come from OGA packs — see `docs/assets/manifest.md`
 - GUT smoke-covers the scenes (`godot/test/test_test_lab.gd`): loads each,
   runs a frame, checks `get_status()`

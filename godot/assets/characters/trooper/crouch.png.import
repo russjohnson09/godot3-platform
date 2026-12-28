@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/player_sheet.png-c3da66da78b6f37a6eb312409bb16284.stex"
+path="res://.import/crouch.png-4798cdbf8e7c2204a1553da85037b0b5.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/player_sheet.png"
-dest_files=[ "res://.import/player_sheet.png-c3da66da78b6f37a6eb312409bb16284.stex" ]
+source_file="res://assets/characters/trooper/crouch.png"
+dest_files=[ "res://.import/crouch.png-4798cdbf8e7c2204a1553da85037b0b5.stex" ]
 
 [params]
 
