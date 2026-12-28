@@ -8,8 +8,8 @@ characteristics in data; keep brains in code.
 
 Both a player character and an enemy need:
 
-- `SpriteFrames` built from strip assets - `player_frames.gd::CHARACTERS`
-  holds every character's data (cell size, sprite offset, anim table,
+- `SpriteFrames` built from strip assets - `characters.json` holds
+  every character's data (cell size, sprite offset, anim table,
   attack kind). Adding a character means adding a row, not a script.
 - Pivot/registration contract - see `architecture/pivot.md`.
 - Physics: `KinematicBody2D` + `move_and_slide` + `CollisionShape2D`

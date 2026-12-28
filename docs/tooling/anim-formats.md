@@ -27,18 +27,19 @@ CelAnchor `pivot`; our per-frame scope maps to `.air` elements.
 - `.def`/`.cns`/`.cmd`/`.st` - character params, state logic, AI
 - `.snd` - audio
 
-Ours: strips + `anim_offsets.json` fill the `.sff` role, the
-`CHARACTERS` anim table + `axes` fills the `.air` role (per-element
+Ours: strips + `anim_offsets.json` fill the `.sff` role,
+`characters.json` + `axes` fills the `.air` role (per-element
 data: `events` = timed side effects, `axes` = element offsets;
 no hitboxes yet), gameplay scripts are the `.cns` role.
 
 Direction differs though: `.air` pushes *structure* (offsets, tick
 durations, Clsn box geometry) while `.cns` states *poll* the anim -
 `trigger = AnimElem = N` fires effects when a frame arrives. Ours
-inverts it: the anim table pushes `events: {frame: "method"}`.
+inverts it: the anim data pushes `events: {frame: "method"}`.
 Same ownership rule either way - structure in data files, semantics
-in code; that is why `events` live in the table and never in
-`anim_offsets.json`.
+in code; that is why `events` live in `characters.json` (human-
+authored, resolves to script methods) and never in
+`anim_offsets.json` (tool-written by the anim editor).
 
 The split is generic sprite infrastructure, not character-specific:
 MUGEN uses `.sff`/`.air` for stages (animated background layers -
@@ -130,7 +131,7 @@ Extensions/addons:
 - If an `.air` export is ever wanted (e.g., to diff against Ikemen
   behavior), `anim_axes()` is the data source and OpenKakutou's Go
   libs are the reference writer.
-- Nothing above reads our `CHARACTERS` table or JSON - the value of
+- Nothing above reads our `characters.json` - the value of
   this survey is convention alignment and reference
   implementations, not plug-in tooling.
 

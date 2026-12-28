@@ -10,12 +10,14 @@ Damage, i-frames, commit windows live in gameplay timers.
    (idle/run/jump/fall/dash/attack); a mapper picks the animation each
    frame - `player.gd::_update_animation`. Game code never names
    frames, only states.
-2. **Asset-facing anim table.** Strip files -> frame ranges/fps/loop
-   live in `player_frames.gd::ANIMS`. Right fit for *these* packs
+2. **Asset-facing anim data.** Strip files -> frame ranges/fps/loop
+   live in `assets/characters/characters.json` (loaded by
+   `player_frames.gd`) - text data, not code, so characters/anims are
+   edited without touching GDScript. Right fit for *these* packs
    because every anim is a uniform-cell strip and gameplay wants
    frame subsets (jump strip splits into jump/fall, crouch -> dash) -
-   index arithmetic in code, diffable in git, swappable without the
-   editor. A `.tres` SpriteFrames authored in the editor is the better
+   index arithmetic, diffable in git, swappable without the editor.
+   A `.tres` SpriteFrames authored in the editor is the better
    tool when frames are hand-picked from irregular sheets (live
    preview, per-frame regions); sharing works the same via `preload`.
    Revisit if future art arrives as non-uniform sheets.
@@ -23,7 +25,7 @@ Damage, i-frames, commit windows live in gameplay timers.
    fine-tune registration in context - see `architecture/pivot.md`;
    edited via `anim_editor.tscn`, overrides in `anim_offsets.json`.
 3. **Frame-keyed events** (only accepted exception). Effects that must
-   fire on a frame live in the ANIMS table as data
+   fire on a frame live in `characters.json` as data
    (`"events": {frame: "method"}`), dispatched on
    `AnimatedSprite.frame_changed` - hunter `fire_projectile` on the
    muzzle frame, hero `melee_contact` on the strike frame.

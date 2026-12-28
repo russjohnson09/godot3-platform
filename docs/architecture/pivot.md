@@ -52,7 +52,7 @@ transform itself.
   converts axis -> `sprite.offset` (`cell_center - axis`), applied
   on `frame_changed` and mirrored by facing on `flip_h` (same as
   MUGEN's facing-relative element offsets). Table defaults live in
-  `player_frames.gd`; `assets/characters/anim_offsets.json`
+  `characters.json`; `assets/characters/anim_offsets.json`
   overrides them. Tune in `anim_editor.tscn` (test-lab 8): ,/. anim,
   space frame, arrows nudge, W saves. Offsets are the layer between
   stitch-time recentering (fixes whole-anim bias) and art edits
