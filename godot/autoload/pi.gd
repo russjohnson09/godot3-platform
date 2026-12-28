@@ -21,6 +21,6 @@ func _process(delta: float) -> void:
 	if _perf_accum < 5.0:
 		return
 	_perf_accum = 0.0
-	print("perf[engine]: fps=%d static_mem=%.1fMB" % [
-		Engine.get_frames_per_second(),
-		OS.get_static_memory_usage() / 1048576.0])
+	# no memory figure: OS.*_memory_usage() is compiled out of release
+	# templates; the playtest monitor logs real RSS from the OS instead.
+	print("perf[engine]: fps=%d" % Engine.get_frames_per_second())

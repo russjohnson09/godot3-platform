@@ -23,6 +23,7 @@ Small, single-topic files grouped by category. Update this index when adding or 
 | `platforms/game-hat.md` | Waveshare Game HAT display/input specs |
 | `platforms/raspberry-pi.md` | Pi 3B constraints and the FRT/KMS decision |
 | `quality/goals.md` | Measurable quality requirements (arc42 model) |
+| `reports/2026-12-28-pi-playtest-monitor.md` | Playtest log findings: undervolt throttling, monitor PID fix, graphics_test benchmark (+ full logs) |
 | `testing/gut.md` | GUT test framework, layout, commands |
 | `testing/test-lab.md` | Graphics/physics/audio capability scenes |
 | `tooling/anim-formats.md` | Sprite anim data formats + open-source editor survey |

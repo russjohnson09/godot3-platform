@@ -1,22 +1,46 @@
 #!/usr/bin/env bash
 # Build + run + record a playtest on the Raspberry Pi.
 #
-#   ./scripts/pi-playtest.sh [--no-build]
+#   ./scripts/pi-playtest.sh [--no-build] [--seconds N] [scene]
 #
 # Builds the "Raspberry Pi" export (skip with --no-build), launches
 # the FRT binary, and logs everything to
 # godot/builds/playtest-logs/playtest-<timestamp>.log:
 #   - game stdout/stderr (errors, prints)
-#   - perf[engine]: fps + static memory every 5s (PLAYTEST_PERF)
-#   - perf[os]:     cpu%/mem%/temp/throttle flags every 2s
-# Quit the game normally (in-game "quit" action or FRT_EXIT_SHORTCUT)
-# and the monitor stops; a summary footer is appended.
+#   - perf[engine]: fps every 5s (PLAYTEST_PERF)
+#   - perf[os]:     game cpu%/mem%/rss + temp/throttle flags every 2s
+# Quit the game normally (in-game "quit" action or FRT_EXIT_SHORTCUT);
+# --seconds N terminates it after N s (needed for scenes with no quit
+# path, e.g. graphics_test run standalone). Summary footer appended.
+#
+# scene: res:// path or a bare name under scenes/tests/. The canonical
+# perf baseline:
+#   ./scripts/pi-playtest.sh --no-build --seconds 60 graphics_test
+#   ./scripts/pi-playtest.sh --no-build main   # test lab (1-9 switch)
 set -uo pipefail
 
 cd "$(dirname "$0")/.."
 
 BUILD=1
-[ "${1:-}" = "--no-build" ] && BUILD=0
+MAX_SECONDS=0
+SCENE=""
+while [ $# -gt 0 ]; do
+	case "$1" in
+		--no-build) BUILD=0 ;;
+		--seconds) MAX_SECONDS="${2:?--seconds needs a value}"; shift ;;
+		-*) echo "usage: $0 [--no-build] [--seconds N] [scene]" >&2; exit 2 ;;
+		*) SCENE="$1" ;;
+	esac
+	shift
+done
+
+case "$SCENE" in
+	"") ;;
+	res://*) ;;
+	main | test_lab) SCENE="res://main.tscn" ;;
+	*.tscn) SCENE="res://scenes/tests/$SCENE" ;;
+	*) SCENE="res://scenes/tests/$SCENE.tscn" ;;
+esac
 
 logdir="godot/builds/playtest-logs"
 mkdir -p "$logdir"
@@ -39,27 +63,51 @@ if [ ! -x "$bin" ]; then
 	exit 1
 fi
 
+# vcgencmd get_throttled hex -> readable flags (bits 0-3 = now,
+# 16-19 = since boot). Empty/unknown input yields an empty string.
+throttle_text() {
+	case "$1" in 0x*) ;; *) return ;; esac
+	local t=$((16#${1#0x})) out=""
+	[ $((t & 0x1)) -ne 0 ] && out="${out}undervolt,"
+	[ $((t & 0x2)) -ne 0 ] && out="${out}freqcap,"
+	[ $((t & 0x4)) -ne 0 ] && out="${out}throttled,"
+	[ $((t & 0x8)) -ne 0 ] && out="${out}templimit,"
+	[ $((t & 0xF0000)) -ne 0 ] && out="${out}since-boot,"
+	echo "${out%,}"
+}
+
 monitor() {
-	local pid=$1
+	local pid=$1 deadline=${2:-0}
 	while kill -0 "$pid" 2>/dev/null; do
-		local cpu mem temp thr
-		read -r cpu mem < <(ps -p "$pid" -o %cpu=,%mem= 2>/dev/null | tr -s ' ')
+		if [ "$deadline" -gt 0 ] && [ "$(date +%s)" -ge "$deadline" ]; then
+			echo "perf[os]: ${MAX_SECONDS}s limit - terminating game" >>"$log"
+			kill "$pid" 2>/dev/null
+			break
+		fi
+		local cpu mem rss temp thr
+		read -r cpu mem rss < <(ps -p "$pid" -o %cpu=,%mem=,rss= 2>/dev/null | tr -s ' ')
 		temp=$(vcgencmd measure_temp 2>/dev/null | sed 's/temp=//')
 		thr=$(vcgencmd get_throttled 2>/dev/null | sed 's/throttled=//')
-		echo "perf[os]: $(date +%H:%M:%S) cpu=${cpu:-?}% mem=${mem:-?}% temp=${temp:-?} throttled=${thr:-?}" >>"$log"
+		local thr_txt=""
+		[ -n "$thr" ] && [ "$thr" != "0x0" ] && thr_txt=" [$(throttle_text "$thr")]"
+		echo "perf[os]: $(date +%H:%M:%S) cpu=${cpu:-?}% mem=${mem:-?}% rss=${rss:-?}kB temp=${temp:-?} throttled=${thr:-?}${thr_txt}" >>"$log"
 		sleep 2
 	done
 }
 
-echo "== run (log: $log)"
+echo "== run (log: $log)${SCENE:+ scene=$SCENE}${MAX_SECONDS:+ $MAX_SECONDS}s"
 start_ts=$(date +%s)
-(cd "$(dirname "$bin")" && PLAYTEST_PERF=1 "./$(basename "$bin")") 2>&1 | tee -a "$log" &
+# exec keeps the game's real PID in $! (a plain pipe would hand us tee's).
+(cd "$(dirname "$bin")" && PLAYTEST_PERF=1 exec "./$(basename "$bin")" ${SCENE:+"$SCENE"}) > >(tee -a "$log") 2>&1 &
 game_pid=$!
-monitor "$game_pid" &
+deadline=0
+[ "$MAX_SECONDS" -gt 0 ] && deadline=$(( start_ts + MAX_SECONDS ))
+monitor "$game_pid" "$deadline" &
 monitor_pid=$!
 
 wait "$game_pid"
 kill "$monitor_pid" 2>/dev/null
+sleep 0.5  # let tee flush before the footer
 elapsed=$(( $(date +%s) - start_ts ))
 
 {

@@ -16,6 +16,14 @@ Works on every export (Pi/FRT, Windows, X11) and editor runs. Note the
 1/2/3 switcher and **q** quit live in the test-lab scene - a scene launched
 directly only gets quit via `FRT_EXIT_SHORTCUT` (Pi) or window close.
 
+On the Pi, run a scene under the playtest monitor (game cpu/mem/temp/
+throttle + fps sampled into the log; `--seconds` kills it for you since
+a standalone test scene has no quit key):
+
+```
+./scripts/pi-playtest.sh --no-build --seconds 60 graphics_test
+```
+
 | Key | Scene | Stress | Controls |
 |---|---|---|---|
 | 1 | `graphics_test.tscn` | N scripted sprites bouncing | Up/Down = +/-50 |
