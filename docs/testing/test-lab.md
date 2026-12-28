@@ -24,7 +24,7 @@ directly only gets quit via `FRT_EXIT_SHORTCUT` (Pi) or window close.
 | 4 | `character_test.tscn` | Player anim/SFX example (`scenes/player.tscn`) | arrows/A,D move, Z/Space jump, X fire, C/Shift dash |
 | 5 | `anim_viewer.tscn` | Player animation viewer (1× + 2× preview) | ←/→ cycle anim, Space replay, F flip, S sfx |
 | 6 | `credits.tscn` | CREDITS.txt slow vertical scroll | — |
-| 7 | `sprite_gallery.tscn` | All asset strips/images on one pannable canvas | arrows pan, Z zoom, R reset |
+| 7 | `sprite_gallery.tscn` | All asset strips/images on one pannable canvas | arrows pan, ,/. zoom, R reset |
 
 HUD shows live fps + worst fps per 0.5 s window.
 

@@ -9,7 +9,8 @@ const FONT_BOLD: DynamicFont = preload("res://assets/fonts/dogica_pixel_bold_8.t
 const WRAP_W := 720.0
 const PAD := 24.0
 const PAN_SPEED := 240.0
-const ZOOMS := [0.5, 1.0, 2.0]
+const ZOOMS := [0.25, 0.5, 1.0, 2.0, 4.0]
+const ZOOM_DEFAULT := 2
 # Groups: "cell" = strip frame size (null → static image). Frame counts
 # are derived from texture width / cell width.
 const GROUPS := [
@@ -41,7 +42,7 @@ const GROUPS := [
 ]
 
 var _cam: Camera2D = null
-var _zoom_i := 1
+var _zoom_i := ZOOM_DEFAULT
 var _n_strips := 0
 var _n_images := 0
 
@@ -71,16 +72,21 @@ func _unhandled_key_input(event: InputEventKey) -> void:
 
 func on_key(scancode: int) -> void:
 	match scancode:
-		KEY_Z:
-			_zoom_i = posmod(_zoom_i + 1, ZOOMS.size())
-			_cam.zoom = Vector2(ZOOMS[_zoom_i], ZOOMS[_zoom_i])
+		KEY_COMMA:
+			_zoom(-1)
+		KEY_PERIOD:
+			_zoom(1)
 		KEY_R:
 			_cam.position = Vector2(120, 80)
-			_zoom_i = 1
+			_zoom_i = ZOOM_DEFAULT
 			_cam.zoom = Vector2.ONE
 
+func _zoom(dir: int) -> void:
+	_zoom_i = int(clamp(_zoom_i + dir, 0, ZOOMS.size() - 1))
+	_cam.zoom = Vector2(ZOOMS[_zoom_i], ZOOMS[_zoom_i])
+
 func get_status() -> String:
-	return "SPRITES %d strips, %d images | arrows pan, Z zoom, R reset" % [_n_strips, _n_images]
+	return "SPRITES %d strips, %d images | arrows pan, ,/. zoom, R reset" % [_n_strips, _n_images]
 
 func _build() -> void:
 	var y := 0.0

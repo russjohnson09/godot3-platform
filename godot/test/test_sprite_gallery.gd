@@ -17,15 +17,22 @@ func test_scene_lays_out_all_assets():
 	yield(get_tree(), "idle_frame")
 	assert_gt(_count_sprites(inst), 50, "all strips + images placed")
 
-func test_zoom_cycles():
+func test_zoom_in_out_and_reset():
 	var inst = add_child_autofree(load(SCENE).instance())
 	yield(get_tree(), "idle_frame")
 	var cam: Camera2D = inst.get_node("Camera")
 	assert_eq(cam.zoom, Vector2.ONE)
-	inst.on_key(KEY_Z)
-	assert_almost_eq(cam.zoom.x, 2.0, 0.01, "Z zooms in")
-	inst.on_key(KEY_Z)
-	assert_almost_eq(cam.zoom.x, 0.5, 0.01, "Z wraps to zoomed out")
+	inst.on_key(KEY_PERIOD)
+	assert_almost_eq(cam.zoom.x, 2.0, 0.01, ". zooms in")
+	inst.on_key(KEY_COMMA)
+	assert_almost_eq(cam.zoom.x, 1.0, 0.01, ", zooms back out")
+	for _i in 5:
+		inst.on_key(KEY_COMMA)
+	assert_almost_eq(cam.zoom.x, 0.25, 0.01, ", clamps at min zoom")
+	cam.position = Vector2(500, 400)
+	inst.on_key(KEY_R)
+	assert_eq(cam.zoom, Vector2.ONE, "R resets zoom")
+	assert_eq(cam.position, Vector2(120, 80), "R resets pan")
 
 func test_get_status():
 	var inst = add_child_autofree(load(SCENE).instance())
