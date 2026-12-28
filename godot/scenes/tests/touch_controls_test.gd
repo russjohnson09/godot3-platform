@@ -5,13 +5,20 @@ extends Node2D
 # always-visible. Mouse clicks drive the buttons via
 # emulate_touch_from_mouse (project setting). Keys: q quit.
 
+const TOUCH_CONTROLS := preload("res://scenes/touch_controls.tscn")
 const ACTIONS := ["move_left", "move_right", "move_up", "move_down",
 	"jump", "dash", "fire", "swap_character", "select", "start"]
 
+var _controls: CanvasLayer
+
 onready var _label: Label = $HUD/Label
-onready var _controls: CanvasLayer = $TouchControls
 
 func _ready() -> void:
+	# Same instancing pattern as production scenes, forced always-visible
+	# for the desktop preview.
+	_controls = TOUCH_CONTROLS.instance()
+	_controls.visibility_mode = TouchScreenButton.VISIBILITY_ALWAYS
+	add_child(_controls)
 	_controls.connect("game_area_changed", self, "_on_area")
 	get_viewport().connect("size_changed", self, "_sync_area")
 	_sync_area()
