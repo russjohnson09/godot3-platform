@@ -29,12 +29,16 @@ not later.
 | `godot/assets/fonts/EarlyGameBoy-license.txt` | written in-repo from font metadata | Devin | n/a | n/a |
 | `godot/assets/parallax/industrial/{bg,far,mid,fg}.png` | [OpenGameArt industrial parallax pack](https://opengameart.org/content/industrial-parallax-background) | Luis Zuno (ansimuz) | CC0 | no |
 | `godot/assets/parallax/industrial/license.txt` | bundled in the pack | Luis Zuno (ansimuz) | CC0 (license text) | n/a |
-| `godot/assets/characters/hunter/*.png` | [OpenGameArt GothicVania Swamp pack](https://opengameart.org/content/gotthicvania-swamp) (`gothicvania_swamp_files.zip`, frames stitched to strips) | Luis Zuno (ansimuz) | CC0 | no |
-| `godot/assets/characters/hero/*.png`, `godot/assets/characters/enemies/{ghost-cemetery,ghost-halo,hell-gato,skeleton,skeleton-clothed,skeleton-rise,skeleton-rise-clothed}.png` | [OpenGameArt GothicVania Cemetery pack](https://opengameart.org/content/gothicvania-cemetery-pack) (`gothicvania-cemetery-files.zip`, frames stitched to strips) | Luis Zuno (ansimuz) | CC0 | no |
-| `godot/assets/characters/enemies/{ghost,spider,thing}.png`, `godot/assets/fx/{fire,enemy-death}.png`, `godot/assets/environment/swamp/*.png` | [OpenGameArt GothicVania Swamp pack](https://opengameart.org/content/gotthicvania-swamp) | Luis Zuno (ansimuz) | CC0 | no |
-| `godot/assets/environment/cemetery/*.png`, `godot/assets/environment/cemetery/sliced-objects/*.png` | [OpenGameArt GothicVania Cemetery pack](https://opengameart.org/content/gothicvania-cemetery-pack) | Luis Zuno (ansimuz) | CC0 | no |
+| `godot/assets/characters/hunter/*.png` | [OpenGameArt GothicVania Swamp pack](https://opengameart.org/content/gotthicvania-swamp) (`gothicvania_swamp_files.zip`, frames stitched to strips) | Luis Zuno (ansimuz) | public domain (bundled `license.txt`) | no (appreciated) |
+| `godot/assets/characters/hero/*.png`, `godot/assets/characters/enemies/{ghost-cemetery,ghost-halo,hell-gato,skeleton,skeleton-clothed,skeleton-rise,skeleton-rise-clothed}.png` | [OpenGameArt GothicVania Cemetery pack](https://opengameart.org/content/gothicvania-cemetery-pack) (`gothicvania-cemetery-files.zip`, frames stitched to strips) | Luis Zuno (ansimuz) | CC-BY-3.0 (bundled `public-license.txt`; OGA page lists CC0 — bundled text wins) | **yes** — credit "Luis Zuno (@ansimuz)" |
+| `godot/assets/characters/enemies/{ghost,spider,thing}.png`, `godot/assets/fx/{fire,enemy-death}.png`, `godot/assets/environment/swamp/*.png` | [OpenGameArt GothicVania Swamp pack](https://opengameart.org/content/gotthicvania-swamp) | Luis Zuno (ansimuz) | public domain (bundled `license.txt`) | no (appreciated) |
+| `godot/assets/environment/cemetery/*.png`, `godot/assets/environment/cemetery/sliced-objects/*.png` | [OpenGameArt GothicVania Cemetery pack](https://opengameart.org/content/gothicvania-cemetery-pack) | Luis Zuno (ansimuz) | CC-BY-3.0 | **yes** — credit "Luis Zuno (@ansimuz)" |
+| `godot/assets/environment/cemetery/CC-BY-3.0-license.txt`, `godot/assets/environment/swamp/license.txt` | bundled `public-license.txt` from each pack | Luis Zuno (ansimuz) | license text | n/a |
 | `godot/audio/sfx/{jump,land,dash,shoot,hit}.wav` | [OpenGameArt 512 Sound Effects (8-bit style)](https://opengameart.org/content/512-sound-effects-8-bit-style) | Juhani Junkala (SubspaceAudio) | CC0 | no |
-| `godot/audio/sfx/gothicvania/{attack,hurt,jump,kill,rise}.wav` | GothicVania Cemetery pack bundled SFX (bfxr, OGG→WAV 22050Hz mono) | Luis Zuno (ansimuz) | CC0 | no |
+| `godot/audio/sfx/gothicvania/{attack,hurt,jump,kill,rise}.wav` | GothicVania Cemetery pack bundled SFX (bfxr, OGG→WAV 22050Hz mono) | Luis Zuno (ansimuz) | CC-BY-3.0 | **yes** — credit "Luis Zuno (@ansimuz)" |
+| `godot/audio/music/sci_fi_platformer04_main_loop.ogg` | GothicVania Cemetery pack bundled demo music | Pascal Belisle | free for commercial projects (bundled `music-credits.txt`) | appreciated — credit "Pascal Belisle" |
+| `godot/audio/music/sci_fi_platformer04-credits.txt` | bundled `music-credits.txt` from the pack | Luis Zuno (ansimuz) | license text | n/a |
+| `godot/CREDITS.txt` | written in-repo (shipped credit roll) | Devin | n/a | n/a |
 
 ## Reference-only (never shipped)
 
