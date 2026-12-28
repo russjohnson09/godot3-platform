@@ -24,10 +24,14 @@ margin_bottom = -12.0
 custom_constants/separation = 12
 
 [node name="Left" type="VBoxContainer" parent="Root"]
+margin_right = 147.0
+margin_bottom = 137.0
 size_flags_horizontal = 3
 custom_constants/separation = 10
 
 [node name="PreviewArea" type="Control" parent="Root/Left"]
+margin_right = 147.0
+margin_bottom = 31.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
@@ -55,87 +59,164 @@ width = 1.0
 default_color = Color( 1, 0.3, 0.3, 1 )
 
 [node name="HelpLabel" type="Label" parent="Root/Left"]
+margin_top = 41.0
+margin_right = 147.0
+margin_bottom = 42.0
 text = "drag empty space = draw box   drag inside box = move"
 
 [node name="InfoLabel" type="Label" parent="Root/Left"]
-custom_minimum_size = Vector2( 0, 60 )
+margin_top = 52.0
+margin_right = 147.0
+margin_bottom = 53.0
 
 [node name="EvLabel" type="Label" parent="Root/Left"]
+margin_top = 63.0
+margin_right = 147.0
+margin_bottom = 64.0
 text = "events (player.gd methods)"
 
 [node name="EvList" type="ItemList" parent="Root/Left"]
-custom_minimum_size = Vector2( 0, 200 )
+margin_top = 74.0
+margin_right = 147.0
+margin_bottom = 105.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="EvFrameLabel" type="Label" parent="Root/Left"]
+margin_top = 115.0
+margin_right = 147.0
+margin_bottom = 116.0
 text = "frame event: -"
 
 [node name="EvRow" type="HBoxContainer" parent="Root/Left"]
+margin_top = 126.0
+margin_right = 147.0
+margin_bottom = 137.0
 
 [node name="EvEdit" type="LineEdit" parent="Root/Left/EvRow"]
+margin_right = 125.0
+margin_bottom = 11.0
 size_flags_horizontal = 3
 placeholder_text = "method name (empty clears)"
 
 [node name="EvAssign" type="Button" parent="Root/Left/EvRow"]
+margin_left = 129.0
+margin_right = 147.0
+margin_bottom = 11.0
 text = "assign"
 
 [node name="Panel" type="PanelContainer" parent="Root"]
-custom_minimum_size = Vector2( 400, 0 )
+margin_left = 159.0
+margin_right = 216.0
+margin_bottom = 137.0
+custom_minimum_size = Vector2( 600, 0 )
 
 [node name="VBox" type="VBoxContainer" parent="Root/Panel"]
+margin_left = 7.0
+margin_top = 7.0
+margin_right = 50.0
+margin_bottom = 130.0
 
 [node name="CharLabel" type="Label" parent="Root/Panel/VBox"]
+margin_right = 43.0
+margin_bottom = 1.0
 text = "character"
 
 [node name="CharOpt" type="OptionButton" parent="Root/Panel/VBox"]
+margin_top = 5.0
+margin_right = 43.0
+margin_bottom = 23.0
 
 [node name="AnimLabel" type="Label" parent="Root/Panel/VBox"]
+margin_top = 27.0
+margin_right = 43.0
+margin_bottom = 28.0
 text = "animation"
 
 [node name="AnimOpt" type="OptionButton" parent="Root/Panel/VBox"]
+margin_top = 32.0
+margin_right = 43.0
+margin_bottom = 50.0
 
 [node name="FrameRow" type="HBoxContainer" parent="Root/Panel/VBox"]
+margin_top = 54.0
+margin_right = 43.0
+margin_bottom = 61.0
 
 [node name="FramePrev" type="Button" parent="Root/Panel/VBox/FrameRow"]
+margin_right = 13.0
+margin_bottom = 7.0
 text = "<"
 
 [node name="FrameLabel" type="Label" parent="Root/Panel/VBox/FrameRow"]
+margin_left = 17.0
+margin_top = 3.0
+margin_right = 26.0
+margin_bottom = 4.0
 size_flags_horizontal = 3
 text = "frame -/-"
 align = 1
 
 [node name="FrameNext" type="Button" parent="Root/Panel/VBox/FrameRow"]
+margin_left = 30.0
+margin_right = 43.0
+margin_bottom = 7.0
 text = ">"
 
 [node name="BoxLabel" type="Label" parent="Root/Panel/VBox"]
+margin_top = 65.0
+margin_right = 43.0
+margin_bottom = 66.0
 text = "box kind (red=hit, blue=hurt)"
 
 [node name="KindRow" type="HBoxContainer" parent="Root/Panel/VBox"]
+margin_top = 70.0
+margin_right = 43.0
+margin_bottom = 77.0
 
 [node name="KindHit" type="Button" parent="Root/Panel/VBox/KindRow"]
+margin_right = 19.0
+margin_bottom = 7.0
+size_flags_horizontal = 3
 toggle_mode = true
 pressed = true
-size_flags_horizontal = 3
 text = "hit"
 
 [node name="KindHurt" type="Button" parent="Root/Panel/VBox/KindRow"]
-toggle_mode = true
+margin_left = 23.0
+margin_right = 43.0
+margin_bottom = 7.0
 size_flags_horizontal = 3
+toggle_mode = true
 text = "hurt"
 
 [node name="AllFrames" type="Button" parent="Root/Panel/VBox"]
+margin_top = 81.0
+margin_right = 43.0
+margin_bottom = 88.0
 text = "apply box to all frames"
 
 [node name="ClearBox" type="Button" parent="Root/Panel/VBox"]
+margin_top = 92.0
+margin_right = 43.0
+margin_bottom = 99.0
 text = "clear frame box"
 
 [node name="Sep" type="HSeparator" parent="Root/Panel/VBox"]
+margin_top = 103.0
+margin_right = 43.0
+margin_bottom = 107.0
 
 [node name="SaveBtn" type="Button" parent="Root/Panel/VBox"]
+margin_top = 111.0
+margin_right = 43.0
+margin_bottom = 118.0
 text = "save (W)"
 
 [node name="Status" type="Label" parent="Root/Panel/VBox"]
+margin_top = 122.0
+margin_right = 43.0
+margin_bottom = 123.0
 autowrap = true
 
 [connection signal="resized" from="Root/Left/PreviewArea" to="." method="_fit_preview"]
