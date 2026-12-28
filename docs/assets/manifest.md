@@ -27,6 +27,8 @@ not later.
 | `godot/assets/fonts/PixelOperator-CC0.txt` | bundled in PixelOperator download | HarvettFox96 | CC0 1.0 (license text) | n/a |
 | `godot/assets/fonts/EarlyGameBoy.ttf` | [dafont](https://www.dafont.com/early-gameboy.font) | LDEJRuff (FontStruct) | CC BY-SA 3.0 | **yes** — credit "LDEJRuff" |
 | `godot/assets/fonts/EarlyGameBoy-license.txt` | written in-repo from font metadata | Devin | n/a | n/a |
+| `godot/assets/parallax/industrial/{bg,far,mid,fg}.png` | [OpenGameArt industrial parallax pack](https://opengameart.org/content/industrial-parallax-background) | Luis Zuno (ansimuz) | CC0 | no |
+| `godot/assets/parallax/industrial/license.txt` | bundled in the pack | Luis Zuno (ansimuz) | CC0 (license text) | n/a |
 
 ## Reference-only (never shipped)
 

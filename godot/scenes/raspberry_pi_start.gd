@@ -12,16 +12,27 @@ const OPTIONS := [
 	{"label": "Options"},
 ]
 
+const SCROLL_SPEED := 24.0  # px/s at the fastest (foreground) layer
+
 onready var _menu: VBoxContainer = $HUD/Options
+onready var _parallax: ParallaxBackground = $Parallax
 var _selected := 0
+var _scroll := 0.0
 
 func _ready() -> void:
+	for layer in _parallax.get_children():
+		var sprite: Sprite = layer.get_node("Sprite")
+		sprite.texture.flags = 0  # crisp pixels; no filtering/mipmaps
 	for option in OPTIONS:
 		var label := Label.new()
 		label.align = Label.ALIGN_CENTER
 		label.add_font_override("font", ITEM_FONT_BOLD if option.get("bold", false) else ITEM_FONT)
 		_menu.add_child(label)
 	_refresh()
+
+func _process(delta: float) -> void:
+	_scroll = floor(_scroll + SCROLL_SPEED * delta)
+	_parallax.scroll_offset = Vector2(_scroll, 0)
 
 func _unhandled_key_input(event: InputEventKey) -> void:
 	if not event.pressed:

@@ -14,3 +14,11 @@ func test_start_scene_selection_moves():
 	assert_eq(inst._selected, 1)
 	inst._move(-2)
 	assert_eq(inst._selected, 2, "wraps around")
+
+func test_parallax_scrolls():
+	var inst = add_child_autofree(load("res://scenes/raspberry_pi_start.tscn").instance())
+	yield(get_tree(), "idle_frame")
+	var parallax = inst.get_node("Parallax")
+	assert_eq(parallax.get_child_count(), 4, "4 parallax layers")
+	inst._process(0.5)
+	assert_gt(parallax.scroll_offset.x, 0.0, "scroll offset advances")
