@@ -69,13 +69,15 @@
           "fps": 8.0,
           "loop": false
         }
-      }
+      },
+      "hurt": {"default": [-10, -48, 10, 0]}
     },
     "hero": {
       "cell": [100, 59],
       "sprite_y": -29.5,
       "melee": true,
       "attack_time": 0.45,
+      "hurt": {"default": [-12, -55, 12, 0]},
       "anims": {
         "idle": {
           "strip": "hero/idle.png",
@@ -123,6 +125,10 @@
           },
           "events": {
             "2": "melee_contact"
+          },
+          "hit": {
+            "2": [5, -50, 45, -20],
+            "3": [5, -50, 45, -20]
           }
         },
         "hurt": {

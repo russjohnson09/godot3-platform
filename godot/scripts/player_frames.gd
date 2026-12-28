@@ -194,6 +194,41 @@ static func save_events(character: String, events: Dictionary, path := CHARACTER
 		f.store_string(json_pretty(data) + "\n")
 		f.close()
 
+# Hit/hurt boxes, {anim: {"hit"|"hurt": {frame_idx|"default": Rect2}}}.
+# The .air Clsn1/Clsn2 roles: "hit" = attack box, "hurt" = hittable
+# body. Corners are character-origin relative (feet), +x toward
+# facing, y up-negative. Character-level entries are defaults;
+# anim-level entries override per frame or via their own "default".
+static func anim_boxes(character := DEFAULT, path := CHARACTERS_PATH) -> Dictionary:
+	var f := File.new()
+	f.open(path, File.READ)
+	var data: Dictionary = parse_json(f.get_as_text())
+	f.close()
+	var cfg: Dictionary = data.characters[character]
+	var out := {}
+	for anim in cfg.anims:
+		var entry := {}
+		for kind in ["hit", "hurt"]:
+			var boxes := {}
+			if cfg.has(kind):
+				for fi in cfg[kind]:
+					boxes[_box_key(fi)] = _rect2(cfg[kind][fi])
+			var a: Dictionary = cfg.anims[anim]
+			if a.has(kind):
+				for fi in a[kind]:
+					boxes[_box_key(fi)] = _rect2(a[kind][fi])
+			if not boxes.empty():
+				entry[kind] = boxes
+		if not entry.empty():
+			out[anim] = entry
+	return out
+
+static func _box_key(fi):
+	return "default" if fi == "default" else int(fi)
+
+static func _rect2(v: Array) -> Rect2:
+	return Rect2(v[0], v[1], v[2] - v[0], v[3] - v[1])
+
 static func char_meta(character := DEFAULT) -> Dictionary:
 	return _data().characters[character]
 

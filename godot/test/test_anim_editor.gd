@@ -104,6 +104,16 @@ func test_clearing_event_removes_from_file():
 	var merged: Dictionary = FRAMES_BUILDER.anim_events("hunter", CHARS_TEST_PATH)
 	assert_false(merged.get("attack", {}).has(1), "cleared event gone from file")
 
+func test_anim_boxes_char_default_hurt():
+	var boxes: Dictionary = FRAMES_BUILDER.anim_boxes("hunter")
+	assert_eq(boxes.idle.hurt["default"], Rect2(-10, -48, 20, 48),
+		"char-level hurt default reaches every anim")
+
+func test_anim_boxes_anim_hit():
+	var boxes: Dictionary = FRAMES_BUILDER.anim_boxes("hero")
+	assert_eq(boxes.attack.hit[2], Rect2(5, -50, 40, 30), "strike frame hit box")
+	assert_false(boxes.idle.has("hit"), "idle has no attack box")
+
 func test_json_pretty_inline_scalar_arrays():
 	var s: String = FRAMES_BUILDER.json_pretty({"a": [1, 2], "b": {"c": "x"}})
 	assert_true(s.find('"a": [1, 2]') >= 0, "scalar arrays stay inline")

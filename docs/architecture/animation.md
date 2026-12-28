@@ -33,6 +33,9 @@ Damage, i-frames, commit windows live in gameplay timers.
    names resolve via `has_method` at dispatch time - the editor
    warns on unknown methods but still saves them (validating
    against `player.gd`, the current dispatch target).
+   Per-frame `hit`/`hurt` boxes (MUGEN Clsn1/Clsn2) live in the
+   same file as geometry - char-level `{"default": rect}` plus
+   per-anim/per-frame rects, `anim_boxes()` resolves the merge.
    Ownership boundary: **events are gameplay constants** - they stay
    in `characters.json`, never in `anim_offsets.json` (art data,
    editor-writable). Next tier if per-frame hitboxes get complex:

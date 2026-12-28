@@ -29,8 +29,11 @@ CelAnchor `pivot`; our per-frame scope maps to `.air` elements.
 
 Ours: strips + `anim_offsets.json` fill the `.sff` role,
 `characters.json` + `axes` fills the `.air` role (per-element
-data: `events` = timed side effects, `axes` = element offsets;
-no hitboxes yet), gameplay scripts are the `.cns` role.
+data: `events` = timed side effects, `axes` = element offsets,
+`hit`/`hurt` boxes = Clsn1/Clsn2), gameplay scripts are the
+`.cns` role. Boxes are origin-relative `[x1,y1,x2,y2]` (feet,
++x toward facing, y up-negative) with a "default" key for
+frames without their own - same as MUGEN's Clsn defaults.
 
 Direction differs though: `.air` pushes *structure* (offsets, tick
 durations, Clsn box geometry) while `.cns` states *poll* the anim -

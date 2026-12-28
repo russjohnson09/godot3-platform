@@ -22,6 +22,8 @@ var _anims := []
 var _anim_i := 0
 var _offs := {}
 var _events := {}
+var _boxes := {}
+var _box_lines := {}
 var _sprite: AnimatedSprite = null
 var _target: Object = null
 var _flipped := false
@@ -109,6 +111,7 @@ func _load_character() -> void:
 	_markers.clear()
 	_offs = FRAMES_BUILDER.anim_offs(_character)
 	_events = FRAMES_BUILDER.anim_events(_character, chars_path)
+	_boxes = FRAMES_BUILDER.anim_boxes(_character, chars_path)
 	_sprite.frames = FRAMES_BUILDER.build(_character)
 	var cell: Vector2 = FRAMES_BUILDER.cell_size(_character)
 	_sprite.position = Vector2(120, GROUND_Y - cell.y * BIG_SCALE / 2.0)
@@ -137,6 +140,16 @@ func _make_markers(cell: Vector2) -> Array:
 		c.position = pos
 		add_child(c)
 		out.append(c)
+	# hit (red) / hurt (blue) boxes - MUGEN Clsn1/Clsn2 colors
+	_box_lines.clear()
+	for spec in [["hit", Color(1.0, 0.25, 0.25)], ["hurt", Color(0.3, 0.5, 1.0)]]:
+		var b := Line2D.new()
+		b.width = 1
+		b.default_color = spec[1]
+		b.position = pos
+		add_child(b)
+		_box_lines[spec[0]] = b
+		out.append(b)
 	return out
 
 func _show(i: int) -> void:
@@ -237,7 +250,24 @@ func _apply_offset() -> void:
 	var a: Dictionary = _offs.get(_sprite.animation, {})
 	var off: Vector2 = a.get(_sprite.frame, Vector2.ZERO)
 	_sprite.offset = Vector2(off.x * (-1 if _flipped else 1), off.y)
+	_update_boxes()
 	_update_label()
+
+func _update_boxes() -> void:
+	var a: Dictionary = _boxes.get(_sprite.animation, {})
+	for kind in _box_lines:
+		var line: Line2D = _box_lines[kind]
+		var b: Dictionary = a.get(kind, {})
+		var r = b.get(_sprite.frame, b.get("default", null))
+		if r == null:
+			line.points = PoolVector2Array()
+			continue
+		var p: Vector2 = r.position * BIG_SCALE
+		var s: Vector2 = r.size * BIG_SCALE
+		if _flipped:
+			p.x = -p.x - s.x
+		line.points = PoolVector2Array(
+				[p, p + Vector2(s.x, 0), p + s, p + Vector2(0, s.y), p])
 
 func _update_label() -> void:
 	var anim: String = _sprite.animation
