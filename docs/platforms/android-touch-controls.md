@@ -37,8 +37,8 @@ each cluster keeps them readable over the world.
 units against `get_viewport().get_visible_rect()`:
 
 ```
-TouchControls (autoload, not started - preview in
-               scenes/tests/touch_controls_test.tscn)
+TouchControls (scenes/touch_controls.tscn - instanced anywhere;
+               preview in scenes/tests/touch_controls_test.tscn)
 +- CanvasLayer (above the game)
    +- LeftCluster   - D-pad in the left margin
    |   +- TouchScreenButton -> move_up/left/right/down
@@ -47,6 +47,12 @@ TouchControls (autoload, not started - preview in
        +- TouchScreenButton -> dash (X), fire (Y), swap_character (A), jump (B)
        +- TouchScreenButton -> start (below the diamond)
 ```
+
+`export var visibility_mode` defaults to `touchscreen only`; set to
+`VISIBILITY_ALWAYS` for desktop previews. Emits `game_area_changed`
+(canvas rect of the centered 240x160 area) so hosts can align a game
+view; `wants_touch_ui()` is the OS/touchscreen hint for the future
+autoload guard.
 
 - `TouchScreenButton.action` feeds the **existing InputMap actions**
   directly - `Input.get_axis()` / `is_action_just_pressed()` in
@@ -119,7 +125,9 @@ anything slightly cheaper.
 - [x] Stretch settings: `mode="2d"` + `aspect="expand"`.
 - [x] InputMap actions `move_up`, `move_down`, `select`, `start`.
 - [x] Button sprites + manifest entry.
-- [x] `scenes/tests/touch_controls_test.tscn` + layout script + GUT test.
-- [ ] Autoload `TouchControls` scene for production (visibility_mode
-      touchscreen-only, OS-name guard).
+- [x] Reusable `scenes/touch_controls.tscn` component (buttons, layout,
+      safe-area clamps, press feedback, `game_area_changed` signal).
+- [x] `scenes/tests/touch_controls_test.tscn` preview wrapper + GUT test.
+- [ ] Autoload or per-scene instancing for production (OS-name guard via
+      `wants_touch_ui()`).
 - [ ] Dim backdrop panels behind clusters.

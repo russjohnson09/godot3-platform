@@ -1,9 +1,15 @@
 extends "res://addons/gut/test.gd"
 
-# Touch controls scene: controller buttons in the side margins drive the
-# existing InputMap actions via TouchScreenButton.
+# TouchControls overlay (scenes/touch_controls.tscn): buttons in the side
+# margins drive the existing InputMap actions via TouchScreenButton.
 
-const SCENE := "res://scenes/tests/touch_controls_test.tscn"
+const SCENE := "res://scenes/touch_controls.tscn"
+const TEST_SCENE := "res://scenes/tests/touch_controls_test.tscn"
+
+func _controls() -> CanvasLayer:
+	var inst = load(SCENE).instance()
+	inst.visibility_mode = TouchScreenButton.VISIBILITY_ALWAYS
+	return inst
 
 func _touch(b: TouchScreenButton, pos: Vector2, pressed: bool) -> void:
 	var ev := InputEventScreenTouch.new()
@@ -17,19 +23,19 @@ func after_each() -> void:
 		Input.action_release(action)
 
 func _find_button(inst: Node, action: String) -> TouchScreenButton:
-	for b in inst.get_node("TouchLayer").get_children():
-		if b.action == action:
+	for b in inst.get_children():
+		if b is TouchScreenButton and b.action == action:
 			return b
 	return null
 
-func test_scene_loads_with_buttons():
-	var inst = add_child_autofree(load(SCENE).instance())
+func test_component_builds_all_buttons():
+	var inst = add_child_autofree(_controls())
 	yield(get_tree(), "idle_frame")
-	assert_eq(inst.get_node("TouchLayer").get_child_count(), 10, "all buttons built")
-	assert_string_contains(inst.get_status(), "TOUCH")
+	assert_eq(inst.get_child_count(), 10, "all buttons built")
+	assert_eq(inst.game_area.size, Vector2(240, 160), "game area reported")
 
 func test_button_press_sets_action():
-	var inst = add_child_autofree(load(SCENE).instance())
+	var inst = add_child_autofree(_controls())
 	yield(get_tree(), "idle_frame")
 	var jump := _find_button(inst, "jump")
 	assert_not_null(jump)
@@ -40,3 +46,8 @@ func test_button_press_sets_action():
 	_touch(jump, pos, false)
 	assert_false(jump.is_pressed() or Input.is_action_pressed("jump"),
 		"release clears action")
+
+func test_preview_scene_loads():
+	var inst = add_child_autofree(load(TEST_SCENE).instance())
+	yield(get_tree(), "idle_frame")
+	assert_string_contains(inst.get_status(), "TOUCH")
