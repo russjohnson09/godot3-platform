@@ -56,6 +56,6 @@ func _activate(index: int) -> void:
 	if option.has("scene"):
 		get_tree().change_scene(option["scene"])
 		return
-	# Detached so this app exits first — the program then gets KMS/DRM.
+	# Detached so this app exits first - the program then gets KMS/DRM.
 	OS.execute("sh", ["-c", "sleep %s; exec %s" % [LAUNCH_DELAY, option["command"]]], false)
 	get_tree().quit()

@@ -1,5 +1,5 @@
 # Builds the player's SpriteFrames from the hunter strips.
-# Assets: ansimuz "GothicVania Swamp" (CC0) — see docs/assets/manifest.md.
+# Assets: ansimuz "GothicVania Swamp" (CC0) - see docs/assets/manifest.md.
 # Each strip is N x 62x54 frames; "frames" lists the cell indices used.
 
 const CELL_W := 62

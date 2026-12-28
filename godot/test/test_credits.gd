@@ -14,7 +14,7 @@ func test_scrolls_upward():
 	var inst = add_child_autofree(load(SCENE).instance())
 	var label: Label = inst.get_node("HUD/Text")
 	var start_y: float = label.rect_position.y
-	# The scroll advances with real delta time, so wait on real time —
+	# The scroll advances with real delta time, so wait on real time -
 	# idle_frames tick much faster than 60fps in headless runs.
 	yield(get_tree().create_timer(0.5), "timeout")
 	assert_lt(label.rect_position.y, start_y - 3.0, "label scrolled up")

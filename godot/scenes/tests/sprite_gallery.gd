@@ -11,7 +11,7 @@ const PAD := 24.0
 const PAN_SPEED := 240.0
 const ZOOMS := [0.25, 0.5, 1.0, 2.0, 4.0]
 const ZOOM_DEFAULT := 2
-# Groups: "cell" = strip frame size (null → static image). Frame counts
+# Groups: "cell" = strip frame size (null -> static image). Frame counts
 # are derived from texture width / cell width.
 const GROUPS := [
 	{"title": "HUNTER (GothicVania Swamp)", "dir": "res://assets/characters/hunter",

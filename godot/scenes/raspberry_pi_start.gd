@@ -14,7 +14,7 @@ const OPTIONS := [
 
 const SCROLL_SPEED := 24.0  # px/s at the fastest (foreground) layer
 
-# Set here, not in the .tscn — the editor strips these props on save.
+# Set here, not in the .tscn - the editor strips these props on save.
 const PARALLAX := {
 	"Bg": {"scale": Vector2(0, 0), "mirror": Vector2(272, 0)},
 	"Far": {"scale": Vector2(0.3, 1), "mirror": Vector2(213, 0)},

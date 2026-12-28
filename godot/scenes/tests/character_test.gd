@@ -4,7 +4,7 @@ extends Node2D
 # Controls: arrows or A/D move, Z/Space jump, X fire, C/Shift dash.
 
 const PLAYER: PackedScene = preload("res://scenes/player.tscn")
-# ansimuz "GothicVania Swamp" layers (CC0) — see docs/assets/manifest.md.
+# ansimuz "GothicVania Swamp" layers (CC0) - see docs/assets/manifest.md.
 const BG_LAYERS := [
 	{"tex": "res://assets/environment/swamp/background.png", "scale": 0.0},
 	{"tex": "res://assets/environment/swamp/mid-layer-01.png", "scale": 0.4},

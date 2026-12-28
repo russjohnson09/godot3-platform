@@ -10,7 +10,7 @@ artifact's type and architecture:
 | Raspberry Pi | `builds/rpi/*.arm64` + `.pck` | ELF aarch64 |
 | Android | `builds/android/*.apk` | signed zip |
 
-The `Raspberry Pi` build is an **FRT** (KMS/DRM) binary, not X11 — run
+The `Raspberry Pi` build is an **FRT** (KMS/DRM) binary, not X11 - run
 `./scripts/fetch-frt.sh` first to fetch the templates it embeds.
 See `platforms/raspberry-pi.md`.
 
@@ -23,7 +23,7 @@ Single preset, manual:
 `godot --no-window --path godot --export "<preset name>" <output>`
 (on a display-less system, prefix with `xvfb-run -a`)
 
-Pi only: `./scripts/build-pi.sh` — same verify as build-all but just
+Pi only: `./scripts/build-pi.sh` - same verify as build-all but just
 the `Raspberry Pi` preset.
 
 ## Windows installer
@@ -31,7 +31,7 @@ the `Raspberry Pi` preset.
 `./scripts/build-windows-installer.sh` packages the Windows export
 (`exe` + `pck` + `CREDITS.txt`) into
 `builds/windows/godot3-platform-setup.exe` via **NSIS**
-(`installer/godot3-platform.nsi`). Requires `makensis` on PATH —
+(`installer/godot3-platform.nsi`). Requires `makensis` on PATH -
 `apt-get install nsis` on Linux, nsis.sourceforge.io on Windows.
 
 Per-user install to `%LOCALAPPDATA%\Programs\godot3-platform` (no UAC

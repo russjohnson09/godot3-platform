@@ -1,7 +1,7 @@
 extends KinematicBody2D
 
 # Small projectile fired by Player. Flies straight, frees on impact.
-# Sprites: ansimuz "GothicVania Swamp" fx (CC0) — see docs/assets/manifest.md.
+# Sprites: ansimuz "GothicVania Swamp" fx (CC0) - see docs/assets/manifest.md.
 
 const FIRE: Texture = preload("res://assets/fx/fire.png")
 const ENEMY_DEATH: Texture = preload("res://assets/fx/enemy-death.png")

@@ -4,12 +4,12 @@
 
 ## Jobs
 
-- **Tests (GUT)** — Godot 3.6.3 editor binary under `xvfb` (the headless
+- **Tests (GUT)** - Godot 3.6.3 editor binary under `xvfb` (the headless
   build doesn't dispatch `Input.parse_input_event` events, which breaks
   input-simulation tests), one editor import pass (`.import/` isn't
   committed; the 3.x editor ignores `-q` so the step runs under `timeout`
   and accepts exit 124), then `xvfb-run -a ./scripts/run-tests.sh`.
-- **Export all presets** — Godot 3.6.3 editor + official export templates
+- **Export all presets** - Godot 3.6.3 editor + official export templates
   (`~/.local/share/godot/templates/3.6.3.stable`), `scripts/fetch-frt.sh`
   for the Pi template, then `./scripts/build-all.sh`. The editor binary
   needs X even for `--no-window`, so exports go through `xvfb-run`
@@ -29,7 +29,7 @@ CI writes `export/android/android_sdk_path` into
 When the repo secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEY_ALIAS`, and
 `ANDROID_KEY_PASSWORD` are set, the workflow decodes the release keystore
 to `keystores/release.keystore`, patches the preset's `keystore/release*`
-fields, and exports with `--export` instead of `--export-debug` — a
+fields, and exports with `--export` instead of `--export-debug` - a
 **release-signed APK**. Without the secrets it falls back to debug
 signing. The local keystore is made by `scripts/create-release-keystore.sh`;
 re-upload all three secrets if it is ever regenerated.
@@ -38,4 +38,4 @@ re-upload all three secrets if it is ever regenerated.
 
 `GODOT_VERSION` at the top of the workflow controls the editor, export
 templates, and test binary. It matches the FRT pin in
-`scripts/fetch-frt.sh` (3.6.3 → `frt_3.6.3-1-trixie`); bump both together.
+`scripts/fetch-frt.sh` (3.6.3 -> `frt_3.6.3-1-trixie`); bump both together.

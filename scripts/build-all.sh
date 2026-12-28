@@ -5,9 +5,9 @@
 #   ./scripts/build-all.sh
 #
 # Notes:
-# - Android builds DEBUG unless ANDROID_EXPORT_MODE=--export — release
+# - Android builds DEBUG unless ANDROID_EXPORT_MODE=--export - release
 #   needs keystores/release.keystore + the preset's keystore/release* fields.
-# - Windows/Linux/Pi produce <name> + <name>.pck — ship both.
+# - Windows/Linux/Pi produce <name> + <name>.pck - ship both.
 set -uo pipefail
 
 cd "$(dirname "$0")/../godot"

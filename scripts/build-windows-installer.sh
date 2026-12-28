@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Package the Windows export into an NSIS installer.
 # Requires makensis on PATH (Debian/Ubuntu: apt-get install nsis;
-# Windows: https://nsis.sourceforge.io — also available via chocolatey).
+# Windows: https://nsis.sourceforge.io - also available via chocolatey).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -10,13 +10,13 @@ OUT_FILE="$SRC_DIR/godot3-platform-setup.exe"
 VERSION="${INSTALLER_VERSION:-dev}"
 
 if ! command -v makensis >/dev/null 2>&1; then
-    echo "== FAIL makensis not found — install NSIS (apt-get install nsis / https://nsis.sourceforge.io)"
+    echo "== FAIL makensis not found - install NSIS (apt-get install nsis / https://nsis.sourceforge.io)"
     exit 1
 fi
 
 for f in "$SRC_DIR/godot3-platform.exe" "$SRC_DIR/godot3-platform.pck" godot/CREDITS.txt; do
     if [ ! -s "$f" ]; then
-        echo "== FAIL missing $f — run ./scripts/build-all.sh first"
+        echo "== FAIL missing $f - run ./scripts/build-all.sh first"
         exit 1
     fi
 done

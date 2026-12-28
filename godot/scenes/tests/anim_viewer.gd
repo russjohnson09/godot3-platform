@@ -1,7 +1,7 @@
 extends Node2D
 
 # Animation viewer: plays the player's SpriteFrames for manual inspection.
-# Pure sprites — no physics objects. Run standalone or via the test lab (key 5).
+# Pure sprites - no physics objects. Run standalone or via the test lab (key 5).
 # Keys: left/right cycle anim, space replay, F flip, S replay sfx, q quit.
 
 const FRAMES_BUILDER: Script = preload("res://scripts/player_frames.gd")

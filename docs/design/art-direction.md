@@ -5,11 +5,11 @@ reference sprites live in `local/` (ignored, not committed).
 
 ## Technical settings (already in `godot/project.godot`)
 
-- Base resolution **240×160** — GBA-native; exact ×2 integer scale to the
-  Game HAT's 480×320 panel, ×6 letterboxed on 1080p desktop
-  - Authentic MMX alternative: 256×224, but it letterboxes on 16:9 and
+- Base resolution **240x160** - GBA-native; exact x2 integer scale to the
+  Game HAT's 480x320 panel, x6 letterboxed on 1080p desktop
+  - Authentic MMX alternative: 256x224, but it letterboxes on 16:9 and
     doesn't fit the HAT's 3:2 panel
-- Stretch: `viewport` mode + `keep` aspect — nearest-neighbor pixels
+- Stretch: `viewport` mode + `keep` aspect - nearest-neighbor pixels
 - `quality/2d/use_pixel_snap` enabled
 
 ## Import rules for future sprites
@@ -19,5 +19,5 @@ reference sprites live in `local/` (ignored, not committed).
 
 ## Performance note
 
-This fidelity level is trivial for the Pi 3B — the GPU is not the
+This fidelity level is trivial for the Pi 3B - the GPU is not the
 constraint; CPU/RAM remain the things to budget.
