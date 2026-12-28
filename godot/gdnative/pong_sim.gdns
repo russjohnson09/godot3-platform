@@ -1,0 +1,8 @@
+[gd_resource type="NativeScript" load_steps=2 format=2]
+
+[ext_resource path="res://gdnative/pong_sim.gdnlib" type="GDNativeLibrary" id=1]
+
+[resource]
+resource_name = "PongSim"
+class_name = "PongSim"
+library = ExtResource( 1 )

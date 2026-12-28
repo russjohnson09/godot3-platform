@@ -51,6 +51,11 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           godot --version
 
+      # pong_ext's GDNative sim must be staged before tests; ubuntu-latest
+      # ships cargo preinstalled.
+      - name: Build pong GDNative library
+        run: ./scripts/build-pong-sim.sh
+
       # Tests load scenes/assets — .import/ isn't committed, so run one
       # editor pass to import resources first. The 3.x editor ignores -q
       # and never exits on its own, so timeout kills it (exit 124 is OK).

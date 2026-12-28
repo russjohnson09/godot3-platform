@@ -5,7 +5,7 @@ game state:
 
 | Implementation | Where the simulation lives | Doc |
 |---|---|---|
-| `extension` | GDNative Rust library (`gdnative` crate) - Godot renders + forwards input only | `extension-sim.md` |
+| `extension` | GDNative Rust library (hand-rolled FFI, no deps) - Godot renders + forwards input only | `extension-sim.md` |
 | `physics` | Godot physics server (`KinematicBody2D`, `move_and_collide`) | `engine-physics.md` |
 
 - `design.md` - shared rules, controls, and presentation (identical for
