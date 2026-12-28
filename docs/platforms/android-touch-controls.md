@@ -48,18 +48,17 @@ TouchControls (scenes/touch_controls.tscn - instanced anywhere;
        +- TouchScreenButton -> start (below the diamond)
 ```
 
-`export var visibility_mode` defaults to `touchscreen only`; set to
-`VISIBILITY_ALWAYS` for desktop previews. Emits `game_area_changed`
-(canvas rect of the centered 240x160 area) so hosts can align a game
-view; `wants_touch_ui()` is the OS/touchscreen hint for the future
-autoload guard.
+Platform model is "Pi vs not Pi" (`is_pi()` = `OS.has_feature("FRT")`,
+the export template's feature tag): the Pi build has no pad; every other
+build - Android and the desktop test builds - instances it with
+`visibility_mode=VISIBILITY_ALWAYS`. `export var visibility_mode`
+defaults to `touchscreen only` for direct use. Emits
+`game_area_changed` (canvas rect of the centered 240x160 area) so hosts
+can align a game view.
 
 - `TouchScreenButton.action` feeds the **existing InputMap actions**
   directly - `Input.get_axis()` / `is_action_just_pressed()` in
   `player.gd` work unchanged. No gameplay code touched.
-- `visibility_mode="touchscreen only"` (the default) hides the overlay
-  on non-touch devices - Pi, desktop, and CI see literally nothing.
-  For literal-zero cost, skip instancing when `OS.get_name() != "Android"`.
 - Multitouch is per-button - D-pad + jump at the same time works.
 - `passby_press` gives slide-between-buttons thumb feel.
 - Clusters clamp into `get_visible_rect()` intersected with
@@ -100,16 +99,19 @@ injection is unreliable for release events).
 
 ## Cost on the Pi build
 
-Zero visible change: equal aspect on 480x320 keeps the canvas at
-240x160, `visibility_mode` hides buttons on non-touch devices, and the
-OS-name guard skips instancing entirely. `mode="2d"` skips the
-offscreen-render+blit pass that `viewport` mode does, so it is if
-anything slightly cheaper.
+Zero visible change: `is_pi()` (`OS.has_feature("FRT")`) skips
+instancing entirely, and equal aspect on 480x320 keeps the canvas at
+240x160. `mode="2d"` skips the offscreen-render+blit pass that
+`viewport` mode does, so it is if anything slightly cheaper.
 
 ## Decided
 
+- Platform tiers: Pi (FRT) is the main release - no pad, native
+  240x160; phone is secondary - pad always on; Windows/Linux is the
+  test tier - pad always on + wide window so the margins exist.
 - Layout: D-pad + Select left; action diamond + Start right.
-- Always visible on Android; autoloaded (not per-scene).
+- Always visible on every non-Pi build; instanced per-scene for now
+  (autoload still an option when gameplay scenes want it).
 - `stretch/aspect="expand"` - required for the extra canvas to be
   drawable; Pi output identical.
 
@@ -128,10 +130,10 @@ anything slightly cheaper.
 - [x] Reusable `scenes/touch_controls.tscn` component (buttons, layout,
       safe-area clamps, press feedback, `game_area_changed` signal).
 - [x] `scenes/tests/touch_controls_test.tscn` preview wrapper + GUT test.
-- [x] `raspberry_pi_startup` (now the main scene) instances the overlay:
-      `wants_touch_ui()` guard, `--touch-controls` CLI flag forces
-      always-visible on desktop. Menu input uses action events
-      (`_unhandled_input` + `is_action_pressed`) so d-pad/buttons and
-      keys both navigate.
+- [x] `raspberry_pi_startup` (now the main scene) instances the overlay
+      on every non-Pi build, widens the desktop window to 1440x480 so
+      the margins exist, and centers its HUD via `game_area_changed`.
+      Menu input uses action events (`_unhandled_input` +
+      `is_action_pressed`) so d-pad/buttons and keys both navigate.
 - [ ] Instance the overlay in gameplay scenes (same pattern).
 - [ ] Dim backdrop panels behind clusters.

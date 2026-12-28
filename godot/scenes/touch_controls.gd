@@ -38,8 +38,13 @@ var margin_px := 0.0
 var _btn_px := 24.0
 var _buttons := []
 
+# Platform model is "Pi vs not Pi": the FRT export template is the only
+# build without the on-screen pad.
+static func is_pi() -> bool:
+	return OS.has_feature("FRT")
+
 static func wants_touch_ui() -> bool:
-	return OS.get_name() == "Android" or OS.has_touchscreen_ui_hint()
+	return not is_pi()
 
 func _ready() -> void:
 	for row in SPEC + PILLS:

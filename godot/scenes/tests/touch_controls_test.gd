@@ -6,6 +6,7 @@ extends Node2D
 # emulate_touch_from_mouse (project setting). Keys: q quit.
 
 const TOUCH_CONTROLS := preload("res://scenes/touch_controls.tscn")
+const TOUCH_CONTROLS_GD := preload("res://scenes/touch_controls.gd")
 const ACTIONS := ["move_left", "move_right", "move_up", "move_down",
 	"jump", "dash", "fire", "swap_character", "select", "start"]
 
@@ -28,7 +29,7 @@ func _ready() -> void:
 	set_process(true)
 
 func _fit_window() -> void:
-	if OS.get_name() != "Android" and get_tree().current_scene == self:
+	if get_tree().current_scene == self and not TOUCH_CONTROLS_GD.is_pi():
 		OS.window_size = Vector2(1440, 480)
 
 func _on_area(area: Rect2) -> void:
