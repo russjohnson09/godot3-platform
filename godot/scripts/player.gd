@@ -1,20 +1,11 @@
 extends KinematicBody2D
 
 # Platformer character: run/jump/dash/attack with AnimatedSprite anims + SFX.
-# Sheet layout + shot rect come from scripts/gen-player-assets.py — keep in sync.
 
 signal sfx(name)
 
-const SHEET: Texture = preload("res://assets/characters/player_sheet.png")
+const FRAMES_BUILDER: Script = preload("res://scripts/player_frames.gd")
 const SHOT_SCRIPT: Script = preload("res://scripts/player_shot.gd")
-const CELL := Vector2(24, 24)
-const ANIMS := {
-	"idle": {"row": 0, "count": 2, "fps": 2.0, "loop": true},
-	"run": {"row": 1, "count": 4, "fps": 10.0, "loop": true},
-	"jump": {"row": 2, "count": 2, "fps": 1.0, "loop": false},
-	"dash": {"row": 3, "count": 2, "fps": 10.0, "loop": true},
-	"attack": {"row": 4, "count": 2, "fps": 8.0, "loop": false},
-}
 const SFX := {
 	"jump": preload("res://audio/sfx/jump.wav"),
 	"land": preload("res://audio/sfx/land.wav"),
@@ -41,8 +32,8 @@ var _was_on_floor := false
 onready var _sprite: AnimatedSprite = $Sprite
 
 func _ready() -> void:
-	SHEET.flags &= ~Texture.FLAG_FILTER
-	_build_frames()
+	_sprite.frames = FRAMES_BUILDER.build()
+	_sprite.play("idle")
 
 func _physics_process(delta: float) -> void:
 	_tick_timers(delta)
@@ -54,22 +45,6 @@ func _physics_process(delta: float) -> void:
 
 func get_state() -> String:
 	return String(_sprite.animation)
-
-func _build_frames() -> void:
-	var frames := SpriteFrames.new()
-	frames.remove_animation("default")
-	for anim in ANIMS:
-		var a: Dictionary = ANIMS[anim]
-		frames.add_animation(anim)
-		frames.set_animation_speed(anim, a.fps)
-		frames.set_animation_loop(anim, a.loop)
-		for col in a.count:
-			var atlas := AtlasTexture.new()
-			atlas.atlas = SHEET
-			atlas.region = Rect2(col * CELL.x, a.row * CELL.y, CELL.x, CELL.y)
-			frames.add_frame(anim, atlas)
-	_sprite.frames = frames
-	_sprite.play("idle")
 
 func _tick_timers(delta: float) -> void:
 	_dash_timer = max(0.0, _dash_timer - delta)

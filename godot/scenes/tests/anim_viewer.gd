@@ -1,10 +1,10 @@
 extends Node2D
 
-# Animation viewer: plays the Player's SpriteFrames for manual inspection.
-# Run standalone or via the test lab (key 5).
+# Animation viewer: plays the player's SpriteFrames for manual inspection.
+# Pure sprites — no physics objects. Run standalone or via the test lab (key 5).
 # Keys: left/right cycle anim, space replay, F flip, S replay sfx, q quit.
 
-const PLAYER: PackedScene = preload("res://scenes/player.tscn")
+const FRAMES_BUILDER: Script = preload("res://scripts/player_frames.gd")
 # SpriteFrames returns animation names sorted; pin the presentation order.
 const ANIM_ORDER := ["idle", "run", "jump", "dash", "attack"]
 const ANIM_SFX := {
@@ -23,11 +23,12 @@ onready var _label: Label = $HUD/Label
 
 func _ready() -> void:
 	_floor_band()
-	_add_preview(Vector2(45, 140), 1.0)
-	_add_preview(Vector2(140, 140), BIG_SCALE)
+	var frames: SpriteFrames = FRAMES_BUILDER.build()
+	_add_preview(frames, Vector2(45, 132), 1.0)      # feet on the floor band
+	_add_preview(frames, Vector2(150, 96), BIG_SCALE)
 	_sfx = AudioStreamPlayer.new()
 	add_child(_sfx)
-	var names: Array = _sprites[0].frames.get_animation_names()
+	var names: Array = frames.get_animation_names()
 	for a in ANIM_ORDER:
 		if names.has(a):
 			_anims.append(a)
@@ -64,13 +65,13 @@ func _floor_band() -> void:
 	band.color = Color(0.2, 0.22, 0.3)
 	add_child(band)
 
-func _add_preview(pos: Vector2, scale_: float) -> void:
-	var p := PLAYER.instance()
-	p.set_physics_process(false)
-	p.scale = Vector2(scale_, scale_)
-	p.position = pos
-	add_child(p)
-	_sprites.append(p.get_node("Sprite"))
+func _add_preview(frames: SpriteFrames, pos: Vector2, scale_: float) -> void:
+	var s := AnimatedSprite.new()
+	s.frames = frames
+	s.position = pos
+	s.scale = Vector2(scale_, scale_)
+	add_child(s)
+	_sprites.append(s)
 
 func _show(i: int) -> void:
 	_index = posmod(i, _anims.size())
