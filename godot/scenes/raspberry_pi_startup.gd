@@ -21,12 +21,17 @@ var _selected := 0
 var _options := []
 
 func _ready() -> void:
+	# Re-launched scenes lose the editor's F5 debug flags, so collision
+	# shapes go undrawn. --debug-collisions restores them; only pass it to
+	# debug-capable binaries (release exports don't know the flag).
+	var dbg := " --debug-collisions" if OS.is_debug_build() else ""
+	var exe := OS.get_executable_path()
 	_options = OPTIONS + [
-		{"label": "godot3-platform", "command": OS.get_executable_path()},
-		{"label": "Font test", "command": "\"%s\" \"res://scenes/raspberry_pi_font_test.tscn\"" % OS.get_executable_path()},
-		{"label": "Bitmap font test", "command": "\"%s\" \"res://scenes/tests/bitmap_font_test.tscn\"" % OS.get_executable_path()},
-		{"label": "Pong (extension)", "command": "\"%s\" \"res://scenes/pong_ext.tscn\"" % OS.get_executable_path()},
-		{"label": "Pong (physics)", "command": "\"%s\" \"res://scenes/pong_phys.tscn\"" % OS.get_executable_path()},
+		{"label": "godot3-platform", "command": exe},
+		{"label": "Font test", "command": "\"%s\"%s \"res://scenes/raspberry_pi_font_test.tscn\"" % [exe, dbg]},
+		{"label": "Bitmap font test", "command": "\"%s\"%s \"res://scenes/tests/bitmap_font_test.tscn\"" % [exe, dbg]},
+		{"label": "Pong (extension)", "command": "\"%s\"%s \"res://scenes/pong_ext.tscn\"" % [exe, dbg]},
+		{"label": "Pong (physics)", "command": "\"%s\"%s \"res://scenes/pong_phys.tscn\"" % [exe, dbg]},
 	]
 	for i in QUIT_OPTION_COUNT:
 		_options.append({"label": "Quit %d" % (i + 1), "quit": true})
