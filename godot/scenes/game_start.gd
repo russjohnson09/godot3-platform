@@ -9,7 +9,8 @@ const ITEM_FONT := preload("res://assets/fonts/dogica_pixel_8.tres")
 const ITEM_FONT_BOLD := preload("res://assets/fonts/dogica_pixel_bold_8.tres")
 const BACK_SCENE := "res://scenes/raspberry_pi_startup.tscn"
 const OPTIONS := [
-	{"label": "character test", "bold": true,
+	{"label": "intro", "bold": true, "scene": "res://scenes/intro.tscn"},
+	{"label": "character test",
 		"scene": "res://scenes/tests/character_test.tscn"},
 ]
 
