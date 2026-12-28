@@ -76,6 +76,42 @@ General sprite-frame editors with pivot/offset support:
 - **LibreSprite** (GPL, Aseprite fork) and **Piskel** (MIT) -
   pixel-art anim editing, but no per-frame pivot/offset model.
 
+## Godot ecosystem
+
+Projects that consume real `.sff`/`.air` content inside Godot:
+
+- **godot-mugen** - MUGEN clone on Godot **3.5** (GDScript + Rust
+  GDNative parsers); the closest precedent to us - it reads actual
+  `.sff`/`.air`/`.cns` files:
+  https://github.com/jefersondaniel/godot-mugen
+- **godotmen** - Godot 4 engine module embedding Ikemen GO as a
+  library (`ikemen.dll`); does not parse the formats, runs the whole
+  engine in-process and composites it into the scene:
+  https://github.com/Phroster/godotmen
+- **Mugen-Remake** - Godot 4.6, MUGEN-*inspired* (own JSON/DEF
+  formats, in-engine editors) - validates the "data-driven +
+  in-game tools" approach rather than the file formats:
+  https://github.com/zeak6464/Mugen-Remake
+- Non-Godot but useful references: **FightersParadise** (Rust
+  clean-room engine reading `.def`/`.sff`/`.air` - complete parser
+  reference: https://github.com/fakoli/FightersParadise) and
+  **SffCharaViewer** (Python SFF/AIR viewer usable as a module -
+  extraction path: https://github.com/dadata13/SffCharaViewer)
+
+Extensions/addons:
+
+- **No `.sff`/`.air` importer addon exists for Godot** - both
+  consumers above rolled their own; consuming MUGEN files means
+  writing a parser or embedding Ikemen GO.
+- Closest generic importer for our Godot version: **Aseprite
+  Wizard** (MIT, `godot_3` branch) imports `.aseprite` ->
+  SpriteFrames/AnimationPlayer in-editor:
+  https://github.com/viniciusgerevini/godot-aseprite-wizard
+- The newer importers (nklbdev, dot-aseprite-importer, velucio
+  Sheet Importer) are all Godot 4 only.
+- For axis/offset editing specifically there is no Godot addon -
+  `anim_editor.tscn` fills that gap against our own data.
+
 ## Takeaways for this project
 
 - Our saved format already matches the field's vocabulary: axis
