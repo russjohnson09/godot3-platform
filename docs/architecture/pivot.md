@@ -41,6 +41,18 @@ transform itself.
   crosshair + cell outline per preview; `F` flips, `T` spins at
   120 deg/s. Spinning content should rotate *in place* on the
   crosshair - orbiting means off-center.
+- **Per-frame offsets** (MUGEN-axis style) handle the third case:
+  correct registration, but a single frame reads wrong in context
+  (hero attack frame 0 winds back -12px = the hero steps back, not
+  just the sword). Anim entries carry an optional `offs`
+  `{frame: Vector2}` applied to `sprite.offset` on `frame_changed`
+  and mirrored by facing on `flip_h`. Table defaults live in
+  `player_frames.gd`; `assets/characters/anim_offsets.json`
+  overrides them. Tune in `anim_editor.tscn` (test-lab 8): ,/. anim,
+  space frame, arrows nudge, W saves. Offsets are the layer between
+  stitch-time recentering (fixes whole-anim bias) and art edits
+  (fixes bad poses) - keep them small; a large offset usually means
+  the strip or the art needs rework instead.
 - **Per-sprite axes** (MUGEN-style, axis stored per frame) are only
   needed if we adopt irregular-frame sheets - that is the `.tres`
   SpriteFrames path in `architecture/animation.md`.

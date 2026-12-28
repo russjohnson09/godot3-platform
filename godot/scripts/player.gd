@@ -30,16 +30,19 @@ var _dash_timer := 0.0
 var _attack_timer := 0.0
 var _jump_buffer := 0.0
 var _was_on_floor := false
+var _anim_offs := {}
 
 onready var _sprite: AnimatedSprite = $Sprite
 
 func _ready() -> void:
+	_sprite.connect("frame_changed", self, "_apply_frame_offset")
 	_apply_character()
 	_sprite.play("idle")
 
 func _apply_character() -> void:
 	_sprite.frames = FRAMES_BUILDER.build(character)
 	_sprite.position.y = FRAMES_BUILDER.char_meta(character).sprite_y
+	_anim_offs = FRAMES_BUILDER.anim_offs(character)
 
 func _swap_character() -> void:
 	var ids := FRAMES_BUILDER.character_ids()
@@ -105,6 +108,7 @@ func _update_facing() -> void:
 	if dir != 0 and _dash_timer <= 0:
 		facing = int(sign(dir))
 	_sprite.flip_h = facing < 0
+	_apply_frame_offset()
 
 func _update_animation() -> void:
 	if _attack_timer > 0:
@@ -123,6 +127,12 @@ func _set_anim(anim_name: String) -> void:
 		_sprite.animation = anim_name
 		_sprite.frame = 0
 	_sprite.playing = true
+	_apply_frame_offset()
+
+func _apply_frame_offset() -> void:
+	var anim_offs: Dictionary = _anim_offs.get(_sprite.animation, {})
+	var off: Vector2 = anim_offs.get(_sprite.frame, Vector2.ZERO)
+	_sprite.offset = Vector2(off.x * facing, off.y)
 
 func _play_sfx(sfx_name: String) -> void:
 	var p := AudioStreamPlayer2D.new()

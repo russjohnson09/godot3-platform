@@ -19,6 +19,9 @@ Damage, i-frames, commit windows live in gameplay timers.
    tool when frames are hand-picked from irregular sheets (live
    preview, per-frame regions); sharing works the same via `preload`.
    Revisit if future art arrives as non-uniform sheets.
+   Per-frame `offs` ({frame: Vector2}) fine-tune registration in
+   context - see `architecture/pivot.md`; edited via
+   `anim_editor.tscn`, overrides in `anim_offsets.json`.
 3. **Frame-keyed events** (only accepted exception). Effects that must
    fire on a frame - projectile on the muzzle frame, hitbox open
    frames 2-4 - belong in the ANIMS table as data
