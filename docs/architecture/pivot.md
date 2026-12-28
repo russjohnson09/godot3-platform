@@ -20,7 +20,12 @@ transform itself.
   make sprites visibly "jitter" between frames.
 - **bone origin** - skeletal animation (Spine et al.) rotates, scales,
   and shears around each bone's origin; a badly placed bone origin is
-  the 2D-rig equivalent of our off-center flip problem.
+  the 2D-rig equivalent of our off-center flip problem. Context only -
+  we do not rig: Godot 3 has `Skeleton2D`/`Bone2D`/weighted `Polygon2D`
+  (2D IK is a Godot 4 feature), but CPU vertex deformation costs more
+  than an `AnimatedSprite` blit on the Pi 3B and non-integer vertices
+  smear pixel art. Pixel-art rigging only makes sense as rigid
+  segments, and our sprite count does not justify it.
 
 ## Rules for this project
 
