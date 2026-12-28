@@ -5,10 +5,15 @@ extends "res://addons/gut/test.gd"
 const VIEWER := "res://scenes/tests/anim_viewer.tscn"
 
 func _key(scancode: int) -> void:
-	var ev := InputEventKey.new()
-	ev.scancode = scancode
-	ev.pressed = true
-	Input.parse_input_event(ev)
+	for pressed in [true, false]:
+		var ev := InputEventKey.new()
+		ev.scancode = scancode
+		ev.pressed = pressed
+		Input.parse_input_event(ev)
+
+func after_each() -> void:
+	for action in ["move_left", "move_right", "jump", "dash", "fire", "quit"]:
+		Input.action_release(action)
 
 func test_viewer_loads_and_shows_first_anim():
 	var inst = add_child_autofree(load(VIEWER).instance())

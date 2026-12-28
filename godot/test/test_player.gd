@@ -8,6 +8,8 @@ const SETTLE_FRAMES := 30
 var _player: KinematicBody2D = null
 
 func before_each() -> void:
+	for action in ["move_left", "move_right", "jump", "dash", "fire"]:
+		Input.action_release(action)
 	var floor_body := StaticBody2D.new()
 	var col := CollisionShape2D.new()
 	var shape := RectangleShape2D.new()
