@@ -8,8 +8,9 @@ not later.
 |---|---|---|---|---|
 | `godot/assets/test_sprite.png` | generated in-repo (python) | Devin | CC0 | no |
 | `godot/audio/beep.wav` | generated in-repo (python) | Devin | CC0 | no |
-| `godot/assets/pong/{ball,paddle,net}.png` | generated in-repo (`scripts/generate-pong-assets.py`) | Devin | CC0 | no |
-| `godot/audio/sfx/pong/{paddle,wall,score}.wav` | generated in-repo (`scripts/generate-pong-assets.py`) | Devin | CC0 | no |
+| `godot/assets/pong/net.png` | generated in-repo (`scripts/generate-pong-assets.py`) | Devin | CC0 | no |
+| `godot/assets/pong/{balls,numbers,tiles}.png`, `paddle-{blue,red}{,-big}.png` | [OpenGameArt Pong Pixel Art](https://opengameart.org/content/pong-pixel-art) | ElectDraw | CC0 | no |
+| `godot/audio/sfx/pong/{paddle,wall,score}.wav` | [OpenGameArt 3 Ping Pong Sounds 8 bit](https://opengameart.org/content/3-ping-pong-sounds-8-bit-style) (ogg→wav via ffmpeg) | captaincrunch80 | CC0 | no |
 | `godot/assets/fonts/NotoSans-Regular.ttf` | [noto-fonts](https://github.com/googlefonts/noto-fonts) hinted TTF | The Noto Project Authors | OFL 1.1 | no |
 | `godot/assets/fonts/NotoSans-Bold.ttf` | [noto-fonts](https://github.com/googlefonts/noto-fonts) hinted TTF | The Noto Project Authors | OFL 1.1 | no |
 | `godot/assets/fonts/NotoSans-OFL.txt` | [google/fonts](https://github.com/google/fonts) `ofl/notosans` | The Noto Project Authors | OFL 1.1 (license text) | n/a |

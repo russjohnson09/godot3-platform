@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/ball.png-6fd125ddafdcf7136214a104c20110de.stex"
+path="res://.import/tiles.png-38ebed2d783d07e4dd8a76dca1460adf.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/pong/ball.png"
-dest_files=[ "res://.import/ball.png-6fd125ddafdcf7136214a104c20110de.stex" ]
+source_file="res://assets/pong/tiles.png"
+dest_files=[ "res://.import/tiles.png-38ebed2d783d07e4dd8a76dca1460adf.stex" ]
 
 [params]
 
