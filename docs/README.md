@@ -13,5 +13,6 @@ Small, single-topic files grouped by category. Update this index when adding or 
 | `development/builds.md` | Export/verify commands per platform |
 | `development/conventions.md` | GDScript style and project layout |
 | `platforms/raspberry-pi.md` | Pi 3B constraints and the FRT/KMS decision |
+| `quality/goals.md` | Measurable quality requirements (arc42 model) |
 | `testing/gut.md` | GUT test framework, layout, commands |
 | `TODO.md` | Outstanding tasks |
