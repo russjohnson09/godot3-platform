@@ -1,0 +1,236 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # Must match the FRT version pinned in scripts/fetch-frt.sh (3.6.3 -> 3.6.3-1-trixie).
+  GODOT_VERSION: "3.6.3"
+  GODOT_DL: "https://github.com/godotengine/godot/releases/download/3.6.3-stable"
+
+jobs:
+  test:
+    name: Tests (GUT)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      # Tests simulate input via Input.parse_input_event — the headless
+      # server build doesn't dispatch those events, so use the regular
+      # editor binary under xvfb (same setup as the export job).
+      - name: Install xvfb
+        run: sudo apt-get update && sudo apt-get install -y xvfb
+
+      - name: Cache Godot editor
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/godot-ci
+          key: godot-${{ env.GODOT_VERSION }}-x11-${{ runner.os }}
+
+      - name: Install Godot editor
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.local/share/godot-ci ~/.local/bin
+          if [ ! -x ~/.local/share/godot-ci/godot ]; then
+            curl -fSL -o /tmp/godot.zip "$GODOT_DL/Godot_v${GODOT_VERSION}-stable_x11.64.zip"
+            unzip -o /tmp/godot.zip -d /tmp/godot
+            mv "/tmp/godot/Godot_v${GODOT_VERSION}-stable_x11.64" ~/.local/share/godot-ci/godot
+            chmod +x ~/.local/share/godot-ci/godot
+          fi
+          ln -sf ~/.local/share/godot-ci/godot ~/.local/bin/godot
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          godot --version
+
+      # Tests load scenes/assets — .import/ isn't committed, so run one
+      # editor pass to import resources first. The 3.x editor ignores -q
+      # and never exits on its own, so timeout kills it (exit 124 is OK).
+      - name: Import project assets
+        run: |
+          cd godot
+          xvfb-run -a timeout -k 10 120 godot -e --no-window || [ $? -eq 124 ]
+          [ -n "$(ls -A .import)" ]
+
+      - name: Run GUT tests
+        run: xvfb-run -a ./scripts/run-tests.sh
+
+  build:
+    name: Export all presets
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      # The official editor binary needs X even for --no-window exports;
+      # build-all.sh wraps it in xvfb-run automatically. makensis builds the
+      # Windows installer.
+      - name: Install xvfb + NSIS
+        run: sudo apt-get update && sudo apt-get install -y xvfb nsis
+
+      - name: Cache Godot toolchain
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.local/share/godot-ci
+            ~/.local/share/godot/templates
+            templates/frt
+          key: godot-${{ env.GODOT_VERSION }}-${{ runner.os }}-${{ hashFiles('scripts/fetch-frt.sh') }}
+
+      - name: Install Godot editor
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.local/share/godot-ci ~/.local/bin
+          if [ ! -x ~/.local/share/godot-ci/godot ]; then
+            curl -fSL -o /tmp/godot.zip "$GODOT_DL/Godot_v${GODOT_VERSION}-stable_x11.64.zip"
+            unzip -o /tmp/godot.zip -d /tmp/godot
+            mv "/tmp/godot/Godot_v${GODOT_VERSION}-stable_x11.64" ~/.local/share/godot-ci/godot
+            chmod +x ~/.local/share/godot-ci/godot
+          fi
+          ln -sf ~/.local/share/godot-ci/godot ~/.local/bin/godot
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          godot --version
+
+      - name: Install export templates
+        run: |
+          set -euo pipefail
+          dir="$HOME/.local/share/godot/templates/${GODOT_VERSION}.stable"
+          if [ ! -f "$dir/version.txt" ]; then
+            curl -fSL -o /tmp/templates.tpz "$GODOT_DL/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+            mkdir -p "$HOME/.local/share/godot/templates"
+            unzip -o /tmp/templates.tpz -d "$HOME/.local/share/godot/templates"
+            mv "$HOME/.local/share/godot/templates/templates" "$dir"
+          fi
+          ls "$dir"
+
+      - name: Fetch FRT templates (Raspberry Pi)
+        run: ./scripts/fetch-frt.sh
+
+      # Runs the editor once: generates a complete editor_settings-3.tres and
+      # imports assets (.import/ isn't committed) before the exports. The 3.x
+      # editor ignores -q and never exits — timeout kills it (exit 124 is OK).
+      - name: Import project assets
+        run: |
+          cd godot
+          xvfb-run -a timeout -k 10 120 godot -e --no-window || [ $? -eq 124 ]
+          [ -n "$(ls -A .import)" ]
+
+      # The runner already has the Android SDK at $ANDROID_SDK_ROOT, but Godot 3
+      # only reads the SDK path from editor settings. A throwaway debug keystore
+      # is required for the --export-debug APK signing.
+      - name: Configure Android SDK + debug keystore
+        run: |
+          set -euo pipefail
+          cfg="$HOME/.config/godot/editor_settings-3.tres"
+          if [ ! -f "$cfg" ]; then
+            mkdir -p "$(dirname "$cfg")"
+            printf '[gd_resource type="EditorSettings" format=2]\n\n[resource]\n' > "$cfg"
+          fi
+          mkdir -p "$HOME/.android"
+          keytool -genkeypair -keystore "$HOME/.android/debug.keystore" \
+            -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10950 \
+            -storepass android -keypass android \
+            -dname "CN=Android Debug,O=Android,C=US"
+          # Godot 3 validates the debug keystore even for release exports, and
+          # only reads it from editor settings or the preset — not the default
+          # ~/.android/debug.keystore path.
+          printf 'export/android/android_sdk_path = "%s"\n' "$ANDROID_SDK_ROOT" >> "$cfg"
+          printf 'export/android/java_sdk_path = "%s"\n' "$JAVA_HOME" >> "$cfg"
+          printf 'export/android/debug_keystore = "%s"\n' "$HOME/.android/debug.keystore" >> "$cfg"
+          printf 'export/android/debug_user = "androiddebugkey"\n' >> "$cfg"
+          printf 'export/android/debug_password = "android"\n' >> "$cfg"
+
+      # Optional: when ANDROID_KEYSTORE_BASE64 / ANDROID_KEY_ALIAS /
+      # ANDROID_KEY_PASSWORD secrets exist, patch the Android preset to
+      # release-sign with keystores/release.keystore.
+      - name: Configure release signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "== no signing secrets — Android stays debug-signed"
+            exit 0
+          fi
+          mkdir -p keystores
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > keystores/release.keystore
+          cfg=godot/export_presets.cfg
+          sed -i 's|^keystore/release=""|keystore/release="../keystores/release.keystore"|' "$cfg"
+          sed -i "s|^keystore/release_user=\"\"|keystore/release_user=\"$ANDROID_KEY_ALIAS\"|" "$cfg"
+          sed -i "s|^keystore/release_password=\"\"|keystore/release_password=\"$ANDROID_KEY_PASSWORD\"|" "$cfg"
+          echo "ANDROID_EXPORT_MODE=--export" >> "$GITHUB_ENV"
+
+      - name: Build all presets
+        run: ./scripts/build-all.sh
+
+      - name: Build Windows installer
+        run: ./scripts/build-windows-installer.sh
+
+      - name: Build Linux installer
+        run: ./scripts/build-linux-installer.sh
+
+      - name: Print export logs on failure
+        if: failure()
+        run: find godot/builds -name '*.log' -print -exec cat {} +
+
+      - name: Upload Windows build
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot3-platform-windows
+          path: |
+            godot/builds/windows/
+            !godot/builds/**/*.log
+            !godot/builds/windows/godot3-platform-setup.exe
+          if-no-files-found: error
+
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot3-platform-windows-installer
+          path: godot/builds/windows/godot3-platform-setup.exe
+          if-no-files-found: error
+
+      - name: Upload Linux build
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot3-platform-linux
+          path: |
+            godot/builds/linux/
+            !godot/builds/**/*.log
+            !godot/builds/linux/godot3-platform-installer.run
+          if-no-files-found: error
+
+      - name: Upload Linux installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot3-platform-linux-installer
+          path: godot/builds/linux/godot3-platform-installer.run
+          if-no-files-found: error
+
+      - name: Upload Raspberry Pi build
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot3-platform-rpi
+          path: |
+            godot/builds/rpi/
+            !godot/builds/**/*.log
+          if-no-files-found: error
+
+      - name: Upload Android build
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot3-platform-android
+          path: |
+            godot/builds/android/
+            !godot/builds/**/*.log
+          if-no-files-found: error

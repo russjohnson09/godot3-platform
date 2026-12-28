@@ -34,17 +34,19 @@ func get_status() -> String:
 func _add_sprites(n: int) -> void:
 	for _i in n:
 		if get_child_count() >= MAX_SPRITES:
-			return
+			break
 		var s := Sprite.new()
 		s.texture = SPRITE_TEX
 		s.position = Vector2(randf() * 224 + 8, randf() * 144 + 8)
 		add_child(s)
 		_velocities.append(Vector2(randf() - 0.5, randf() - 0.5) * SPEED)
+	print("graphics_test: sprites=%d" % get_child_count())
 
 func _remove_sprites(n: int) -> void:
 	for _i in min(n, get_child_count()):
 		get_child(get_child_count() - 1).queue_free()
 		_velocities.remove(_velocities.size() - 1)
+	print("graphics_test: sprites=%d" % get_child_count())
 
 func _bounce(s: Sprite, i: int) -> void:
 	var v: Vector2 = _velocities[i]

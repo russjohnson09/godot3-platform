@@ -1,0 +1,43 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://scenes/pause_menu.gd" type="Script" id=1]
+[ext_resource path="res://assets/fonts/dogica_pixel_bold_16.tres" type="DynamicFont" id=2]
+
+[node name="PauseMenu" type="CanvasLayer"]
+layer = 10
+pause_mode = 2
+visible = false
+script = ExtResource( 1 )
+
+[node name="Dim" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color( 0, 0, 0, 0.55 )
+
+[node name="Center" type="CenterContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel"]
+custom_constants/separation = 6
+
+[node name="Title" type="Label" parent="Center/Panel/VBox"]
+custom_fonts/font = ExtResource( 2 )
+text = "PAUSED"
+align = 1
+
+[node name="Options" type="VBoxContainer" parent="Center/Panel/VBox"]
+
+[node name="Resume" type="Label" parent="Center/Panel/VBox/Options"]
+text = "resume"
+align = 1
+
+[node name="TitleScreen" type="Label" parent="Center/Panel/VBox/Options"]
+text = "title screen"
+align = 1
+
+[node name="Quit" type="Label" parent="Center/Panel/VBox/Options"]
+text = "quit"
+align = 1

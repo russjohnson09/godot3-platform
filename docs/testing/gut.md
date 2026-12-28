@@ -6,9 +6,9 @@ vendored at `godot/addons/gut/`. The `gut` editor plugin is enabled in
 
 ## Layout
 
-- `godot/test/` — test files, `test_*.gd`, extend `res://addons/gut/test.gd`
-- `godot/.gutconfig.json` — test dirs, headless run options
-- `scripts/run-tests.sh` — headless run; exit code non-zero on failure
+- `godot/test/` - test files, `test_*.gd`, extend `res://addons/gut/test.gd`
+- `godot/.gutconfig.json` - test dirs, headless run options
+- `scripts/run-tests.sh` - headless run; exit code non-zero on failure
 
 ## Commands
 

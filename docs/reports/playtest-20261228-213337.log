@@ -1,0 +1,23 @@
+# playtest log - 2026-12-28T21:33:37+00:00
+# host: Linux pi 6.18.65+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.65-1+rpt1 (2026-11-27) aarch64 GNU/Linux
+# git:  4c652e7 4 uncommitted files
+# gpu fw: Sep 14 2026 14:50:41 
+perf[os]: 21:33:37 cpu=25.0% mem=0.1% rss=1656kB temp=51.5'C throttled=0x50005 [undervolt,throttled,since-boot]
+perf[os]: 21:33:39 cpu=49.7% mem=10.3% rss=95608kB temp=51.5'C throttled=0x50005 [undervolt,throttled,since-boot]
+perf[os]: 21:33:42 cpu=65.1% mem=13.4% rss=124648kB temp=52.1'C throttled=0x50005 [undervolt,throttled,since-boot]
+perf[os]: 21:33:44 cpu=60.6% mem=13.1% rss=121540kB temp=52.1'C throttled=0x50005 [undervolt,throttled,since-boot]
+perf[os]: 21:33:46 cpu=56.8% mem=13.1% rss=121540kB temp=52.6'C throttled=0x50005 [undervolt,throttled,since-boot]
+perf[os]: 21:33:48 cpu=54.9% mem=13.1% rss=121540kB temp=53.2'C throttled=0x50005 [undervolt,throttled,since-boot]
+perf[os]: 21:33:50 cpu=53.6% mem=13.1% rss=121544kB temp=53.7'C throttled=0x50005 [undervolt,throttled,since-boot]
+perf[os]: 15s limit - terminating game
+Godot Engine v3.6.3.stable.frt.e6522ac5a - https://godotengine.org
+OpenGL ES 2.0 Renderer: VC4 V3D 2.1
+ 
+graphics_test: sprites=200
+perf[engine]: fps=35
+perf[engine]: fps=34
+# ----
+# finished: 2026-12-28T21:33:53+00:00, ran 16s
+# fps samples:
+#   perf[engine]: fps=35
+#   perf[engine]: fps=34

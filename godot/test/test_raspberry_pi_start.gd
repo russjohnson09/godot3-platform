@@ -22,3 +22,7 @@ func test_parallax_scrolls():
 	assert_eq(parallax.get_child_count(), 4, "4 parallax layers")
 	inst._process(0.5)
 	assert_gt(parallax.scroll_offset.x, 0.0, "scroll offset advances")
+	var expected := {"Bg": 0.0, "Far": 0.3, "Mid": 0.6, "Fg": 1.0}
+	for layer in parallax.get_children():
+		assert_almost_eq(layer.motion_scale.x, expected[layer.name], 0.001)
+		assert_gt(layer.motion_mirroring.x, 0.0, "%s mirrors" % layer.name)

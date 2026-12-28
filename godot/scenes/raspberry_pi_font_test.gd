@@ -1,7 +1,10 @@
 extends Node2D
 
 # Font picker: cycles candidate fonts over the printable charset.
-# Keys: left/right (or up/down) cycle font, q quit.
+# D-pad or arrows cycle font, q or select quit.
+
+const TOUCH_CONTROLS := preload("res://scenes/touch_controls.tscn")
+const TOUCH_CONTROLS_GD := preload("res://scenes/touch_controls.gd")
 
 const FONTS := [
 	{"name": "project default", "res": ""},
@@ -29,6 +32,7 @@ const PREVIEW_LINES := [
 	"!@#$%^&*()-_=+[]{};:,.<>/?\\|`~'\"",
 ]
 
+onready var _hud: CanvasLayer = $HUD
 onready var _name_label: Label = $HUD/FontName
 onready var _preview: VBoxContainer = $HUD/Preview
 var _index := 0
@@ -39,15 +43,33 @@ func _ready() -> void:
 		label.autowrap = true
 		_preview.add_child(label)
 	_apply()
+	_add_touch_controls()
+	# current_scene is not set during _ready - resize deferred.
+	call_deferred("_fit_window")
 
-func _unhandled_key_input(event: InputEventKey) -> void:
-	if not event.pressed:
+func _fit_window() -> void:
+	if get_tree().current_scene == self:
+		TOUCH_CONTROLS_GD.fit_desktop_window()
+
+func _add_touch_controls() -> void:
+	if not TOUCH_CONTROLS_GD.wants_touch_ui():
 		return
-	if event.is_action_pressed("quit"):
+	var tc := TOUCH_CONTROLS.instance()
+	tc.visibility_mode = TouchScreenButton.VISIBILITY_ALWAYS
+	tc.connect("game_area_changed", self, "_on_game_area_changed")
+	add_child(tc)
+
+func _on_game_area_changed(area: Rect2) -> void:
+	_hud.offset = area.position
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_pressed():
+		return
+	if event.is_action_pressed("quit") or event.is_action_pressed("select"):
 		get_tree().quit()
-	elif event.scancode == KEY_RIGHT or event.scancode == KEY_DOWN:
+	elif event.is_action_pressed("move_right") or event.is_action_pressed("move_down"):
 		_cycle(1)
-	elif event.scancode == KEY_LEFT or event.scancode == KEY_UP:
+	elif event.is_action_pressed("move_left") or event.is_action_pressed("move_up"):
 		_cycle(-1)
 
 func _cycle(dir: int) -> void:

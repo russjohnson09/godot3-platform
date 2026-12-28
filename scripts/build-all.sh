@@ -5,8 +5,9 @@
 #   ./scripts/build-all.sh
 #
 # Notes:
-# - Android builds DEBUG (release needs the release keystore first).
-# - Windows/Linux/Pi produce <name> + <name>.pck — ship both.
+# - Android builds DEBUG unless ANDROID_EXPORT_MODE=--export - release
+#   needs keystores/release.keystore + the preset's keystore/release* fields.
+# - Windows/Linux/Pi produce <name> + <name>.pck - ship both.
 set -uo pipefail
 
 cd "$(dirname "$0")/../godot"
@@ -46,7 +47,7 @@ build() {
 build "Windows Desktop" builds/windows/godot3-platform.exe "PE32\+.*x86-64"
 build "Linux/X11"       builds/linux/godot3-platform.x86_64 "ELF 64-bit.*x86-64"
 build "Raspberry Pi"    builds/rpi/godot3-platform.arm64    "ELF 64-bit.*aarch64"
-build "Android"         builds/android/godot3-platform.apk  "Zip archive" --export-debug
+build "Android"         builds/android/godot3-platform.apk  "Zip archive" "${ANDROID_EXPORT_MODE:---export-debug}"
 
 # Sidecar .pck files must ship with their binaries
 for pck in builds/windows/godot3-platform.pck builds/linux/godot3-platform.pck builds/rpi/godot3-platform.pck; do

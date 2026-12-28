@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Downloads the FRT (KMS/DRM) export templates used by the "Raspberry Pi"
-# preset into templates/frt/ (gitignored — binaries are not committed).
+# preset into templates/frt/ (gitignored - binaries are not committed).
 #
 #   ./scripts/fetch-frt.sh
 #

@@ -1,0 +1,47 @@
+CREDITS
+=======
+
+Art
+---
+GothicVania Cemetery pack (player hero, skeleton/ghost/hell-gato
+enemies, cemetery environment, SFX)
+  Luis Zuno (@ansimuz) - https://www.pixelgameart.org
+  License: CC-BY-3.0 (required) - https://opengameart.org/content/gothicvania-cemetery-pack
+
+GothicVania Swamp pack (hunter, swamp enemies, swamp environment, FX)
+  Luis Zuno (@ansimuz) - https://www.pixelgameart.org
+  License: public domain (credit appreciated)
+  https://opengameart.org/content/gotthicvania-swamp
+
+Industrial parallax background pack
+  Luis Zuno (@ansimuz) - https://www.pixelgameart.org
+  License: CC0
+
+Music
+-----
+"sci_fi_platformer04_main_loop"
+  Pascal Belisle - https://soundcloud.com/pascalbelisle
+  License: free for commercial projects (credit appreciated)
+  bundled with the GothicVania Cemetery demo
+
+Sound effects
+-------------
+8-bit SFX set (jump/land/dash/shoot/hit)
+  Juhani Junkala (SubspaceAudio) - "512 Sound Effects (8-bit style)"
+  License: CC0 - https://opengameart.org/content/512-sound-effects-8-bit-style
+
+Fonts
+-----
+EarlyGameBoy - LDEJRuff (FontStruct), CC BY-SA 3.0
+  https://www.dafont.com/early-gameboy.font
+Dogica / Dogica Pixel - Roberto Mocci, OFL 1.1
+Noto Sans - The Noto Project Authors, OFL 1.1
+Press Start 2P - The Press Start 2P Project Authors, OFL 1.1
+Silkscreen - The Silkscreen Project Authors (Jason Kottke), OFL 1.1
+Jersey15 - The Soft Type Project Authors, OFL 1.1
+DotGothic16 - The DotGothic16 Project Authors, OFL 1.1
+VT323 - The VT323 Project Authors, OFL 1.1
+Micro5 - The Soft Type Project Authors, OFL 1.1
+Pixelify Sans - The Pixelify Sans Project Authors, OFL 1.1
+IBM Plex Mono - IBM Corp, OFL 1.1
+PixelOperator8 - HarvettFox96, CC0 1.0

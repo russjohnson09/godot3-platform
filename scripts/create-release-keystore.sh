@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Generates the Android release keystore used by the "Android" export preset.
 #
-# Output: <repo>/keystores/release.keystore — gitignored, never commit it.
+# Output: <repo>/keystores/release.keystore - gitignored, never commit it.
 # The keystore lives OUTSIDE godot/ on purpose: anything inside the project
 # dir can be bundled into exported .pck/APK files.
 #
@@ -41,7 +41,7 @@ KEYTOOL="$(find_keytool)" || {
 }
 
 if [ -f "$KEYSTORE" ]; then
-    echo "error: $KEYSTORE already exists — refusing to overwrite" >&2
+    echo "error: $KEYSTORE already exists - refusing to overwrite" >&2
     exit 1
 fi
 
@@ -65,7 +65,7 @@ fi
 
 mkdir -p "$KEYSTORE_DIR"
 
-# keytool is a Windows binary — it needs a Windows-style path, not /d/dev/...
+# keytool is a Windows binary - it needs a Windows-style path, not /d/dev/...
 KEYSTORE_WIN="$(cygpath -w "$KEYSTORE" 2>/dev/null || echo "$KEYSTORE")"
 
 "$KEYTOOL" -genkeypair -v \

@@ -6,15 +6,25 @@ Small, single-topic files grouped by category. Update this index when adding or 
 
 | Path | Contents |
 |---|---|
+| `architecture/animation.md` | Animation<->gameplay separation (state machine, anim table, frame events) |
+| `architecture/pivot.md` | Sprite pivots/registration - transforms vs content centering |
+| `architecture/characters.md` | Shared character body vs player/enemy brains |
 | `assets/licensing.md` | Allowed licenses, attribution rules |
 | `assets/manifest.md` | Registry of every shipped asset |
 | `design/art-direction.md` | Target visual fidelity (SNES 16-bit pixel art) |
 | `design/audio.md` | WAV SFX rules and playback nodes |
+| `design/combat.md` | Health/damage model (integer-only values) |
+| `data/characters-json.md` | characters.json / anim_offsets.json schema, coordinates, registry |
 | `development/builds.md` | Export/verify commands per platform |
+| `development/ci.md` | GitHub Actions workflow (tests + exports) |
+| `development/toolchain.md` | Pinned Godot/FRT/GUT versions and coupling rules |
 | `development/conventions.md` | GDScript style and project layout |
+| `platforms/android-touch-controls.md` | Touch buttons in the pillarbox margins (plan) |
 | `platforms/game-hat.md` | Waveshare Game HAT display/input specs |
 | `platforms/raspberry-pi.md` | Pi 3B constraints and the FRT/KMS decision |
 | `quality/goals.md` | Measurable quality requirements (arc42 model) |
+| `reports/2026-12-28-pi-playtest-monitor.md` | Playtest log findings: undervolt throttling, monitor PID fix, graphics_test benchmark (+ full logs) |
 | `testing/gut.md` | GUT test framework, layout, commands |
 | `testing/test-lab.md` | Graphics/physics/audio capability scenes |
+| `tooling/anim-formats.md` | Sprite anim data formats + open-source editor survey |
 | `TODO.md` | Outstanding tasks |

@@ -14,6 +14,14 @@ const OPTIONS := [
 
 const SCROLL_SPEED := 24.0  # px/s at the fastest (foreground) layer
 
+# Set here, not in the .tscn - the editor strips these props on save.
+const PARALLAX := {
+	"Bg": {"scale": Vector2(0, 0), "mirror": Vector2(272, 0)},
+	"Far": {"scale": Vector2(0.3, 1), "mirror": Vector2(213, 0)},
+	"Mid": {"scale": Vector2(0.6, 1), "mirror": Vector2(272, 0)},
+	"Fg": {"mirror": Vector2(272, 0)},
+}
+
 onready var _menu: VBoxContainer = $HUD/Options
 onready var _parallax: ParallaxBackground = $Parallax
 var _selected := 0
@@ -23,6 +31,11 @@ func _ready() -> void:
 	for layer in _parallax.get_children():
 		var sprite: Sprite = layer.get_node("Sprite")
 		sprite.texture.flags = 0  # crisp pixels; no filtering/mipmaps
+		var cfg: Dictionary = PARALLAX.get(layer.name, {})
+		if cfg.has("scale"):
+			layer.motion_scale = cfg.scale
+		if cfg.has("mirror"):
+			layer.motion_mirroring = cfg.mirror
 	for option in OPTIONS:
 		var label := Label.new()
 		label.align = Label.ALIGN_CENTER
