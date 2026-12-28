@@ -22,6 +22,7 @@ Small, single-topic files grouped by category. Update this index when adding or 
 | `platforms/android-touch-controls.md` | Touch buttons in the pillarbox margins (plan) |
 | `platforms/game-hat.md` | Waveshare Game HAT display/input specs |
 | `platforms/raspberry-pi.md` | Pi 3B constraints and the FRT/KMS decision |
+| `pong/README.md` | Pong build-twice comparison (extension vs engine physics) + design docs |
 | `quality/goals.md` | Measurable quality requirements (arc42 model) |
 | `reports/2026-12-28-pi-playtest-monitor.md` | Playtest log findings: undervolt throttling, monitor PID fix, graphics_test benchmark (+ full logs) |
 | `testing/gut.md` | GUT test framework, layout, commands |
