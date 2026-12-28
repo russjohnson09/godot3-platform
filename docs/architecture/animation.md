@@ -46,10 +46,10 @@ cell. Per-frame content offsets measured against cell center:
 
 - hunter: 0..+8px across anims - pose intent (rifle forward, lunges);
   acceptable.
-- hero: -14..+11px, most anims biased ~-12px - the cemetery pack's
-  canvas is wider than the body. If hero becomes the player, recenter
-  its strips at stitch time (per-anim mean offset) or flips will
-  visibly slide and rotations will orbit.
+- hero: ~-12px mean bias in the source canvas - fixed by re-stitching
+  with a constant per-anim X shift (`local/recenter-hero.py`). Strips
+  now measure ~0 mean; remaining spread is pose intent (attack
+  wind-up/lunge, jump tuck).
 
 Verify visually: `anim_viewer.tscn` draws the pivot crosshair + cell
 outline on every preview; F flips, T spins. Concept + references:
