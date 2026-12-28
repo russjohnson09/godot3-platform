@@ -128,6 +128,10 @@ anything slightly cheaper.
 - [x] Reusable `scenes/touch_controls.tscn` component (buttons, layout,
       safe-area clamps, press feedback, `game_area_changed` signal).
 - [x] `scenes/tests/touch_controls_test.tscn` preview wrapper + GUT test.
-- [ ] Autoload or per-scene instancing for production (OS-name guard via
-      `wants_touch_ui()`).
+- [x] `raspberry_pi_startup` (now the main scene) instances the overlay:
+      `wants_touch_ui()` guard, `--touch-controls` CLI flag forces
+      always-visible on desktop. Menu input uses action events
+      (`_unhandled_input` + `is_action_pressed`) so d-pad/buttons and
+      keys both navigate.
+- [ ] Instance the overlay in gameplay scenes (same pattern).
 - [ ] Dim backdrop panels behind clusters.

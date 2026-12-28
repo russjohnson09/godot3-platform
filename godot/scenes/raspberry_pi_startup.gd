@@ -1,7 +1,11 @@
 extends Node2D
 
 # Raspberry Pi boot menu: launches external programs.
-# Keys: up/down select, enter launch, q quit.
+# Keys: up/down or d-pad select, enter/start launch, q quit.
+# Pass --touch-controls to force the on-screen pad on desktop.
+
+const TOUCH_CONTROLS := preload("res://scenes/touch_controls.tscn")
+const TOUCH_CONTROLS_GD := preload("res://scenes/touch_controls.gd")
 
 const OPTIONS := [
 	{"label": "Start", "scene": "res://scenes/raspberry_pi_start.tscn"},
@@ -24,18 +28,28 @@ func _ready() -> void:
 		_options.append({"label": "Quit %d" % (i + 1), "quit": true})
 	for option in _options:
 		_menu.add_child(Label.new())
+	_add_touch_controls()
 	_refresh()
 
-func _unhandled_key_input(event: InputEventKey) -> void:
-	if not event.pressed:
+func _add_touch_controls() -> void:
+	var force := OS.get_cmdline_args().has("--touch-controls")
+	if not (force or TOUCH_CONTROLS_GD.wants_touch_ui()):
+		return
+	var tc := TOUCH_CONTROLS.instance()
+	if force:
+		tc.visibility_mode = TouchScreenButton.VISIBILITY_ALWAYS
+	add_child(tc)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_pressed():
 		return
 	if event.is_action_pressed("quit"):
 		get_tree().quit()
-	elif event.scancode == KEY_DOWN:
+	elif event.is_action_pressed("move_down"):
 		_move(1)
-	elif event.scancode == KEY_UP:
+	elif event.is_action_pressed("move_up"):
 		_move(-1)
-	elif event.scancode == KEY_ENTER or event.scancode == KEY_KP_ENTER:
+	elif event.is_action_pressed("start"):
 		_activate(_selected)
 
 func _move(dir: int) -> void:
