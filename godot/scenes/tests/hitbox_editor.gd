@@ -9,7 +9,7 @@ extends Control
 
 const FRAMES_BUILDER: Script = preload("res://scripts/player_frames.gd")
 const PLAYER_SCRIPT: Script = preload("res://scripts/player.gd")
-const WINDOW_SIZE := Vector2(1200, 800)
+const WINDOW_SIZE := Vector2(1440, 900)
 const ORIGIN := Vector2(120, 130)  # feet pivot in preview space
 const SPRITE_SCALE := 2.0
 
@@ -28,18 +28,20 @@ var _drag_rect = null
 var _box_lines := {}
 var _drag_line: Line2D = null
 var _saved_window := Vector2.ZERO
+var _shot_path := ""
+var _frames := 0
 
-onready var _view: Viewport = $Root/Left/PreviewArea/Preview/GameView
-onready var _container: ViewportContainer = $Root/Left/PreviewArea/Preview
+onready var _view: Viewport = $Root/Left/PreviewArea/GameView
+onready var _container: TextureRect = $Root/Left/PreviewArea/Preview
 onready var _info: Label = $Root/Left/InfoLabel
 onready var _char_opt: OptionButton = $Root/Panel/VBox/CharOpt
 onready var _anim_opt: OptionButton = $Root/Panel/VBox/AnimOpt
 onready var _frame_label: Label = $Root/Panel/VBox/FrameRow/FrameLabel
 onready var _kind_hit: Button = $Root/Panel/VBox/KindRow/KindHit
 onready var _kind_hurt: Button = $Root/Panel/VBox/KindRow/KindHurt
-onready var _ev_list: ItemList = $Root/Left/EvList
-onready var _ev_frame: Label = $Root/Left/EvFrameLabel
-onready var _ev_edit: LineEdit = $Root/Left/EvRow/EvEdit
+onready var _ev_list: ItemList = $Root/Panel/VBox/EvList
+onready var _ev_frame: Label = $Root/Panel/VBox/EvFrameLabel
+onready var _ev_edit: LineEdit = $Root/Panel/VBox/EvRow/EvEdit
 onready var _status: Label = $Root/Panel/VBox/Status
 
 func _ready() -> void:
@@ -56,7 +58,24 @@ func _ready() -> void:
 	for m in _allowed_methods():
 		_ev_list.add_item(m)
 	_load_character()
+	_container.texture = _view.get_texture()
 	call_deferred("_fit_preview")
+	var i: int = OS.get_cmdline_args().find("--screenshot")
+	if i >= 0 and i + 1 < OS.get_cmdline_args().size():
+		_shot_path = OS.get_cmdline_args()[i + 1]
+
+# Dev aid: `--screenshot <path>` captures the window after it has
+# settled and quits - lets headless review actually see the UI.
+func _process(_delta: float) -> void:
+	if _shot_path == "":
+		return
+	_frames += 1
+	if _frames < 30:
+		return
+	var img: Image = get_tree().root.get_texture().get_data()
+	img.flip_y()
+	img.save_png(_shot_path)
+	get_tree().quit()
 
 # PreviewArea resizes with the window; the ViewportContainer is
 # centered inside at the largest INTEGER scale - pixel-exact,
