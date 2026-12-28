@@ -11,6 +11,10 @@ Same game, two backends - the deltas are the point.
 - **Correctness**: scripted rally - serve at a fixed angle, assert
   bounce positions match between backends frame-for-frame (both take
   fixed dt, so they should agree within float error).
+  STATUS: `test_first_flight_matches_rust_sim` passes - unobstructed
+  flight matches to <0.5px (x was exact). Contact handling diverges
+  by design (sim repositions to the paddle face, engine stops at
+  swept contact) so only clean flight is asserted.
 - **Code size/ownership**: LOC in the sim + binding vs the physics
   script; where would a rule change land?
 

@@ -6,23 +6,31 @@ the rules.**
 ## Architecture
 
 ```
-pong_physics.tscn
-  Ball     KinematicBody2D - move_and_collide() each physics frame,
-           velocity reflected on contact; paddle-hit angle derived
-           from contact offset vs paddle center
-  Paddles  KinematicBody2D - position driven by input (P1) or AI (P2),
-           clamped to the court
-  Walls    StaticBody2D top/bottom
-  Goals    Area2D left/right, body_entered -> score + serve reset
-pong_physics.gd
-  score, serve timer, SFX on collision/score signals
+scenes/pong_phys.tscn
+  Ball     KinematicBody2D (8x8) - root script calls
+           move_and_collide() each physics frame
+  Paddles  KinematicBody2D (8x18) - position.y driven by input (P1)
+           or AI (P2), clamped to the court; centered positions
+  Walls    StaticBody2D top/bottom - vel.bounce(collision.normal)
+  Goals    Area2D left/right - body_entered -> score + serve reset
+scenes/pong_phys.gd
+  ALL logic in one file: phase machine (SERVE/PLAY/WIN), paddle
+  motion, ball motion + contact dispatch, score, SFX, AI
+scenes/pong_shared.gd
+  constants + serve_velocity()/paddle_bounce() shared rules
 ```
 
-- Collision detection and the reflection math are the engine's; the
-  script only decides velocity changes and score rules.
-- `move_and_collide` returns the collision normal - `vel.bounce(n)`
-  gives the physical reflection; paddle angle control overrides the
-  y-component from hit offset (design.md).
+- Collision detection is the engine's (`move_and_collide` swept
+  motion); the paddle *bounce rule* is ours - `vel.bounce(n)` on a
+  flat paddle face would always reflect symmetrically, so a paddle
+  contact recomputes velocity from hit offset like the sim does.
+- Bounce direction is decided by WHICH paddle (left=+x, right=-x),
+  not `sign(vel.x)` - a test caught a ball accelerating through the
+  paddle when the sign was reused.
+- `WorldBoundaryShape2D` doesn't exist in 3.x - plain wide
+  RectangleShape2Ds above/below the court do the same job.
+- Serve angle parity = `score_total % 2` (sim.rs convention), not a
+  serve counter.
 
 ## What it buys / costs
 

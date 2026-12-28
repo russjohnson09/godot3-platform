@@ -1,0 +1,133 @@
+[gd_scene load_steps=12 format=2]
+
+[ext_resource path="res://scenes/pong_phys.gd" type="Script" id=1]
+[ext_resource path="res://assets/pong/paddle-blue.png" type="Texture" id=2]
+[ext_resource path="res://assets/pong/paddle-red.png" type="Texture" id=3]
+[ext_resource path="res://assets/pong/balls.png" type="Texture" id=4]
+[ext_resource path="res://audio/sfx/pong/paddle.wav" type="AudioStream" id=5]
+[ext_resource path="res://audio/sfx/pong/wall.wav" type="AudioStream" id=6]
+[ext_resource path="res://audio/sfx/pong/score.wav" type="AudioStream" id=7]
+
+[sub_resource type="RectangleShape2D" id=1]
+extents = Vector2( 4, 9 )
+
+[sub_resource type="RectangleShape2D" id=2]
+extents = Vector2( 4, 4 )
+
+[sub_resource type="RectangleShape2D" id=3]
+extents = Vector2( 130, 4 )
+
+[sub_resource type="RectangleShape2D" id=4]
+extents = Vector2( 8, 90 )
+
+[node name="PongPhys" type="Node2D"]
+script = ExtResource( 1 )
+
+[node name="Background" type="ColorRect" parent="."]
+show_behind_parent = true
+margin_right = 240.0
+margin_bottom = 160.0
+color = Color( 0.02, 0.02, 0.03, 1 )
+
+[node name="PaddleLeft" type="KinematicBody2D" parent="." groups=["paddles"]]
+position = Vector2( 12, 80 )
+
+[node name="Shape" type="CollisionShape2D" parent="PaddleLeft"]
+shape = SubResource( 1 )
+
+[node name="Sprite" type="Sprite" parent="PaddleLeft"]
+texture = ExtResource( 2 )
+
+[node name="PaddleRight" type="KinematicBody2D" parent="." groups=["paddles"]]
+position = Vector2( 228, 80 )
+
+[node name="Shape" type="CollisionShape2D" parent="PaddleRight"]
+shape = SubResource( 1 )
+
+[node name="Sprite" type="Sprite" parent="PaddleRight"]
+texture = ExtResource( 3 )
+
+[node name="Ball" type="KinematicBody2D" parent="."]
+position = Vector2( 120, 80 )
+
+[node name="Shape" type="CollisionShape2D" parent="Ball"]
+shape = SubResource( 2 )
+
+[node name="Sprite" type="Sprite" parent="Ball"]
+texture = ExtResource( 4 )
+region_enabled = true
+region_rect = Rect2( 4, 4, 9, 8 )
+
+[node name="WallTop" type="StaticBody2D" parent="." groups=["walls"]]
+position = Vector2( 120, -4 )
+
+[node name="Shape" type="CollisionShape2D" parent="WallTop"]
+shape = SubResource( 3 )
+
+[node name="WallBottom" type="StaticBody2D" parent="." groups=["walls"]]
+position = Vector2( 120, 164 )
+
+[node name="Shape" type="CollisionShape2D" parent="WallBottom"]
+shape = SubResource( 3 )
+
+[node name="GoalLeft" type="Area2D" parent="."]
+position = Vector2( -12, 80 )
+collision_layer = 0
+monitoring = true
+
+[node name="Shape" type="CollisionShape2D" parent="GoalLeft"]
+shape = SubResource( 4 )
+
+[node name="GoalRight" type="Area2D" parent="."]
+position = Vector2( 252, 80 )
+collision_layer = 0
+monitoring = true
+
+[node name="Shape" type="CollisionShape2D" parent="GoalRight"]
+shape = SubResource( 4 )
+
+[node name="Scores" type="Node2D" parent="."]
+
+[node name="Left" type="Label" parent="Scores"]
+margin_left = 46.0
+margin_top = 8.0
+margin_right = 106.0
+margin_bottom = 30.0
+text = "0"
+align = 1
+
+[node name="Right" type="Label" parent="Scores"]
+margin_left = 134.0
+margin_top = 8.0
+margin_right = 194.0
+margin_bottom = 30.0
+text = "0"
+align = 1
+
+[node name="Banner" type="Label" parent="."]
+visible = false
+margin_left = 40.0
+margin_top = 60.0
+margin_right = 200.0
+margin_bottom = 90.0
+text = "BLUE WINS"
+align = 1
+
+[node name="Hint" type="Label" parent="."]
+margin_top = 148.0
+margin_right = 240.0
+margin_bottom = 160.0
+custom_colors/font_color = Color( 0.45, 0.45, 0.5, 1 )
+text = "arrows/W-S move - 1 toggles AI - q quits"
+align = 1
+
+[node name="SFX" type="Node" parent="."]
+
+[node name="Paddle" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource( 5 )
+
+[node name="Wall" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource( 6 )
+
+[node name="Score" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource( 7 )

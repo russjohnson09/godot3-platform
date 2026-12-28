@@ -29,9 +29,9 @@ same sounds. Only the simulation backend differs.
 
 - P1 (left): `move_up`/`move_down` (arrows or left d-pad)
 - P2 (right): AI by default - tracks the ball with a capped speed so
-  it is beatable; a second action set (`move_up`/`move_down` player 2
-  variants) can replace AI later
-- `start`: serve / restart after win; `select`/`quit`: back
+  it is beatable. `1` toggles 2P mode: P1 takes W/S keys, P2 takes
+  the arrow keys (raw scancodes, no input-map changes)
+- `start`: restart after win; `select`/`quit`: back
 
 ## Fixed update
 
