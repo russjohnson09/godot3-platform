@@ -4,6 +4,7 @@ extends Node2D
 # Keys: up/down select, enter launch, q quit.
 
 const OPTIONS := [
+	{"label": "Start", "scene": "res://scenes/raspberry_pi_start.tscn"},
 	{"label": "RetroArch", "command": "retroarch"},
 ]
 const QUIT_OPTION_COUNT := 10
@@ -51,6 +52,9 @@ func _activate(index: int) -> void:
 	var option: Dictionary = _options[index]
 	if option.get("quit", false):
 		get_tree().quit()
+		return
+	if option.has("scene"):
+		get_tree().change_scene(option["scene"])
 		return
 	# Detached so this app exits first — the program then gets KMS/DRM.
 	OS.execute("sh", ["-c", "sleep %s; exec %s" % [LAUNCH_DELAY, option["command"]]], false)
