@@ -34,8 +34,6 @@ onready var _layer: CanvasLayer = $TouchLayer
 onready var _label: Label = $HUD/Label
 
 func _ready() -> void:
-	# Godot 3 only exposes this as a project setting; read at dispatch time.
-	ProjectSettings.set_setting("input_devices/pointing/emulate_touch_from_mouse", true)
 	# Widen the window when run standalone on desktop so the side margins
 	# (and the control layout) exist. Deferred: current_scene is not set
 	# until after _ready.

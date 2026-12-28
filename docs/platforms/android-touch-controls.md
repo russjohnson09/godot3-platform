@@ -78,9 +78,12 @@ muted over the world.
 sprite + border frame inside the centered 240x160 area) with the full
 control layout in the side margins. Run standalone on Windows: it
 widens the window to 1440x480 so the margins appear (deferred - 
-`current_scene` is unset during `_ready`), and sets
-`input_devices/pointing/emulate_touch_from_mouse` so mouse clicks drive
-the buttons. Pressed buttons swap to their `_pressed` sprite and dim
+`current_scene` is unset during `_ready`). Mouse clicks drive the
+buttons via `input_devices/pointing/emulate_touch_from_mouse=true` in
+`project.godot` - it must be a startup setting: the flag is read once at
+boot in `main.cpp` and is not exposed to GDScript at runtime. Harmless
+globally: GUI still receives normal mouse events; the setting only adds
+synthesized ScreenTouch copies. Pressed buttons swap to their `_pressed` sprite and dim
 (self_modulate 0.55) for clear feedback; HUD shows live held actions.
 `q` quits.
 
