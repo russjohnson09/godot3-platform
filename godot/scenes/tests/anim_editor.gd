@@ -4,6 +4,8 @@ extends Node2D
 # MUGEN's per-sprite axes) and frame-keyed events with live preview.
 # Axes save to assets/characters/anim_offsets.json, events save into
 # assets/characters/characters.json - merged/loaded by player_frames.gd.
+# Dirty edits autosave on scene exit, so switching to character
+# test (test-lab 4) and back keeps them live. W saves explicitly.
 # Keys: ,/. anim, space next frame, A autoplay, arrows nudge 1px
 #       (shift = 5px), R reset frame, E edit frame event, F flip,
 #       V character, W save, q quit.
@@ -34,6 +36,7 @@ var _target: Object = null
 var _flipped := false
 var _autoplay := false
 var _saved := false
+var _dirty := false
 var _markers := []
 var _editing_event := false
 var _edit: LineEdit = null
@@ -55,6 +58,8 @@ func _ready() -> void:
 	call_deferred("_layout_ui")
 
 func _exit_tree() -> void:
+	if _dirty:
+		_save()  # autosave so character_test sees the edits
 	_target.free()
 	if _saved_window_size != Vector2.ZERO:
 		OS.window_size = _saved_window_size
@@ -223,6 +228,7 @@ func _nudge(d: Vector2) -> void:
 		_offs[anim] = {}
 	var f: int = _sprite.frame
 	_offs[anim][f] = _offs[anim].get(f, Vector2.ZERO) + d
+	_dirty = true
 	_saved = false
 	_apply_offset()
 
@@ -230,6 +236,7 @@ func _reset_frame() -> void:
 	var anim: String = _sprite.animation
 	if _offs.has(anim):
 		_offs[anim].erase(_sprite.frame)
+	_dirty = true
 	_saved = false
 	_apply_offset()
 
@@ -248,6 +255,7 @@ func _save() -> void:
 	FRAMES_BUILDER.save_offsets(_character, _offs, save_path)
 	FRAMES_BUILDER.save_events(_character, _events, chars_path)
 	_saved = true
+	_dirty = false
 	_update_label()
 
 func _current_event() -> String:
@@ -269,6 +277,7 @@ func _commit_event(text: String) -> void:
 		_events[anim].erase(_sprite.frame)
 	else:
 		_events[anim][_sprite.frame] = text
+	_dirty = true
 	_saved = false
 	_editing_event = false
 	_edit.visible = false

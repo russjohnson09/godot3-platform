@@ -104,6 +104,28 @@ func test_clearing_event_removes_from_file():
 	var merged: Dictionary = FRAMES_BUILDER.anim_events("hunter", CHARS_TEST_PATH)
 	assert_false(merged.get("attack", {}).has(1), "cleared event gone from file")
 
+func test_exit_autosaves_dirty_edits():
+	var f := File.new()
+	f.open(TEST_PATH, File.WRITE)
+	f.store_string("{}")
+	f.close()
+	_editor._nudge(Vector2(5, 0))
+	var anim: String = _editor._sprite.animation
+	_editor.free()
+	var merged: Dictionary = FRAMES_BUILDER.anim_offs("hunter", TEST_PATH)
+	assert_eq(merged[anim][0], Vector2(5, 0),
+		"leaving the editor autosaves dirty edits")
+
+func test_exit_clean_does_not_write():
+	var f := File.new()
+	f.open(TEST_PATH, File.WRITE)
+	f.store_string("{}")
+	f.close()
+	_editor.free()
+	f.open(TEST_PATH, File.READ)
+	assert_eq(f.get_as_text(), "{}", "no edits, no autosave")
+	f.close()
+
 func test_anim_boxes_char_default_hurt():
 	var boxes: Dictionary = FRAMES_BUILDER.anim_boxes("hunter")
 	assert_eq(boxes.idle.hurt["default"], Rect2(-10, -48, 20, 48),
