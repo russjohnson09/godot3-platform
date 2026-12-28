@@ -8,7 +8,7 @@ arc42's dimension names.
 |---|---|---|---|
 | Testability | #maintainable | GUT suite green on every change | `scripts/run-tests.sh` |
 | Build correctness | #reliable | all 4 presets produce valid, arch-correct artifacts | `scripts/build-all.sh` |
-| Performance | #efficient | 60 fps @ 384×216 on Pi 3B; RAM < 512 MB | on-device test — see TODO |
+| Performance | #efficient | 60 fps @ 240×160 on Pi 3B; RAM < 512 MB | on-device test — see TODO |
 | Portability | #flexible | Windows / Linux / Android / Pi builds ship from one codebase | `build-all.sh` + device smoke tests |
 | Licensing compliance | #suitable | 100% of shipped assets in the manifest; commercial-use licenses only | `docs/assets/manifest.md` review |
 | Understandability | #maintainable | typed GDScript; functions ~<25 lines; docs index current | code review |

@@ -12,6 +12,7 @@ Small, single-topic files grouped by category. Update this index when adding or 
 | `design/audio.md` | WAV SFX rules and playback nodes |
 | `development/builds.md` | Export/verify commands per platform |
 | `development/conventions.md` | GDScript style and project layout |
+| `platforms/game-hat.md` | Waveshare Game HAT display/input specs |
 | `platforms/raspberry-pi.md` | Pi 3B constraints and the FRT/KMS decision |
 | `quality/goals.md` | Measurable quality requirements (arc42 model) |
 | `testing/gut.md` | GUT test framework, layout, commands |
