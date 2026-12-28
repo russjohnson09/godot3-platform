@@ -72,20 +72,27 @@ func _layout() -> void:
 	# visible rect grows past 240x160 on wide screens; the extra canvas
 	# is drawable (that's where the buttons go). Pi stays exactly 240x160.
 	var vis: Rect2 = get_viewport().get_visible_rect()
-	var xmin := vis.position.x
-	var xmax := vis.end.x
-	var ymin := vis.position.y
-	var ymax := vis.end.y
+	var s: float = OS.window_size.x / vis.size.x
+	# keep buttons inside the safe area (excludes notches/gesture bars);
+	# safe area is in window px, canvas spans the whole window under expand
+	var safe_px: Rect2 = OS.get_window_safe_area()
+	var usable := vis.clip(Rect2(safe_px.position / s, safe_px.size / s))
+	var xmin := usable.position.x
+	var xmax := usable.end.x
+	var ymin := usable.position.y
+	var ymax := usable.end.y
 	var bar_w: float = max((vis.size.x - GAME.x) / 2.0, 0.0)
-	_margin = bar_w * (OS.window_size.x / vis.size.x)  # report screen px
-	$Game.position.x = xmin + bar_w  # center the 240x160 game area
+	_margin = bar_w * s  # report screen px
+	$Game.position.x = vis.position.x + bar_w  # center the 240x160 game area
 	$HUD.offset.x = $Game.position.x
+	var game_l: float = $Game.position.x
+	var game_r: float = game_l + GAME.x
 	var left_c: Vector2
 	var right_c: Vector2
-	if _margin >= MARGIN_MIN:
-		_btn_px = min(bar_w * 0.35, GAME.y * 0.15)
-		left_c = Vector2(xmin + bar_w / 2.0, (ymin + ymax) / 2.0)
-		right_c = Vector2(xmax - bar_w / 2.0, (ymin + ymax) / 2.0)
+	if min(game_l - xmin, xmax - game_r) * s >= MARGIN_MIN:
+		_btn_px = min(min(game_l - xmin, xmax - game_r) * 0.35, GAME.y * 0.15)
+		left_c = Vector2((xmin + game_l) / 2.0, (ymin + ymax) / 2.0)
+		right_c = Vector2((game_r + xmax) / 2.0, (ymin + ymax) / 2.0)
 	else:  # no side margins
 		_btn_px = min(xmax - xmin, ymax - ymin) * 0.12
 		var below: float = ymax - GAME.y - $Game.position.y

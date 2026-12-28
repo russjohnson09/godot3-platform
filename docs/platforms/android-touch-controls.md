@@ -56,6 +56,10 @@ TouchControls (autoload, not started - preview in
   For literal-zero cost, skip instancing when `OS.get_name() != "Android"`.
 - Multitouch is per-button - D-pad + jump at the same time works.
 - `passby_press` gives slide-between-buttons thumb feel.
+- Clusters clamp into `get_visible_rect()` intersected with
+  `OS.get_window_safe_area()`
+  (converted window px -> canvas units), so notch/hole-punch and gesture
+  bars never cover a button; on desktop the safe area is the full window.
 - New InputMap actions added: `move_up` (up arrow, W), `move_down`
   (down arrow, S), `select` (Backspace), `start` (Enter) - keyboard
   bindings keep HAT GPIO keys and desktop working.
