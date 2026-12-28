@@ -1,7 +1,8 @@
 extends Node2D
 
 # Test lab: switchable capability/perf scenes.
-# Keys: 1 graphics, 2 physics, 3 audio, 4 character, 5 anim viewer, 6 credits, q quit.
+# Keys: 1 graphics, 2 physics, 3 audio, 4 character, 5 anim viewer,
+#       6 credits, 7 sprite gallery, q quit.
 
 const SCENES := {
 	KEY_1: preload("res://scenes/tests/graphics_test.tscn"),
@@ -10,6 +11,7 @@ const SCENES := {
 	KEY_4: preload("res://scenes/tests/character_test.tscn"),
 	KEY_5: preload("res://scenes/tests/anim_viewer.tscn"),
 	KEY_6: preload("res://scenes/credits.tscn"),
+	KEY_7: preload("res://scenes/tests/sprite_gallery.tscn"),
 }
 
 onready var _container: Node2D = $TestContainer
