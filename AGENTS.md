@@ -6,6 +6,7 @@
 - Prefer many small, well-named files over few large ones.
 - Group files by category in folders under `docs/` (e.g. `docs/platforms/`).
 - `docs/README.md` is the index — update it when adding/moving docs.
+- Link the project/release page for every pinned tool or extension (see `docs/development/toolchain.md`).
 
 ## Project
 
