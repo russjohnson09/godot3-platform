@@ -4,6 +4,7 @@ extends Node2D
 # Controls: arrows or A/D move, Z/Space jump, X fire, C/Shift dash.
 
 const PLAYER: PackedScene = preload("res://scenes/player.tscn")
+const PAUSE_MENU: PackedScene = preload("res://scenes/pause_menu.tscn")
 const TOUCH_CONTROLS := preload("res://scenes/touch_controls.tscn")
 const TOUCH_CONTROLS_GD := preload("res://scenes/touch_controls.gd")
 # ansimuz "GothicVania Swamp" layers (CC0) - see docs/assets/manifest.md.
@@ -15,6 +16,7 @@ const BG_LAYERS := [
 
 var _player: KinematicBody2D = null
 var _parallax: ParallaxBackground = null
+var _pause: CanvasLayer = null
 
 func _ready() -> void:
 	_build_background()
@@ -22,9 +24,16 @@ func _ready() -> void:
 	_player = PLAYER.instance()
 	_player.position = Vector2(40, 100)
 	add_child(_player)
+	_pause = PAUSE_MENU.instance()
+	add_child(_pause)
 	_add_touch_controls()
 	# current_scene is not set during _ready - resize deferred.
 	call_deferred("_fit_window")
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("start"):
+		_pause.open()
+		get_tree().set_input_as_handled()
 
 func _fit_window() -> void:
 	if get_tree().current_scene == self:
