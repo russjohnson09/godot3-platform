@@ -40,7 +40,8 @@ cell. Per-frame content offsets measured against cell center:
   visibly slide and rotations will orbit.
 
 Verify visually: `anim_viewer.tscn` draws the pivot crosshair + cell
-outline on every preview; F flips, T spins.
+outline on every preview; F flips, T spins. Concept + references:
+`architecture/pivot.md`.
 
 ## Why
 
