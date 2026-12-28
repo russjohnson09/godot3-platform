@@ -18,6 +18,7 @@
 - Release keystore: `scripts/create-release-keystore.sh` → `keystores/` (gitignored, intentionally outside `godot/`).
 - Tests: GUT 7.4.3, run `./scripts/run-tests.sh` — see `docs/testing/gut.md`. Capability/perf scenes live in `godot/scenes/tests/` — see `docs/testing/test-lab.md`.
 - Verify exports: `./scripts/build-all.sh` — see `docs/development/builds.md`.
+- CI: `.github/workflows/build.yml` (GUT tests + all four exports, pinned to Godot 3.6.3) — see `docs/development/ci.md`.
 - Code style: typed GDScript, small scripts, short functions (~25 lines) — see `docs/development/conventions.md`.
 - Assets: commercial-use licenses only, every shipped file registered in `docs/assets/manifest.md` — see `docs/assets/licensing.md`. `local/` is reference-only, never commit it to `godot/`.
 - Quality requirements follow the arc42 model (measurable scenarios) — see `docs/quality/goals.md`.

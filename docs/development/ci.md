@@ -1,0 +1,32 @@
+# CI (GitHub Actions)
+
+`.github/workflows/build.yml` runs on every push, PR, and manual dispatch.
+
+## Jobs
+
+- **Tests (GUT)** — Godot 3.6.3 headless binary, one import pass
+  (`godot -e -q`, needed because `.import/` isn't committed), then
+  `./scripts/run-tests.sh`.
+- **Export all presets** — Godot 3.6.3 editor + official export templates
+  (`~/.local/share/godot/templates/3.6.3.stable`), `scripts/fetch-frt.sh`
+  for the Pi template, then `./scripts/build-all.sh`. The editor binary
+  needs X even for `--no-window`, so exports go through `xvfb-run`
+  (build-all.sh wraps it automatically).
+
+Each `godot/builds/<platform>/` dir uploads as a `godot3-platform-<platform>`
+artifact (binary + `.pck` sidecar, logs excluded).
+
+## Android
+
+The APK is **debug-signed**: CI writes `export/android/android_sdk_path`
+into `~/.config/godot/editor_settings-3.tres` (the runner's preinstalled
+SDK at `$ANDROID_SDK_ROOT`) and generates a throwaway
+`~/.android/debug.keystore`. Release signing would need
+`keystores/release.keystore` (see `development/builds.md`) uploaded as
+GitHub secrets — not configured.
+
+## Version pinning
+
+`GODOT_VERSION` at the top of the workflow controls the editor, export
+templates, and test binary. It matches the FRT pin in
+`scripts/fetch-frt.sh` (3.6.3 → `frt_3.6.3-1-trixie`); bump both together.

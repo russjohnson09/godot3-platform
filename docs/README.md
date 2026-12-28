@@ -11,6 +11,7 @@ Small, single-topic files grouped by category. Update this index when adding or 
 | `design/art-direction.md` | Target visual fidelity (SNES 16-bit pixel art) |
 | `design/audio.md` | WAV SFX rules and playback nodes |
 | `development/builds.md` | Export/verify commands per platform |
+| `development/ci.md` | GitHub Actions workflow (tests + exports) |
 | `development/conventions.md` | GDScript style and project layout |
 | `platforms/game-hat.md` | Waveshare Game HAT display/input specs |
 | `platforms/raspberry-pi.md` | Pi 3B constraints and the FRT/KMS decision |
