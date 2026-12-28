@@ -23,4 +23,5 @@ Small, single-topic files grouped by category. Update this index when adding or 
 | `quality/goals.md` | Measurable quality requirements (arc42 model) |
 | `testing/gut.md` | GUT test framework, layout, commands |
 | `testing/test-lab.md` | Graphics/physics/audio capability scenes |
+| `tooling/anim-formats.md` | Sprite anim data formats + open-source editor survey |
 | `TODO.md` | Outstanding tasks |

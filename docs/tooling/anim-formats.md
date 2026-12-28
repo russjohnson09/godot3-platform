@@ -1,0 +1,90 @@
+# Sprite anim data formats and open-source editors
+
+Survey: how other ecosystems model per-frame sprite data
+(axis/pivot/offset) and what open-source tooling exists, so
+`anim_offsets.json` + `anim_editor.tscn` track established
+conventions instead of inventing new ones.
+
+## Format models
+
+| Ecosystem | Per-frame data | Convention |
+|---|---|---|
+| MUGEN / Ikemen GO | `.sff` axis per sprite image + `.air` per-element x,y offset | Axis = sprite-space point landing on character origin; "bottom, middle" (feet) for standing frames; offsets facing-relative |
+| CelAnchor | per-frame crop rect + `pivot` + `offset` in JSON | Pivot = point in the frame placed at the anchor; feet-center suggested for ground lock |
+| Modular Sprite Editor | per-part pivot in assembled frames | 3x3 pivot presets; bottom-center = "feet on the origin" |
+| Unity | per-sprite pivot (normalized or custom px) | Coordinate origin + "main anchor point" of the sprite |
+| Aseprite | per-slice/tag pivot metadata | Source-available, NOT open source (proprietary EULA) |
+
+The common core is identical: a sprite-space pivot/axis + an
+optional placement offset. Our `axes` = MUGEN `.sff` axis /
+CelAnchor `pivot`; our per-frame scope maps to `.air` elements.
+
+## The MUGEN file split
+
+- `.sff` - sprite archive: images + per-sprite axis
+- `.air` - animation actions: sprite refs, per-element offsets,
+  durations, Clsn1/Clsn2 boxes (axis-relative)
+- `.def`/`.cns`/`.cmd`/`.st` - character params, state logic, AI
+- `.snd` - audio
+
+Ours: strips + `anim_offsets.json` fill the `.sff` role, the
+`CHARACTERS` anim table + `axes` fills the `.air` role (minus
+hitboxes and per-element timing so far), gameplay scripts are the
+`.cns` role.
+
+## Open-source tooling landscape
+
+MUGEN/Ikemen ecosystem (all read/write the actual formats):
+
+- **Ikemen GO** - MIT; open-source engine, MUGEN 1.1-compatible;
+  canonical reference implementation for `.sff`/`.air` readers:
+  https://github.com/ikemen-engine/Ikemen-GO
+- **Ikemen Media Editor** - MIT; desktop editor for `.sff` sprites/
+  palettes, `.air` animations, `.snd` sounds - the direct analog of
+  our offset editor:
+  https://github.com/potsmugen/ikemen-media-editor
+- **CharFactory** - MIT; full character editor (sprites, anims,
+  Clsn boxes, code) with a tick-by-tick move simulator:
+  https://github.com/eduardovbe/CharFactory
+- **OpenKakutou** - MIT; Go read/write libraries for `.def`/`.sff`/
+  `.air`/`.cns` + a character editor; the foundation to reuse if we
+  ever emit `.air`: https://github.com/openkakutou/character
+- **Open Factory Studio** - GPL-3.0; Fighter Factory Studio clone:
+  https://github.com/HBProductionOfficial/OpenFactoryStudio
+- Reference, closed source: **Fighter Factory Studio** (freeware)
+  and Elecbyte's original **AirEdit** devkit tool - convention
+  setters, not reusable code.
+
+General sprite-frame editors with pivot/offset support:
+
+- **CelAnchor** - MIT; browser app for irregular sheets: per-frame
+  crop + pivot + offset JSON and live preview - closest published
+  schema to ours: https://github.com/signal-forge-lab/CelAnchor
+- **Modular Sprite Editor** - MIT; assembles frames from modules
+  with pivots (feet preset), hitboxes, SGDK/PVSnesLib exporters:
+  https://github.com/leissler/modular-sprite-editor
+- **mdframeedit** - GPL-3.0; edits sprite animations in native JSON,
+  imports FrameData/AnimData XML incl. per-frame offsets:
+  https://github.com/caffeinepills/mdframeedit
+- **LibreSprite** (GPL, Aseprite fork) and **Piskel** (MIT) -
+  pixel-art anim editing, but no per-frame pivot/offset model.
+
+## Takeaways for this project
+
+- Our saved format already matches the field's vocabulary: axis
+  point per frame, feet-default, facing-relative application.
+  CelAnchor's published JSON (crop `source` + `pivot` + `offset`)
+  shows the same shape independently - good sign the model is
+  right, not just MUGEN-specific.
+- If an `.air` export is ever wanted (e.g., to diff against Ikemen
+  behavior), `anim_axes()` is the data source and OpenKakutou's Go
+  libs are the reference writer.
+- Nothing above reads our `CHARACTERS` table or JSON - the value of
+  this survey is convention alignment and reference
+  implementations, not plug-in tooling.
+
+## See also
+
+- `architecture/pivot.md` - the pivot/axis concept and our rules
+- `architecture/animation.md` - anim table vs `.tres`, frame events
+- `testing/test-lab.md` - `anim_editor.tscn` (key 8) controls
