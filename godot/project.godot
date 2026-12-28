@@ -46,6 +46,10 @@ window/stretch/aspect="keep"
 
 enabled=PoolStringArray( "gut" )
 
+[gui]
+
+theme/custom_font="res://assets/fonts/press_start_2p_8.tres"
+
 [input]
 
 quit={

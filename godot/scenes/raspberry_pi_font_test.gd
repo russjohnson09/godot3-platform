@@ -1,10 +1,10 @@
 extends Node2D
 
-# Font picker: cycles candidate fonts against menu-style lines.
+# Font picker: cycles candidate fonts over the printable charset.
 # Keys: left/right (or up/down) cycle font, q quit.
 
 const FONTS := [
-	{"name": "godot default", "res": ""},
+	{"name": "project default", "res": ""},
 	{"name": "press start 2p 8", "res": "res://assets/fonts/press_start_2p_8.tres"},
 	{"name": "noto sans 11", "res": "res://assets/fonts/noto_sans_11.tres"},
 	{"name": "silkscreen 8", "res": "res://assets/fonts/silkscreen_8.tres"},
@@ -17,7 +17,12 @@ const FONTS := [
 	{"name": "ibm plex mono 12", "res": "res://assets/fonts/ibm_plex_mono_12.tres"},
 	{"name": "anonymous pro 12", "res": "res://assets/fonts/anonymous_pro_12.tres"},
 ]
-const PREVIEW_LINES := ["RetroArch", "godot3-platform", "Quit 4"]
+const PREVIEW_LINES := [
+	"ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+	"abcdefghijklmnopqrstuvwxyz",
+	"0123456789",
+	"!@#$%^&*()-_=+[]{};:,.<>/?\\|`~'\"",
+]
 
 onready var _name_label: Label = $HUD/FontName
 onready var _preview: VBoxContainer = $HUD/Preview
@@ -25,7 +30,9 @@ var _index := 0
 
 func _ready() -> void:
 	for line in PREVIEW_LINES:
-		_preview.add_child(Label.new())
+		var label := Label.new()
+		label.autowrap = true
+		_preview.add_child(label)
 	_apply()
 
 func _unhandled_key_input(event: InputEventKey) -> void:
@@ -48,7 +55,7 @@ func _apply() -> void:
 	var font: Font = load(entry["res"]) if entry["res"] != "" else null
 	for i in _preview.get_child_count():
 		var label: Label = _preview.get_child(i)
-		label.text = ("> " if i == 0 else "  ") + PREVIEW_LINES[i]
+		label.text = PREVIEW_LINES[i]
 		if font:
 			label.add_font_override("font", font)
 		else:
