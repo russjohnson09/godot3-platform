@@ -32,6 +32,13 @@ Ours: strips + `anim_offsets.json` fill the `.sff` role, the
 hitboxes and per-element timing so far), gameplay scripts are the
 `.cns` role.
 
+The split is generic sprite infrastructure, not character-specific:
+MUGEN uses `.sff`/`.air` for stages (animated background layers -
+waterfalls are the textbook case), projectiles and explod effects,
+and screenpacks/menus. Likewise our strips+table+axes model covers
+any animated object - the shot projectile already uses it, and
+animated environment pieces slot into the same shape.
+
 ## Open-source tooling landscape
 
 MUGEN/Ikemen ecosystem (all read/write the actual formats):
