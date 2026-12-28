@@ -3,5 +3,6 @@
 [ext_resource path="res://scenes/touch_controls.gd" type="Script" id=1]
 
 [node name="TouchControls" type="CanvasLayer"]
-layer = 5
+pause_mode = 2
+layer = 15
 script = ExtResource( 1 )

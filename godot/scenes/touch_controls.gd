@@ -39,6 +39,7 @@ var game_area := Rect2(Vector2(), GAME)  # canvas units
 var margin_px := 0.0
 var _btn_px := 24.0
 var _buttons := []
+var _panels := []  # black ColorRects under the pad clusters
 
 # Platform model is "Pi vs not Pi": the FRT export template is the only
 # build without the on-screen pad.
@@ -62,12 +63,28 @@ static func fit_desktop_window() -> void:
 	OS.center_window()
 
 func _ready() -> void:
+	# Black panels first so they render under the buttons: they stop game
+	# sprites from bleeding into the pad margins.
+	for _i in 2:
+		var p := ColorRect.new()
+		p.color = Color(0, 0, 0)
+		p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		p.visible = false
+		_panels.append(p)
+		add_child(p)
 	for row in SPEC + PILLS:
 		var b := _button(row[0], row[1])
 		_buttons.append(b)
 		add_child(b)
 	_layout()
 	get_viewport().connect("size_changed", self, "_layout")
+
+func _set_panel(i: int, rect: Rect2) -> void:
+	var p: ColorRect = _panels[i]
+	p.visible = rect.size.x > 0 and rect.size.y > 0
+	if p.visible:
+		p.rect_position = rect.position
+		p.rect_size = rect.size
 
 func _button(tex: String, action: String) -> TouchScreenButton:
 	var b := TouchScreenButton.new()
@@ -112,14 +129,25 @@ func _layout() -> void:
 		_btn_px = min(min(game_l - xmin, xmax - game_r) * 0.35, GAME.y * 0.15)
 		left_c = Vector2((xmin + game_l) / 2.0, (ymin + ymax) / 2.0)
 		right_c = Vector2((game_r + xmax) / 2.0, (ymin + ymax) / 2.0)
+		# black out the margin columns behind the clusters
+		_set_panel(0, Rect2(xmin, ymin, game_l - xmin, ymax - ymin))
+		_set_panel(1, Rect2(game_r, ymin, xmax - game_r, ymax - ymin))
 	else:  # no side margins
 		_btn_px = min(xmax - xmin, ymax - ymin) * 0.12
 		var below: float = ymax - game_area.end.y
-		# portrait expansion: sit fully below the game; else bottom corners
-		var row_y: float = game_area.end.y + below / 2.0 \
-				if below > _btn_px * 4 else ymax - _btn_px / 2.0
-		left_c = Vector2(xmin + (xmax - xmin) * 0.18, row_y)
-		right_c = Vector2(xmin + (xmax - xmin) * 0.82, row_y)
+		if below > _btn_px * 4:  # portrait: pad sits below the game
+			left_c = Vector2(xmin + (xmax - xmin) * 0.18,
+				game_area.end.y + below / 2.0)
+			right_c = Vector2(xmin + (xmax - xmin) * 0.82,
+				game_area.end.y + below / 2.0)
+			_set_panel(0, Rect2(xmin, game_area.end.y,
+				xmax - xmin, ymax - game_area.end.y))
+			_set_panel(1, Rect2())
+		else:  # bottom-corner overlay on the game itself
+			left_c = Vector2(xmin + (xmax - xmin) * 0.18, ymax - _btn_px / 2.0)
+			right_c = Vector2(xmin + (xmax - xmin) * 0.82, ymax - _btn_px / 2.0)
+			_set_panel(0, Rect2())
+			_set_panel(1, Rect2())
 	for i in _buttons.size():
 		var b: TouchScreenButton = _buttons[i]
 		var row: Array = (SPEC + PILLS)[i]

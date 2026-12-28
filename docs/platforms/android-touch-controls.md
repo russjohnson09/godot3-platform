@@ -61,6 +61,12 @@ can align a game view.
   `player.gd` work unchanged. No gameplay code touched.
 - Multitouch is per-button - D-pad + jump at the same time works.
 - `passby_press` gives slide-between-buttons thumb feel.
+- `pause_mode=PROCESS` (children inherit) + layer 15 - above the pause
+  menu (layer 10), so the pad stays visible and live while paused;
+  d-pad/select/start navigate the pause menu.
+- Black `ColorRect` panels fill the pad areas (margin columns, or the
+  below-game band in portrait) so game sprites never bleed under the
+  buttons; none in the no-margin bottom-corner overlay.
 - Clusters clamp into `get_visible_rect()` intersected with
   `OS.get_window_safe_area()`
   (converted window px -> canvas units), so notch/hole-punch and gesture
@@ -141,4 +147,5 @@ instancing entirely, and equal aspect on 480x320 keeps the canvas at
       `scenes/tests/character_test.tscn` have the overlay. Gameplay
       scenes shift their world root (and parallax `CanvasLayer.offset`)
       into `game_area` so margins stay clear.
-- [ ] Dim backdrop panels behind clusters.
+- [x] Black backdrop panels behind clusters + `pause_mode=PROCESS`
+      (pad stays live over the pause menu; layer 15 > menu's 10).

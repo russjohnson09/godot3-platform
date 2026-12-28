@@ -31,8 +31,22 @@ func _find_button(inst: Node, action: String) -> TouchScreenButton:
 func test_component_builds_all_buttons():
 	var inst = add_child_autofree(_controls())
 	yield(get_tree(), "idle_frame")
-	assert_eq(inst.get_child_count(), 10, "all buttons built")
+	var buttons := 0
+	for c in inst.get_children():
+		if c is TouchScreenButton:
+			buttons += 1
+	assert_eq(buttons, 10, "all buttons built")
 	assert_eq(inst.game_area.size, Vector2(240, 160), "game area reported")
+
+func test_controls_survive_pause():
+	var inst = add_child_autofree(_controls())
+	yield(get_tree(), "idle_frame")
+	assert_eq(inst.pause_mode, Node.PAUSE_MODE_PROCESS,
+		"pad keeps working while the tree is paused")
+	var jump := _find_button(inst, "jump")
+	get_tree().paused = true
+	assert_true(jump.can_process(), "button still processes while paused")
+	get_tree().paused = false
 
 func test_button_press_sets_action():
 	var inst = add_child_autofree(_controls())
