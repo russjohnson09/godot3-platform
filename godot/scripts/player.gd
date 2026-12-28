@@ -75,7 +75,7 @@ func _attack() -> void:
 	_play_sfx("shoot")
 	var shot: Node2D = SHOT_SCRIPT.new()
 	shot.dir = facing
-	shot.position = position + Vector2(16 * facing, -14)
+	shot.position = position + Vector2(24 * facing, -30)
 	get_parent().add_child(shot)
 
 func _check_landed() -> void:

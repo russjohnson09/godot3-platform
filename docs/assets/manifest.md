@@ -29,8 +29,12 @@ not later.
 | `godot/assets/fonts/EarlyGameBoy-license.txt` | written in-repo from font metadata | Devin | n/a | n/a |
 | `godot/assets/parallax/industrial/{bg,far,mid,fg}.png` | [OpenGameArt industrial parallax pack](https://opengameart.org/content/industrial-parallax-background) | Luis Zuno (ansimuz) | CC0 | no |
 | `godot/assets/parallax/industrial/license.txt` | bundled in the pack | Luis Zuno (ansimuz) | CC0 (license text) | n/a |
-| `godot/assets/characters/trooper/{idle,walk,run,jump,crouch,attack,killed,plasma,hit_flash}.png` | [OpenGameArt space soldier pack](https://opengameart.org/content/space-soldier-sprite-sheet-32x32) (`trooper_stripes_all.zip`) | drakzlin | CC0 | no |
+| `godot/assets/characters/hunter/*.png` | [OpenGameArt GothicVania Swamp pack](https://opengameart.org/content/gotthicvania-swamp) (`gothicvania_swamp_files.zip`, frames stitched to strips) | Luis Zuno (ansimuz) | CC0 | no |
+| `godot/assets/characters/hero/*.png`, `godot/assets/characters/enemies/{ghost-cemetery,ghost-halo,hell-gato,skeleton,skeleton-clothed,skeleton-rise,skeleton-rise-clothed}.png` | [OpenGameArt GothicVania Cemetery pack](https://opengameart.org/content/gothicvania-cemetery-pack) (`gothicvania-cemetery-files.zip`, frames stitched to strips) | Luis Zuno (ansimuz) | CC0 | no |
+| `godot/assets/characters/enemies/{ghost,spider,thing}.png`, `godot/assets/fx/{fire,enemy-death}.png`, `godot/assets/environment/swamp/*.png` | [OpenGameArt GothicVania Swamp pack](https://opengameart.org/content/gotthicvania-swamp) | Luis Zuno (ansimuz) | CC0 | no |
+| `godot/assets/environment/cemetery/*.png`, `godot/assets/environment/cemetery/sliced-objects/*.png` | [OpenGameArt GothicVania Cemetery pack](https://opengameart.org/content/gothicvania-cemetery-pack) | Luis Zuno (ansimuz) | CC0 | no |
 | `godot/audio/sfx/{jump,land,dash,shoot,hit}.wav` | [OpenGameArt 512 Sound Effects (8-bit style)](https://opengameart.org/content/512-sound-effects-8-bit-style) | Juhani Junkala (SubspaceAudio) | CC0 | no |
+| `godot/audio/sfx/gothicvania/{attack,hurt,jump,kill,rise}.wav` | GothicVania Cemetery pack bundled SFX (bfxr, OGG→WAV 22050Hz mono) | Luis Zuno (ansimuz) | CC0 | no |
 
 ## Reference-only (never shipped)
 

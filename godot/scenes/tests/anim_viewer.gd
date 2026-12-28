@@ -6,13 +6,16 @@ extends Node2D
 
 const FRAMES_BUILDER: Script = preload("res://scripts/player_frames.gd")
 # SpriteFrames returns animation names sorted; pin the presentation order.
-const ANIM_ORDER := ["idle", "walk", "run", "jump", "fall", "dash", "attack", "killed"]
+const ANIM_ORDER := ["idle", "stand", "run", "jump", "fall", "dash", "crouch",
+	"crouch-shoot", "attack", "hurt"]
 const ANIM_SFX := {
 	"jump": preload("res://audio/sfx/jump.wav"),
 	"dash": preload("res://audio/sfx/dash.wav"),
 	"attack": preload("res://audio/sfx/shoot.wav"),
+	"crouch-shoot": preload("res://audio/sfx/shoot.wav"),
+	"hurt": preload("res://audio/sfx/hit.wav"),
 }
-const BIG_SCALE := 3.0
+const BIG_SCALE := 2.0
 
 var _anims := []
 var _index := 0
@@ -24,8 +27,8 @@ onready var _label: Label = $HUD/Label
 func _ready() -> void:
 	_floor_band()
 	var frames: SpriteFrames = FRAMES_BUILDER.build()
-	_add_preview(frames, Vector2(45, 128), 1.0)      # feet on the floor band
-	_add_preview(frames, Vector2(150, 96), BIG_SCALE)
+	_add_preview(frames, Vector2(45, 117), 1.0)      # feet on the floor band
+	_add_preview(frames, Vector2(150, 90), BIG_SCALE)
 	_sfx = AudioStreamPlayer.new()
 	add_child(_sfx)
 	var names: Array = frames.get_animation_names()

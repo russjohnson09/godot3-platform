@@ -25,11 +25,11 @@ func test_right_arrow_cycles_animation():
 	yield(get_tree(), "idle_frame")
 	_key(KEY_RIGHT)
 	yield(get_tree(), "idle_frame")
-	assert_string_contains(inst.get_status(), "walk")
+	assert_string_contains(inst.get_status(), "stand")
 
 func test_cycle_wraps_around():
 	var inst = add_child_autofree(load(VIEWER).instance())
 	yield(get_tree(), "idle_frame")
 	_key(KEY_LEFT)
 	yield(get_tree(), "idle_frame")
-	assert_string_contains(inst.get_status(), "killed")
+	assert_string_contains(inst.get_status(), "hurt")

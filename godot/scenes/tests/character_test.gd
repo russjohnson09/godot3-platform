@@ -4,18 +4,46 @@ extends Node2D
 # Controls: arrows or A/D move, Z/Space jump, X fire, C/Shift dash.
 
 const PLAYER: PackedScene = preload("res://scenes/player.tscn")
+# ansimuz "GothicVania Swamp" layers (CC0) — see docs/assets/manifest.md.
+const BG_LAYERS := [
+	{"tex": "res://assets/environment/swamp/background.png", "scale": 0.0},
+	{"tex": "res://assets/environment/swamp/mid-layer-01.png", "scale": 0.4},
+	{"tex": "res://assets/environment/swamp/mid-layer-02.png", "scale": 0.65},
+]
 
 var _player: KinematicBody2D = null
+var _parallax: ParallaxBackground = null
 
 func _ready() -> void:
+	_build_background()
 	_build_level()
 	_player = PLAYER.instance()
 	_player.position = Vector2(40, 100)
 	add_child(_player)
 
+func _process(_delta: float) -> void:
+	if _parallax != null and _player != null:
+		_parallax.scroll_offset = Vector2(floor(_player.position.x * 0.6), 0)
+
 func get_status() -> String:
 	var state: String = _player.get_state() if _player != null else ""
 	return "CHARACTER %s | arrows move, Z jump, X fire, C dash" % state
+
+func _build_background() -> void:
+	_parallax = ParallaxBackground.new()
+	add_child(_parallax)
+	for cfg in BG_LAYERS:
+		var layer := ParallaxLayer.new()
+		var tex: Texture = load(cfg.tex)
+		tex.flags = 0
+		layer.motion_scale = Vector2(cfg.scale, 1)
+		layer.motion_mirroring = Vector2(tex.get_width(), 0)
+		var sprite := Sprite.new()
+		sprite.texture = tex
+		sprite.centered = false
+		sprite.position = Vector2(0, 164 - tex.get_height())
+		layer.add_child(sprite)
+		_parallax.add_child(layer)
 
 func _build_level() -> void:
 	_box(Rect2(0, 152, 240, 8), Color(0.25, 0.27, 0.35))   # floor
