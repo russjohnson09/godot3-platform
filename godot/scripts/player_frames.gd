@@ -37,7 +37,8 @@ const CHARACTERS := {
 			"dash": {"tex": HUNTER_CROUCH, "frames": [1, 2], "fps": 8.0, "loop": true},
 			"crouch": {"tex": HUNTER_CROUCH, "frames": [0, 1, 2], "fps": 6.0, "loop": true},
 			"crouch-shoot": {"tex": HUNTER_CROUCH_SHOOT, "frames": [0, 1, 2], "fps": 8.0, "loop": false},
-			"attack": {"tex": HUNTER_SHOOT, "frames": [0, 1, 2], "fps": 12.0, "loop": false},
+			"attack": {"tex": HUNTER_SHOOT, "frames": [0, 1, 2], "fps": 12.0, "loop": false,
+				"events": {1: "fire_projectile"}},
 			"hurt": {"tex": HUNTER_HURT, "frames": [0, 1], "fps": 8.0, "loop": false},
 		},
 	},
@@ -45,7 +46,7 @@ const CHARACTERS := {
 		"cell": Vector2(100, 59),
 		"sprite_y": -29.5,
 		"melee": true,
-		"attack_sfx": "attack",
+		"attack_time": 0.45,
 		"anims": {
 			"idle": {"tex": HERO_IDLE, "frames": [0, 1, 2, 3], "fps": 6.0, "loop": true},
 			"run": {"tex": HERO_RUN, "frames": [0, 1, 2, 3, 4, 5], "fps": 10.0, "loop": true},
@@ -54,7 +55,8 @@ const CHARACTERS := {
 			"dash": {"tex": HERO_CROUCH, "frames": [0], "fps": 8.0, "loop": true},
 			"crouch": {"tex": HERO_CROUCH, "frames": [0], "fps": 6.0, "loop": true},
 			"attack": {"tex": HERO_ATTACK, "frames": [0, 1, 2, 3, 4], "fps": 12.0, "loop": false,
-				"axes": {0: Vector2(40, 59)}},
+				"axes": {0: Vector2(40, 59)},
+				"events": {2: "melee_contact"}},
 			"hurt": {"tex": HERO_HURT, "frames": [0], "fps": 8.0, "loop": false},
 		},
 	},
@@ -144,6 +146,18 @@ static func save_offsets(character: String, offs: Dictionary, path := OFFSETS_PA
 	if f.open(path, File.WRITE) == OK:
 		f.store_line(to_json(data))
 		f.close()
+
+# Frame-keyed events, {anim: {frame_idx: "method"}} - gameplay
+# constants, deliberately table-only (never in anim_offsets.json,
+# which is art data). Dispatched on AnimatedSprite.frame_changed.
+static func anim_events(character := DEFAULT) -> Dictionary:
+	var out := {}
+	var cfg: Dictionary = CHARACTERS[character]
+	for anim in cfg.anims:
+		var a: Dictionary = cfg.anims[anim]
+		if a.has("events"):
+			out[anim] = a.events.duplicate()
+	return out
 
 static func char_meta(character := DEFAULT) -> Dictionary:
 	return CHARACTERS[character]

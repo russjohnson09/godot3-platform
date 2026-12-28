@@ -28,9 +28,9 @@ CelAnchor `pivot`; our per-frame scope maps to `.air` elements.
 - `.snd` - audio
 
 Ours: strips + `anim_offsets.json` fill the `.sff` role, the
-`CHARACTERS` anim table + `axes` fills the `.air` role (minus
-hitboxes and per-element timing so far), gameplay scripts are the
-`.cns` role.
+`CHARACTERS` anim table + `axes` fills the `.air` role (per-element
+data: `events` = timed side effects, `axes` = element offsets;
+no hitboxes yet), gameplay scripts are the `.cns` role.
 
 The split is generic sprite infrastructure, not character-specific:
 MUGEN uses `.sff`/`.air` for stages (animated background layers -

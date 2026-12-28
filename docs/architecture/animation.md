@@ -23,11 +23,14 @@ Damage, i-frames, commit windows live in gameplay timers.
    fine-tune registration in context - see `architecture/pivot.md`;
    edited via `anim_editor.tscn`, overrides in `anim_offsets.json`.
 3. **Frame-keyed events** (only accepted exception). Effects that must
-   fire on a frame - projectile on the muzzle frame, hitbox open
-   frames 2-4 - belong in the ANIMS table as data
-   (`"events": {frame: "method"}`), dispatched via
-   `AnimatedSprite.frame_changed`/`animation_finished`. Upgrade path
-   for per-frame hitboxes: `AnimationPlayer` call-method tracks.
+   fire on a frame live in the ANIMS table as data
+   (`"events": {frame: "method"}`), dispatched on
+   `AnimatedSprite.frame_changed` - hunter `fire_projectile` on the
+   muzzle frame, hero `melee_contact` on the strike frame.
+   Ownership boundary: **events are gameplay constants** - they stay
+   in the table, never in `anim_offsets.json` (which is art data,
+   editor-writable). Next tier if per-frame hitboxes get complex:
+   `AnimationPlayer` call-method tracks.
 
 ## Anchoring / pivot
 

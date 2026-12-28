@@ -31,11 +31,13 @@ var _attack_timer := 0.0
 var _jump_buffer := 0.0
 var _was_on_floor := false
 var _anim_offs := {}
+var _anim_events := {}
+var _last_event_key := ""
 
 onready var _sprite: AnimatedSprite = $Sprite
 
 func _ready() -> void:
-	_sprite.connect("frame_changed", self, "_apply_frame_offset")
+	_sprite.connect("frame_changed", self, "_on_frame_changed")
 	_apply_character()
 	_sprite.play("idle")
 
@@ -43,6 +45,7 @@ func _apply_character() -> void:
 	_sprite.frames = FRAMES_BUILDER.build(character)
 	_sprite.position.y = FRAMES_BUILDER.char_meta(character).sprite_y
 	_anim_offs = FRAMES_BUILDER.anim_offs(character)
+	_anim_events = FRAMES_BUILDER.anim_events(character)
 
 func _swap_character() -> void:
 	var ids := FRAMES_BUILDER.character_ids()
@@ -87,16 +90,22 @@ func _update_velocity(delta: float) -> void:
 		_play_sfx("jump")
 
 func _attack() -> void:
-	_attack_timer = ATTACK_TIME
 	var meta: Dictionary = FRAMES_BUILDER.char_meta(character)
-	_play_sfx(meta.attack_sfx)
-	if meta.melee:
-		return
+	_attack_timer = meta.get("attack_time", ATTACK_TIME)
+
+# Frame events (dispatched by _dispatch_frame_event).
+func fire_projectile() -> void:
+	_play_sfx("shoot")
+	var meta: Dictionary = FRAMES_BUILDER.char_meta(character)
 	var shot: Node2D = SHOT_SCRIPT.new()
 	shot.dir = facing
 	var off: Vector2 = meta.shot_offset
 	shot.position = position + Vector2(off.x * facing, off.y)
 	get_parent().add_child(shot)
+
+func melee_contact() -> void:
+	_play_sfx("attack")
+	# future: enable melee hitbox for the strike frames
 
 func _check_landed() -> void:
 	if not _was_on_floor and is_on_floor():
@@ -127,12 +136,26 @@ func _set_anim(anim_name: String) -> void:
 		_sprite.animation = anim_name
 		_sprite.frame = 0
 	_sprite.playing = true
+	_on_frame_changed()
+
+func _on_frame_changed() -> void:
 	_apply_frame_offset()
+	_dispatch_frame_event()
 
 func _apply_frame_offset() -> void:
 	var anim_offs: Dictionary = _anim_offs.get(_sprite.animation, {})
 	var off: Vector2 = anim_offs.get(_sprite.frame, Vector2.ZERO)
 	_sprite.offset = Vector2(off.x * facing, off.y)
+
+func _dispatch_frame_event() -> void:
+	var events: Dictionary = _anim_events.get(_sprite.animation, {})
+	var method: String = events.get(_sprite.frame, "")
+	var key := "%s:%d" % [_sprite.animation, _sprite.frame]
+	if method == "" or key == _last_event_key:
+		return
+	_last_event_key = key
+	if has_method(method):
+		call(method)
 
 func _play_sfx(sfx_name: String) -> void:
 	var p := AudioStreamPlayer2D.new()
