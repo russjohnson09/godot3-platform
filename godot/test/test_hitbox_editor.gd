@@ -24,6 +24,11 @@ func before_each() -> void:
 func test_scene_loads():
 	assert_not_null(_editor)
 
+func test_panel_min_width_enforced():
+	# Godot 3 serializes this as rect_min_size; custom_minimum_size is
+	# silently ignored, which collapsed the sidebar in editor saves.
+	assert_true(_editor.get_node("Root/Panel").rect_min_size.x >= 600.0)
+
 func test_drag_draw_creates_hit_box():
 	_editor._begin_drag(Vector2(10, -40))
 	_editor._update_drag(Vector2(30, -20))
