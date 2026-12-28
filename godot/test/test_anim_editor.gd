@@ -104,6 +104,11 @@ func test_clearing_event_removes_from_file():
 	var merged: Dictionary = FRAMES_BUILDER.anim_events("hunter", CHARS_TEST_PATH)
 	assert_false(merged.get("attack", {}).has(1), "cleared event gone from file")
 
+func test_json_pretty_inline_scalar_arrays():
+	var s: String = FRAMES_BUILDER.json_pretty({"a": [1, 2], "b": {"c": "x"}})
+	assert_true(s.find('"a": [1, 2]') >= 0, "scalar arrays stay inline")
+	assert_eq(str(parse_json(s).a), "[1, 2]", "output still parses")
+
 func test_save_events_preserves_other_data():
 	_editor._commit_event("foo")
 	_editor._save()

@@ -115,8 +115,45 @@ static func save_offsets(character: String, offs: Dictionary, path := OFFSETS_PA
 			entry[anim] = a
 	data[character] = entry
 	if f.open(path, File.WRITE) == OK:
-		f.store_string(JSON.print(data, "  ", false))
+		f.store_string(json_pretty(data) + "\n")
 		f.close()
+
+# Indented JSON with scalar arrays kept inline - "frames": [0, 1, 2],
+# "0": [37, 59] - readable for this data shape and hand-editable.
+static func json_pretty(v, indent := "  ") -> String:
+	return _pretty(v, indent, 0)
+
+static func _pretty(v, indent: String, depth: int) -> String:
+	match typeof(v):
+		TYPE_DICTIONARY:
+			if v.empty():
+				return "{}"
+			var parts := []
+			for k in v:
+				parts.append("%s%s: %s" % [_pad(indent, depth + 1), to_json(k),
+						_pretty(v[k], indent, depth + 1)])
+			return "{\n%s\n%s}" % [PoolStringArray(parts).join(",\n"), _pad(indent, depth)]
+		TYPE_ARRAY:
+			var scalars := true
+			for e in v:
+				if typeof(e) == TYPE_ARRAY or typeof(e) == TYPE_DICTIONARY:
+					scalars = false
+			if scalars:
+				var inline := []
+				for e in v:
+					inline.append(to_json(e))
+				return "[%s]" % PoolStringArray(inline).join(", ")
+			var parts := []
+			for e in v:
+				parts.append(_pad(indent, depth + 1) + _pretty(e, indent, depth + 1))
+			return "[\n%s\n%s]" % [PoolStringArray(parts).join(",\n"), _pad(indent, depth)]
+	return to_json(v)
+
+static func _pad(indent: String, depth: int) -> String:
+	var s := ""
+	for _i in depth:
+		s += indent
+	return s
 
 # Frame-keyed events, {anim: {frame_idx: "method"}} - gameplay
 # constants in characters.json, dispatched on frame_changed.
@@ -154,7 +191,7 @@ static func save_events(character: String, events: Dictionary, path := CHARACTER
 		else:
 			a["events"] = e
 	if f.open(path, File.WRITE) == OK:
-		f.store_string(JSON.print(data, "  ", false))
+		f.store_string(json_pretty(data) + "\n")
 		f.close()
 
 static func char_meta(character := DEFAULT) -> Dictionary:
