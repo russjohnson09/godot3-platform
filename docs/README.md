@@ -6,6 +6,8 @@ Small, single-topic files grouped by category. Update this index when adding or 
 
 | Path | Contents |
 |---|---|
+| `assets/licensing.md` | Allowed licenses, attribution rules |
+| `assets/manifest.md` | Registry of every shipped asset |
 | `design/art-direction.md` | Target visual fidelity (SNES 16-bit pixel art) |
 | `design/audio.md` | WAV SFX rules and playback nodes |
 | `development/builds.md` | Export/verify commands per platform |

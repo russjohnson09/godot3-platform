@@ -19,3 +19,4 @@
 - Tests: GUT 7.4.3, run `./scripts/run-tests.sh` — see `docs/testing/gut.md`.
 - Verify exports: `./scripts/build-all.sh` — see `docs/development/builds.md`.
 - Code style: typed GDScript, small scripts, short functions (~25 lines) — see `docs/development/conventions.md`.
+- Assets: commercial-use licenses only, every shipped file registered in `docs/assets/manifest.md` — see `docs/assets/licensing.md`. `local/` is reference-only, never commit it to `godot/`.

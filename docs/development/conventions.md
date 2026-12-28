@@ -14,8 +14,8 @@
 |---|---|
 | `scenes/` | `.tscn` files |
 | `scripts/` | shared `.gd`; scene-specific scripts may sit beside their scene |
-| `assets/` | committed art — copyright-clean only (dev refs → repo `local/`) |
-| `audio/` | WAV SFX |
+| `assets/` | committed art — commercial-use licensed only, registered in `docs/assets/manifest.md` |
+| `audio/` | WAV SFX — same licensing/manifest rule as `assets/` |
 | `test/` | GUT tests — `test_*.gd` mirroring the unit under test |
 | `addons/` | vendored plugins (gut) |
 
