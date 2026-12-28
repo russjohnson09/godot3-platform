@@ -18,12 +18,17 @@ artifact (binary + `.pck` sidecar, logs excluded).
 
 ## Android
 
-The APK is **debug-signed**: CI writes `export/android/android_sdk_path`
-into `~/.config/godot/editor_settings-3.tres` (the runner's preinstalled
-SDK at `$ANDROID_SDK_ROOT`) and generates a throwaway
-`~/.android/debug.keystore`. Release signing would need
-`keystores/release.keystore` (see `development/builds.md`) uploaded as
-GitHub secrets — not configured.
+CI writes `export/android/android_sdk_path` into
+`~/.config/godot/editor_settings-3.tres` (the runner's preinstalled SDK at
+`$ANDROID_SDK_ROOT`) and generates a throwaway `~/.android/debug.keystore`.
+
+When the repo secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEY_ALIAS`, and
+`ANDROID_KEY_PASSWORD` are set, the workflow decodes the release keystore
+to `keystores/release.keystore`, patches the preset's `keystore/release*`
+fields, and exports with `--export` instead of `--export-debug` — a
+**release-signed APK**. Without the secrets it falls back to debug
+signing. The local keystore is made by `scripts/create-release-keystore.sh`;
+re-upload all three secrets if it is ever regenerated.
 
 ## Version pinning
 

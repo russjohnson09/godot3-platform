@@ -126,6 +126,28 @@ jobs:
             -storepass android -keypass android \
             -dname "CN=Android Debug,O=Android,C=US"
 
+      # Optional: when ANDROID_KEYSTORE_BASE64 / ANDROID_KEY_ALIAS /
+      # ANDROID_KEY_PASSWORD secrets exist, patch the Android preset to
+      # release-sign with keystores/release.keystore.
+      - name: Configure release signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "== no signing secrets — Android stays debug-signed"
+            exit 0
+          fi
+          mkdir -p keystores
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > keystores/release.keystore
+          cfg=godot/export_presets.cfg
+          sed -i 's|^keystore/release=""|keystore/release="../keystores/release.keystore"|' "$cfg"
+          sed -i "s|^keystore/release_user=\"\"|keystore/release_user=\"$ANDROID_KEY_ALIAS\"|" "$cfg"
+          sed -i "s|^keystore/release_password=\"\"|keystore/release_password=\"$ANDROID_KEY_PASSWORD\"|" "$cfg"
+          echo "ANDROID_EXPORT_MODE=--export" >> "$GITHUB_ENV"
+
       - name: Build all presets
         run: ./scripts/build-all.sh
 

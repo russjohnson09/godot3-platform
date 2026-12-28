@@ -14,9 +14,10 @@ The `Raspberry Pi` build is an **FRT** (KMS/DRM) binary, not X11 — run
 `./scripts/fetch-frt.sh` first to fetch the templates it embeds.
 See `platforms/raspberry-pi.md`.
 
-Android is **debug**-signed until the release keystore is configured
-(`scripts/create-release-keystore.sh`, then switch `--export-debug` →
-`--export` in the script).
+Android is **debug**-signed by default. For a release APK: run
+`scripts/create-release-keystore.sh`, set the preset's
+`keystore/release*` fields (release/user/password), then
+`ANDROID_EXPORT_MODE=--export ./scripts/build-all.sh`.
 
 Single preset, manual:
 `godot --no-window --path godot --export "<preset name>" <output>`
