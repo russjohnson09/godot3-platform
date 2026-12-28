@@ -3,7 +3,7 @@ extends Node2D
 # Test lab: switchable capability/perf scenes.
 # Keys: 1 graphics, 2 physics, 3 audio, 4 character, 5 anim viewer,
 #       6 credits, 7 sprite gallery, 8 anim editor, 9 hitbox editor,
-#       q quit.
+#       0 bitmap font test, q quit.
 
 const SCENES := {
 	KEY_1: preload("res://scenes/tests/graphics_test.tscn"),
@@ -15,6 +15,7 @@ const SCENES := {
 	KEY_7: preload("res://scenes/tests/sprite_gallery.tscn"),
 	KEY_8: preload("res://scenes/tests/anim_editor.tscn"),
 	KEY_9: preload("res://scenes/tests/hitbox_editor.tscn"),
+	KEY_0: preload("res://scenes/tests/bitmap_font_test.tscn"),
 }
 
 onready var _container: Node2D = $TestContainer
@@ -31,8 +32,8 @@ func _unhandled_key_input(event: InputEventKey) -> void:
 	if not event.pressed:
 		return
 	var scancode := event.scancode
-	if scancode >= KEY_KP_1 and scancode <= KEY_KP_9:
-		scancode += KEY_1 - KEY_KP_1  # numpad == number row
+	if scancode >= KEY_KP_0 and scancode <= KEY_KP_9:
+		scancode += KEY_0 - KEY_KP_0  # numpad == number row
 	if event.is_action_pressed("quit"):
 		get_tree().quit()
 	elif SCENES.has(scancode):
