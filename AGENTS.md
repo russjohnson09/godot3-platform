@@ -18,4 +18,4 @@
 - Release keystore: `scripts/create-release-keystore.sh` → `keystores/` (gitignored, intentionally outside `godot/`).
 - Tests: GUT 7.4.3, run `./scripts/run-tests.sh` — see `docs/testing/gut.md`.
 - Verify exports: `./scripts/build-all.sh` — see `docs/development/builds.md`.
-- Code style: typed GDScript, small scripts — see `docs/development/conventions.md`.
+- Code style: typed GDScript, small scripts, short functions (~25 lines) — see `docs/development/conventions.md`.

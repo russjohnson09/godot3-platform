@@ -5,6 +5,7 @@
 - Static typing everywhere: `var hp: int`, `func update() -> void`
 - `snake_case` files/functions/vars; `PascalCase` for `class_name`
 - Small, single-responsibility scripts — same rule as docs
+- Keep functions short — extract a helper when one passes ~25 lines or mixes abstraction levels
 - Delete dead code; don't comment it out
 
 ## Project layout (`godot/`)
