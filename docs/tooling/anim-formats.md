@@ -13,7 +13,7 @@ conventions instead of inventing new ones.
 | CelAnchor | per-frame crop rect + `pivot` + `offset` in JSON | Pivot = point in the frame placed at the anchor; feet-center suggested for ground lock |
 | Modular Sprite Editor | per-part pivot in assembled frames | 3x3 pivot presets; bottom-center = "feet on the origin" |
 | Unity | per-sprite pivot (normalized or custom px) | Coordinate origin + "main anchor point" of the sprite |
-| Aseprite | per-slice/tag pivot metadata | Source-available, NOT open source (proprietary EULA) |
+| Aseprite | per-slice-key `pivot` + `bounds` in exported JSON | Pivot per frame is expressible (slice key per frame); source-available, NOT open source (proprietary EULA); cannot write `.sff` |
 
 The common core is identical: a sprite-space pivot/axis + an
 optional placement offset. Our `axes` = MUGEN `.sff` axis /
