@@ -20,9 +20,9 @@ const SPEC := [
 	["btn_a",      "swap_character", "R", Vector2( 1.15,  0)],
 	["btn_b",      "jump",           "R", Vector2( 0,  1.15)],
 ]
-const PILLS := [  # select with the action cluster, start below it
-	["btn_select", "select", "R", Vector2(0, 2.15)],
-	["btn_start",  "start",  "R", Vector2(0, 2.90)],
+const PILLS := [  # select under the d-pad, start under the actions
+	["btn_select", "select", "L", Vector2(0, 2.15)],
+	["btn_start",  "start",  "R", Vector2(0, 2.15)],
 ]
 const ACTIONS := ["move_left", "move_right", "move_up", "move_down",
 	"jump", "dash", "fire", "swap_character", "select", "start"]
@@ -36,16 +36,19 @@ onready var _label: Label = $HUD/Label
 func _ready() -> void:
 	# Godot 3 only exposes this as a project setting; read at dispatch time.
 	ProjectSettings.set_setting("input_devices/pointing/emulate_touch_from_mouse", true)
-	# Widen the window when run standalone on desktop so the pillarbox
-	# margins (and the control layout) are visible.
-	if OS.get_name() != "Android" and get_tree().current_scene == self \
-			and OS.window_size.x / OS.window_size.y < 2.0:
-		OS.window_size = Vector2(1440, 480)
+	# Widen the window when run standalone on desktop so the side margins
+	# (and the control layout) exist. Deferred: current_scene is not set
+	# until after _ready.
+	call_deferred("_fit_window")
 	for row in SPEC + PILLS:
 		_layer.add_child(_button(row[0], row[1]))
 	_layout()
 	get_viewport().connect("size_changed", self, "_layout")
 	set_process(true)
+
+func _fit_window() -> void:
+	if OS.get_name() != "Android" and get_tree().current_scene == self:
+		OS.window_size = Vector2(1440, 480)
 
 func _button(tex: String, action: String) -> TouchScreenButton:
 	var b := TouchScreenButton.new()
@@ -54,7 +57,15 @@ func _button(tex: String, action: String) -> TouchScreenButton:
 	b.action = action
 	b.visibility_mode = TouchScreenButton.VISIBILITY_ALWAYS
 	b.passby_press = true
+	b.connect("pressed", self, "_on_button_pressed", [b])
+	b.connect("released", self, "_on_button_released", [b])
 	return b
+
+func _on_button_pressed(b: TouchScreenButton) -> void:
+	b.self_modulate = Color(0.55, 0.55, 0.55)
+
+func _on_button_released(b: TouchScreenButton) -> void:
+	b.self_modulate = Color(1, 1, 1)
 
 func _layout() -> void:
 	# All positions in canvas units. With stretch aspect "expand" the
@@ -75,10 +86,14 @@ func _layout() -> void:
 		_btn_px = min(bar_w * 0.35, GAME.y * 0.15)
 		left_c = Vector2(xmin + bar_w / 2.0, (ymin + ymax) / 2.0)
 		right_c = Vector2(xmax - bar_w / 2.0, (ymin + ymax) / 2.0)
-	else:  # no side margins (portrait or square window) - bottom corners
+	else:  # no side margins
 		_btn_px = min(xmax - xmin, ymax - ymin) * 0.12
-		left_c = Vector2(xmin + (xmax - xmin) * 0.18, ymax - _btn_px / 2.0)
-		right_c = Vector2(xmin + (xmax - xmin) * 0.82, ymax - _btn_px / 2.0)
+		var below: float = ymax - GAME.y - $Game.position.y
+		# portrait expansion: sit fully below the game; else bottom corners
+		var row_y: float = GAME.y + $Game.position.y + below / 2.0 \
+				if below > _btn_px * 4 else ymax - _btn_px / 2.0
+		left_c = Vector2(xmin + (xmax - xmin) * 0.18, row_y)
+		right_c = Vector2(xmin + (xmax - xmin) * 0.82, row_y)
 	var i := 0
 	for row in SPEC + PILLS:
 		var b: TouchScreenButton = _layer.get_child(i)

@@ -18,6 +18,13 @@ position = Vector2( 120, 80 )
 scale = Vector2( 4, 4 )
 texture = ExtResource( 3 )
 
+[node name="Frame" type="ReferenceRect" parent="Game"]
+editor_only = false
+margin_right = 240.0
+margin_bottom = 160.0
+border_color = Color( 1, 0.9, 0.2, 0.7 )
+border_width = 1.0
+
 [node name="HUD" type="CanvasLayer" parent="."]
 
 [node name="Label" type="Label" parent="HUD"]

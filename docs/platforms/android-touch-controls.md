@@ -42,9 +42,10 @@ TouchControls (autoload, not started - preview in
 +- CanvasLayer (above the game)
    +- LeftCluster   - D-pad in the left margin
    |   +- TouchScreenButton -> move_up/left/right/down
-   +- RightCluster  - action diamond + pills in the right margin
+   |   +- TouchScreenButton -> select (below the pad)
+   +- RightCluster  - action diamond + pill in the right margin
        +- TouchScreenButton -> dash (X), fire (Y), swap_character (A), jump (B)
-       +- TouchScreenButton -> select, start (stacked below)
+       +- TouchScreenButton -> start (below the diamond)
 ```
 
 - `TouchScreenButton.action` feeds the **existing InputMap actions**
@@ -70,11 +71,14 @@ muted over the world.
 ## Test scene
 
 `scenes/tests/touch_controls_test.tscn` - placeholder game view (bg +
-sprite centered in the 240x160 area) with the full control layout in
-the side margins. Run standalone on Windows: it widens the window to
-1440x480 so the margins appear, and sets
+sprite + border frame inside the centered 240x160 area) with the full
+control layout in the side margins. Run standalone on Windows: it
+widens the window to 1440x480 so the margins appear (deferred - 
+`current_scene` is unset during `_ready`), and sets
 `input_devices/pointing/emulate_touch_from_mouse` so mouse clicks drive
-the buttons. HUD shows live held actions. `q` quits.
+the buttons. Pressed buttons swap to their `_pressed` sprite and dim
+(self_modulate 0.55) for clear feedback; HUD shows live held actions.
+`q` quits.
 
 GUT coverage in `test/test_touch_controls.gd` - asserts all 10 buttons
 build and that an `InputEventScreenTouch` on the B button presses and
@@ -91,7 +95,7 @@ anything slightly cheaper.
 
 ## Decided
 
-- Layout: D-pad left; Select + action buttons right; Start below.
+- Layout: D-pad + Select left; action diamond + Start right.
 - Always visible on Android; autoloaded (not per-scene).
 - `stretch/aspect="expand"` - required for the extra canvas to be
   drawable; Pi output identical.
