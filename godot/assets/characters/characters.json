@@ -3,61 +3,61 @@
   "characters": {
     "hunter": {
       "cell": [62, 54],
-      "sprite_y": -27.0,
+      "sprite_y": -27,
       "shot_offset": [24, -30],
       "anims": {
         "idle": {
           "strip": "hunter/idle.png",
           "frames": [0, 1, 2, 3, 4, 5],
-          "fps": 6.0,
+          "fps": 6,
           "loop": true
         },
         "stand": {
           "strip": "hunter/stand.png",
           "frames": [0],
-          "fps": 1.0,
+          "fps": 1,
           "loop": false
         },
         "run": {
           "strip": "hunter/run.png",
           "frames": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
-          "fps": 14.0,
+          "fps": 14,
           "loop": true
         },
         "jump": {
           "strip": "hunter/jump.png",
           "frames": [0, 1],
-          "fps": 8.0,
+          "fps": 8,
           "loop": false
         },
         "fall": {
           "strip": "hunter/fall.png",
           "frames": [0, 1],
-          "fps": 6.0,
+          "fps": 6,
           "loop": true
         },
         "dash": {
           "strip": "hunter/crouch.png",
           "frames": [1, 2],
-          "fps": 8.0,
+          "fps": 8,
           "loop": true
         },
         "crouch": {
           "strip": "hunter/crouch.png",
           "frames": [0, 1, 2],
-          "fps": 6.0,
+          "fps": 6,
           "loop": true
         },
         "crouch-shoot": {
           "strip": "hunter/crouch-shoot.png",
           "frames": [0, 1, 2],
-          "fps": 8.0,
+          "fps": 8,
           "loop": false
         },
         "attack": {
           "strip": "hunter/shoot.png",
           "frames": [0, 1, 2],
-          "fps": 12.0,
+          "fps": 12,
           "loop": false,
           "events": {
             "1": "fire_projectile"
@@ -66,59 +66,63 @@
         "hurt": {
           "strip": "hunter/hurt.png",
           "frames": [0, 1],
-          "fps": 8.0,
+          "fps": 8,
           "loop": false
         }
       },
-      "hurt": {"default": [-10, -48, 10, 0]}
+      "hurt": {
+        "default": [-10, -48, 10, 0]
+      }
     },
     "hero": {
       "cell": [100, 59],
       "sprite_y": -29.5,
       "melee": true,
       "attack_time": 0.45,
-      "hurt": {"default": [-12, -55, 12, 0]},
+      "hurt": {
+        "default": [-12, -55, 12, 0]
+      },
       "anims": {
         "idle": {
           "strip": "hero/idle.png",
           "frames": [0, 1, 2, 3],
-          "fps": 6.0,
+          "fps": 6,
           "loop": true
         },
         "run": {
           "strip": "hero/run.png",
           "frames": [0, 1, 2, 3, 4, 5],
-          "fps": 10.0,
+          "fps": 10,
           "loop": true
         },
         "jump": {
           "strip": "hero/jump.png",
           "frames": [0, 1],
-          "fps": 8.0,
+          "fps": 8,
           "loop": false
         },
         "fall": {
           "strip": "hero/jump.png",
           "frames": [2, 3],
-          "fps": 4.0,
+          "fps": 4,
           "loop": true
         },
         "dash": {
           "strip": "hero/crouch.png",
           "frames": [0],
-          "fps": 8.0,
+          "fps": 8,
           "loop": true
         },
         "crouch": {
           "strip": "hero/crouch.png",
           "frames": [0],
-          "fps": 6.0,
+          "fps": 6,
           "loop": true
         },
         "attack": {
           "strip": "hero/attack.png",
           "frames": [0, 1, 2, 3, 4],
-          "fps": 12.0,
+          "fps": 12,
           "loop": false,
           "axes": {
             "0": [40, 59]
@@ -134,7 +138,7 @@
         "hurt": {
           "strip": "hero/hurt.png",
           "frames": [0],
-          "fps": 8.0,
+          "fps": 8,
           "loop": false
         }
       }
