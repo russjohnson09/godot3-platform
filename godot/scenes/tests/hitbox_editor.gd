@@ -44,6 +44,7 @@ onready var _status: Label = $Root/Panel/VBox/Status
 
 func _ready() -> void:
 	_enter_window()
+	$Root/Panel.rect_min_size = Vector2(600, 0)
 	_target = PLAYER_SCRIPT.new()
 	_sprite = AnimatedSprite.new()
 	_sprite.scale = Vector2(SPRITE_SCALE, SPRITE_SCALE)
