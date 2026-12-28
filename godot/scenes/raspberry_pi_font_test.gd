@@ -6,6 +6,11 @@ extends Node2D
 const FONTS := [
 	{"name": "project default", "res": ""},
 	{"name": "press start 2p 8", "res": "res://assets/fonts/press_start_2p_8.tres"},
+	{"name": "dogica pixel 8", "res": "res://assets/fonts/dogica_pixel_8.tres"},
+	{"name": "dogica 8", "res": "res://assets/fonts/dogica_8.tres"},
+	{"name": "dogica pixel bold 8", "res": "res://assets/fonts/dogica_pixel_bold_8.tres"},
+	{"name": "pixel operator 8", "res": "res://assets/fonts/pixel_operator_8.tres"},
+	{"name": "early gameboy 16", "res": "res://assets/fonts/early_gameboy_16.tres"},
 	{"name": "noto sans 11", "res": "res://assets/fonts/noto_sans_11.tres"},
 	{"name": "silkscreen 8", "res": "res://assets/fonts/silkscreen_8.tres"},
 	{"name": "silkscreen 16", "res": "res://assets/fonts/silkscreen_16.tres"},

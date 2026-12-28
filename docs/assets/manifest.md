@@ -21,6 +21,12 @@ not later.
 | `godot/assets/fonts/PixelifySans-VF.ttf` | [google/fonts](https://github.com/google/fonts) `ofl/pixelifysans` (variable font) | The Pixelify Sans Project Authors | OFL 1.1 | no |
 | `godot/assets/fonts/IBMPlexMono-Regular.ttf` | [google/fonts](https://github.com/google/fonts) `ofl/ibmplexmono` | IBM Corp | OFL 1.1 | no |
 | `godot/assets/fonts/*-OFL.txt` (per-family license texts) | [google/fonts](https://github.com/google/fonts) `ofl/<family>` | respective authors | OFL 1.1 (license text) | n/a |
+| `godot/assets/fonts/dogica.ttf`, `dogicapixel.ttf`, `dogicapixelbold.ttf` | [dafont](https://www.dafont.com/dogica.font) | Roberto Mocci | OFL 1.1 | no |
+| `godot/assets/fonts/Dogica-OFL.txt`, `DogicaPixel-OFL.txt` | bundled in dogica download | Roberto Mocci | OFL 1.1 (license text) | n/a |
+| `godot/assets/fonts/PixelOperator8.ttf` | [dafont](https://www.dafont.com/pixel-operator.font) | HarvettFox96 | CC0 1.0 | no |
+| `godot/assets/fonts/PixelOperator-CC0.txt` | bundled in PixelOperator download | HarvettFox96 | CC0 1.0 (license text) | n/a |
+| `godot/assets/fonts/EarlyGameBoy.ttf` | [dafont](https://www.dafont.com/early-gameboy.font) | LDEJRuff (FontStruct) | CC BY-SA 3.0 | **yes** — credit "LDEJRuff" |
+| `godot/assets/fonts/EarlyGameBoy-license.txt` | written in-repo from font metadata | Devin | n/a | n/a |
 
 ## Reference-only (never shipped)
 
