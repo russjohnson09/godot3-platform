@@ -5,6 +5,7 @@ export.cfg
 .mono/
 
 # Export output
+templates/
 builds/
 
 # Signing keys — never commit

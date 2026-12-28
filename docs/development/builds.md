@@ -10,9 +10,14 @@ artifact's type and architecture:
 | Raspberry Pi | `builds/rpi/*.arm64` + `.pck` | ELF aarch64 |
 | Android | `builds/android/*.apk` | signed zip |
 
+The `Raspberry Pi` build is an **FRT** (KMS/DRM) binary, not X11 — run
+`./scripts/fetch-frt.sh` first to fetch the templates it embeds.
+See `platforms/raspberry-pi.md`.
+
 Android is **debug**-signed until the release keystore is configured
 (`scripts/create-release-keystore.sh`, then switch `--export-debug` →
 `--export` in the script).
 
 Single preset, manual:
 `godot --no-window --path godot --export "<preset name>" <output>`
+(on a display-less system, prefix with `xvfb-run -a`)

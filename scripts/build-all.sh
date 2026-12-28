@@ -10,14 +10,20 @@
 set -uo pipefail
 
 cd "$(dirname "$0")/../godot"
-GODOT="${GODOT:-godot}"
+GODOT=("${GODOT:-godot}")
 FAILED=0
+
+# The official editor binary needs X even for --no-window exports;
+# on display-less systems (e.g. Pi OS Lite) go through Xvfb if available.
+if [ -z "${DISPLAY:-}" ] && command -v xvfb-run >/dev/null; then
+    GODOT=(xvfb-run -a "${GODOT[@]}")
+fi
 
 build() {
     local preset="$1" out="$2" expect="$3" mode="${4:---export}"
     echo "== $preset -> $out"
     mkdir -p "$(dirname "$out")"
-    if ! "$GODOT" --no-window --path "$PWD" "$mode" "$preset" "$out" >"$out.log" 2>&1; then
+    if ! "${GODOT[@]}" --no-window --path "$PWD" "$mode" "$preset" "$out" >"$out.log" 2>&1; then
         echo "   FAIL export (see $out.log)"
         FAILED=1
         return

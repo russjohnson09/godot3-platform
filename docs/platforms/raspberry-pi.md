@@ -13,14 +13,16 @@ The Pi is the lowest-powered target and drives several project decisions.
 
 Lite has **no display server**. The stock `Linux/X11` arm64 template requires X11, which we want to avoid installing.
 
-**Decision: use [FRT](https://github.com/efornara/frt)** — custom Godot 3.x export templates that render directly via KMS/DRM (or SDL2), no X stack needed.
+**Decision: use [FRT](https://github.com/efornara/frt)** — custom Godot 3.x export templates that render via SDL2 on KMS/DRM, no X stack needed.
 
-Consequences:
+## Current state
 
-- FRT binaries must be compiled/downloaded separately — they are not part of the official template `.tpz`.
-- Once available, point the `Raspberry Pi` preset's `custom_template/release` (and `debug`) at the FRT binary.
-- `binary_format/architecture` stays `arm64`.
+- Templates are downloaded by `./scripts/fetch-frt.sh` into `templates/frt/` (gitignored) — FRT `3.6.3-1-trixie` arm64, matching Debian trixie's glibc 2.41.
+- The `Raspberry Pi` preset's `custom_template/release` + `debug` point at those binaries, so `builds/rpi/godot3-platform.arm64` **is** the FRT template — verified running on a Pi 3B over KMS/DRM (`OpenGL ES 2.0 Renderer: VC4 V3D 2.1`).
+- Run on the Pi: `cd godot/builds/rpi && ./godot3-platform.arm64` (pck is picked up by name). Quit with `Esc` — or set `FRT_EXIT_SHORTCUT=none|shift-enter|win-q|esc`.
+- Needs `video`, `render` and `input` group membership and no display server running.
 
-## Interim state
+## Gotchas
 
-The `Raspberry Pi` preset currently exports a stock X11 arm64 build (`builds/rpi/godot3-platform.arm64`), which runs on a Pi with X installed. Switch the preset's custom templates to FRT binaries when they're built.
+- The GLES2 setting Godot 3 actually reads is `rendering/quality/driver/driver_name` — the similar-looking `rendering/driver/driver_name` is ignored and silently falls back to GLES3, which fails on the VC4 (`SDL_CreateWindow failed: Can't window GBM/EGL surfaces on window creation`).
+- On Lite, exporting needs `xvfb-run godot --no-window ...` — the official editor binary requires X even for `--no-window` exports.
