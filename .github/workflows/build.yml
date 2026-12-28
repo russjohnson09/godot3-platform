@@ -46,9 +46,13 @@ jobs:
           godot --version
 
       # Tests load scenes/assets — .import/ isn't committed, so run one
-      # editor pass to import resources first.
+      # editor pass to import resources first. The 3.x editor ignores -q
+      # and never exits on its own, so timeout kills it (exit 124 is OK).
       - name: Import project assets
-        run: cd godot && timeout 300 godot -e -q
+        run: |
+          cd godot
+          timeout -k 10 120 godot -e --no-window || [ $? -eq 124 ]
+          [ -n "$(ls -A .import)" ]
 
       - name: Run GUT tests
         run: ./scripts/run-tests.sh
@@ -104,9 +108,13 @@ jobs:
         run: ./scripts/fetch-frt.sh
 
       # Runs the editor once: generates a complete editor_settings-3.tres and
-      # imports assets (.import/ isn't committed) before the exports.
+      # imports assets (.import/ isn't committed) before the exports. The 3.x
+      # editor ignores -q and never exits — timeout kills it (exit 124 is OK).
       - name: Import project assets
-        run: cd godot && xvfb-run -a timeout 300 godot -e -q
+        run: |
+          cd godot
+          xvfb-run -a timeout -k 10 120 godot -e --no-window || [ $? -eq 124 ]
+          [ -n "$(ls -A .import)" ]
 
       # The runner already has the Android SDK at $ANDROID_SDK_ROOT, but Godot 3
       # only reads the SDK path from editor settings. A throwaway debug keystore

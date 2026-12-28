@@ -4,9 +4,9 @@
 
 ## Jobs
 
-- **Tests (GUT)** — Godot 3.6.3 headless binary, one import pass
-  (`godot -e -q`, needed because `.import/` isn't committed), then
-  `./scripts/run-tests.sh`.
+- **Tests (GUT)** — Godot 3.6.3 headless binary, one editor import pass
+  (`.import/` isn't committed; the 3.x editor ignores `-q` so the step
+  runs under `timeout` and accepts exit 124), then `./scripts/run-tests.sh`.
 - **Export all presets** — Godot 3.6.3 editor + official export templates
   (`~/.local/share/godot/templates/3.6.3.stable`), `scripts/fetch-frt.sh`
   for the Pi template, then `./scripts/build-all.sh`. The editor binary
