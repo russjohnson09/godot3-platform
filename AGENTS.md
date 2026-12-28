@@ -1,0 +1,16 @@
+# AGENTS.md
+
+## Documentation conventions
+
+- Keep doc files **short and single-topic**.
+- Prefer many small, well-named files over few large ones.
+- Group files by category in folders under `docs/` (e.g. `docs/platforms/`).
+- `docs/README.md` is the index — update it when adding/moving docs.
+
+## Project
+
+- Godot **3.6** project in `godot/`, **GLES2** renderer (required by the Raspberry Pi 3B target).
+- Targets: Windows, Linux x86_64, Android, Raspberry Pi 3B (arm64, Pi OS Lite — no X11; FRT/KMS templates planned).
+- Export presets are committed: `godot/export_presets.cfg` (official 3.6.stable templates).
+- Headless export: `godot --no-window --path godot --export "<preset name>" <output>` (`--export-debug` for debug).
+- Release keystore: `scripts/create-release-keystore.sh` → `keystores/` (gitignored, intentionally outside `godot/`).
