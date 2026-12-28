@@ -1,0 +1,24 @@
+# Code conventions
+
+## GDScript style
+
+- Static typing everywhere: `var hp: int`, `func update() -> void`
+- `snake_case` files/functions/vars; `PascalCase` for `class_name`
+- Small, single-responsibility scripts — same rule as docs
+- Delete dead code; don't comment it out
+
+## Project layout (`godot/`)
+
+| Dir | Contents |
+|---|---|
+| `scenes/` | `.tscn` files |
+| `scripts/` | shared `.gd`; scene-specific scripts may sit beside their scene |
+| `assets/` | committed art — copyright-clean only (dev refs → repo `local/`) |
+| `audio/` | WAV SFX |
+| `test/` | GUT tests — `test_*.gd` mirroring the unit under test |
+| `addons/` | vendored plugins (gut) |
+
+## Rules
+
+- New logic ships with a GUT test where testable — `./scripts/run-tests.sh`
+- Verify releases with `./scripts/build-all.sh` before shipping
