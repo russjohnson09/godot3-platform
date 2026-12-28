@@ -22,6 +22,11 @@ func test_pause_menu_wired():
 	assert_true(get_tree().paused)
 	assert_true(_s._pause.visible)
 
+func test_music_plays():
+	var music: AudioStreamPlayer = _s.get_node("Music")
+	assert_not_null(music.stream)
+	assert_true(music.stream is AudioStreamOGGVorbis)
+
 func test_intro_is_first_game_start_option():
 	assert_eq(GAME_START.OPTIONS[0].scene, INTRO_SCENE)
 	assert_eq(GAME_START.OPTIONS[0].label, "intro")
