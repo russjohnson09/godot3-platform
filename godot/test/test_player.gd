@@ -48,14 +48,6 @@ func test_run_moves_and_anims():
 	Input.action_press("move_right")
 	yield(_settle(), "completed")
 	Input.action_release("move_right")
-	gut.p("DIAG x=%s start=%s axis=%s L=%s R=%s floor=%s phys=%s state=%s" % [
-		_player.position.x, start_x,
-		Input.get_axis("move_left", "move_right"),
-		Input.is_action_pressed("move_left"),
-		Input.is_action_pressed("move_right"),
-		_player.is_on_floor(),
-		_player.is_physics_processing(),
-		_player.get_state()])
 	assert_gt(_player.position.x, start_x, "player moved right")
 	assert_eq(_player.get_state(), "run")
 
