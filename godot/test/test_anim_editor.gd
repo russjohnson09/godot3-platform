@@ -34,6 +34,14 @@ func test_save_and_merge_roundtrip():
 	var anim: String = _editor._sprite.animation
 	assert_eq(merged[anim][_editor._sprite.frame], Vector2(3, 0))
 
+func test_save_writes_axis_units():
+	_editor._nudge(Vector2(3, 0))
+	_editor._save()
+	var axes: Dictionary = FRAMES_BUILDER.anim_axes("hunter", TEST_PATH)
+	var anim: String = _editor._sprite.animation
+	# hunter cell 62x54: delta +3 right -> axis 28 (31-3), feet y stays 54
+	assert_eq(axes[anim][_editor._sprite.frame], Vector2(28, 54))
+
 func test_flip_mirrors_offset():
 	_editor._nudge(Vector2(4, 0))
 	_editor._flip()

@@ -41,12 +41,17 @@ transform itself.
   crosshair + cell outline per preview; `F` flips, `T` spins at
   120 deg/s. Spinning content should rotate *in place* on the
   crosshair - orbiting means off-center.
-- **Per-frame offsets** (MUGEN-axis style) handle the third case:
-  correct registration, but a single frame reads wrong in context
-  (hero attack frame 0 winds back -12px = the hero steps back, not
-  just the sword). Anim entries carry an optional `offs`
-  `{frame: Vector2}` applied to `sprite.offset` on `frame_changed`
-  and mirrored by facing on `flip_h`. Table defaults live in
+- **Per-frame axes** (MUGEN model) handle the third case: correct
+  registration, but a single frame reads wrong in context (hero
+  attack frame 0 winds back -12px = the hero steps back, not just
+  the sword). The saved data is the MUGEN concept: an axis = the
+  point in the cell, px from top-left, that lands on the sprite
+  origin. Default axis is feet-bottom-center `(cell_w/2, cell_h)` -
+  MUGEN's standing-frame convention ("at the very bottom, middle").
+  Anim entries carry optional `axes` `{frame: Vector2}`; runtime
+  converts axis -> `sprite.offset` (`cell_center - axis`), applied
+  on `frame_changed` and mirrored by facing on `flip_h` (same as
+  MUGEN's facing-relative element offsets). Table defaults live in
   `player_frames.gd`; `assets/characters/anim_offsets.json`
   overrides them. Tune in `anim_editor.tscn` (test-lab 8): ,/. anim,
   space frame, arrows nudge, W saves. Offsets are the layer between

@@ -54,7 +54,7 @@ const CHARACTERS := {
 			"dash": {"tex": HERO_CROUCH, "frames": [0], "fps": 8.0, "loop": true},
 			"crouch": {"tex": HERO_CROUCH, "frames": [0], "fps": 6.0, "loop": true},
 			"attack": {"tex": HERO_ATTACK, "frames": [0, 1, 2, 3, 4], "fps": 12.0, "loop": false,
-				"offs": {0: Vector2(10, 0)}},
+				"axes": {0: Vector2(40, 59)}},
 			"hurt": {"tex": HERO_HURT, "frames": [0], "fps": 8.0, "loop": false},
 		},
 	},
@@ -79,18 +79,21 @@ static func build(character := DEFAULT) -> SpriteFrames:
 			frames.add_frame(anim, atlas)
 	return frames
 
-# Per-frame sprite.offset data, {anim: {frame_idx: Vector2}}.
-# Table "offs" are defaults; anim_offsets.json (written by the
+# Per-frame axis data, {anim: {frame_idx: Vector2}} - MUGEN-style:
+# the point in the cell (px from top-left) that lands on the sprite
+# origin. Default axis is feet-bottom-center (cell_w/2, cell_h), the
+# same convention MUGEN uses for standing frames.
+# Table "axes" are defaults; anim_offsets.json (written by the
 # anim_editor test scene) overrides them.
 const OFFSETS_PATH := "res://assets/characters/anim_offsets.json"
 
-static func anim_offs(character := DEFAULT, path := OFFSETS_PATH) -> Dictionary:
+static func anim_axes(character := DEFAULT, path := OFFSETS_PATH) -> Dictionary:
 	var out := {}
 	var cfg: Dictionary = CHARACTERS[character]
 	for anim in cfg.anims:
 		var a: Dictionary = cfg.anims[anim]
-		if a.has("offs"):
-			out[anim] = a.offs.duplicate()
+		if a.has("axes"):
+			out[anim] = a.axes.duplicate()
 	var f := File.new()
 	if f.file_exists(path):
 		f.open(path, File.READ)
@@ -105,7 +108,21 @@ static func anim_offs(character := DEFAULT, path := OFFSETS_PATH) -> Dictionary:
 					out[anim][int(fi)] = Vector2(v[0], v[1])
 	return out
 
+static func anim_offs(character := DEFAULT, path := OFFSETS_PATH) -> Dictionary:
+	var cell: Vector2 = CHARACTERS[character].cell
+	var out := {}
+	var axes: Dictionary = anim_axes(character, path)
+	for anim in axes:
+		out[anim] = {}
+		for fi in axes[anim]:
+			var axis: Vector2 = axes[anim][fi]
+			out[anim][fi] = Vector2(cell.x / 2 - axis.x, cell.y - axis.y)
+	return out
+
 static func save_offsets(character: String, offs: Dictionary, path := OFFSETS_PATH) -> void:
+	# offs are content deltas (editor nudges); the file stores axes:
+	# delta d moves content right/down, so axis = center - d.
+	var cell: Vector2 = CHARACTERS[character].cell
 	var data := {}
 	var f := File.new()
 	if f.file_exists(path):
@@ -120,7 +137,7 @@ static func save_offsets(character: String, offs: Dictionary, path := OFFSETS_PA
 		for fi in offs[anim]:
 			var v: Vector2 = offs[anim][fi]
 			if v != Vector2.ZERO:
-				a[str(fi)] = [v.x, v.y]
+				a[str(fi)] = [cell.x / 2 - v.x, cell.y - v.y]
 		if not a.empty():
 			entry[anim] = a
 	data[character] = entry

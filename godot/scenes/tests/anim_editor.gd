@@ -162,8 +162,10 @@ func _update_label() -> void:
 	var anim: String = _sprite.animation
 	var a: Dictionary = _offs.get(anim, {})
 	var off: Vector2 = a.get(_sprite.frame, Vector2.ZERO)
-	_label.text = "%s | %s %d/%d | off(%.0f,%.0f)%s\n" % [
+	var cell: Vector2 = FRAMES_BUILDER.cell_size(_character)
+	var axis := Vector2(cell.x / 2 - off.x, cell.y - off.y)
+	_label.text = "%s | %s %d/%d | axis(%.0f,%.0f)%s\n" % [
 		_character, anim, _sprite.frame + 1,
-		_sprite.frames.get_frame_count(anim), off.x, off.y,
+		_sprite.frames.get_frame_count(anim), axis.x, axis.y,
 		" saved" if _saved else ""] + \
 		",/. anim  space frame  arrows nudge(shift 5)  A play  R reset  F flip  V char  W save"
