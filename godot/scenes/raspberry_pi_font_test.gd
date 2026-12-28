@@ -1,0 +1,55 @@
+extends Node2D
+
+# Font picker: cycles candidate fonts against menu-style lines.
+# Keys: left/right (or up/down) cycle font, q quit.
+
+const FONTS := [
+	{"name": "godot default", "res": ""},
+	{"name": "press start 2p 8", "res": "res://assets/fonts/press_start_2p_8.tres"},
+	{"name": "noto sans 11", "res": "res://assets/fonts/noto_sans_11.tres"},
+	{"name": "silkscreen 8", "res": "res://assets/fonts/silkscreen_8.tres"},
+	{"name": "silkscreen 16", "res": "res://assets/fonts/silkscreen_16.tres"},
+	{"name": "jersey 15", "res": "res://assets/fonts/jersey_15.tres"},
+	{"name": "dotgothic 16", "res": "res://assets/fonts/dotgothic_16.tres"},
+	{"name": "vt323 18", "res": "res://assets/fonts/vt323_18.tres"},
+	{"name": "micro 5 x3", "res": "res://assets/fonts/micro5_15.tres"},
+	{"name": "pixelify 15", "res": "res://assets/fonts/pixelify_15.tres"},
+	{"name": "ibm plex mono 12", "res": "res://assets/fonts/ibm_plex_mono_12.tres"},
+	{"name": "anonymous pro 12", "res": "res://assets/fonts/anonymous_pro_12.tres"},
+]
+const PREVIEW_LINES := ["RetroArch", "godot3-platform", "Quit 4"]
+
+onready var _name_label: Label = $HUD/FontName
+onready var _preview: VBoxContainer = $HUD/Preview
+var _index := 0
+
+func _ready() -> void:
+	for line in PREVIEW_LINES:
+		_preview.add_child(Label.new())
+	_apply()
+
+func _unhandled_key_input(event: InputEventKey) -> void:
+	if not event.pressed:
+		return
+	if event.is_action_pressed("quit"):
+		get_tree().quit()
+	elif event.scancode == KEY_RIGHT or event.scancode == KEY_DOWN:
+		_cycle(1)
+	elif event.scancode == KEY_LEFT or event.scancode == KEY_UP:
+		_cycle(-1)
+
+func _cycle(dir: int) -> void:
+	_index = posmod(_index + dir, FONTS.size())
+	_apply()
+
+func _apply() -> void:
+	var entry: Dictionary = FONTS[_index]
+	_name_label.text = "%d/%d  %s" % [_index + 1, FONTS.size(), entry["name"]]
+	var font: Font = load(entry["res"]) if entry["res"] != "" else null
+	for i in _preview.get_child_count():
+		var label: Label = _preview.get_child(i)
+		label.text = ("> " if i == 0 else "  ") + PREVIEW_LINES[i]
+		if font:
+			label.add_font_override("font", font)
+		else:
+			label.remove_font_override("font")
