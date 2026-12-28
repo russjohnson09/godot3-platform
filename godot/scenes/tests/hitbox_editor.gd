@@ -29,18 +29,18 @@ var _box_lines := {}
 var _drag_line: Line2D = null
 var _saved_window := Vector2.ZERO
 
-onready var _view: Viewport = $Preview/GameView
-onready var _container: ViewportContainer = $Preview
-onready var _info: Label = $InfoLabel
-onready var _char_opt: OptionButton = $Panel/VBox/CharOpt
-onready var _anim_opt: OptionButton = $Panel/VBox/AnimOpt
-onready var _frame_label: Label = $Panel/VBox/FrameRow/FrameLabel
-onready var _kind_hit: Button = $Panel/VBox/KindRow/KindHit
-onready var _kind_hurt: Button = $Panel/VBox/KindRow/KindHurt
-onready var _ev_list: ItemList = $EvList
-onready var _ev_frame: Label = $EvFrameLabel
-onready var _ev_edit: LineEdit = $EvEdit
-onready var _status: Label = $Panel/VBox/Status
+onready var _view: Viewport = $Root/Left/PreviewArea/Preview/GameView
+onready var _container: ViewportContainer = $Root/Left/PreviewArea/Preview
+onready var _info: Label = $Root/Left/InfoLabel
+onready var _char_opt: OptionButton = $Root/Panel/VBox/CharOpt
+onready var _anim_opt: OptionButton = $Root/Panel/VBox/AnimOpt
+onready var _frame_label: Label = $Root/Panel/VBox/FrameRow/FrameLabel
+onready var _kind_hit: Button = $Root/Panel/VBox/KindRow/KindHit
+onready var _kind_hurt: Button = $Root/Panel/VBox/KindRow/KindHurt
+onready var _ev_list: ItemList = $Root/Left/EvList
+onready var _ev_frame: Label = $Root/Left/EvFrameLabel
+onready var _ev_edit: LineEdit = $Root/Left/EvRow/EvEdit
+onready var _status: Label = $Root/Panel/VBox/Status
 
 func _ready() -> void:
 	_enter_window()
@@ -55,6 +55,18 @@ func _ready() -> void:
 	for m in _allowed_methods():
 		_ev_list.add_item(m)
 	_load_character()
+	call_deferred("_fit_preview")
+
+# PreviewArea resizes with the window; the ViewportContainer is
+# centered inside at the largest INTEGER scale - pixel-exact,
+# aspect-preserving, still the 240x160 game render.
+func _fit_preview() -> void:
+	var avail: Vector2 = _container.get_parent().rect_size
+	if avail.x < 1 or avail.y < 1:
+		return
+	var scale := max(1, int(min(avail.x / 240.0, avail.y / 160.0)))
+	_container.rect_size = Vector2(240, 160) * scale
+	_container.rect_position = (avail - _container.rect_size) / 2.0
 
 func _exit_tree() -> void:
 	if _dirty:

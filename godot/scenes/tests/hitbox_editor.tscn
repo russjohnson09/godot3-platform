@@ -7,149 +7,141 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource( 1 )
 
-[node name="Preview" type="ViewportContainer" parent="."]
-margin_left = 16.0
-margin_top = 16.0
-margin_right = 496.0
-margin_bottom = 336.0
+[node name="Root" type="HBoxContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 12.0
+margin_top = 12.0
+margin_right = -12.0
+margin_bottom = -12.0
+custom_constants/separation = 12
+
+[node name="Left" type="VBoxContainer" parent="Root"]
+size_flags_horizontal = 3
+custom_constants/separation = 8
+
+[node name="PreviewArea" type="Control" parent="Root/Left"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Preview" type="ViewportContainer" parent="Root/Left/PreviewArea"]
 stretch = true
 
-[node name="GameView" type="Viewport" parent="Preview"]
+[node name="GameView" type="Viewport" parent="Root/Left/PreviewArea/Preview"]
 size = Vector2( 240, 160 )
 handle_input_locally = false
 render_target_v_flip = true
+render_target_update_mode = 3
 
-[node name="Floor" type="Polygon2D" parent="Preview/GameView"]
-polygon = PoolVector2Array( 0, 140, 240, 140, 240, 160, 0, 160 )
+[node name="Floor" type="Polygon2D" parent="Root/Left/PreviewArea/Preview/GameView"]
 color = Color( 0.2, 0.22, 0.3, 1 )
+polygon = PoolVector2Array( 0, 140, 240, 140, 240, 160, 0, 160 )
 
-[node name="AxisH" type="Line2D" parent="Preview/GameView"]
+[node name="AxisH" type="Line2D" parent="Root/Left/PreviewArea/Preview/GameView"]
 points = PoolVector2Array( 104, 130, 136, 130 )
 width = 1.0
 default_color = Color( 1, 0.3, 0.3, 1 )
 
-[node name="AxisV" type="Line2D" parent="Preview/GameView"]
+[node name="AxisV" type="Line2D" parent="Root/Left/PreviewArea/Preview/GameView"]
 points = PoolVector2Array( 120, 114, 120, 146 )
 width = 1.0
 default_color = Color( 1, 0.3, 0.3, 1 )
 
-[node name="HelpLabel" type="Label" parent="."]
-margin_left = 16.0
-margin_top = 344.0
-margin_right = 496.0
-margin_bottom = 360.0
+[node name="HelpLabel" type="Label" parent="Root/Left"]
 text = "drag empty space = draw box   drag inside box = move"
 
-[node name="InfoLabel" type="Label" parent="."]
-margin_left = 16.0
-margin_top = 364.0
-margin_right = 496.0
-margin_bottom = 404.0
+[node name="InfoLabel" type="Label" parent="Root/Left"]
+custom_minimum_size = Vector2( 0, 34 )
 
-[node name="EvLabel" type="Label" parent="."]
-margin_left = 16.0
-margin_top = 412.0
-margin_right = 496.0
-margin_bottom = 428.0
+[node name="EvLabel" type="Label" parent="Root/Left"]
 text = "events (player.gd methods)"
 
-[node name="EvList" type="ItemList" parent="."]
-margin_left = 16.0
-margin_top = 432.0
-margin_right = 496.0
-margin_bottom = 632.0
+[node name="EvList" type="ItemList" parent="Root/Left"]
+custom_minimum_size = Vector2( 0, 140 )
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
-[node name="EvFrameLabel" type="Label" parent="."]
-margin_left = 16.0
-margin_top = 640.0
-margin_right = 496.0
-margin_bottom = 656.0
+[node name="EvFrameLabel" type="Label" parent="Root/Left"]
 text = "frame event: -"
 
-[node name="EvEdit" type="LineEdit" parent="."]
-margin_left = 16.0
-margin_top = 664.0
-margin_right = 396.0
-margin_bottom = 696.0
+[node name="EvRow" type="HBoxContainer" parent="Root/Left"]
+
+[node name="EvEdit" type="LineEdit" parent="Root/Left/EvRow"]
+size_flags_horizontal = 3
 placeholder_text = "method name (empty clears)"
 
-[node name="EvAssign" type="Button" parent="."]
-margin_left = 404.0
-margin_top = 664.0
-margin_right = 496.0
-margin_bottom = 696.0
+[node name="EvAssign" type="Button" parent="Root/Left/EvRow"]
 text = "assign"
 
-[node name="Panel" type="PanelContainer" parent="."]
-margin_left = 520.0
-margin_top = 16.0
-margin_right = 884.0
-margin_bottom = 704.0
+[node name="Panel" type="PanelContainer" parent="Root"]
+custom_minimum_size = Vector2( 320, 0 )
 
-[node name="VBox" type="VBoxContainer" parent="Panel"]
+[node name="VBox" type="VBoxContainer" parent="Root/Panel"]
 
-[node name="CharLabel" type="Label" parent="Panel/VBox"]
+[node name="CharLabel" type="Label" parent="Root/Panel/VBox"]
 text = "character"
 
-[node name="CharOpt" type="OptionButton" parent="Panel/VBox"]
+[node name="CharOpt" type="OptionButton" parent="Root/Panel/VBox"]
 
-[node name="AnimLabel" type="Label" parent="Panel/VBox"]
+[node name="AnimLabel" type="Label" parent="Root/Panel/VBox"]
 text = "animation"
 
-[node name="AnimOpt" type="OptionButton" parent="Panel/VBox"]
+[node name="AnimOpt" type="OptionButton" parent="Root/Panel/VBox"]
 
-[node name="FrameRow" type="HBoxContainer" parent="Panel/VBox"]
+[node name="FrameRow" type="HBoxContainer" parent="Root/Panel/VBox"]
 
-[node name="FramePrev" type="Button" parent="Panel/VBox/FrameRow"]
+[node name="FramePrev" type="Button" parent="Root/Panel/VBox/FrameRow"]
 text = "<"
 
-[node name="FrameLabel" type="Label" parent="Panel/VBox/FrameRow"]
+[node name="FrameLabel" type="Label" parent="Root/Panel/VBox/FrameRow"]
 custom_minimum_size = Vector2( 140, 0 )
+size_flags_horizontal = 3
 text = "frame -/-"
 align = 1
 
-[node name="FrameNext" type="Button" parent="Panel/VBox/FrameRow"]
+[node name="FrameNext" type="Button" parent="Root/Panel/VBox/FrameRow"]
 text = ">"
 
-[node name="BoxLabel" type="Label" parent="Panel/VBox"]
+[node name="BoxLabel" type="Label" parent="Root/Panel/VBox"]
 margin_top = 8.0
 text = "box kind (red=hit, blue=hurt)"
 
-[node name="KindRow" type="HBoxContainer" parent="Panel/VBox"]
+[node name="KindRow" type="HBoxContainer" parent="Root/Panel/VBox"]
 
-[node name="KindHit" type="Button" parent="Panel/VBox/KindRow"]
+[node name="KindHit" type="Button" parent="Root/Panel/VBox/KindRow"]
 toggle_mode = true
 pressed = true
 text = "hit"
 
-[node name="KindHurt" type="Button" parent="Panel/VBox/KindRow"]
+[node name="KindHurt" type="Button" parent="Root/Panel/VBox/KindRow"]
 toggle_mode = true
 text = "hurt"
 
-[node name="AllFrames" type="Button" parent="Panel/VBox"]
+[node name="AllFrames" type="Button" parent="Root/Panel/VBox"]
 text = "apply box to all frames"
 
-[node name="ClearBox" type="Button" parent="Panel/VBox"]
+[node name="ClearBox" type="Button" parent="Root/Panel/VBox"]
 text = "clear frame box"
 
-[node name="Sep" type="HSeparator" parent="Panel/VBox"]
+[node name="Sep" type="HSeparator" parent="Root/Panel/VBox"]
 
-[node name="SaveBtn" type="Button" parent="Panel/VBox"]
+[node name="SaveBtn" type="Button" parent="Root/Panel/VBox"]
 text = "save (W)"
 
-[node name="Status" type="Label" parent="Panel/VBox"]
+[node name="Status" type="Label" parent="Root/Panel/VBox"]
 autowrap = true
 
-[connection signal="gui_input" from="Preview" to="." method="_on_preview_gui_input"]
-[connection signal="item_selected" from="EvList" to="." method="_on_ev_selected"]
-[connection signal="text_changed" from="EvEdit" to="." method="_on_ev_text"]
-[connection signal="pressed" from="EvAssign" to="." method="_on_ev_assign"]
-[connection signal="item_selected" from="Panel/VBox/CharOpt" to="." method="_on_char_selected"]
-[connection signal="item_selected" from="Panel/VBox/AnimOpt" to="." method="_on_anim_selected"]
-[connection signal="pressed" from="Panel/VBox/FrameRow/FramePrev" to="." method="_on_frame_prev"]
-[connection signal="pressed" from="Panel/VBox/FrameRow/FrameNext" to="." method="_on_frame_next"]
-[connection signal="pressed" from="Panel/VBox/KindRow/KindHit" to="." method="_on_kind_hit"]
-[connection signal="pressed" from="Panel/VBox/KindRow/KindHurt" to="." method="_on_kind_hurt"]
-[connection signal="pressed" from="Panel/VBox/AllFrames" to="." method="_on_all_frames"]
-[connection signal="pressed" from="Panel/VBox/ClearBox" to="." method="_on_clear_box"]
-[connection signal="pressed" from="Panel/VBox/SaveBtn" to="." method="_on_save"]
+[connection signal="resized" from="Root/Left/PreviewArea" to="." method="_fit_preview"]
+[connection signal="gui_input" from="Root/Left/PreviewArea/Preview" to="." method="_on_preview_gui_input"]
+[connection signal="item_selected" from="Root/Left/EvList" to="." method="_on_ev_selected"]
+[connection signal="text_changed" from="Root/Left/EvRow/EvEdit" to="." method="_on_ev_text"]
+[connection signal="pressed" from="Root/Left/EvRow/EvAssign" to="." method="_on_ev_assign"]
+[connection signal="item_selected" from="Root/Panel/VBox/CharOpt" to="." method="_on_char_selected"]
+[connection signal="item_selected" from="Root/Panel/VBox/AnimOpt" to="." method="_on_anim_selected"]
+[connection signal="pressed" from="Root/Panel/VBox/FrameRow/FramePrev" to="." method="_on_frame_prev"]
+[connection signal="pressed" from="Root/Panel/VBox/FrameRow/FrameNext" to="." method="_on_frame_next"]
+[connection signal="pressed" from="Root/Panel/VBox/KindRow/KindHit" to="." method="_on_kind_hit"]
+[connection signal="pressed" from="Root/Panel/VBox/KindRow/KindHurt" to="." method="_on_kind_hurt"]
+[connection signal="pressed" from="Root/Panel/VBox/AllFrames" to="." method="_on_all_frames"]
+[connection signal="pressed" from="Root/Panel/VBox/ClearBox" to="." method="_on_clear_box"]
+[connection signal="pressed" from="Root/Panel/VBox/SaveBtn" to="." method="_on_save"]
