@@ -13,9 +13,14 @@ const PLAYER_SCRIPT: Script = preload("res://scripts/player.gd")
 const FONT: DynamicFont = preload("res://assets/fonts/dogica_pixel_8.tres")
 const BIG_SCALE := 3.0
 const GROUND_Y := 140.0
+# Wide dev window: with stretch "expand" the extra width becomes
+# logical space to the right of the accurate 240x160 game area.
+# Restored on exit; exports/deploys are untouched.
+const WIDE_WINDOW := Vector2(1080, 480)
 
 var save_path: String = FRAMES_BUILDER.OFFSETS_PATH
 var chars_path: String = FRAMES_BUILDER.CHARACTERS_PATH
+var _saved_window_size := Vector2.ZERO
 
 var _character := FRAMES_BUILDER.DEFAULT
 var _anims := []
@@ -37,6 +42,7 @@ var _warn: Label = null
 onready var _label: Label = $HUD/Label
 
 func _ready() -> void:
+	_enter_wide_window()
 	_floor_band()
 	_target = PLAYER_SCRIPT.new()
 	_make_event_ui()
@@ -46,9 +52,37 @@ func _ready() -> void:
 	add_child(_sprite)
 	_load_character()
 	_show(0)
+	call_deferred("_layout_ui")
 
 func _exit_tree() -> void:
 	_target.free()
+	if _saved_window_size != Vector2.ZERO:
+		OS.window_size = _saved_window_size
+		_saved_window_size = Vector2.ZERO
+
+# Widen the window so stretch "expand" grants extra logical space
+# on the right (height stays the 3x-fitting axis). The left 240x160
+# remains the exact in-game render - accuracy by construction.
+func _enter_wide_window() -> void:
+	if OS.get_name() == "Server" or OS.window_size.x >= WIDE_WINDOW.x:
+		return
+	_saved_window_size = OS.window_size
+	OS.window_size = WIDE_WINDOW
+	OS.center_window()
+
+# HUD moves to the right-side panel when the window is wide;
+# falls back to the bottom strip (tests, small windows).
+func _layout_ui() -> void:
+	var wide := get_viewport().size.x > 300
+	var px := 244.0 if wide else 4.0
+	_label.rect_position = Vector2(px, 4 if wide else 144)
+	_label.rect_size = Vector2(112 if wide else 232, 70 if wide else 14)
+	_label.autowrap = wide
+	_edit.rect_position = Vector2(px, 74 if wide else 114)
+	_edit.rect_size = Vector2(112 if wide else 160, 12)
+	_warn.rect_position = Vector2(px, 88 if wide else 128)
+	_warn.rect_size.x = 112 if wide else 232
+	_warn.autowrap = wide
 
 func _unhandled_key_input(event: InputEventKey) -> void:
 	if not event.pressed:
@@ -89,6 +123,18 @@ func _floor_band() -> void:
 		Vector2(0, GROUND_Y), Vector2(240, GROUND_Y), Vector2(240, 160), Vector2(0, 160)])
 	band.color = Color(0.2, 0.22, 0.3)
 	add_child(band)
+	# Panel backdrop + divider for the expanded area (x >= 240);
+	# out of view when the window is not widened.
+	var panel := Polygon2D.new()
+	panel.polygon = PoolVector2Array([
+		Vector2(241, 0), Vector2(360, 0), Vector2(360, 160), Vector2(241, 160)])
+	panel.color = Color(0.12, 0.13, 0.17)
+	add_child(panel)
+	var divider := Line2D.new()
+	divider.points = PoolVector2Array([Vector2(240, 0), Vector2(240, 160)])
+	divider.width = 1
+	divider.default_color = Color(0.35, 0.4, 0.55)
+	add_child(divider)
 
 func _make_event_ui() -> void:
 	_edit = LineEdit.new()
