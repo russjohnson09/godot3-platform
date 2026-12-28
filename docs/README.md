@@ -10,6 +10,7 @@ Small, single-topic files grouped by category. Update this index when adding or 
 | `assets/manifest.md` | Registry of every shipped asset |
 | `design/art-direction.md` | Target visual fidelity (SNES 16-bit pixel art) |
 | `design/audio.md` | WAV SFX rules and playback nodes |
+| `design/combat.md` | Health/damage model (integer-only values) |
 | `development/builds.md` | Export/verify commands per platform |
 | `development/ci.md` | GitHub Actions workflow (tests + exports) |
 | `development/toolchain.md` | Pinned Godot/FRT/GUT versions and coupling rules |
