@@ -71,9 +71,10 @@ jobs:
       - uses: actions/checkout@v4
 
       # The official editor binary needs X even for --no-window exports;
-      # build-all.sh wraps it in xvfb-run automatically.
-      - name: Install xvfb
-        run: sudo apt-get update && sudo apt-get install -y xvfb
+      # build-all.sh wraps it in xvfb-run automatically. makensis builds the
+      # Windows installer.
+      - name: Install xvfb + NSIS
+        run: sudo apt-get update && sudo apt-get install -y xvfb nsis
 
       - name: Cache Godot toolchain
         uses: actions/cache@v4
@@ -172,6 +173,9 @@ jobs:
       - name: Build all presets
         run: ./scripts/build-all.sh
 
+      - name: Build Windows installer
+        run: ./scripts/build-windows-installer.sh
+
       - name: Print export logs on failure
         if: failure()
         run: find godot/builds -name '*.log' -print -exec cat {} +
@@ -183,6 +187,13 @@ jobs:
           path: |
             godot/builds/windows/
             !godot/builds/**/*.log
+          if-no-files-found: error
+
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot3-platform-windows-installer
+          path: godot/builds/windows/godot3-platform-setup.exe
           if-no-files-found: error
 
       - name: Upload Linux build

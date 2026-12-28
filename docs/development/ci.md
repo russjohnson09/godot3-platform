@@ -16,7 +16,9 @@
   (build-all.sh wraps it automatically).
 
 Each `godot/builds/<platform>/` dir uploads as a `godot3-platform-<platform>`
-artifact (binary + `.pck` sidecar, logs excluded).
+artifact (binary + `.pck` sidecar, logs excluded). The Windows NSIS
+installer (`builds/windows/godot3-platform-setup.exe`) uploads as
+`godot3-platform-windows-installer`.
 
 ## Android
 

@@ -25,3 +25,15 @@ Single preset, manual:
 
 Pi only: `./scripts/build-pi.sh` — same verify as build-all but just
 the `Raspberry Pi` preset.
+
+## Windows installer
+
+`./scripts/build-windows-installer.sh` packages the Windows export
+(`exe` + `pck` + `CREDITS.txt`) into
+`builds/windows/godot3-platform-setup.exe` via **NSIS**
+(`installer/godot3-platform.nsi`). Requires `makensis` on PATH —
+`apt-get install nsis` on Linux, nsis.sourceforge.io on Windows.
+
+Per-user install to `%LOCALAPPDATA%\Programs\godot3-platform` (no UAC
+prompt), Start Menu shortcut, uninstaller + Add/Remove Programs entry.
+`INSTALLER_VERSION` env sets the reported version (default `dev`).
