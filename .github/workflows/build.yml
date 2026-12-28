@@ -142,6 +142,7 @@ jobs:
           # only reads it from editor settings or the preset — not the default
           # ~/.android/debug.keystore path.
           printf 'export/android/android_sdk_path = "%s"\n' "$ANDROID_SDK_ROOT" >> "$cfg"
+          printf 'export/android/java_sdk_path = "%s"\n' "$JAVA_HOME" >> "$cfg"
           printf 'export/android/debug_keystore = "%s"\n' "$HOME/.android/debug.keystore" >> "$cfg"
           printf 'export/android/debug_user = "androiddebugkey"\n' >> "$cfg"
           printf 'export/android/debug_password = "android"\n' >> "$cfg"
