@@ -1,124 +1,114 @@
-# Android touch controls (plan)
+# Android touch controls
 
-Use the pillarbox margins on wide phone screens for RetroArch-style
-touch buttons, with zero rendering changes on the Game HAT / Pi target.
+Use the extra width on wide phone screens for RetroArch-style touch
+buttons, with zero rendering changes on the Game HAT / Pi target.
 
-## Why this works for free
+## Key mechanism: stretch `2d` + aspect `expand`
 
-The project renders a fixed **240x160** viewport with
-`window/stretch/mode="viewport"` + `window/stretch/aspect="keep"`.
-Godot preserves the 3:2 aspect and fills the leftover area with bars:
+The project renders a fixed **240x160** base with
+`window/stretch/mode="2d"` + `window/stretch/aspect="expand"`.
 
-- Game HAT 480x320: exact 2x scale, no bars (unchanged).
-- Phone 2400x1080 (~20:9): content is 1620x1080, leaving ~390px of
-  pillarbox per side - the touch-control space.
-- Portrait 1080x2400: content fills width, controls sit in the bottom
-  letterbox instead. Same overlay, different anchor.
+Important discovery from prototyping: under `aspect="keep"` the
+pillarbox bars are **window padding, not drawable canvas** - the root
+viewport only covers the content rect and canvas items positioned in the
+bars are clipped (verified: `get_visible_rect()` stays `(0,0,240,160)`
+and a sprite at canvas x=-60 does not render). `viewport` mode has the
+same limit.
 
-The bars are part of the root viewport's screen space, so a screen-space
-`CanvasLayer` can draw controls into them without touching the game's
-rendering path at all.
+`aspect="expand"` instead **grows the canvas** to the window's aspect:
 
-## Recommended approach
+- Game HAT 480x320: aspects equal (3:2) - canvas stays exactly 240x160,
+  render is unchanged.
+- Phone 2400x1080: canvas becomes ~355x160 - the ~115 extra canvas units
+  are real drawable space that hosts the control clusters.
+- Portrait 1080x2400: canvas becomes 240x~533 - controls anchor in the
+  bottom region instead. Same overlay, different anchor.
+- `mode="2d"` (vs `viewport`) renders at window resolution, so the
+  button sprites stay crisp in the expanded area.
 
-**Overlay CanvasLayer + `TouchScreenButton` nodes** (Godot 3's built-in
-node for exactly this), autoloaded so it is always present on Android:
+The extra space shows more of the game world - it is not dead space
+like the bars under `keep`. Controls overlay the expanded area at the
+screen edges (the standard mobile layout); a dim backdrop panel behind
+each cluster keeps them readable over the world.
+
+## Approach
+
+**`TouchScreenButton` cluster on a `CanvasLayer`**, laid out in canvas
+units against `get_viewport().get_visible_rect()`:
 
 ```
-TouchControls (autoload)
-+- CanvasLayer (screen space, above the game)
-   +- LeftCluster    - D-pad anchored in left pillarbox margin
-   |   +- TouchScreenButton -> "move_left" / "move_right"
-   |   +- (up/down only if a scene needs them)
-   +- RightCluster   - action buttons anchored in right margin
-       +- TouchScreenButton -> "jump" (A)
-       +- TouchScreenButton -> "dash" (X)
-       +- TouchScreenButton -> "fire" (B)
-       +- TouchScreenButton -> "select" beside the cluster
-       +- TouchScreenButton -> "start"/"quit" centered below
+TouchControls (autoload, not started - preview in
+               scenes/tests/touch_controls_test.tscn)
++- CanvasLayer (above the game)
+   +- LeftCluster   - D-pad in the left margin
+   |   +- TouchScreenButton -> move_up/left/right/down
+   +- RightCluster  - action diamond + pills in the right margin
+       +- TouchScreenButton -> dash (X), fire (Y), swap_character (A), jump (B)
+       +- TouchScreenButton -> select, start (stacked below)
 ```
-
-Layout: D-pad left, Select + action buttons right, Start below -
-SNES-style, per the design decision.
 
 - `TouchScreenButton.action` feeds the **existing InputMap actions**
-  directly - pressing one emits an `InputEventAction`, so
-  `Input.get_axis()` / `is_action_just_pressed()` in `player.gd` work
-  unchanged. No gameplay code touched.
-- `visibility_mode="touchscreen only"` (the default) hides the whole
-  overlay on non-touch devices - Pi, desktop, and CI see literally
-  nothing. This is what guarantees "no change on the main target."
-- Multitouch is per-button - D-pad + jump at the same time works, like
-  RetroArch overlays.
-- `passby_press` on the directional buttons gives slide-between-buttons
-  thumb feel instead of discrete taps.
-
-Layout math (in the overlay's `_ready`, once):
-`scale = min(win_w/240, win_h/160)`; pillarbox margin =
-`(win_w - 240*scale)/2` (or vertical equivalent for portrait). Cluster
-controls anchor inside those margin rects. Recompute on
-`NOTIFICATION_WM_SIZE_CHANGED` (rotation).
-
-## Rejected alternative
-
-**Viewport-in-ViewportContainer + `stretch/aspect="expand"`** - put the
-game in a fixed-size Viewport and lay out controls as siblings in real
-UI space. More layout control, but it restructures the rendering for
-every platform and forces all scenes through a Viewport - violates the
-"don't change the main target" constraint. The overlay gives the same
-result additively.
+  directly - `Input.get_axis()` / `is_action_just_pressed()` in
+  `player.gd` work unchanged. No gameplay code touched.
+- `visibility_mode="touchscreen only"` (the default) hides the overlay
+  on non-touch devices - Pi, desktop, and CI see literally nothing.
+  For literal-zero cost, skip instancing when `OS.get_name() != "Android"`.
+- Multitouch is per-button - D-pad + jump at the same time works.
+- `passby_press` gives slide-between-buttons thumb feel.
+- New InputMap actions added: `move_up` (up arrow, W), `move_down`
+  (down arrow, S), `select` (Backspace), `start` (Enter) - keyboard
+  bindings keep HAT GPIO keys and desktop working.
 
 ## Buttons and art
 
-Button sprites must be pixel-art at low opacity over the bars, matching
-`docs/design/art-direction.md`. Any new art must pass
-`docs/assets/licensing.md` and register in `docs/assets/manifest.md`.
+Using **EverCrazy Onscreen Controls** (CC0, OGA): 20 sprites in
+`godot/assets/ui/touch/` (`dpad_{up,down,left,right}`,
+`btn_{a,b,x,y,select,start}` + `_pressed` for each). Registered in
+`docs/assets/manifest.md`. Dark navy palette - recolor/tint if too
+muted over the world.
 
-Candidates surveyed (all CC0 unless noted, downloads in
-`local/touch-controls-candidates/`):
+## Test scene
 
-| Pack | Contents | Fit |
-|---|---|---|
-| **EverCrazy Onscreen Controls** (OGA) | 9-state D-pads (incl. diagonals), ABXY + XOST, Start/Select/Pause, Big+Small, **pressed states for all** | Best single source - covers the whole layout, no attribution |
-| Pixel Arcade Buttons (OGA, OptimusGnu) | 32px arcade buttons incl. SFC-labeled ABXY + depressed frames, DawnBringer palette | Brighter action buttons; no D-pad - pair with EverCrazy pad |
-| Pixel virtual gamepad (OGA, Rombus) | Blue retro overlay: arrows, letter buttons, TALK/READ/PAUSE labels | Purpose-built but wrong labels; would need edits |
-| Pixel SNES Controller Pack (itch.io, Dead Revolver) | SNES+SFC face buttons, D-pad, Select & Start, shoulders, animated | Closest SNES match but paid (~$1-2, CC0 once bought) |
-| Kenney Mobile Controls (OGA) | 45 sprites, 8 styles, icons, SVG | Modern flat style - clashes with pixel direction |
+`scenes/tests/touch_controls_test.tscn` - placeholder game view (bg +
+sprite centered in the 240x160 area) with the full control layout in
+the side margins. Run standalone on Windows: it widens the window to
+1440x480 so the margins appear, and sets
+`input_devices/pointing/emulate_touch_from_mouse` so mouse clicks drive
+the buttons. HUD shows live held actions. `q` quits.
 
-Recommendation: **EverCrazy** as the base; recolor/tint if the dark
-palette reads too muted over the bars. The $1 SNES pack is the upgrade
-path if authentic SNES-labeled buttons matter.
+GUT coverage in `test/test_touch_controls.gd` - asserts all 10 buttons
+build and that an `InputEventScreenTouch` on the B button presses and
+releases `jump` (button `_input` called directly: viewport event
+injection is unreliable for release events).
 
 ## Cost on the Pi build
 
-Effectively zero, and literally zero with a guard:
-
-- `TouchScreenButton` with `visibility_mode="touchscreen only"` renders
-  nothing and processes no input on non-touch devices - the Pi sees a
-  handful of idle nodes only.
-- For literal-zero, the autoload can skip instancing entirely when
-  `OS.get_name() != "Android"` (FRT/Pi reports no touchscreen), so the
-  overlay costs nothing on the main target.
+Zero visible change: equal aspect on 480x320 keeps the canvas at
+240x160, `visibility_mode` hides buttons on non-touch devices, and the
+OS-name guard skips instancing entirely. `mode="2d"` skips the
+offscreen-render+blit pass that `viewport` mode does, so it is if
+anything slightly cheaper.
 
 ## Decided
 
 - Layout: D-pad left; Select + action buttons right; Start below.
 - Always visible on Android; autoloaded (not per-scene).
-- Pi/desktop unaffected (visibility_mode or the OS-name guard above).
+- `stretch/aspect="expand"` - required for the extra canvas to be
+  drawable; Pi output identical.
 
 ## Open questions
 
-- Which InputMap actions Start/Select map to (`quit`? a future
-  `pause`/`menu` action?).
-- Button tint/opacity over the bars (test on a real phone).
-- Desktop testing: `emulate_touch_from_mouse` lets mouse clicks drive
-  the buttons; decide whether to leave a debug toggle.
+- What `start`/`select` should do in game (pause menu? level select?).
+- Button tint/opacity and dim backdrops over the world (test on a real
+  phone).
+- Portrait layout tuning.
 
-## Implementation sketch (not started)
+## Implementation status
 
-1. `scenes/touch_controls.tscn` - CanvasLayer + Control + button cluster.
-2. Button textures + manifest entries.
-3. Autoload registration in `project.godot`.
-4. Layout script computing pillarbox margins at startup/resize.
-5. GUT test: scene loads, buttons hidden without touchscreen,
-   `InputEventScreenTouch` injection toggles action state.
+- [x] Stretch settings: `mode="2d"` + `aspect="expand"`.
+- [x] InputMap actions `move_up`, `move_down`, `select`, `start`.
+- [x] Button sprites + manifest entry.
+- [x] `scenes/tests/touch_controls_test.tscn` + layout script + GUT test.
+- [ ] Autoload `TouchControls` scene for production (visibility_mode
+      touchscreen-only, OS-name guard).
+- [ ] Dim backdrop panels behind clusters.

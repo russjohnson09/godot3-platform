@@ -39,6 +39,7 @@ not later.
 | `godot/audio/music/sci_fi_platformer04_main_loop.ogg` | GothicVania Cemetery pack bundled demo music | Pascal Belisle | free for commercial projects (bundled `music-credits.txt`) | appreciated - credit "Pascal Belisle" |
 | `godot/audio/music/sci_fi_platformer04-credits.txt` | bundled `music-credits.txt` from the pack | Luis Zuno (ansimuz) | license text | n/a |
 | `godot/CREDITS.txt` | written in-repo (shipped credit roll) | Devin | n/a | n/a |
+| `godot/assets/ui/touch/{dpad_{up,down,left,right},btn_{a,b,x,y,select,start}}{,_pressed}.png` | [Onscreen Controls (EverCrazy)](https://opengameart.org/content/onscreen-controls-evercrazy) | EverCrazy | CC0 | no |
 
 ## Reference-only (never shipped)
 
