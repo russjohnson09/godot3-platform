@@ -9,6 +9,14 @@ dependencies. The `gdnative` crate was tried first and abandoned -
 toolchains (752 errors). Writing the ~150-line FFI layer directly
 turned out smaller than fighting the crate.
 
+If the sim ever needs richer Variant types (strings, dictionaries,
+signals) or many more classes, the `godot-tetris` repo implements the
+working alternative: `rust/vendor/` holds patched `gdnative-core`/
+`gdnative-sys` 0.11.3 copies that fix exactly that bindgen bug (header
+typedef reorder + `const void * api_struct`, null-args guard, and a
+`native_call_cb` allowlist — see its `rust/vendor/README.md`). Pull
+those patches rather than re-deriving them.
+
 ## Architecture
 
 ```
