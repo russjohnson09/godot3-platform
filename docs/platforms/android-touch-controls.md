@@ -22,19 +22,24 @@ rendering path at all.
 ## Recommended approach
 
 **Overlay CanvasLayer + `TouchScreenButton` nodes** (Godot 3's built-in
-node for exactly this):
+node for exactly this), autoloaded so it is always present on Android:
 
 ```
-TouchControls (autoload or child of gameplay scenes)
+TouchControls (autoload)
 +- CanvasLayer (screen space, above the game)
-   +- LeftCluster   - anchored in left pillarbox margin
-   |   +- TouchScreenButton -> "move_left"
-   |   +- TouchScreenButton -> "move_right"
-   +- RightCluster  - anchored in right pillarbox margin
-       +- TouchScreenButton -> "jump"
-       +- TouchScreenButton -> "dash"
-       +- TouchScreenButton -> "fire"
+   +- LeftCluster    - D-pad anchored in left pillarbox margin
+   |   +- TouchScreenButton -> "move_left" / "move_right"
+   |   +- (up/down only if a scene needs them)
+   +- RightCluster   - action buttons anchored in right margin
+       +- TouchScreenButton -> "jump" (A)
+       +- TouchScreenButton -> "dash" (X)
+       +- TouchScreenButton -> "fire" (B)
+       +- TouchScreenButton -> "select" beside the cluster
+       +- TouchScreenButton -> "start"/"quit" centered below
 ```
+
+Layout: D-pad left, Select + action buttons right, Start below -
+SNES-style, per the design decision.
 
 - `TouchScreenButton.action` feeds the **existing InputMap actions**
   directly - pressing one emits an `InputEventAction`, so
@@ -65,22 +70,49 @@ result additively.
 
 ## Buttons and art
 
-Buttons need pixel-art sprites (D-pad cluster + round A/B/C buttons) at
-low opacity over the bars, matching `docs/design/art-direction.md`.
-Any new art must pass `docs/assets/licensing.md` and register in
-`docs/assets/manifest.md`. RetroArch's overlay packs are a style
-reference, not a source.
+Button sprites must be pixel-art at low opacity over the bars, matching
+`docs/design/art-direction.md`. Any new art must pass
+`docs/assets/licensing.md` and register in `docs/assets/manifest.md`.
+
+Candidates surveyed (all CC0 unless noted, downloads in
+`local/touch-controls-candidates/`):
+
+| Pack | Contents | Fit |
+|---|---|---|
+| **EverCrazy Onscreen Controls** (OGA) | 9-state D-pads (incl. diagonals), ABXY + XOST, Start/Select/Pause, Big+Small, **pressed states for all** | Best single source - covers the whole layout, no attribution |
+| Pixel Arcade Buttons (OGA, OptimusGnu) | 32px arcade buttons incl. SFC-labeled ABXY + depressed frames, DawnBringer palette | Brighter action buttons; no D-pad - pair with EverCrazy pad |
+| Pixel virtual gamepad (OGA, Rombus) | Blue retro overlay: arrows, letter buttons, TALK/READ/PAUSE labels | Purpose-built but wrong labels; would need edits |
+| Pixel SNES Controller Pack (itch.io, Dead Revolver) | SNES+SFC face buttons, D-pad, Select & Start, shoulders, animated | Closest SNES match but paid (~$1-2, CC0 once bought) |
+| Kenney Mobile Controls (OGA) | 45 sprites, 8 styles, icons, SVG | Modern flat style - clashes with pixel direction |
+
+Recommendation: **EverCrazy** as the base; recolor/tint if the dark
+palette reads too muted over the bars. The $1 SNES pack is the upgrade
+path if authentic SNES-labeled buttons matter.
+
+## Cost on the Pi build
+
+Effectively zero, and literally zero with a guard:
+
+- `TouchScreenButton` with `visibility_mode="touchscreen only"` renders
+  nothing and processes no input on non-touch devices - the Pi sees a
+  handful of idle nodes only.
+- For literal-zero, the autoload can skip instancing entirely when
+  `OS.get_name() != "Android"` (FRT/Pi reports no touchscreen), so the
+  overlay costs nothing on the main target.
+
+## Decided
+
+- Layout: D-pad left; Select + action buttons right; Start below.
+- Always visible on Android; autoloaded (not per-scene).
+- Pi/desktop unaffected (visibility_mode or the OS-name guard above).
 
 ## Open questions
 
-- Exact cluster layout: 4-way D-pad vs. 2-button left/right pad; is a
-  `quit`/pause button needed on-screen.
-- Show controls only on Android (`OS.get_name()`) or any touchscreen
-  (laptop touchscreens too)?
+- Which InputMap actions Start/Select map to (`quit`? a future
+  `pause`/`menu` action?).
+- Button tint/opacity over the bars (test on a real phone).
 - Desktop testing: `emulate_touch_from_mouse` lets mouse clicks drive
   the buttons; decide whether to leave a debug toggle.
-- Placement: autoload (works everywhere incl. test scenes) vs. only
-  gameplay scenes. Autoload is simplest and self-hides.
 
 ## Implementation sketch (not started)
 
