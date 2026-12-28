@@ -26,4 +26,5 @@ Lite has **no display server**. The stock `Linux/X11` arm64 template requires X1
 ## Gotchas
 
 - The GLES2 setting Godot 3 actually reads is `rendering/quality/driver/driver_name` — the similar-looking `rendering/driver/driver_name` is ignored and silently falls back to GLES3, which fails on the VC4 (`SDL_CreateWindow failed: Can't window GBM/EGL surfaces on window creation`).
+- **Fullscreen is required for correct letterboxing.** FRT creates the SDL window at the project size (240×160); under KMSDRM SDL then mode-switches the display to the *closest* real mode (e.g. 1600×1200). The `Pi` autoload calls `OS.set_window_fullscreen(true)` on FRT builds, which makes SDL use the native desktop mode — after which `stretch/mode=viewport` + `stretch/aspect=keep` computes proper black-bar margins (e.g. 2048×1152 → 1728×1152 image + ~160px pillarbox per side).
 - On Lite, exporting needs `xvfb-run godot --no-window ...` — the official editor binary requires X even for `--no-window` exports.

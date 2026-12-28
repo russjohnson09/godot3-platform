@@ -8,6 +8,11 @@ not later.
 |---|---|---|---|---|
 | `godot/assets/test_sprite.png` | generated in-repo (python) | Devin | CC0 | no |
 | `godot/audio/beep.wav` | generated in-repo (python) | Devin | CC0 | no |
+| `godot/assets/fonts/NotoSans-Regular.ttf` | [noto-fonts](https://github.com/googlefonts/noto-fonts) hinted TTF | The Noto Project Authors | OFL 1.1 | no |
+| `godot/assets/fonts/NotoSans-Bold.ttf` | [noto-fonts](https://github.com/googlefonts/noto-fonts) hinted TTF | The Noto Project Authors | OFL 1.1 | no |
+| `godot/assets/fonts/NotoSans-OFL.txt` | [google/fonts](https://github.com/google/fonts) `ofl/notosans` | The Noto Project Authors | OFL 1.1 (license text) | n/a |
+| `godot/assets/fonts/PressStart2P-Regular.ttf` | [google/fonts](https://github.com/google/fonts) `ofl/pressstart2p` | The Press Start 2P Project Authors | OFL 1.1 | no |
+| `godot/assets/fonts/PressStart2P-OFL.txt` | [google/fonts](https://github.com/google/fonts) `ofl/pressstart2p` | The Press Start 2P Project Authors | OFL 1.1 (license text) | n/a |
 
 ## Reference-only (never shipped)
 

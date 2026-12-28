@@ -8,6 +8,7 @@ const OPTIONS := [
 ]
 const QUIT_OPTION_COUNT := 10
 const LAUNCH_DELAY := "1"
+const ITEM_FONT := preload("res://assets/fonts/noto_sans_11.tres")
 
 onready var _menu: VBoxContainer = $HUD/Scroll/Menu
 onready var _scroll: ScrollContainer = $HUD/Scroll
@@ -21,7 +22,9 @@ func _ready() -> void:
 	for i in QUIT_OPTION_COUNT:
 		_options.append({"label": "Quit %d" % (i + 1), "quit": true})
 	for option in _options:
-		_menu.add_child(Label.new())
+		var label := Label.new()
+		label.add_font_override("font", ITEM_FONT)
+		_menu.add_child(label)
 	_refresh()
 
 func _unhandled_key_input(event: InputEventKey) -> void:
