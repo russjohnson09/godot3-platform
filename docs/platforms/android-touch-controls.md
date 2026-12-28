@@ -135,5 +135,7 @@ instancing entirely, and equal aspect on 480x320 keeps the canvas at
       the margins exist, and centers its HUD via `game_area_changed`.
       Menu input uses action events (`_unhandled_input` +
       `is_action_pressed`) so d-pad/buttons and keys both navigate.
+- [x] `raspberry_pi_font_test` instances the overlay the same way;
+      `select` quits back out so touch users can leave the scene.
 - [ ] Instance the overlay in gameplay scenes (same pattern).
 - [ ] Dim backdrop panels behind clusters.

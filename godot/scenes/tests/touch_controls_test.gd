@@ -29,8 +29,8 @@ func _ready() -> void:
 	set_process(true)
 
 func _fit_window() -> void:
-	if get_tree().current_scene == self and not TOUCH_CONTROLS_GD.is_pi():
-		OS.window_size = Vector2(1440, 480)
+	if get_tree().current_scene == self:
+		TOUCH_CONTROLS_GD.fit_desktop_window()
 
 func _on_area(area: Rect2) -> void:
 	$Game.position = area.position

@@ -16,6 +16,8 @@ export var visibility_mode := TouchScreenButton.VISIBILITY_TOUCHSCREEN_ONLY
 const ASSETS := "res://assets/ui/touch/"
 const GAME := Vector2(240, 160)
 const MARGIN_MIN := 40.0  # px of side margin needed for margin placement
+# Wide desktop window -> stretch/expand gives the pad side margins.
+const DESKTOP_WINDOW_SIZE := Vector2(1440, 480)
 
 # tex base name, InputMap action, cluster ("L"/"R"), offset in button-widths
 const SPEC := [
@@ -45,6 +47,19 @@ static func is_pi() -> bool:
 
 static func wants_touch_ui() -> bool:
 	return not is_pi()
+
+# Widen the window on desktop so expand-margins exist for the pad.
+# Screen-clamped; no-op on Pi (FRT) and a no-op anyway on fullscreen
+# mobile surfaces.
+static func fit_desktop_window() -> void:
+	if is_pi():
+		return
+	var want := DESKTOP_WINDOW_SIZE
+	var screen := OS.get_screen_size()
+	want.x = min(want.x, screen.x)
+	want.y = min(want.y, screen.y)
+	OS.set_window_size(want)
+	OS.center_window()
 
 func _ready() -> void:
 	for row in SPEC + PILLS:

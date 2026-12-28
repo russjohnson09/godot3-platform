@@ -13,8 +13,6 @@ const OPTIONS := [
 ]
 const QUIT_OPTION_COUNT := 10
 const LAUNCH_DELAY := "1"
-# Wide desktop window -> stretch/expand gives the pad side margins.
-const DESKTOP_WINDOW_SIZE := Vector2(1440, 480)
 
 onready var _hud: CanvasLayer = $HUD
 onready var _menu: VBoxContainer = $HUD/Scroll/Menu
@@ -37,14 +35,7 @@ func _ready() -> void:
 	call_deferred("_fit_window")
 
 func _fit_window() -> void:
-	if TOUCH_CONTROLS_GD.is_pi():
-		return
-	var want := DESKTOP_WINDOW_SIZE
-	var screen := OS.get_screen_size()
-	want.x = min(want.x, screen.x)
-	want.y = min(want.y, screen.y)
-	OS.set_window_size(want)
-	OS.center_window()
+	TOUCH_CONTROLS_GD.fit_desktop_window()
 
 func _add_touch_controls() -> void:
 	if not TOUCH_CONTROLS_GD.wants_touch_ui():
