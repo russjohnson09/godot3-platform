@@ -58,6 +58,10 @@ func _ready() -> void:
 	call_deferred("_layout_ui")
 
 func _exit_tree() -> void:
+	if _editing_event:
+		# data only - children are already out of the tree here
+		_store_event(_edit.text)
+		_editing_event = false
 	if _dirty:
 		_save()  # autosave so character_test sees the edits
 	_target.free()
@@ -94,9 +98,14 @@ func _unhandled_key_input(event: InputEventKey) -> void:
 		return
 	if _editing_event:
 		match event.scancode:
-			KEY_ESCAPE: _cancel_event_edit()
-			KEY_ENTER, KEY_KP_ENTER: _commit_event(_edit.text)
-		get_tree().set_input_as_handled()
+			KEY_ESCAPE:
+				_cancel_event_edit()
+				get_tree().set_input_as_handled()
+			KEY_ENTER, KEY_KP_ENTER:
+				_commit_event(_edit.text)
+				get_tree().set_input_as_handled()
+			# anything else propagates - e.g. test-lab scene keys;
+			# _exit_tree commits the field if a switch happens
 		return
 	if event.is_action_pressed("quit"):
 		get_tree().quit()
@@ -269,7 +278,7 @@ func _begin_event_edit() -> void:
 	_edit.caret_position = _edit.text.length()
 	_update_label()
 
-func _commit_event(text: String) -> void:
+func _store_event(text: String) -> void:
 	var anim: String = _sprite.animation
 	if not _events.has(anim):
 		_events[anim] = {}
@@ -279,6 +288,9 @@ func _commit_event(text: String) -> void:
 		_events[anim][_sprite.frame] = text
 	_dirty = true
 	_saved = false
+
+func _commit_event(text: String) -> void:
+	_store_event(text)
 	_editing_event = false
 	_edit.visible = false
 	_edit.release_focus()

@@ -28,12 +28,15 @@ func _ready() -> void:
 func _unhandled_key_input(event: InputEventKey) -> void:
 	if not event.pressed:
 		return
+	var scancode := event.scancode
+	if scancode >= KEY_KP_1 and scancode <= KEY_KP_8:
+		scancode += KEY_1 - KEY_KP_1  # numpad == number row
 	if event.is_action_pressed("quit"):
 		get_tree().quit()
-	elif SCENES.has(event.scancode):
-		_load_test(event.scancode)
+	elif SCENES.has(scancode):
+		_load_test(scancode)
 	elif _current != null and _current.has_method("on_key"):
-		_current.on_key(event.scancode)
+		_current.on_key(scancode)
 
 func _process(delta: float) -> void:
 	_fps_timer += delta
