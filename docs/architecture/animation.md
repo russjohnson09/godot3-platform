@@ -26,6 +26,22 @@ Damage, i-frames, commit windows live in gameplay timers.
    `AnimatedSprite.frame_changed`/`animation_finished`. Upgrade path
    for per-frame hitboxes: `AnimationPlayer` call-method tracks.
 
+## Anchoring / pivot
+
+`AnimatedSprite` is `centered` - flips and rotations pivot on the node
+origin (sprite cell center). Feet are bottom-anchored inside each
+cell. Per-frame content offsets measured against cell center:
+
+- hunter: 0..+8px across anims - pose intent (rifle forward, lunges);
+  acceptable.
+- hero: -14..+11px, most anims biased ~-12px - the cemetery pack's
+  canvas is wider than the body. If hero becomes the player, recenter
+  its strips at stitch time (per-anim mean offset) or flips will
+  visibly slide and rotations will orbit.
+
+Verify visually: `anim_viewer.tscn` draws the pivot crosshair + cell
+outline on every preview; F flips, T spins.
+
 ## Why
 
 - Action locks (`DASH_TIME`, `ATTACK_TIME` in `player.gd`) already

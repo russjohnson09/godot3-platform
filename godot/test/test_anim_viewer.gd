@@ -33,3 +33,15 @@ func test_cycle_wraps_around():
 	_key(KEY_LEFT)
 	yield(get_tree(), "idle_frame")
 	assert_string_contains(inst.get_status(), "hurt")
+
+func test_t_key_spins_and_resets():
+	var inst = add_child_autofree(load(VIEWER).instance())
+	yield(get_tree(), "idle_frame")
+	_key(KEY_T)
+	for _i in 10:
+		yield(get_tree(), "idle_frame")
+	var s: AnimatedSprite = inst._sprites[0]
+	assert_gt(abs(s.rotation_degrees), 0.0, "T starts spinning")
+	_key(KEY_T)
+	yield(get_tree(), "idle_frame")
+	assert_eq(s.rotation_degrees, 0.0, "T again stops and resets rotation")
