@@ -37,3 +37,15 @@ func test_bitmap_font_test_is_a_menu_option():
 		labels.append(menu.get_child(i).text)
 	assert_true(labels.has("  Bitmap font test") or labels.has("> Bitmap font test"),
 		"bitmap font test appears in the boot menu")
+
+func test_pong_scenes_are_menu_options():
+	var inst = add_child_autofree(load("res://scenes/raspberry_pi_startup.tscn").instance())
+	yield(get_tree(), "idle_frame")
+	var menu = inst.get_node("HUD/Scroll/Menu")
+	var labels := []
+	for i in menu.get_child_count():
+		labels.append(menu.get_child(i).text)
+	assert_true(labels.has("  Pong (extension)") or labels.has("> Pong (extension)"),
+		"pong extension-sim appears in the boot menu")
+	assert_true(labels.has("  Pong (physics)") or labels.has("> Pong (physics)"),
+		"pong engine-physics appears in the boot menu")

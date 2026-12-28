@@ -17,6 +17,9 @@ case "$TRIPLE" in
 	"") # host: dll on Windows/msys, .so elsewhere
 		if [ -f "$dir/pong_sim.dll" ]; then
 			cp "$dir/pong_sim.dll" "$out/pong_sim.dll"
+		elif [ "$(uname -m)" = aarch64 ]; then
+			# building on the Pi itself - gdnlib's arm64.64 entry name
+			cp "$dir/libpong_sim.so" "$out/libpong_sim_arm64.so"
 		else
 			cp "$dir/libpong_sim.so" "$out/libpong_sim.so"
 		fi ;;

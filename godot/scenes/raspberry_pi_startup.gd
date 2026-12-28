@@ -25,6 +25,8 @@ func _ready() -> void:
 		{"label": "godot3-platform", "command": OS.get_executable_path()},
 		{"label": "Font test", "command": "\"%s\" \"res://scenes/raspberry_pi_font_test.tscn\"" % OS.get_executable_path()},
 		{"label": "Bitmap font test", "command": "\"%s\" \"res://scenes/tests/bitmap_font_test.tscn\"" % OS.get_executable_path()},
+		{"label": "Pong (extension)", "command": "\"%s\" \"res://scenes/pong_ext.tscn\"" % OS.get_executable_path()},
+		{"label": "Pong (physics)", "command": "\"%s\" \"res://scenes/pong_phys.tscn\"" % OS.get_executable_path()},
 	]
 	for i in QUIT_OPTION_COUNT:
 		_options.append({"label": "Quit %d" % (i + 1), "quit": true})
