@@ -32,6 +32,14 @@ Ours: strips + `anim_offsets.json` fill the `.sff` role, the
 data: `events` = timed side effects, `axes` = element offsets;
 no hitboxes yet), gameplay scripts are the `.cns` role.
 
+Direction differs though: `.air` pushes *structure* (offsets, tick
+durations, Clsn box geometry) while `.cns` states *poll* the anim -
+`trigger = AnimElem = N` fires effects when a frame arrives. Ours
+inverts it: the anim table pushes `events: {frame: "method"}`.
+Same ownership rule either way - structure in data files, semantics
+in code; that is why `events` live in the table and never in
+`anim_offsets.json`.
+
 The split is generic sprite infrastructure, not character-specific:
 MUGEN uses `.sff`/`.air` for stages (animated background layers -
 waterfalls are the textbook case), projectiles and explod effects,
