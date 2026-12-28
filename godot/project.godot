@@ -29,6 +29,10 @@ _global_script_class_icons={
 config/name="godot3-platform"
 run/main_scene="res://main.tscn"
 
+[autoload]
+
+Pi="*res://autoload/pi.gd"
+
 [display]
 
 window/size/width=240

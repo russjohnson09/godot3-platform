@@ -21,6 +21,7 @@ Lite has **no display server**. The stock `Linux/X11` arm64 template requires X1
 - The `Raspberry Pi` preset's `custom_template/release` + `debug` point at those binaries, so `builds/rpi/godot3-platform.arm64` **is** the FRT template — verified running on a Pi 3B over KMS/DRM (`OpenGL ES 2.0 Renderer: VC4 V3D 2.1`).
 - Run on the Pi: `cd godot/builds/rpi && ./godot3-platform.arm64` (pck is picked up by name). `FRT_EXIT_SHORTCUT` (`none|shift-enter|win-q|esc`) enables a quit key — **default is `none`**, i.e. no quit shortcut. On this Pi it's set to `shift-enter` in `~/.profile`, so quit with `Shift+Enter` — or `Q`, the in-game `quit` input action (`get_tree().quit()`).
 - Needs `video`, `render` and `input` group membership and no display server running.
+- Pi-specific scenes live in `scenes/` — e.g. `raspberry_pi_startup.tscn`, a boot menu that launches external programs (`retroarch`, …). Run it directly: `./godot3-platform.arm64 "res://scenes/raspberry_pi_startup.tscn"`.
 
 ## Gotchas
 

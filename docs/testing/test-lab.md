@@ -1,7 +1,20 @@
 # Test lab
 
 Capability/perf scenes to find platform limits early. `main.tscn` is the
-lab — run the project and switch tests with **1 / 2 / 3**.
+lab — run the project and switch tests with **1 / 2 / 3**; **q** quits.
+
+## Run a single scene directly
+
+Any scene can be the entrypoint — pass it as a positional arg and
+`run/main_scene` is ignored:
+
+```
+./godot3-platform.arm64 "res://scenes/tests/physics_test.tscn"
+```
+
+Works on every export (Pi/FRT, Windows, X11) and editor runs. Note the
+1/2/3 switcher and **q** quit live in the test-lab scene — a scene launched
+directly only gets quit via `FRT_EXIT_SHORTCUT` (Pi) or window close.
 
 | Key | Scene | Stress | Controls |
 |---|---|---|---|

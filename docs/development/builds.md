@@ -21,3 +21,6 @@ Android is **debug**-signed until the release keystore is configured
 Single preset, manual:
 `godot --no-window --path godot --export "<preset name>" <output>`
 (on a display-less system, prefix with `xvfb-run -a`)
+
+Pi only: `./scripts/build-pi.sh` — same verify as build-all but just
+the `Raspberry Pi` preset.
