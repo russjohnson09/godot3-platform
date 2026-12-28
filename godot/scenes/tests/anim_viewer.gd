@@ -92,8 +92,9 @@ func _add_preview(frames: SpriteFrames, pos: Vector2, scale_: float) -> void:
 	_pivot_marker(pos, scale_)
 
 func _pivot_marker(pos: Vector2, scale_: float) -> void:
-	var w: float = FRAMES_BUILDER.CELL_W
-	var h: float = FRAMES_BUILDER.CELL_H
+	var cell: Vector2 = FRAMES_BUILDER.cell_size()
+	var w: float = cell.x
+	var h: float = cell.y
 	var outline := Line2D.new()
 	outline.points = PoolVector2Array([
 		Vector2(-w / 2, -h / 2), Vector2(w / 2, -h / 2),

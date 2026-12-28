@@ -8,6 +8,7 @@ Small, single-topic files grouped by category. Update this index when adding or 
 |---|---|
 | `architecture/animation.md` | Animation<->gameplay separation (state machine, anim table, frame events) |
 | `architecture/pivot.md` | Sprite pivots/registration - transforms vs content centering |
+| `architecture/characters.md` | Shared character body vs player/enemy brains |
 | `assets/licensing.md` | Allowed licenses, attribution rules |
 | `assets/manifest.md` | Registry of every shipped asset |
 | `design/art-direction.md` | Target visual fidelity (SNES 16-bit pixel art) |

@@ -8,7 +8,7 @@ const SETTLE_FRAMES := 30
 var _player: KinematicBody2D = null
 
 func before_each() -> void:
-	for action in ["move_left", "move_right", "jump", "dash", "fire"]:
+	for action in ["move_left", "move_right", "jump", "dash", "fire", "swap_character"]:
 		Input.action_release(action)
 	var floor_body := StaticBody2D.new()
 	var col := CollisionShape2D.new()
@@ -21,7 +21,7 @@ func before_each() -> void:
 	_player.position = Vector2(0, -30)
 
 func after_each() -> void:
-	for action in ["move_left", "move_right", "jump", "dash", "fire"]:
+	for action in ["move_left", "move_right", "jump", "dash", "fire", "swap_character"]:
 		Input.action_release(action)
 
 func _settle() -> void:
@@ -81,4 +81,17 @@ func test_fire_spawns_shot():
 	yield(_press("fire"), "completed")
 	var after: int = get_tree().get_nodes_in_group("shots").size()
 	assert_eq(after, before + 1, "one shot spawned")
+	yield(_settle(), "completed")
+
+func test_swap_to_hero_melee_no_shot():
+	yield(_settle(), "completed")
+	assert_eq(_player.character, "hunter")
+	yield(_press("swap_character"), "completed")
+	assert_eq(_player.character, "hero", "swap toggles to hero")
+	var before: int = get_tree().get_nodes_in_group("shots").size()
+	yield(_press("fire"), "completed")
+	assert_eq(_player.get_state(), "attack", "hero attack anim plays")
+	assert_eq(get_tree().get_nodes_in_group("shots").size(), before, "melee spawns no shot")
+	yield(_press("swap_character"), "completed")
+	assert_eq(_player.character, "hunter", "swap toggles back")
 	yield(_settle(), "completed")

@@ -21,7 +21,7 @@ directly only gets quit via `FRT_EXIT_SHORTCUT` (Pi) or window close.
 | 1 | `graphics_test.tscn` | N scripted sprites bouncing | Up/Down = +/-50 |
 | 2 | `physics_test.tscn` | N `RigidBody2D` balls in a walled box | Up/Down = +/-10 |
 | 3 | `audio_test.tscn` | WAV voices, overlap, positional pan | A = beep, S = x10, L = loop |
-| 4 | `character_test.tscn` | Player anim/SFX example (`scenes/player.tscn`) | arrows/A,D move, Z/Space jump, X fire, C/Shift dash |
+| 4 | `character_test.tscn` | Player anim/SFX example (`scenes/player.tscn`) | arrows/A,D move, Z/Space jump, X fire/attack, C/Shift dash, V swap character |
 | 5 | `anim_viewer.tscn` | Player animation viewer (1x + 2x preview) | <-/-> cycle anim, Space replay, F flip, S sfx |
 | 6 | `credits.tscn` | CREDITS.txt slow vertical scroll | - |
 | 7 | `sprite_gallery.tscn` | All asset strips/images on one pannable canvas | arrows pan, ,/. zoom, R reset |

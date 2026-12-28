@@ -11,6 +11,7 @@ const SFX := {
 	"land": preload("res://audio/sfx/land.wav"),
 	"dash": preload("res://audio/sfx/dash.wav"),
 	"shoot": preload("res://audio/sfx/shoot.wav"),
+	"attack": preload("res://audio/sfx/gothicvania/attack.wav"),
 }
 
 const GRAVITY := 1100.0
@@ -23,6 +24,7 @@ const JUMP_BUFFER := 0.12
 
 var velocity := Vector2.ZERO
 var facing := 1
+var character := FRAMES_BUILDER.DEFAULT
 
 var _dash_timer := 0.0
 var _attack_timer := 0.0
@@ -32,8 +34,17 @@ var _was_on_floor := false
 onready var _sprite: AnimatedSprite = $Sprite
 
 func _ready() -> void:
-	_sprite.frames = FRAMES_BUILDER.build()
+	_apply_character()
 	_sprite.play("idle")
+
+func _apply_character() -> void:
+	_sprite.frames = FRAMES_BUILDER.build(character)
+	_sprite.position.y = FRAMES_BUILDER.char_meta(character).sprite_y
+
+func _swap_character() -> void:
+	var ids := FRAMES_BUILDER.character_ids()
+	character = ids[(ids.find(character) + 1) % ids.size()]
+	_apply_character()
 
 func _physics_process(delta: float) -> void:
 	_tick_timers(delta)
@@ -58,6 +69,8 @@ func _update_velocity(delta: float) -> void:
 	if Input.is_action_just_pressed("dash") and _dash_timer <= 0:
 		_dash_timer = DASH_TIME
 		_play_sfx("dash")
+	if Input.is_action_just_pressed("swap_character"):
+		_swap_character()
 	if Input.is_action_just_pressed("fire") and _attack_timer <= 0:
 		_attack()
 	if _dash_timer > 0:
@@ -72,10 +85,14 @@ func _update_velocity(delta: float) -> void:
 
 func _attack() -> void:
 	_attack_timer = ATTACK_TIME
-	_play_sfx("shoot")
+	var meta: Dictionary = FRAMES_BUILDER.char_meta(character)
+	_play_sfx(meta.attack_sfx)
+	if meta.melee:
+		return
 	var shot: Node2D = SHOT_SCRIPT.new()
 	shot.dir = facing
-	shot.position = position + Vector2(24 * facing, -30)
+	var off: Vector2 = meta.shot_offset
+	shot.position = position + Vector2(off.x * facing, off.y)
 	get_parent().add_child(shot)
 
 func _check_landed() -> void:
