@@ -12,6 +12,8 @@ not later.
 | `godot/audio/sfx/pong/{paddle,wall,score}.wav` | [OpenGameArt 3 Ping Pong Sounds 8 bit](https://opengameart.org/content/3-ping-pong-sounds-8-bit-style) (ogg→wav via ffmpeg) | captaincrunch80 | CC0 | no |
 | `godot/assets/fonts/metallic.png` | [OpenGameArt Pixel font](https://opengameart.org/content/pixel-font) (metallic variant) | LiterallyVoid | CC0 | no |
 | `godot/assets/fonts/metallic.fnt` | BMFont charmap written in-repo for `metallic.png` (A-Z, 0-9, space) | Devin | n/a | n/a |
+| `godot/assets/fonts/score-{red,blue}.png` | [itch.io Pixel Floating Text free pack](https://riclmbr.itch.io/pixel-floating-text-damage-numbers-free-pack) (Critical/Mana Big) | Riclmbr | CC0 | no |
+| `godot/assets/fonts/score-{red,blue}.fnt` | same pack; `file=` line repointed to the renamed png | Riclmbr | CC0 | no |
 | `godot/assets/fonts/NotoSans-Regular.ttf` | [noto-fonts](https://github.com/googlefonts/noto-fonts) hinted TTF | The Noto Project Authors | OFL 1.1 | no |
 | `godot/assets/fonts/NotoSans-Bold.ttf` | [noto-fonts](https://github.com/googlefonts/noto-fonts) hinted TTF | The Noto Project Authors | OFL 1.1 | no |
 | `godot/assets/fonts/NotoSans-OFL.txt` | [google/fonts](https://github.com/google/fonts) `ofl/notosans` | The Noto Project Authors | OFL 1.1 (license text) | n/a |
