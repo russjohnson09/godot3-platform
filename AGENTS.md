@@ -11,6 +11,7 @@
 
 - Godot **3.6** project in `godot/`, **GLES2** renderer (required by the Raspberry Pi 3B target).
 - 2D pixel-art game at SNES 16-bit fidelity (Mega Man X reference) — see `docs/design/art-direction.md`.
+- Audio: WAV SFX only for now — see `docs/design/audio.md`.
 - Targets: Windows, Linux x86_64, Android, Raspberry Pi 3B (arm64, Pi OS Lite — no X11; FRT/KMS templates planned).
 - Export presets are committed: `godot/export_presets.cfg` (official 3.6.stable templates).
 - Headless export: `godot --no-window --path godot --export "<preset name>" <output>` (`--export-debug` for debug).
