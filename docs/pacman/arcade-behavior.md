@@ -1,9 +1,10 @@
 # Arcade mechanics reference
 
 Distilled from *The Pac-Man Dossier* (Jamey Pittman —
-pacman.holenet.info), the canonical disassembly-derived writeup.
-Everything a faithful clone needs, in one place. Numbers here are the
-authority for `rust/pacman-sim`.
+pacman.holenet.info) and a second reconstruction carrying raw dumps
+of the arcade's own rule tables — see Sources at the end for which
+table came from where. Numbers here are the authority for
+`rust/pacman-sim`.
 
 ## Timebase & positions
 
@@ -181,3 +182,34 @@ Checked cell-for-cell against an independent reconstruction.
 - Exact eyes speed vs normal ghost speed (sim uses 2.0 px/frame).
 - Whether pac's dot-eat freeze applies to the diagonal cornering move.
 - Attract-mode/demo behavior — out of scope.
+
+## Sources
+
+1. **The Pac-Man Dossier** — Jamey Pittman,
+   <https://pacman.holenet.info/>. The canonical disassembly-derived
+   writeup. Source for: timebase/fixed-point model, cornering
+   mechanics, tile-occupancy collision, target tiles and the
+   up-direction overflow bug, scatter/chase/fright schedule, house
+   counter semantics (single-active, global counter, idle timer,
+   exit-right flag), Elroy thresholds, fruit triggers, extra life.
+2. **stephenlclarke/pacman** —
+   <https://github.com/stephenlclarke/pacman>. Independent
+   reconstruction whose `docs/` tree carries raw dumps of the
+   arcade's own tables (`arcade-rules.txt`, `maze-logic.txt`,
+   `pacman_metadata.json`). Source for: the `MOVE_GROUPS` 32-bit
+   move-pattern table used verbatim in `sim.rs`, `difficulty_entries`
+   (fright seconds/flashes, Elroy dot thresholds, personal dot
+   limits, idle-release ticks, fruit TTL), the phase-change frame
+   timeline, `ghost_deny_up` tile coordinates, portal pair, and spawn
+   pixels. Maze layout diffed cell-for-cell against its node-graph
+   encoding (`maze-logic.txt`).
+3. **Pac-Man Dossier Table A.1** cross-check: per-level speeds,
+   fright times, and Elroy data compared against the
+   `difficulty_entries` dump — the two agreed on every field
+   (L14 → 3 s fright verified against source 2's own unit test).
+
+Caveats: source 2 derives from community reconstructions rather than
+a byte-level ROM read, so "verified" means "two independent community
+sources agree," not "checked against the ROM image." The frightened
+turn-direction PRNG sequence and cornering window constants are the
+only values not taken verbatim from either source.

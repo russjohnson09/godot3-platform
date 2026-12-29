@@ -47,6 +47,15 @@ const DOT_COLOR := Color(1.0, 0.85, 0.6)
 const FRIGHT_COLOR := Color(0.13, 0.26, 1.0)
 const EYES_COLOR := Color(0.9, 0.9, 1.0, 0.55)
 const DIR_ROT := [PI, -PI / 2, 0.0, PI / 2] # sprites face right
+# Debug overlay: draw each ghost's target tile (from ghost_target_x/y)
+# in its color. Off by default; flip on to inspect pathing.
+const DEBUG_TARGETS := false
+const GHOST_COLORS := [
+	Color(1.0, 0.1, 0.1), # blinky red
+	Color(1.0, 0.7, 0.9), # pinky pink
+	Color(0.1, 1.0, 1.0), # inky cyan
+	Color(1.0, 0.7, 0.3), # clyde orange
+]
 
 var _sim: Reference
 var _pause: CanvasLayer
@@ -195,9 +204,7 @@ func _sync() -> void:
 		if st == G_EYES or st == G_ENTERING:
 			spr.modulate = EYES_COLOR
 		elif _sim.mode() == M_FRIGHT:
-			# flash near the end of frightened time
-			var flash: bool = _sim.fright_timer() < 120 and _frame % 16 < 8
-			spr.modulate = Color.white if flash else FRIGHT_COLOR
+			spr.modulate = Color.white if _sim.fright_flash() == 1 else FRIGHT_COLOR
 		else:
 			spr.modulate = Color.white
 		# waddle: alternate the a/b frames
@@ -270,6 +277,16 @@ func _draw() -> void:
 	draw_line(
 		Vector2(13 * TILE, 12 * TILE + 4), Vector2(15 * TILE, 12 * TILE + 4),
 		DOOR_COLOR, 2.0)
+	if DEBUG_TARGETS and _sim != null:
+		for i in 4:
+			var tx: int = _sim.ghost_target_x(i)
+			var ty: int = _sim.ghost_target_y(i)
+			if tx < 0:
+				continue # in house / frightened - no target
+			var target := Vector2(tx, ty)
+			var from := Vector2(_sim.ghost_x(i), _sim.ghost_y(i))
+			draw_line(from, target, GHOST_COLORS[i], 1.0)
+			draw_circle(target, 3.0, GHOST_COLORS[i])
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 func _play_events(events: int) -> void:

@@ -141,6 +141,36 @@ func fruit_kind() -> int:
 	return _fruit_kind(_level) if _fruit_active else -1
 
 
+# Ghost's current target tile center in sim pixels, for the debug
+# overlay. -1 when in the house or frightened (no meaningful target).
+func ghost_target_x(i: int) -> int:
+	var t: Vector2 = _target_px(i)
+	return int(t.x)
+
+
+func ghost_target_y(i: int) -> int:
+	var t: Vector2 = _target_px(i)
+	return int(t.y)
+
+
+func _target_px(i: int) -> Vector2:
+	var g: Dictionary = _ghosts[i]
+	if g.state == Shared.G_EYES:
+		return Vector2(13 * Shared.TILE + 4, 11 * Shared.TILE + 4)
+	if g.state != Shared.G_ACTIVE or _mode == Shared.M_FRIGHT:
+		return Vector2(-1, -1)
+	var t: Vector2 = ghost_target(i)
+	return t * Shared.TILE + Vector2(4, 4)
+
+
+# Whether frightened ghosts render the white flash phase — 5 on/off
+# flashes of 7 frames each at the end of fright (engine sim uses one
+# flash count; the rust sim's is per-level).
+func fright_flash() -> int:
+	return 1 if _fright_timer > 0 and _fright_timer <= 5 * 14 \
+		and int(_fright_timer / 7) % 2 == 0 else 0
+
+
 # ---- internals ------------------------------------------------------
 
 func _cell(x: int, y: int) -> int:

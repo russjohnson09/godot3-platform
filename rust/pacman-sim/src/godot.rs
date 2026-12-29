@@ -78,6 +78,10 @@ unsafe fn register_class(handle: *mut c_void) {
     register_method(handle, b"level\0", 11);
     register_method(handle, b"dots_left\0", 12);
     register_method(handle, b"mode\0", 13);
+    // tags 14-19: phase, fright_timer, fruit_x/y, fruit_kind, reset
+    register_method(handle, b"ghost_target_x\0", 20);
+    register_method(handle, b"ghost_target_y\0", 21);
+    register_method(handle, b"fright_flash\0", 22);
     register_method(handle, b"phase\0", 14);
     register_method(handle, b"fright_timer\0", 15);
     register_method(handle, b"fruit_x\0", 16);
@@ -166,6 +170,9 @@ unsafe extern "C" fn dispatch(
             *sim = Sim::new();
             nil()
         }
+        20 => ret_int(sim.ghost_target_px(arg_int(args, 0) as usize).0 as i64),
+        21 => ret_int(sim.ghost_target_px(arg_int(args, 0) as usize).1 as i64),
+        22 => ret_int(sim.fright_flash_on() as i64),
         _ => nil(),
     }
 }

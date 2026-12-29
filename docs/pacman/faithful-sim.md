@@ -60,79 +60,60 @@ once "Cruise Elroy" kicks in (speed boost when few pellets remain).
   counter overflow corrupts the right half of the maze. Reaching it
   needs ~250 levels of play; note it, don't build it.
 
-## Known deltas vs the arcade (todo)
+## Fidelity status vs the arcade
 
-Audited line-by-line against `docs/pacman/arcade-behavior.md` (the
-Dossier digest). Verified faithful: the 28x31 maze cell-for-cell,
-240+4 pellets, start positions, chase/scatter/fright/tunnel speeds,
-the scatter/chase schedule, fruit triggers, the up-target bug, Elroy
-disabling scatter, red-zone tiles, eyes-return targeting.
+The sim was rewritten around the arcade's own movement mechanism —
+the rotating 32-bit move-pattern table from the ROM disassembly
+(see `docs/pacman/arcade-behavior.md` → Sources): one pattern bit per
+frame, set bit = one 2 px step, positions always integer pixels. This
+replaces both the f32 positions and the abstract speed table — the
+patterns *are* the speed table (L1 pac `0x55555555` = 16 ones = 80%).
 
-Ordered roughly by gameplay impact:
+Fixed against the audit (each maps to an `arcade-behavior.md` rule):
 
-**Behavioral bugs (wrong logic, not just precision)**
+- [x] **Move patterns / fixed-point**: ROM `MOVE_GROUPS` table
+  verbatim; integer px, one bit per frame.
+- [x] **Tie-break order**: up > left > down > right.
+- [x] **Frightened ignores red zones**: `NO_UP_TILES` exempted while
+  frightened and for eyes; tile set corrected to (12,11),(15,11),
+  (12,23),(15,23) — the previous rows 14/26 never matched a real tile.
+- [x] **House dot counters**: single active counter (Pinky>Inky>Clyde),
+  per-level limits {0,30,60}/{0,0,50}/{0,0,0}, values kept on
+  deactivation.
+- [x] **House idle timer**: shared timer reset on every dot eaten;
+  force-release at 4 s (<L5) / 3 s (L5+).
+- [x] **Global counter**: equality at count-time (7/17/32) against
+  ghosts actually inside; deactivates on Clyde at 32.
+- [x] **Schedule reset on death**: `deal_positions` restarts wave 1.
+- [x] **Queued reversal**: mode-change reversals apply on next tile
+  entry (`pending_reverse`).
+- [x] **Tile-occupancy collision**: pac dies iff center tiles match —
+  reproduces the pass-through quirk.
+- [x] **Exit direction**: `exit_right` veer if a mode change happened
+  while inside.
+- [x] **Elroy**: per-level dot thresholds (20/10 → 120/60) and
+  absolute speeds from the pattern table.
+- [x] **L19+ fright = 0**, per-level flash counts (5/3) driving
+  `fright_flash_on()`.
+- [x] **Dead-space scatter targets**: (25,-3),(2,-3),(27,35),(0,35).
+- [x] **Frightened turn choice**: PRNG first-try then clockwise scan.
+- [x] **Look-ahead**: `next_dir` committed on tile entry, applied at
+  the following tile.
+- [x] **Cornering**: diagonal move onto the lane center within the
+  turn window (window constants approximate).
+- [x] **Fruit TTL**: 600 frames (10 s), the ROM constant.
 
-- [ ] **Tie-break order**: `choose_ghost_dir` iterates
-  left/up/right/down so left wins ties; arcade prefers
-  **up > left > down > right**.
-- [ ] **Frightened ignores red zones**: arcade ghosts may turn up at
-  the no-up tiles while frightened; `choose_ghost_dir` applies
-  `NO_UP_TILES` unconditionally.
-- [ ] **House dot counters**: sim uses `dots_eaten_life >= limit` —
-  counts all dots this life. Arcade activates **one counter at a
-  time** (Pinky>Inky>Clyde), counts only while active, keeps the
-  value on deactivation. Clyde's L1 limit of 60 starts *after Inky
-  exits* (~90 total dots, not 60).
-- [ ] **House idle timer**: sim force-releases each ghost 4s/3s after
-  spawn (`house_timer`). Arcade resets a shared timer on *every dot
-  eaten* — with pac eating steadily, only dot counters free ghosts.
-- [ ] **Global counter semantics**: sim releases with `>=` whenever a
-  ghost is inside. Arcade checks **equality at count-time against
-  ghosts actually inside**; deactivates only if Clyde is inside at
-  32; ghosts that miss their window stay until the idle timer (the
-  "trapped ghosts" exploit).
-- [ ] **Schedule not reset on death**: `deal_positions` leaves
-  `mode_idx`/`mode_timer` running; arcade resets to scatter wave 1
-  on every life lost.
-- [ ] **Reversal timing**: mode changes flip `dir` instantly; arcade
-  queues the reversal until the ghost next **enters a new tile**.
-- [ ] **Collision model**: sim uses <8 px center distance (both more
-  and less deadly). Arcade: pac dies iff his center tile == ghost's
-  center tile — tile-based check also reproduces the pass-through
-  bug for free.
-- [ ] **Exit direction**: sim always exits left; arcade veers right
-  if a mode change happened while the ghost was inside.
+Remaining deltas (accepted, minor):
 
-**Parameter errors**
-
-- [ ] **Elroy thresholds + speeds**: sim uses fixed 20/10 dots and
-  ×1.075/×1.15 multipliers. Arcade: per-level dot thresholds
-  (20/10 → 120/60) and **absolute** speeds (80/85% → 100/105%).
-- [ ] **L19 fright time**: sim has 1 s; Table A.1 says 0 (L17, L19,
-  L20, L21+ have no fright).
-- [ ] **Scatter targets**: sim uses in-maze corners (27,30)/(0,30);
-  arcade targets are in dead space — Inky (27,35), Clyde (0,35)
-  (Clyde's retreat target too).
-- [ ] **Fright flash count**: per-level 5 or 3 flashes (view-side);
-  sim flashes a fixed window.
-- [ ] **Frightened turn choice**: sim picks uniformly among legal
-  exits; arcade picks a PRNG first-try direction then rotates
-  **clockwise** until legal (different distribution).
-
-**Precision / cycle-level**
-
-- [ ] **Fixed-point positions**: arcade is 8.8 fixed-point
-  (100% = 320/256 px/frame — all table speeds are integers at that
-  quantum); sim uses f32.
-- [ ] **Cornering**: no pre/post-turn window (3px/4px asymmetric) and
-  no diagonal move; sim only turns at exact centers. Pac is slower
-  through corners than a skilled arcade player.
-- [ ] **Look-ahead**: sim decides at the intersection's center;
-  arcade commits on *entering* the previous tile — one tile earlier,
-  with slightly stale target info.
-- [ ] **60.61 Hz**: sim steps at 60 Hz — uniform ~1% slow.
-- [ ] **Fruit TTL**: fixed 9.5 s; arcade varies 9–10 s
-  non-deterministically. Acceptable.
+- [ ] **60.61 Hz**: sim steps at Godot's 60 Hz physics — uniform ~1%
+  slow vs hardware. Fixing means a fractional-rate stepper; the
+  pattern mechanism itself is already per-frame exact.
+- [ ] **Cornering window constants**: the arcade's 3 px pre / 4 px
+  post asymmetric windows are approximated; diagonal shortcut exists
+  but may be a frame or two different.
+- [ ] **Frightened PRNG**: uses a seeded xorshift, not the ROM's
+  actual memory-scramble routine — deterministic but different
+  sequence.
 
 **Out of scope (documented, not planned)**
 
