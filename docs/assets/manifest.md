@@ -8,6 +8,10 @@ not later.
 |---|---|---|---|---|
 | `godot/assets/test_sprite.png` | generated in-repo (python) | Devin | CC0 | no |
 | `godot/audio/beep.wav` | generated in-repo (python) | Devin | CC0 | no |
+| `godot/assets/pong/{balls,numbers,tiles}.png`, `paddle-{blue,red}{,-big}.png` | [OpenGameArt Pong Pixel Art](https://opengameart.org/content/pong-pixel-art) | ElectDraw | CC0 | no |
+| `godot/audio/sfx/pong/{paddle,wall,score}.wav` | [OpenGameArt 3 Ping Pong Sounds 8 bit](https://opengameart.org/content/3-ping-pong-sounds-8-bit-style) (ogg→wav via ffmpeg) | captaincrunch80 | CC0 | no |
+| `godot/assets/fonts/score-{red,blue}.png` | [itch.io Pixel Floating Text free pack](https://riclmbr.itch.io/pixel-floating-text-damage-numbers-free-pack) (Critical/Mana Big) | Riclmbr | CC0 | no |
+| `godot/assets/fonts/score-{red,blue}.fnt` | same pack; `file=` line repointed to the renamed png | Riclmbr | CC0 | no |
 | `godot/assets/fonts/NotoSans-Regular.ttf` | [noto-fonts](https://github.com/googlefonts/noto-fonts) hinted TTF | The Noto Project Authors | OFL 1.1 | no |
 | `godot/assets/fonts/NotoSans-Bold.ttf` | [noto-fonts](https://github.com/googlefonts/noto-fonts) hinted TTF | The Noto Project Authors | OFL 1.1 | no |
 | `godot/assets/fonts/NotoSans-OFL.txt` | [google/fonts](https://github.com/google/fonts) `ofl/notosans` | The Noto Project Authors | OFL 1.1 (license text) | n/a |
@@ -41,6 +45,10 @@ not later.
 | `godot/audio/music/ghost-town.ogg` | [OpenGameArt Gothicvania Ghost Town](https://opengameart.org/content/gothicvania-ghost-town) (`Ghost-Town-Files.zip`, 16-bit chiptune loop) | Luis Zuno (ansimuz) | CC0 | no (appreciated) |
 | `godot/CREDITS.txt` | written in-repo (shipped credit roll) | Devin | n/a | n/a |
 | `godot/assets/ui/touch/{dpad_{up,down,left,right},btn_{a,b,x,y,select,start}}{,_pressed}.png` | [Onscreen Controls (EverCrazy)](https://opengameart.org/content/onscreen-controls-evercrazy) | EverCrazy | CC0 | no |
+| `godot/assets/pacman/{pac,ghost1,ghost1b,ghost2,ghost2b,ghost3,ghost3b,ghost4,ghost4b,block1,block2,block3,dot,dotitem,cherry,banana}.png` | [OpenGameArt Pacman Tiles](https://opengameart.org/content/pacman-tiles) (`pactiles.zip`; `ghost*b` = alt anim frames) | Blitzblaster | CC0 | no |
+| `godot/audio/sfx/pacman/wakka.wav` | [OpenGameArt Pacman-clone wakka sound](https://opengameart.org/content/pacman-clone-wakka-sound) (stereo→mono 22050Hz via ffmpeg) | remaxim | CC BY-SA 3.0 | **yes** - credit "remaxim" |
+| `godot/audio/music/pacman-bgm.ogg` | [OpenGameArt Pacman-clone Background Music](https://opengameart.org/content/pacman-clone-background-music) | remaxim | CC BY-SA 3.0 | **yes** - credit "remaxim" |
+| `godot/audio/sfx/pacman/{death,extra_life,frightened,fruit,ghost_eaten,start}.wav` | generated in-repo (python wav synth) | Devin | CC0 | no |
 
 ## Reference-only (never shipped)
 

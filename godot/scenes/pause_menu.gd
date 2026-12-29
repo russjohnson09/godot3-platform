@@ -7,6 +7,8 @@ extends CanvasLayer
 const TITLE_SCENE := "res://scenes/game_start.tscn"
 const NAMES := ["resume", "title screen", "quit"]
 
+var title_scene := TITLE_SCENE # where "title screen" leads
+var controls_text := "" # per-game instructions; shown while paused
 var _selected := 0
 var _shot_path := ""
 var _frames := 0
@@ -20,8 +22,9 @@ onready var _options := [
 func _ready() -> void:
 	# Standalone run previews the real open() path (paused tree
 	# included); instanced in-game it stays hidden until opened.
-	if get_tree().current_scene == self:
-		open()
+	if get_tree().current_scene != self:
+		return
+	open()
 	var i: int = OS.get_cmdline_args().find("--screenshot")
 	if i >= 0 and i + 1 < OS.get_cmdline_args().size():
 		_shot_path = OS.get_cmdline_args()[i + 1]
@@ -65,6 +68,9 @@ func _move(dir: int) -> void:
 	_refresh()
 
 func _refresh() -> void:
+	var controls: Label = $Center/Panel/VBox/Controls
+	controls.text = controls_text
+	controls.visible = controls_text != ""
 	for i in _options.size():
 		var prefix := "> " if i == _selected else "  "
 		_options[i].text = prefix + NAMES[i]
@@ -75,6 +81,6 @@ func _activate(index: int) -> void:
 			close()
 		1:
 			close()
-			get_tree().change_scene(TITLE_SCENE)
+			get_tree().change_scene(title_scene)
 		2:
 			get_tree().quit()

@@ -1,0 +1,13 @@
+[package]
+name = "pacman-sim"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+# rlib for `cargo test` on the sim core; cdylib is what Godot loads.
+crate-type = ["rlib", "cdylib"]
+
+# No dependencies: the GDNative binding (src/godot.rs +
+# src/core_api.rs) is hand-rolled against vendored godot_headers/3.6 -
+# the `gdnative` crate's bindgen fails on modern toolchains.
+[dependencies]

@@ -21,9 +21,18 @@ var _selected := 0
 var _options := []
 
 func _ready() -> void:
+	# Godot scenes switch in-process - instant, and they keep the debug
+	# hints (collision shapes etc.) an F5/editor run sets. "command" +
+	# re-exec is only for external programs (retroarch), which need this
+	# process to exit first so they can take KMS/DRM on the Pi.
 	_options = OPTIONS + [
-		{"label": "godot3-platform", "command": OS.get_executable_path()},
-		{"label": "Font test", "command": "\"%s\" \"res://scenes/raspberry_pi_font_test.tscn\"" % OS.get_executable_path()},
+		{"label": "godot3-platform", "scene": "res://scenes/raspberry_pi_startup.tscn"},
+		{"label": "Font test", "scene": "res://scenes/raspberry_pi_font_test.tscn"},
+		{"label": "Bitmap font test", "scene": "res://scenes/tests/bitmap_font_test.tscn"},
+		{"label": "Pong (extension)", "scene": "res://scenes/pong_ext.tscn"},
+		{"label": "Pong (physics)", "scene": "res://scenes/pong_phys.tscn"},
+		{"label": "Pac-Man (rust sim)", "scene": "res://scenes/pacman_ext.tscn"},
+		{"label": "Pac-Man (engine)", "scene": "res://scenes/pacman_engine.tscn"},
 	]
 	for i in QUIT_OPTION_COUNT:
 		_options.append({"label": "Quit %d" % (i + 1), "quit": true})

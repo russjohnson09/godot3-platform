@@ -24,11 +24,19 @@ Music
   License: free for commercial projects (credit appreciated)
   bundled with the GothicVania Cemetery demo
 
+"pacman-bgm" (pacman background music)
+  remaxim - "Pacman-clone Background Music"
+  License: CC BY-SA 3.0 - https://opengameart.org/content/pacman-clone-background-music
+
 Sound effects
 -------------
 8-bit SFX set (jump/land/dash/shoot/hit)
   Juhani Junkala (SubspaceAudio) - "512 Sound Effects (8-bit style)"
   License: CC0 - https://opengameart.org/content/512-sound-effects-8-bit-style
+
+"wakka" (pacman dot-eat sound)
+  remaxim - "Pacman-clone wakka sound"
+  License: CC BY-SA 3.0 - https://opengameart.org/content/pacman-clone-wakka-sound
 
 Fonts
 -----

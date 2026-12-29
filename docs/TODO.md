@@ -1,5 +1,6 @@
 # TODO
 
+- [ ] Pac-Man sim frame-exactness - six known deltas vs the arcade (fixed-point positions, 60.61 Hz timebase, cornering window, ghost lookahead, sprite-box collision, decision tie-break order). See docs/pacman/faithful-sim.md#known-deltas-vs-the-arcade-todo.
 - [ ] Android touch controls - CanvasLayer + TouchScreenButton overlay in the expanded canvas margins (`stretch=2d/expand`); uses existing InputMap actions, invisible on non-touch devices. Layout + sprites proven in `scenes/tests/touch_controls_test.tscn`; remaining: production autoload + backdrops. See docs/platforms/android-touch-controls.md.
 - [x] Windows installer - `scripts/build-windows-installer.sh` packages the Windows export into `godot3-platform-setup.exe` via NSIS (`installer/godot3-platform.nsi`); CI uploads it as `godot3-platform-windows-installer`. See docs/development/builds.md.
 - [x] Linux installer - `scripts/build-linux-installer.sh` packages the Linux export into a self-extracting `godot3-platform-installer.run` (`installer/godot3-platform-linux-installer.sh` + tar.gz); CI uploads it as `godot3-platform-linux-installer`. See docs/development/builds.md.

@@ -22,6 +22,8 @@ Lite has **no display server**. The stock `Linux/X11` arm64 template requires X1
 - Run on the Pi: `cd godot/builds/rpi && ./godot3-platform.arm64` (pck is picked up by name). `FRT_EXIT_SHORTCUT` (`none|shift-enter|win-q|esc`) enables a quit key - **default is `none`**, i.e. no quit shortcut. On this Pi it's set to `shift-enter` in `~/.profile`, so quit with `Shift+Enter` - or `Q`, the in-game `quit` input action (`get_tree().quit()`).
 - Needs `video`, `render` and `input` group membership and no display server running.
 - Pi-specific scenes live in `scenes/` - e.g. `raspberry_pi_startup.tscn`, a boot menu that launches external programs (`retroarch`, ...). Run it directly: `./godot3-platform.arm64 "res://scenes/raspberry_pi_startup.tscn"`.
+- `build-pi.sh` also builds `rust/pong-sim` via cargo when available (rustup on the Pi), staging `libpong_sim_arm64.so` into `godot/gdnative/bin/` before the export packs it - without it the `Pong (extension)` boot-menu entry fails at `PongSim.new()`. Non-fatal; `Pong (physics)` is pure GDScript.
+- Export `include_filter` covers `*.fnt,*.gdns,*.gdnlib,*.dll,*.so` - none are `.import`ed resources, so all_resources mode would skip them otherwise.
 
 ## Playtest logging
 
