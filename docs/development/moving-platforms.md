@@ -5,7 +5,19 @@ it by `position` and reports its motion through
 `constant_linear_velocity`. Ping-pong between the placed position and
 `position + offset` via the `offset` / `speed` / `wait` exports.
 
-## Why this shape
+## "Static" does not mean "cannot move"
+
+The name misleads: in Godot physics a static body is one the
+*simulation* does not move - no forces, infinite mass, free while
+idle. Its transform may still be changed by script, and the class
+docs list "Platforms (including moving platforms)" as an intended
+use. A script-moved static body is *teleported*: it does not push
+bodies on its path, which is exactly what `constant_linear_velocity`
+is for - it makes the body impart motion to whatever touches it, as
+if it were moving. We set it every physics frame to the actual
+travel velocity (0 while waiting at an end).
+
+## Why not the alternatives
 
 - **KinematicBody2D + `move_and_slide` fails**: the platform's own
   move treats a standing rider as a ceiling and stalls mid-travel.
@@ -14,16 +26,44 @@ it by `position` and reports its motion through
 - **AnimatableBody2D does not exist in Godot 3.x** - it is the Godot
   4 answer to this exact problem. Do not copy 4.x platform tutorials.
 - **RigidBody2D** is wrong: the path is scripted, not simulated.
-- **StaticBody2D + `constant_linear_velocity` is the 3.x idiom**: the
-  property exists for conveyors/platforms - a rider's `move_and_slide`
-  reads it as floor velocity and is carried automatically, and since
-  the platform moves by `position` it is never blocked by anything.
+
+## Carry mechanics
+
+- While the rider's `move_and_slide` reports it on the floor, the
+  engine applies the platform's velocity as a separate motion step
+  (fixed in 3.x by PR #50166 - it is not just added into the body
+  velocity). Works in every direction; no rider-side code needed.
+- On *leaving* a platform (walk-off, jump, platform drops away),
+  `KinematicBody2D.moving_platform_apply_velocity_on_leave` controls
+  whether the last platform velocity is inherited. Default `ALWAYS`
+  keeps it - jumping off a rising platform jumps higher, off a
+  falling one lower. `UPWARD_ONLY` preserves full jump height when
+  descending. Ours is default.
+- Horizontal caveat: `player.gd` reassigns `velocity.x` from run
+  input each frame, so carried horizontal momentum survives only the
+  leave frame. Vertical carry persists because `velocity.y`
+  accumulates. If air momentum should stick, accumulate instead of
+  assign.
 
 ## Conventions
 
 - World collision layer, mask 0 - the scripted path collides with
   nothing; platforms may cross each other and level geometry.
-- Riders get carried in every direction - up, down, and diagonally -
-  through the same floor-velocity path; no rider-side code.
 - `wait` pauses at each end; `speed` is px/s along the full span.
 - `test/test_moving_platform.gd` covers the carry mechanics.
+
+## Sources
+
+- [Class ref: StaticBody2D (3.6)](https://docs.godotengine.org/en/3.6/classes/class_staticbody2d.html) -
+  "transformation can still be updated manually", moving platforms +
+  conveyor belts as example uses, `constant_linear_velocity` semantics.
+- [godotengine/godot#33593](https://github.com/godotengine/godot/issues/33593) -
+  the "static bodies can't be used for moving platforms" question,
+  closed: `constant_linear_velocity` + script motion is a supported path.
+- [godotengine/godot#50166](https://github.com/godotengine/godot/pull/50166) -
+  the 3.x fix for 2D moving-platform carry (platform motion applied
+  as its own step, also on walls).
+- [KidsCanCode: Moving Platforms (3.x)](https://kidscancode.org/godot_recipes/3.x/2d/moving_platforms/) -
+  the alternative idiom: KinematicBody2D + AnimationPlayer +
+  `move_and_slide_with_snap`. Viable, but animation-driven and heavier
+  than the constant-velocity approach for simple ping-pong paths.
