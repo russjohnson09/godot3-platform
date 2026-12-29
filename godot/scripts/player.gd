@@ -22,9 +22,10 @@ const DASH_TIME := 0.18
 const ATTACK_TIME := 0.3
 const JUMP_BUFFER := 0.12
 
+export var character := "hunter"  # FRAMES_BUILDER.DEFAULT
+
 var velocity := Vector2.ZERO
 var facing := 1
-var character := FRAMES_BUILDER.DEFAULT
 
 var _dash_timer := 0.0
 var _attack_timer := 0.0

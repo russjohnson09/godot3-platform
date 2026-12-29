@@ -1,10 +1,13 @@
 extends KinematicBody2D
 
-# Simple killable enemy: patrols a floor span. Anims, sprite_y and
-# hurt rects come from characters.json via player_frames.gd, same as
-# player.tscn - the player's attack "hit" rects intersect our "hurt"
-# rect to deal damage (integer HP, see docs/design/combat.md).
-# Skeletons play "rise" on spawn when the anim exists.
+# Killable enemy. Anims, sprite_y and hurt rects come from
+# characters.json via player_frames.gd - the player's attack "hit"
+# rects intersect our "hurt" rect to deal damage (integer HP, see
+# docs/design/combat.md). Skeletons play "rise" on spawn.
+#
+# Placed as scenes/enemy.tscn - tune the exports per instance in
+# the editor. Script-spawned instances without the scene nodes get
+# an auto-created Sprite + CollisionShape.
 
 signal died(enemy)
 
@@ -13,12 +16,12 @@ const FRAMES_BUILDER: Script = preload("res://scripts/player_frames.gd")
 const GRAVITY := 1100.0
 const DEATH_FADE := 0.7
 
-var character := "skeleton"
-var hp := 1
-var speed := 12.0
-var patrol_min := 0.0
-var patrol_max := 0.0  # patrol_max <= patrol_min = stand still
-var facing := -1
+export var character := "skeleton"
+export var hp := 1
+export var speed := 12.0
+export var patrol_min := 0.0
+export var patrol_max := 0.0  # patrol_max <= patrol_min = stand still
+export var facing := -1
 
 var _velocity := Vector2.ZERO
 var _anim_offs := {}
@@ -31,15 +34,17 @@ var _sprite: AnimatedSprite
 
 func _ready() -> void:
 	add_to_group("enemies")
-	_sprite = AnimatedSprite.new()
+	_sprite = get_node_or_null("Sprite")
+	if _sprite == null:
+		_sprite = AnimatedSprite.new()
+		add_child(_sprite)
 	_sprite.frames = FRAMES_BUILDER.build(character)
 	_sprite.position.y = FRAMES_BUILDER.char_meta(character).sprite_y
 	_sprite.connect("frame_changed", self, "_on_frame_changed")
 	_sprite.connect("animation_finished", self, "_on_anim_finished")
-	add_child(_sprite)
 	_anim_offs = FRAMES_BUILDER.anim_offs(character)
 	_anim_boxes = FRAMES_BUILDER.anim_boxes(character)
-	_add_body_shape()
+	_fit_body_shape()
 	_sprite.flip_h = facing < 0
 	if _sprite.frames.has_animation("rise"):
 		_rising = true
@@ -50,20 +55,23 @@ func _ready() -> void:
 func _walk_anim() -> String:
 	return "walk" if _sprite.frames.has_animation("walk") else "float"
 
-func _add_body_shape() -> void:
-	# Body-vs-geometry shape: reuse the char-level hurt default when
-	# present so the body matches the sprite, else a fixed capsule.
+func _fit_body_shape() -> void:
+	# Body-vs-geometry shape from the char-level hurt default so it
+	# matches the sprite; resized in place when the scene provides
+	# one (enemy.tscn), else created for script spawns.
 	var meta: Dictionary = FRAMES_BUILDER.char_meta(character)
 	var r := Rect2(-8, -40, 16, 40)
 	if meta.has("hurt") and meta.hurt.has("default"):
 		var v: Array = meta.hurt["default"]
 		r = Rect2(v[0], v[1], v[2] - v[0], v[3] - v[1])
-	var col := CollisionShape2D.new()
+	var col: CollisionShape2D = get_node_or_null("CollisionShape")
+	if col == null:
+		col = CollisionShape2D.new()
+		add_child(col)
+	col.position = r.position + r.size / 2
 	var shape := RectangleShape2D.new()
 	shape.extents = r.size / 2
 	col.shape = shape
-	col.position = r.position + r.size / 2
-	add_child(col)
 
 func _physics_process(delta: float) -> void:
 	if _dead:
