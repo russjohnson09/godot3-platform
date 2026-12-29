@@ -26,6 +26,9 @@ Three scoped rules, not a blanket ban:
   OS I/O or pulling C libraries are the ones that break wasm32.
 - **Tool crates** (utilities, converters - not shipped sims): no
   dep restriction; small well-aged crates (`flate2`, `serde`) are
-  fine.
+  fine. Targets are **Windows first, Linux second** - no need to
+  build for the sim target matrix. Pi-specific tooling lives in a
+  **separate pi cargo project** (`rust/pi-tools/`), not in the
+  general tool crates.
 
 Keep each compile fast and single-purpose regardless.

@@ -22,7 +22,7 @@
 - Verify exports: `./scripts/build-all.sh` - see `docs/development/builds.md`.
 - CI: `.github/workflows/build.yml` (GUT tests + all four exports, pinned to Godot 3.6.3) - see `docs/development/ci.md`.
 - Code style: typed GDScript, small scripts, short functions (~25 lines) - see `docs/development/conventions.md`.
-- Git flow: feature branches off `main`, **squash merges only** into `main` - see `docs/development/git-flow.md`. Rust crates stay dependency-free.
+- Git flow: feature branches off `main`, **squash merges only** into `main` - see `docs/development/git-flow.md`. Rust: binding layer stays hand-rolled; sim/tool crates may take deps per `docs/development/git-flow.md` (tools target Windows+Linux; Pi tools get a separate cargo project).
 - This is Godot **3.x** - do not use Godot 4 API names (e.g. `custom_minimum_size` -> Godot 3 is `rect_min_size`; unknown `.tscn` properties are silently ignored). Verify API/property names against the engine's own class reference: `godot --no-window --path godot --doctool <out_dir>` dumps the full 3.6 class docs as XML.
 - Assets: when asked for assets, look up real packs online first (OpenGameArt etc.) - generating is the fallback, not the default. Commercial-use licenses only, every shipped file registered in `docs/assets/manifest.md` - see `docs/assets/licensing.md`. `local/` is reference-only, never commit it to `godot/`.
 - Quality requirements follow the arc42 model (measurable scenarios) - see `docs/quality/goals.md`.
