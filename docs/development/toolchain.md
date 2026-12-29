@@ -11,7 +11,7 @@ page (see `AGENTS.md` documentation conventions).
 | FRT (Pi template) | **3.6.3-1-trixie** arm64 | `VERSION` in `scripts/fetch-frt.sh`, fetched from [efornara/frt releases](https://github.com/efornara/frt/releases) -> `templates/frt/` (gitignored) |
 | GUT (test addon) | **7.4.3** | [bitwes/Gut](https://github.com/bitwes/Gut) ([releases](https://github.com/bitwes/Gut/releases)), vendored at `godot/addons/gut/` - see `docs/testing/gut.md` |
 | Modular Sprite Editor | **0.12.1** | [leissler/modular-sprite-editor releases](https://github.com/leissler/modular-sprite-editor/releases) (`ModularSpriteEditor-windows.zip`) -> `local/mse/` (gitignored) - see `docs/tooling/mse.md` |
-| Python | **3.13.x** (dev machine; any modern 3.x works) | `python`/`python3` on PATH, stdlib only - `scripts/gen-mse-project.py`, `scripts/mse-version.py`, `python -m http.server`; no pip deps |
+| Python | **3.13.x** (dev machine; any modern 3.x works) | `python`/`python3` on PATH, stdlib only - `local/` scratch and `python -m http.server`; committed scripts are compiled languages only (`docs/development/conventions.md`) |
 
 ## Coupling
 

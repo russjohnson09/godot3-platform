@@ -19,6 +19,15 @@
 | `test/` | GUT tests - `test_*.gd` mirroring the unit under test |
 | `addons/` | vendored plugins (gut) |
 
+## Repo scripts (`scripts/`)
+
+- Committed tooling uses compiled languages only - Rust preferred,
+  typed GDScript headless (`godot --no-window -s`) acceptable.
+  Python is for `local/` scratch only, never committed: dynamic
+  errors surface too late for tooling that runs rarely.
+- Tool crates may take small, well-aged deps - see
+  `docs/development/git-flow.md` for the scoped crate rules.
+
 ## Rules
 
 - New logic ships with a GUT test where testable - `./scripts/run-tests.sh`

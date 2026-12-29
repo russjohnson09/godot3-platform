@@ -15,8 +15,8 @@ step events - with a documented JSON project format
 - Project file: `godot/assets/characters/characters.mse.json` -
   **tracked**, lives next to the strips it references (image
   `file_path`s are relative like `hunter/idle.png`). Seeded from
-  `characters.json` + `anim_offsets.json` by
-  `scripts/gen-mse-project.py` (one-off bootstrap; the file is
+  `characters.json` + `anim_offsets.json` by a one-off bootstrap
+  (`local/mse/gen-mse-project.py` on this machine; the file is
   edited in MSE from then on, never regenerated).
 - Ownership flip: the MSE project file becomes the source of truth
   for axes, hit/hurt boxes, and frame events. `characters.json`
@@ -27,9 +27,10 @@ step events - with a documented JSON project format
   `attack_time`, `cell`, `order` - stay in `characters.json`.
 - No CLI on the editor exe: argv[0] = project path to open; no
   `--version` and no exe version metadata (version lives in
-  `app.py:APP_VERSION`, About box only). `scripts/mse-version.py`
-  recovers it offline - unpacks the PyInstaller bundle and reads
-  the `APP_VERSION` const out of the marshalled `app` module.
+  `app.py:APP_VERSION`, About box only). `local/mse/mse-version.py`
+  (scratch, this machine) recovers it offline - unpacks the
+  PyInstaller bundle and reads the `APP_VERSION` const out of the
+  marshalled `app` module.
   Hidden flag:
   `--smoke-test PROJECT.json LOG` drives every tab and exits 0/1 -
   useful as a project validator (`tools/gui_smoke.py` upstream).
