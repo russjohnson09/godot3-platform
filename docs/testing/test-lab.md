@@ -36,6 +36,7 @@ a standalone test scene has no quit key):
 | 8 | `anim_editor.tscn` | **Deprecated** - axis/event authoring moved to Modular Sprite Editor (`characters.mse.json` -> `mse-to-characters.sh`); this scene is slated for removal (see TODO). Per-frame axis + frame-event editor (saves `anim_offsets.json` + `characters.json`; dirty edits autosave on exit so 8<->4 round-trips stay live). Widens the window - left 240x160 is the exact in-game render, right panel holds the UI | ,/. anim, Space frame, arrows nudge (Shift x5), A play, R reset, E edit frame event (Enter commit, Esc cancel), F flip, V char, W save |
 | 9 | `hitbox_editor.tscn` | **Deprecated** - box/event authoring moved to Modular Sprite Editor; slated for removal (see TODO). Mouse-driven hit/hurt box + event workbench (writes `characters.json`). Standalone-friendly: opens its own 900x720 window at native UI resolution with a 240x160-accurate preview viewport | drag empty = draw box, drag inside box = move, panel: char/anim/frame pickers, hit/hurt kind, apply-to-all-frames, clear, event assign; W save |
 | 0 | `bitmap_font_test.tscn` | BitmapFont (.fnt) preview: gradient score-red/score-blue | arrows/dpad cycle font, q/sel quit |
+| M | `melee_arena.tscn` | Hero vs killable enemies: attack `hit` rects vs enemy `hurt` rects (one hit per swing, integer HP) | arrows/A,D move, Z/Space jump, X attack, C/Shift dash, V swap |
 
 HUD shows live fps + worst fps per 0.5 s window.
 

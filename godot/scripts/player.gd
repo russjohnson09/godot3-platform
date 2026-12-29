@@ -32,6 +32,8 @@ var _jump_buffer := 0.0
 var _was_on_floor := false
 var _anim_offs := {}
 var _anim_events := {}
+var _anim_boxes := {}
+var _swing_hits := {}
 var _last_event_key := ""
 
 onready var _sprite: AnimatedSprite = $Sprite
@@ -46,6 +48,7 @@ func _apply_character() -> void:
 	_sprite.position.y = FRAMES_BUILDER.char_meta(character).sprite_y
 	_anim_offs = FRAMES_BUILDER.anim_offs(character)
 	_anim_events = FRAMES_BUILDER.anim_events(character)
+	_anim_boxes = FRAMES_BUILDER.anim_boxes(character)
 
 func _swap_character() -> void:
 	var ids := FRAMES_BUILDER.playable_ids()
@@ -92,6 +95,7 @@ func _update_velocity(delta: float) -> void:
 func _attack() -> void:
 	var meta: Dictionary = FRAMES_BUILDER.char_meta(character)
 	_attack_timer = meta.get("attack_time", ATTACK_TIME)
+	_swing_hits.clear()
 
 # Frame events (dispatched by _dispatch_frame_event).
 func fire_projectile() -> void:
@@ -105,7 +109,26 @@ func fire_projectile() -> void:
 
 func melee_contact() -> void:
 	_play_sfx("attack")
-	# future: enable melee hitbox for the strike frames
+
+# Each frame that carries a "hit" rect tests it against enemies'
+# hurt rects - the rect data IS the active window (active frames
+# only, per attack; each enemy takes at most one hit per swing).
+func _apply_hit_box() -> void:
+	var kinds: Dictionary = _anim_boxes.get(_sprite.animation, {})
+	var hits: Dictionary = kinds.get("hit", {})
+	if hits.empty():
+		return
+	var r: Rect2 = hits.get(_sprite.frame, hits.get("default", Rect2()))
+	if r.size == Vector2.ZERO:
+		return
+	if facing < 0:
+		r = Rect2(-r.end.x, r.position.y, r.size.x, r.size.y)
+	var world := Rect2(r.position + position, r.size)
+	for e in get_tree().get_nodes_in_group("enemies"):
+		if not _swing_hits.has(e) and is_instance_valid(e) and e.has_method("hurt_rect") \
+				and world.intersects(e.hurt_rect()):
+			_swing_hits[e] = true
+			e.take_damage(1)
 
 func _check_landed() -> void:
 	if not _was_on_floor and is_on_floor():
@@ -141,6 +164,7 @@ func _set_anim(anim_name: String) -> void:
 func _on_frame_changed() -> void:
 	_apply_frame_offset()
 	_dispatch_frame_event()
+	_apply_hit_box()
 
 func _apply_frame_offset() -> void:
 	var anim_offs: Dictionary = _anim_offs.get(_sprite.animation, {})
