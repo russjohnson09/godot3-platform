@@ -8,3 +8,5 @@ edition = "2021"
 # (cargo run --bin <name>). Targets: Windows first, Linux second.
 # Deps allowed - small, well-aged crates only (conventions.md).
 [dependencies]
+flate2 = "1"                                  # mse_version: zlib'd PYZ members
+serde_json = { version = "1", features = ["preserve_order"] }  # gen_mse_project
