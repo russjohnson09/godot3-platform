@@ -16,7 +16,7 @@ step events - with a documented JSON project format
   **tracked**, lives next to the strips it references (image
   `file_path`s are relative like `hunter/idle.png`). Seeded from
   `characters.json` + `anim_offsets.json` by
-  `scripts/gen-mse-project.py` (one-off bootstrap; the file is
+  `scripts/gen-mse-project.sh` (one-off bootstrap; the file is
   edited in MSE from then on, never regenerated).
 - Ownership flip: the MSE project file becomes the source of truth
   for axes, hit/hurt boxes, and frame events. `characters.json`
@@ -27,7 +27,7 @@ step events - with a documented JSON project format
   `attack_time`, `cell`, `order` - stay in `characters.json`.
 - No CLI on the editor exe: argv[0] = project path to open; no
   `--version` and no exe version metadata (version lives in
-  `app.py:APP_VERSION`, About box only). `scripts/mse-version.py`
+  `app.py:APP_VERSION`, About box only). `scripts/mse-version.sh`
   recovers it offline - unpacks the PyInstaller bundle and reads
   the `APP_VERSION` const out of the marshalled `app` module.
   Hidden flag:
