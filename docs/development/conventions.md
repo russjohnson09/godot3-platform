@@ -21,10 +21,9 @@
 
 ## Repo scripts (`scripts/`)
 
-- Committed tooling uses compiled languages only - Rust preferred,
-  typed GDScript headless (`godot --no-window -s`) acceptable.
-  Python is for `local/` scratch only, never committed: dynamic
-  errors surface too late for tooling that runs rarely.
+- Default to Rust for new scripts in `scripts/` (typed GDScript
+  headless is fine for engine-adjacent work). Python is fine for
+  `local/` scratch and quick one-offs.
 - Tool crates may take small, well-aged deps - see
   `docs/development/git-flow.md` for the scoped crate rules.
 
