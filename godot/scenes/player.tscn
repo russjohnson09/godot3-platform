@@ -51,3 +51,4 @@ animation = "idle"
 current = true
 smoothing_enabled = true
 smoothing_speed = 8.0
+editor_draw_limits = true
