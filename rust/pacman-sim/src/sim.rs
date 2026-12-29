@@ -30,6 +30,11 @@
 //!   only - ignored while frightened, eyes exempt.
 //! - House exit: ghosts veer left; right if a mode change occurred
 //!   while they were inside.
+//! - Frightened turns replay the ROM's own direction stream
+//!   (`fright_seq`): routine 0x2A23's n=(n*5+1)&0x1FFF index into the
+//!   low ROM — one value per frightened ghost per tile entry.
+
+use crate::fright_seq::FRIGHT_SEQ;
 
 pub const COLS: i32 = 28;
 pub const ROWS: i32 = 31;
@@ -266,9 +271,15 @@ impl Dir {
             _ => None,
         }
     }
-    fn from_bits(bits: u32) -> Dir {
-        // Preference order for mapping the PRNG's 2 bits to a dir.
-        [Dir::Up, Dir::Left, Dir::Down, Dir::Right][(bits & 3) as usize]
+    /// ROM fright direction index -> Dir. The hardware table at
+    /// 0x32FF orders indices as up, right, down, left.
+    fn from_fright_idx(v: u8) -> Dir {
+        match v {
+            0 => Dir::Up,
+            1 => Dir::Right,
+            2 => Dir::Down,
+            _ => Dir::Left,
+        }
     }
 }
 
@@ -330,9 +341,11 @@ pub struct Sim {
     eat_pause: i32,
     frame: u32,
     extra_given: bool,
-    /// Deterministic PRNG for frightened decisions; reseeded each
-    /// level and each life like the arcade's.
-    prng: u32,
+    /// Index into FRIGHT_SEQ — the arcade's ROM-derived direction
+    /// stream (routine 0x2A23: n=(n*5+1)&0x1FFF, value=ROM[n]&3).
+    /// Advances once per frightened ghost tile-entry; reset each
+    /// level and each life like the arcade's 0x4DC9 counter.
+    fright_i: u16,
 }
 
 fn cell_index(x: i32, y: i32) -> usize {
@@ -396,7 +409,7 @@ impl Sim {
             phase_timer: READY_FRAMES,
             frame: 0,
             extra_given: false,
-            prng: 0x2a5a_2a5a,
+            fright_i: 0,
         };
         sim.deal_level();
         sim
@@ -467,7 +480,7 @@ impl Sim {
         self.fright_timer = 0;
         self.ghost_chain = 0;
         self.dot_idle = 0;
-        self.prng = 0x2a5a_2a5a;
+        self.fright_i = 0;
         for g in self.ghosts.iter_mut() {
             g.dot_counter = 0; // personal counters reset per level
         }
@@ -483,7 +496,7 @@ impl Sim {
         self.freeze = 0;
         self.corner = None;
         self.dot_idle = 0;
-        self.prng = 0x2a5a_2a5a;
+        self.fright_i = 0;
         // Schedule resets to wave 1 on every life lost.
         self.mode_idx = 0;
         self.mode = M_SCATTER;
@@ -1130,19 +1143,22 @@ impl Sim {
             }
             options.push(d);
         }
+        // The ROM's fright routine calls the RNG unconditionally at
+        // entry — the value is consumed even before legality checks.
+        let first_try = if frightened {
+            let v = FRIGHT_SEQ[(self.fright_i as usize) & 8191];
+            self.fright_i = self.fright_i.wrapping_add(1);
+            Some(v)
+        } else {
+            None
+        };
         if options.is_empty() {
             return g.dir.reverse();
         }
-        if frightened {
-            // ROM PRNG: pick a first-try direction, then rotate
-            // clockwise until a legal exit is found. The state
-            // advances per decision and reseeds each level/life.
-            let mut s = self.prng;
-            s ^= s << 13;
-            s ^= s >> 17;
-            s ^= s << 5;
-            self.prng = s;
-            let mut d = Dir::from_bits(s);
+        if let Some(v) = first_try {
+            // First-try direction from the ROM stream, then rotate
+            // clockwise (up->right->down->left) until a legal exit.
+            let mut d = Dir::from_fright_idx(v);
             loop {
                 if options.contains(&d) {
                     return d;

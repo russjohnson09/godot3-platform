@@ -61,8 +61,13 @@ once "Cruise Elroy" kicks in (speed boost when few pellets remain).
   faces up, the "tiles ahead" offsets leak into the x axis — Pinky's
   target becomes 4 up AND 4 left; Inky's pivot similarly becomes
   2 up + 2 left. Implemented deliberately, not by accident.
-- **Frightened randomness**: original uses a cheap PRNG, not true
-  uniform — use the same flavor (deterministic LCG, seedable).
+- **Frightened randomness**: ROM routine 0x2A23 — counter `n` at
+  0x4DC9: `n = (n*5+1) & 0x1FFF`, value = `ROM[n] & 3`, direction
+  index into the 0x32FF table (0=up,1=right,2=down,3=left). One call
+  per frightened ghost per tile-entry; `n` cleared (via the
+  0x4D00–0x4DFF wipe) on death and level transitions. Our sim replays
+  the precomputed stream (`fright_seq::FRIGHT_SEQ`, 8192 entries =
+  full period), so fright paths are byte-exact with real hardware.
 - **Kill screen (level 256)**: documented but out of scope — the fruit
   counter overflow corrupts the right half of the maze. Reaching it
   needs ~250 levels of play; note it, don't build it.
@@ -107,7 +112,9 @@ Fixed against the audit (each maps to an `arcade-behavior.md` rule):
 - [x] **L19+ fright = 0**, per-level flash counts (5/3) driving
   `fright_flash_on()`.
 - [x] **Dead-space scatter targets**: (25,-3),(2,-3),(27,35),(0,35).
-- [x] **Frightened turn choice**: PRNG first-try then clockwise scan.
+- [x] **Frightened turn choice**: ROM stream `FRIGHT_SEQ` (routine
+  0x2A23 extracted from `pacman.6e`/`6f`) first-try then clockwise
+  scan — byte-exact with hardware.
 - [x] **Look-ahead**: `next_dir` committed on tile entry, applied at
   the following tile.
 - [x] **Cornering**: diagonal move onto the lane center within the
@@ -129,9 +136,11 @@ Remaining deltas (accepted, minor):
   post asymmetric windows are approximated. Hardware turns observed
   at −3..+2 px from lane center — inside our window, but the exact
   boundaries are unconfirmed.
-- [ ] **Frightened PRNG**: uses a seeded xorshift, not the ROM's
-  actual memory-scramble routine — deterministic but different
-  sequence.
+- [x] **Frightened PRNG**: resolved — the ROM's actual routine
+  (0x2A23, `n=(n*5+1)&0x1FFF` → `ROM[n]&3`) extracted from
+  `pacman.6e`/`6f` into `fright_seq::FRIGHT_SEQ`; consumption order
+  (1/frightened ghost/tile entry, ghosts 0→3, clockwise retry) and
+  reset points (death/level RAM wipe) match — byte-exact stream.
 
 **Out of scope (documented, not planned)**
 

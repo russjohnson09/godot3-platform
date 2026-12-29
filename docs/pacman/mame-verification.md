@@ -88,9 +88,19 @@ cargo run --release --example replay -- mame_trace.csv   # in rust/pacman-sim
 Results (L1 route, ~4000 frames): pac mean error **1–13 px** per
 death-free segment — same inputs produce near-identical trajectories.
 Ghosts diverge more on long horizons (chase targeting compounds small
-drift and fright turns are PRNG-driven — the ROM sequence is not
-replicated). Deaths realign briefly then diverge; segments after the
-first death are less meaningful.
+drift). Deaths realign briefly then diverge; segments after the first
+death are less meaningful.
+
+Fright turns replay the **actual ROM stream**: routine 0x2A23 advances
+`n = (n*5+1) & 0x1FFF` over the counter at 0x4DC9 and returns
+`ROM[n] & 3` — verified byte-for-byte against `pacman.6e`/`6f`
+(routine bytes and the 0x32FF direction table `00ff 0100 0001 ff00` =
+up/right/down/left). The stream is precomputed into
+`fright_seq::FRIGHT_SEQ` (full 8192-value period); one value is
+consumed per frightened ghost per tile-entry, first-try then rotate
+clockwise — identical consumption order to hardware (ghosts 0→3,
+reverse excluded, wall → rotate). `n` resets on life/level via the
+0x4D00–0x4DFF wipe at 0x26A2.
 
 ## Movement granularity (the big fix)
 

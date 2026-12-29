@@ -993,3 +993,44 @@ fn tunnel_zone_boundary() {
     let slow = s.ghosts[0].x - x0;
     assert!(slow <= 10 && slow >= 4, "col23 should be ~0.5px/f, moved {}px", slow);
 }
+
+#[test]
+fn fright_uses_rom_direction_stream() {
+    use pacman_sim::fright_seq::FRIGHT_SEQ;
+    let mut s = Sim::new();
+    into_play(&mut s);
+    park_ghosts(&mut s);
+    // Frightened ghost at an open junction; decisions consume the ROM
+    // stream in order: FRIGHT_SEQ[0], [1], ... mapped up/right/down/left.
+    s.ghosts[0].x = 13 * 8 + 4;
+    s.ghosts[0].y = 20 * 8 + 4; // row 20 corridor
+    s.ghosts[0].dir = Dir::Left;
+    s.ghosts[0].next_dir = Dir::Left;
+    s.ghosts[0].frightened = true;
+    let map = |v: u8| match v {
+        0 => Dir::Up, 1 => Dir::Right, 2 => Dir::Down, _ => Dir::Left,
+    };
+    let dxdy = |d: Dir| match d {
+        Dir::Up => (0, -1), Dir::Right => (1, 0),
+        Dir::Down => (0, 1), Dir::Left => (-1, 0),
+    };
+    let cw = |d: Dir| match d {
+        Dir::Up => Dir::Right, Dir::Right => Dir::Down,
+        Dir::Down => Dir::Left, Dir::Left => Dir::Up,
+    };
+    for k in 0..8usize {
+        let d = s.choose_ghost_dir(0, 13, 20);
+        let mut expect = map(FRIGHT_SEQ[k]);
+        // rotate clockwise until a legal non-reverse exit
+        for _ in 0..4 {
+            let (dx, dy) = dxdy(expect);
+            let c = s.maze(13 + dx, 20 + dy);
+            if expect != Dir::Right && c != T_WALL && c != T_DOOR {
+                break;
+            }
+            expect = cw(expect);
+        }
+        assert_eq!(d, expect, "fright pick #{k} diverged from ROM stream");
+        s.ghosts[0].dir = d;
+    }
+}

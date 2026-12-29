@@ -49,10 +49,14 @@ table came from where. Numbers here are the authority for
 - **Reversals are queued, not instant**: the ghost obeys the reversal
   signal when it next *enters a new tile* — ghosts don't flip
   simultaneously.
-- **Frightened movement**: a PRNG picks a first-try direction; if it's
+- **Frightened movement**: routine 0x2A23 — counter `n` (RAM 0x4DC9)
+  advances `n = (n*5+1) & 0x1FFF` and returns `ROM[n] & 3` as the
+  first-try direction (table at 0x32FF: up/right/down/left); if it's
   a wall or the reverse direction, the code rotates **clockwise** until
-  a legal exit is found. The PRNG reseeds identically each level/life,
-  so fright paths are deterministic for pattern play.
+  a legal exit is found. One call per frightened ghost per tile entry;
+  `n` is cleared (0x4D00–0x4DFF wipe) on each death and level change,
+  so fright paths are deterministic for pattern play — our sim
+  replays the extracted stream verbatim (`fright_seq`).
 - **Red zones** (no-up tiles at (12,14), (15,14), (12,26), (15,26)):
   upward exits discarded in chase AND scatter — but **ignored entirely
   while frightened**.
