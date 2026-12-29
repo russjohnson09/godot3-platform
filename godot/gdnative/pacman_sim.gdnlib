@@ -13,6 +13,7 @@ Windows.64="res://gdnative/bin/pacman_sim.dll"
 X11.64="res://gdnative/bin/libpacman_sim.so"
 FRT.64="res://gdnative/bin/libpacman_sim_arm64.so"
 arm64.64="res://gdnative/bin/libpacman_sim_arm64.so"
+HTML5.wasm32="res://gdnative/bin/libpacman_sim.wasm"
 
 [dependencies]
 
@@ -22,3 +23,4 @@ Windows.64=[]
 X11.64=[]
 FRT.64=[]
 arm64.64=[]
+HTML5.wasm32=[]

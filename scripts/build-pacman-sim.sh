@@ -3,10 +3,29 @@
 # into godot/gdnative/bin/.
 #   ./scripts/build-pacman-sim.sh                                # host
 #   ./scripts/build-pacman-sim.sh aarch64-unknown-linux-gnu      # Pi
+#   ./scripts/build-pacman-sim.sh wasm32-unknown-emscripten      # Web
+# The web build needs emsdk (3.1.39, matching the official 3.6
+# HTML5 templates) sourced first, and an LLVM-era-matched rustc:
+#   source /d/emsdk/emsdk_env.sh
+#   ./scripts/build-pacman-sim.sh wasm32-unknown-emscripten
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 TRIPLE="${1:-}"
+
+if [ "$TRIPLE" = "wasm32-unknown-emscripten" ]; then
+	# SIDE_MODULE is what lets Godot dlopen() the lib in the browser.
+	# Rust 1.75 is the LLVM-17 era matching emsdk 3.1.39's wasm-opt.
+	RUSTFLAGS="-Clink-arg=-sSIDE_MODULE=2 -Cpanic=abort" \
+		cargo +1.75.0 build --release --target "$TRIPLE" \
+		--manifest-path rust/pacman-sim/Cargo.toml
+	mkdir -p godot/gdnative/bin
+	cp rust/pacman-sim/target/$TRIPLE/release/pacman_sim.wasm \
+		godot/gdnative/bin/libpacman_sim.wasm
+	echo "staged: $(ls godot/gdnative/bin)"
+	exit 0
+fi
+
 (cd rust/pacman-sim && cargo build --release ${TRIPLE:+--target "$TRIPLE"})
 
 dir="rust/pacman-sim/target/${TRIPLE:+$TRIPLE/}release"

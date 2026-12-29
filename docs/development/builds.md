@@ -26,6 +26,31 @@ Single preset, manual:
 Pi only: `./scripts/build-pi.sh` - same verify as build-all but just
 the `Raspberry Pi` preset.
 
+## Web (HTML5)
+
+The `HTML5` preset uses the **GDNative** export type, so the rust sim
+ships as a wasm side module. Requires emsdk **3.1.39** (the version
+the official 3.6 templates were built with) and rustc **1.75** (the
+LLVM-17 era matching that emsdk's wasm-opt — newer rustc emits
+linker flags the old wasm-opt rejects):
+
+    git clone https://github.com/emscripten-core/emsdk.git
+    ./emsdk install 3.1.39 && ./emsdk activate 3.1.39
+    source ./emsdk_env.sh
+    embuilder build libc --pic   # populate the SIDE_MODULE sysroot
+    rustup toolchain install 1.75.0 --target wasm32-unknown-emscripten
+
+Then:
+
+    ./scripts/build-pacman-sim.sh wasm32-unknown-emscripten
+    godot --no-window --path godot --export "HTML5" builds/web/index.html
+
+The output (`index.html` + `index.js` + `index.wasm` +
+`index.side.wasm` + `index.pck` + `libpacman_sim.wasm`) is fully
+static - serve over HTTP (wasm can't load from file://), e.g.
+`python -m http.server` for local testing. Not part of
+`build-all.sh`; emsdk isn't a general build dependency.
+
 ## Windows installer
 
 `./scripts/build-windows-installer.sh` packages the Windows export
