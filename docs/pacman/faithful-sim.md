@@ -59,6 +59,35 @@ once "Cruise Elroy" kicks in (speed boost when few pellets remain).
   counter overflow corrupts the right half of the maze. Reaching it
   needs ~250 levels of play; note it, don't build it.
 
+## Known deltas vs the arcade (todo)
+
+Verified faithful: the 28x31 maze (cell-for-cell against a second
+canonical source), 240 dots + 4 energizers, all start positions,
+speed percentages, schedules, counters, fruit/extra-life triggers,
+the up-target bug. These are the remaining gaps between the sim and
+cycle-exact arcade behavior — closest to the metal first:
+
+- [ ] **Fixed-point positions**: arcade tracks actors in sub-pixel
+  units; the sim uses f32 px stepping between tile centers. Same
+  landing points, not bit-exact between centers.
+- [ ] **60.61 Hz timebase**: sim steps at 60 Hz; the arcade board
+  runs ~60.61 fps — everything is a uniform ~1% slow (relative
+  speeds between actors are correct).
+- [ ] **Cornering turn window**: arcade pac can commit a queued turn
+  within a few px of a tile center and gains a diagonal shortcut on
+  corners. The sim only turns at exact centers — pac is slightly
+  slower through corners.
+- [ ] **Ghost one-tile lookahead**: arcade ghosts pick their next
+  direction when *entering* the tile before an intersection; the sim
+  decides at the intersection's center. Same routes, different
+  micro-timing at corners.
+- [ ] **Sprite-box collision**: sim uses <8 px center distance;
+  arcade uses sprite overlap boxes.
+- [ ] **Decision tie-break order**: arcade prefers up > left > down >
+  right on equidistant options; `choose_ghost_dir` iterates
+  left/up/right/down so left currently wins over up. Small ordering
+  fix, real behavior change at symmetric junctions.
+
 ## Architecture
 
 ```
