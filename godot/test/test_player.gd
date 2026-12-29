@@ -156,6 +156,40 @@ func test_slide_continues_until_standing_fits():
 	assert_true(saw_blocked, "slide auto-continued past the dash timer")
 	assert_gt(_player.position.x, 100.0, "slid under the ceiling to the far side")
 
+func test_airborne_slide_forces_stand_after_half_second():
+	# A long-held dash keeps _sliding alive past the ledge; half a
+	# second off the floor breaks the crouch and gravity takes over.
+	_player.dash_time = 5.0
+	yield(_settle(), "completed")
+	_player.position = Vector2(-105, -5)  # a step from the floor edge
+	Input.action_press("dash")
+	var saw_airborne_slide := false
+	for _i in 60:
+		yield(get_tree(), "physics_frame")
+		if _player._sliding and not _player.is_on_floor():
+			saw_airborne_slide = true
+	Input.action_release("dash")
+	assert_true(saw_airborne_slide, "slide glided past the ledge")
+	assert_false(_player._sliding, "air time broke the crouch")
+	assert_eq(_player.get_state(), "fall")
+
+func test_attack_stops_movement():
+	# A swing roots the hero - run input is ignored while it plays out.
+	yield(_settle(), "completed")
+	Input.action_press("move_right")
+	for _i in 5:
+		yield(get_tree(), "physics_frame")
+	var start_x: float = _player.position.x
+	Input.action_press("fire")
+	for _i in 10:
+		yield(get_tree(), "physics_frame")
+	assert_eq(_player.get_state(), "attack")
+	assert_eq(_player.velocity.x, 0.0, "attack zeroes horizontal movement")
+	assert_lt(_player.position.x - start_x, 2.0,
+		"player did not advance during the swing")
+	Input.action_release("fire")
+	Input.action_release("move_right")
+
 func test_fire_plays_melee_attack():
 	yield(_settle(), "completed")
 	watch_signals(_player)
