@@ -16,6 +16,7 @@ const IN_LEFT := 1
 const IN_UP := 2
 const IN_RIGHT := 4
 const IN_DOWN := 8
+const DIR_DXDY := [Vector2(-1, 0), Vector2(0, -1), Vector2(1, 0), Vector2(0, 1)]
 const EV_DOT := 1
 const EV_ENERGIZER := 2
 const EV_GHOST_EATEN := 4
@@ -279,12 +280,20 @@ func _draw() -> void:
 		DOOR_COLOR, 2.0)
 	if DEBUG_TARGETS and _sim != null:
 		for i in 4:
+			var from := Vector2(_sim.ghost_x(i), _sim.ghost_y(i))
+			# committed next turn (rust sim only): tick in the next_dir
+			# direction, drawn when it differs from the current heading
+			if _sim.has_method("ghost_next_dir"):
+				var nd: int = _sim.ghost_next_dir(i)
+				if nd != _sim.ghost_dir(i):
+					var tip: Vector2 = from + DIR_DXDY[nd] * 7.0
+					draw_line(from, tip, GHOST_COLORS[i], 2.0)
+					draw_circle(tip, 1.5, Color.white)
 			var tx: int = _sim.ghost_target_x(i)
 			var ty: int = _sim.ghost_target_y(i)
 			if tx < 0:
 				continue # in house / frightened - no target
 			var target := Vector2(tx, ty)
-			var from := Vector2(_sim.ghost_x(i), _sim.ghost_y(i))
 			draw_line(from, target, GHOST_COLORS[i], 1.0)
 			draw_circle(target, 3.0, GHOST_COLORS[i])
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)

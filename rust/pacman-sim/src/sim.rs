@@ -599,6 +599,11 @@ impl Sim {
     pub fn ghost_dir_i(&self, i: usize) -> i64 {
         self.ghosts[i].dir as i64
     }
+    /// Committed direction applied at the next tile entry (the
+    /// look-ahead pick); for the debug overlay.
+    pub fn ghost_next_dir_i(&self, i: usize) -> i64 {
+        self.ghosts[i].next_dir as i64
+    }
     /// Ghost's current target tile in pixels (for the debug overlay);
     /// -1 while in the house/leaving (no target) or frightened.
     pub fn ghost_target_px(&self, i: usize) -> (i32, i32) {

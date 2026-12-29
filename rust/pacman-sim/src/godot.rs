@@ -83,6 +83,7 @@ unsafe fn register_class(handle: *mut c_void) {
     register_method(handle, b"ghost_target_y\0", 21);
     register_method(handle, b"fright_flash\0", 22);
     register_method(handle, b"ghost_frightened\0", 23);
+    register_method(handle, b"ghost_next_dir\0", 24);
     register_method(handle, b"phase\0", 14);
     register_method(handle, b"fright_timer\0", 15);
     register_method(handle, b"fruit_x\0", 16);
@@ -175,6 +176,7 @@ unsafe extern "C" fn dispatch(
         21 => ret_int(sim.ghost_target_px(arg_int(args, 0) as usize).1 as i64),
         22 => ret_int(sim.fright_flash_on() as i64),
         23 => ret_int(sim.ghosts[arg_int(args, 0) as usize].frightened as i64),
+        24 => ret_int(sim.ghost_next_dir_i(arg_int(args, 0) as usize)),
         _ => nil(),
     }
 }
