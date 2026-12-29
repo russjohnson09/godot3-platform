@@ -15,14 +15,14 @@ const SFX := {
 const GRAVITY := 1100.0
 const RUN_SPEED := 70.0
 const JUMP_SPEED := 520.0
-const DASH_SPEED := 170.0
-const DASH_TIME := 0.18
-const DASH_MIN_TIME := 0.06
 const ATTACK_TIME := 0.3
 const JUMP_BUFFER := 0.12
 const JUMP_CUT := 0.5
 
 export var character := "hero"  # FRAMES_BUILDER.DEFAULT
+export var dash_speed := 170.0
+export var dash_time := 0.18
+export var dash_min_time := 0.06
 
 var velocity := Vector2.ZERO
 var facing := 1
@@ -109,18 +109,18 @@ func _update_velocity(delta: float) -> void:
 	if Input.is_action_just_pressed("jump"):
 		_jump_buffer = JUMP_BUFFER
 	if Input.is_action_just_pressed("dash") and _dash_timer <= 0 and not _sliding:
-		_dash_timer = DASH_TIME
+		_dash_timer = dash_time
 		_slide_dir = -facing  # backdash: retreat while still facing forward
 		_sliding = true
 		_play_sfx("dash")
-	if Input.is_action_just_released("dash") and _dash_timer > DASH_MIN_TIME:
-		_dash_timer = DASH_MIN_TIME  # release cuts the slide, tap still gets a hop
+	if Input.is_action_just_released("dash") and _dash_timer > dash_min_time:
+		_dash_timer = dash_min_time  # release cuts the slide, tap still gets a hop
 	if Input.is_action_just_pressed("fire") and _attack_timer <= 0 and not _sliding:
 		_attack()
 	if _sliding:
 		_jump_buffer = 0
 		_set_body(_crouch_rect)
-		velocity = Vector2(_slide_dir * DASH_SPEED, 0)
+		velocity = Vector2(_slide_dir * dash_speed, 0)
 		# Dash end doesn't stand you up under a low ceiling - the
 		# slide continues in the last input direction until the
 		# standing body fits again.
