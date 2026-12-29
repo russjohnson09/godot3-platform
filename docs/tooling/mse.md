@@ -8,8 +8,10 @@ covering all three data types we author - pivots, hitboxes, and
 step events - with a documented JSON project format
 (`docs/FILE_FORMAT.md` in that repo, `format_version` 9 as of 0.12.1).
 
-- Install: `ModularSpriteEditor-windows.zip` release asset ->
-  `local/mse/` (gitignored). Examples pack alongside.
+- Install: `ModularSpriteEditor-windows.zip` release asset -> any
+  machine-local dir (e.g. `D:\Program Files\ModularSpriteEditor\`);
+  the exe accepts a project path as its first arg. Examples pack in
+  `local/mse/` (gitignored).
 - Project file: `godot/assets/characters/characters.mse.json` -
   **tracked**, lives next to the strips it references (image
   `file_path`s are relative like `hunter/idle.png`). Seeded from
