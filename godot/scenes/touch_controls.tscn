@@ -1,8 +1,123 @@
-[gd_scene load_steps=2 format=2]
+[gd_scene load_steps=12 format=2]
 
 [ext_resource path="res://scenes/touch_controls.gd" type="Script" id=1]
+[ext_resource path="res://assets/ui/touch/dpad_up.png" type="Texture" id=2]
+[ext_resource path="res://assets/ui/touch/dpad_left.png" type="Texture" id=3]
+[ext_resource path="res://assets/ui/touch/dpad_right.png" type="Texture" id=4]
+[ext_resource path="res://assets/ui/touch/dpad_down.png" type="Texture" id=5]
+[ext_resource path="res://assets/ui/touch/btn_x.png" type="Texture" id=6]
+[ext_resource path="res://assets/ui/touch/btn_y.png" type="Texture" id=7]
+[ext_resource path="res://assets/ui/touch/btn_a.png" type="Texture" id=8]
+[ext_resource path="res://assets/ui/touch/btn_b.png" type="Texture" id=9]
+[ext_resource path="res://assets/ui/touch/btn_select.png" type="Texture" id=10]
+[ext_resource path="res://assets/ui/touch/btn_start.png" type="Texture" id=11]
 
 [node name="TouchControls" type="CanvasLayer"]
 pause_mode = 2
 layer = 15
 script = ExtResource( 1 )
+
+[node name="PanelLeft" type="ColorRect" parent="."]
+visible = false
+margin_right = 57.8
+margin_bottom = 160.0
+mouse_filter = 2
+color = Color( 0, 0, 0, 1 )
+
+[node name="PanelRight" type="ColorRect" parent="."]
+visible = false
+margin_left = 297.8
+margin_right = 355.6
+margin_bottom = 160.0
+mouse_filter = 2
+color = Color( 0, 0, 0, 1 )
+
+[node name="DpadUp" type="TouchScreenButton" parent="."]
+self_modulate = Color( 1, 1, 1, 0.55 )
+position = Vector2( 33.6, 75.7 )
+scale = Vector2( 0.1406, 0.1406 )
+normal = ExtResource( 2 )
+pressed = ExtResource( 2 )
+passby_press = true
+action = "move_up"
+
+[node name="DpadLeft" type="TouchScreenButton" parent="."]
+self_modulate = Color( 1, 1, 1, 0.55 )
+position = Vector2( 19.6, 89 )
+scale = Vector2( 0.1406, 0.1406 )
+normal = ExtResource( 3 )
+pressed = ExtResource( 3 )
+passby_press = true
+action = "move_left"
+
+[node name="DpadRight" type="TouchScreenButton" parent="."]
+self_modulate = Color( 1, 1, 1, 0.55 )
+position = Vector2( 47.7, 89 )
+scale = Vector2( 0.1406, 0.1406 )
+normal = ExtResource( 4 )
+pressed = ExtResource( 4 )
+passby_press = true
+action = "move_right"
+
+[node name="DpadDown" type="TouchScreenButton" parent="."]
+self_modulate = Color( 1, 1, 1, 0.55 )
+position = Vector2( 33.6, 102.3 )
+scale = Vector2( 0.1406, 0.1406 )
+normal = ExtResource( 5 )
+pressed = ExtResource( 5 )
+passby_press = true
+action = "move_down"
+
+[node name="BtnX" type="TouchScreenButton" parent="."]
+self_modulate = Color( 1, 1, 1, 0.55 )
+position = Vector2( 322, 73.2 )
+scale = Vector2( 0.0992, 0.0992 )
+normal = ExtResource( 6 )
+pressed = ExtResource( 6 )
+passby_press = true
+action = "dash"
+
+[node name="BtnY" type="TouchScreenButton" parent="."]
+self_modulate = Color( 1, 1, 1, 0.55 )
+position = Vector2( 304.8, 89 )
+scale = Vector2( 0.0992, 0.0992 )
+normal = ExtResource( 7 )
+pressed = ExtResource( 7 )
+passby_press = true
+action = "fire"
+
+[node name="BtnA" type="TouchScreenButton" parent="."]
+self_modulate = Color( 1, 1, 1, 0.55 )
+position = Vector2( 339.1, 89 )
+scale = Vector2( 0.0992, 0.0992 )
+normal = ExtResource( 8 )
+pressed = ExtResource( 8 )
+passby_press = true
+action = "swap_character"
+
+[node name="BtnB" type="TouchScreenButton" parent="."]
+self_modulate = Color( 1, 1, 1, 0.55 )
+position = Vector2( 322, 104.7 )
+scale = Vector2( 0.0992, 0.0992 )
+normal = ExtResource( 9 )
+pressed = ExtResource( 9 )
+passby_press = true
+action = "jump"
+
+[node name="BtnSelect" type="TouchScreenButton" parent="."]
+self_modulate = Color( 1, 1, 1, 0.55 )
+position = Vector2( 11.8, 131 )
+scale = Vector2( 0.1418, 0.1418 )
+normal = ExtResource( 10 )
+pressed = ExtResource( 10 )
+passby_press = true
+action = "select"
+
+[node name="BtnStart" type="TouchScreenButton" parent="."]
+self_modulate = Color( 1, 1, 1, 0.55 )
+position = Vector2( 343.8, 131 )
+scale = Vector2( 0.1418, 0.1418 )
+normal = ExtResource( 11 )
+pressed = ExtResource( 11 )
+passby_press = true
+action = "start"

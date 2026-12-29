@@ -17,6 +17,11 @@ Industrial parallax background pack
   Luis Zuno (@ansimuz) - https://www.pixelgameart.org
   License: CC0
 
+Touch control overlay (neo-retropad button sprites)
+  sergio-br2 - libretro common-overlays (gamepads/neo-retropad),
+  based on the PPSSPP standalone overlay
+  License: CC BY 4.0 (required) - https://github.com/libretro/common-overlays
+
 Music
 -----
 "sci_fi_platformer04_main_loop"
