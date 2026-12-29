@@ -14,7 +14,8 @@ Small, single-topic files grouped by category. Update this index when adding or 
 | `design/art-direction.md` | Target visual fidelity (SNES 16-bit pixel art) |
 | `design/audio.md` | WAV SFX rules and playback nodes |
 | `design/combat.md` | Health/damage model (integer-only values) |
-| `data/characters-json.md` | characters.json / anim_offsets.json schema, coordinates, registry |
+| `carbon_footprint/README.md` | Devin CLI CO2e estimate from measured token usage (+ methodology, results) |
+| `data/characters-json.md` | characters.json / characters.mse.json schema, coordinates, registry |
 | `development/builds.md` | Export/verify commands per platform |
 | `development/ci.md` | GitHub Actions workflow (tests + exports) |
 | `development/toolchain.md` | Pinned Godot/FRT/GUT versions and coupling rules |
