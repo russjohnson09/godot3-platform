@@ -63,6 +63,25 @@ func test_jump_leaves_floor():
 	var params = get_signal_parameters(_player, "sfx")
 	assert_eq(params, ["land"], "landed again after jump")
 
+func _apex_after_jump(press_frames: int) -> float:
+	Input.action_press("jump")
+	for _i in press_frames:
+		yield(get_tree(), "physics_frame")
+	Input.action_release("jump")
+	var apex := 0.0
+	for _i in 70:
+		yield(get_tree(), "physics_frame")
+		apex = min(apex, _player.position.y)
+	yield(_settle(), "completed")
+	return apex
+
+func test_jump_height_scales_with_press_time():
+	# Held jump reaches full height; a tap cuts the rise short.
+	yield(_settle(), "completed")
+	var full: float = yield(_apex_after_jump(30), "completed")
+	var tap: float = yield(_apex_after_jump(1), "completed")
+	assert_gt(tap, full + 40.0, "released jump rises much lower than held")
+
 func test_dash_moves_faster_than_run():
 	yield(_settle(), "completed")
 	watch_signals(_player)

@@ -19,6 +19,7 @@ const DASH_SPEED := 170.0
 const DASH_TIME := 0.18
 const ATTACK_TIME := 0.3
 const JUMP_BUFFER := 0.12
+const JUMP_CUT := 0.5
 
 export var character := "hero"  # FRAMES_BUILDER.DEFAULT
 
@@ -131,6 +132,8 @@ func _update_velocity(delta: float) -> void:
 		velocity.y = -JUMP_SPEED
 		_jump_buffer = 0
 		_play_sfx("jump")
+	if Input.is_action_just_released("jump") and velocity.y < 0:
+		velocity.y *= JUMP_CUT
 
 func _attack() -> void:
 	var meta: Dictionary = FRAMES_BUILDER.char_meta(character)
