@@ -24,6 +24,11 @@ case "$TRIPLE" in
 			cp "$dir/libpong_sim.so" "$out/libpong_sim.so"
 		fi ;;
 	*windows*) cp "$dir/pong_sim.dll" "$out/pong_sim.dll" ;;
+	# Android ABIs get their own names - the bionic .so differs from
+	# the linux-gnu one used by FRT/Pi, and each gdnlib Android.<abi>
+	# entry needs a separate file.
+	aarch64-linux-android)     cp "$dir/libpong_sim.so" "$out/libpong_sim_android_arm64.so" ;;
+	armv7-linux-androideabi)   cp "$dir/libpong_sim.so" "$out/libpong_sim_android_armv7.so" ;;
 	*aarch64*) cp "$dir/libpong_sim.so" "$out/libpong_sim_arm64.so" ;; # FRT/Pi
 	*)         cp "$dir/libpong_sim.so" "$out/libpong_sim.so" ;;
 esac

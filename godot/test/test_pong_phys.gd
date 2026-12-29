@@ -104,7 +104,7 @@ func test_scores_use_bitmap_fonts():
 # so only the clean first flight is asserted.
 func test_first_flight_matches_rust_sim():
 	yield(get_tree(), "physics_frame")
-	var sim: Reference = PongSim.new()
+	var sim: Object = PongSim.new()
 	sim.set_ai(1)
 	for _i in 61: # step past the 1s serve delay
 		sim.step(0, 1.0 / 60.0)

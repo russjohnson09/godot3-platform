@@ -24,6 +24,11 @@ case "$TRIPLE" in
 			cp "$dir/libpacman_sim.so" "$out/libpacman_sim.so"
 		fi ;;
 	*windows*) cp "$dir/pacman_sim.dll" "$out/pacman_sim.dll" ;;
+	# Android ABIs get their own names - the bionic .so differs from
+	# the linux-gnu one used by FRT/Pi, and each gdnlib Android.<abi>
+	# entry needs a separate file.
+	aarch64-linux-android)     cp "$dir/libpacman_sim.so" "$out/libpacman_sim_android_arm64.so" ;;
+	armv7-linux-androideabi)   cp "$dir/libpacman_sim.so" "$out/libpacman_sim_android_armv7.so" ;;
 	*aarch64*) cp "$dir/libpacman_sim.so" "$out/libpacman_sim_arm64.so" ;; # FRT/Pi
 	*)         cp "$dir/libpacman_sim.so" "$out/libpacman_sim.so" ;;
 esac

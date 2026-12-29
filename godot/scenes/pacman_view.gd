@@ -57,7 +57,7 @@ const GHOST_COLORS := [
 	Color(1.0, 0.7, 0.3), # clyde orange
 ]
 
-var _sim: Reference
+var _sim: Object
 var _pause: CanvasLayer
 var _wall_segs: Array = []
 var _dots := {} # "x,y" -> true for dot cells (energizers in _pills)
@@ -77,7 +77,7 @@ onready var _ghosts := [$Maze/Blinky, $Maze/Pinky, $Maze/Inky, $Maze/Clyde]
 
 # Subclasses return the sim object (GDNative PacmanSim or the
 # GDScript pacman_engine_sim) — the rest of the scene is identical.
-func _make_sim() -> Reference:
+func _make_sim() -> Object:
 	return null
 
 

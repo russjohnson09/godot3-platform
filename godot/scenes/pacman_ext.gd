@@ -7,5 +7,5 @@ extends "res://scenes/pacman_view.gd"
 
 const PacmanSim := preload("res://gdnative/pacman_sim.gdns")
 
-func _make_sim() -> Reference:
+func _make_sim() -> Object:
 	return PacmanSim.new()
