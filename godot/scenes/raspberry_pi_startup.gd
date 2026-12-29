@@ -31,6 +31,8 @@ func _ready() -> void:
 		{"label": "Bitmap font test", "scene": "res://scenes/tests/bitmap_font_test.tscn"},
 		{"label": "Pong (extension)", "scene": "res://scenes/pong_ext.tscn"},
 		{"label": "Pong (physics)", "scene": "res://scenes/pong_phys.tscn"},
+		{"label": "Pac-Man (rust sim)", "scene": "res://scenes/pacman_ext.tscn"},
+		{"label": "Pac-Man (engine)", "scene": "res://scenes/pacman_engine.tscn"},
 	]
 	for i in QUIT_OPTION_COUNT:
 		_options.append({"label": "Quit %d" % (i + 1), "quit": true})
