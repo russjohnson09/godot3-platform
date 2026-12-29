@@ -32,6 +32,7 @@ Scripts live in `tools/mame/`:
 | `pac_corr.lua` | correlate RAM bytes vs sprite-reg positions |
 | `pac_pos.lua` | per-frame decoded actor positions |
 | `pac_fright.lua` | waypoint-drive pac to an energizer, watch palettes |
+| `pac_replay.lua` | drive a full-maze route, record input+position CSV |
 
 ## Lua API gotchas
 
@@ -51,11 +52,12 @@ Scripts live in `tools/mame/`:
 ## Pac-Man RAM map (empirically decoded)
 
 - **`0x4C30–0x4C3F`** — sprite position regs (mirror of `:spriteram2`
-  at 0x5060): 2 bytes/sprite: byte0 = x_reg → **x = 264 − reg**,
-  byte1 = y_reg → **y ≈ reg − 22** (our sim px coords; verify offset
-  against spawn). Sprite 1 = pac at `0x4C34/35`, ghosts at
-  `0x4C36–0x4C3C`; `x>240` = tunnel wrap; parked sprites read
-  (258,296).
+  at 0x5060), `(x_reg, y_reg)` pairs per slot; decode to sim coords:
+  **x = 246 − reg, y = 256 − reg** (verified against the READY dump
+  and live screenshots). Slot order: 0 unused, **1 = blinky,
+  2 = pinky, 3 = inky, 4 = clyde, 5 = pac, 6 = fruit**. Spawn reads
+  blinky (112,92), pen ghosts y=116, pac (112,188); parked sprites
+  read ~(240,248).
 - **`0x4C20–0x4C2F`** (mirror of `:spriteram`/0x4FF0) — per sprite:
   byte0 = tile/anim index, byte1 = **palette** (ghosts 01/03/05/07;
   blue = `0x11` during fright; pac `0x09`).
@@ -66,10 +68,38 @@ Scripts live in `tools/mame/`:
 - Work-RAM activity also seen at `0x4C0A/4C12/4C1A` (per-actor state)
   and `0x4D09` (pac pos hi-byte?).
 
+## Sim-vs-hardware replay diff
+
+`tools/mame/pac_replay.lua` steers pac through a BFS route covering
+the whole maze (ending parked at the safe-spot alley) and records
+`mame_trace.csv` — per frame: input bits + decoded positions of all 5
+actors + ghost palette bytes. `rust/pacman-sim/examples/replay.rs`
+replays the same input stream through our sim, splits the comparison
+into segments at each MAME-side death (pac position teleports when
+the sprite slot is repurposed during the death animation), and
+reports mean/max position error per segment.
+
+```sh
+mame.exe pacman -rompath <repo>/local -autoboot_script pac_replay.lua \
+    -video none -sound none -nothrottle -console
+cargo run --release --example replay -- mame_trace.csv   # in rust/pacman-sim
+```
+
+First results (L1 route, ~4000 frames): pac mean error **2–13 px**
+per death-free segment — same inputs produce near-identical
+trajectories. Ghosts diverge more (33–124 px mean): chase targeting
+compounds any small drift and fright turns are PRNG-driven (the ROM
+sequence is not replicated). Deaths realign briefly then diverge;
+segments after the first death are less meaningful.
+
 ## Known limits
 
-- Input waypoints drift: field timings shift slightly run-to-run
-  (READY length varies); waypoint legs need generous tolerances or
-  hold-multiple-directions steering.
-- The 0x4C30 y-axis offset (−22) is approximate — calibrate against a
-  known spawn frame before doing pixel-exact diffs.
+- Steering inputs only land if latched until the next frame —
+  `field:set_value` must persist across a full frame (clear at the
+  top of the next callback, not at the end of the current one).
+- Per-tile waypoints (one per maze tile, BFS-computed) steer
+  reliably; sparse corner waypoints get pac pinned on walls.
+- After a pac death the sprite slot decodes as garbage until respawn
+  — split segments there rather than comparing raw positions.
+- `0x4e00 == 3` fires in attract too; detect live play via the spawn
+  layout (pac ≈ (112,188), ghosts in pen), not the state byte.
