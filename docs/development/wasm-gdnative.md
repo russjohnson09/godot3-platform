@@ -3,6 +3,26 @@
 How `pacman-sim` was made to run inside the HTML5 export, and every
 dead end hit along the way. Read this before touching the web build.
 
+## Anatomy of the export
+
+Three wasm binaries ship in `builds/web/` — all required:
+
+| File | Role |
+|---|---|
+| `index.wasm` (~1.6 MB) | **Main module** — the relocatable host: Emscripten runtime, libc/system libs, owns the shared memory + function table. Thin on purpose. |
+| `index.side.wasm` (~21 MB) | **The engine itself**, built position-independent and loaded *as a dynamic library* by the host at boot. |
+| `libpacman_sim_web.so` (~74 KB) | **Our sim** — another side module, `dlopen`ed when the GDNative lib initializes. |
+
+Browsers have no `dlopen`, so Emscripten emulates it: every loadable
+binary is a *side module* linking into the main module's shared
+memory and table. A normal wasm engine binary could never load
+`pacman_sim` — so in the GDNative export variant Godot inverts the
+usual arrangement: the thin host owns the runtime, and the engine
+becomes a side module loaded at startup, exactly like our lib.
+
+The `.so` suffix on our lib is a naming trick only — the bytes are
+real wasm. See "The fix" below for why the name matters.
+
 ## Toolchain version saga
 
 - Official Godot **3.6** export templates were built with emsdk
@@ -53,10 +73,10 @@ What was verified, in order:
            return `${loadPath}.wasm`;
        }
 
-   So the async preload fetched **`index.wasm` — the engine binary
-   itself** — instantiated it, and stored its exports on the DSO
+   So the async preload fetched **`index.wasm` — the host module,
+   not our lib** — instantiated it, and stored its exports on the DSO
    named `libpacman_sim.wasm`. `dlopen` found the DSO fine; `dlsym`
-   correctly reported that the engine exports no
+   correctly reported that the host exports no
    `godot_gdnative_init`.
 
 ## The fix: name it `.so`
@@ -70,6 +90,17 @@ bytes, instantiate the real side module, and dlsym resolves.
 `.so` is also the conventional suffix Emscripten uses for side
 modules (its `canHandle` preload check even requires it), so this
 aligns with upstream assumptions rather than fighting them.
+
+## Second bug: signature mismatch at `call_indirect`
+
+With the real bytes loading, the next console error was
+`RuntimeError: function signature mismatch`. wasm `call_indirect`
+checks **return types too** — unlike native, where a stray return
+register is ignored. Our `godot_nativescript_init` returned `u8`;
+the engine invokes it through a `void (*)(void *)` typedef
+(`nativescript.cpp` init path). One-line fix in `godot.rs` — return
+`()`. When adding new engine-facing callbacks, match the header
+signature *exactly* — wasm is unforgiving where native ABI is lax.
 
 ## Export gotchas worth remembering
 
