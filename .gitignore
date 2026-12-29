@@ -21,6 +21,7 @@ Thumbs.db
 
 # Rust
 rust/pong-sim/target/
+rust/pacman-sim/target/
 
 # GDNative build outputs (rebuilt by scripts/build-pong-sim.sh)
 godot/gdnative/bin/
