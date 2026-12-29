@@ -86,13 +86,32 @@ func test_dash_retreats_backward():
 	yield(_settle(), "completed")
 	watch_signals(_player)
 	var start_x: float = _player.position.x
-	yield(_press("dash", 1), "completed")
+	yield(_press("dash", 15), "completed")  # hold for the full dash
 	for _i in 12:
 		yield(get_tree(), "physics_frame")
 	var dash_dx: float = _player.position.x - start_x
 	assert_lt(dash_dx, -25.0, "dash retreats opposite to facing")
 	assert_signal_emitted_with_parameters(_player, "sfx", ["dash"], 0)
 	yield(_settle(), "completed")
+
+func _dash_distance(press_frames: int) -> float:
+	var start: float = _player.position.x
+	Input.action_press("dash")
+	for _i in press_frames:
+		yield(get_tree(), "physics_frame")
+	Input.action_release("dash")
+	for _i in 15:
+		yield(get_tree(), "physics_frame")
+	yield(_settle(), "completed")
+	return abs(_player.position.x - start)
+
+func test_dash_length_scales_with_press_time():
+	# Held dash runs the full DASH_TIME; a tap is cut to DASH_MIN_TIME.
+	yield(_settle(), "completed")
+	var tap: float = yield(_dash_distance(3), "completed")
+	var held: float = yield(_dash_distance(15), "completed")
+	assert_lt(tap, 28.0, "released dash is cut short")
+	assert_gt(held, tap + 8.0, "held dash travels farther than a tap")
 
 func _slab(center: Vector2, extents: Vector2) -> void:
 	# Low ceiling: StaticBody2D on the world layer.
@@ -125,7 +144,7 @@ func test_slide_continues_until_standing_fits():
 	for _i in 3:
 		yield(get_tree(), "physics_frame")
 	Input.action_release("move_left")
-	yield(_press("dash", 1), "completed")
+	yield(_press("dash", 15), "completed")  # held dash reaches the tunnel mouth
 	var saw_blocked := false
 	for _i in 80:
 		yield(get_tree(), "physics_frame")

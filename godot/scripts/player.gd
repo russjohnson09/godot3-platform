@@ -17,6 +17,7 @@ const RUN_SPEED := 70.0
 const JUMP_SPEED := 520.0
 const DASH_SPEED := 170.0
 const DASH_TIME := 0.18
+const DASH_MIN_TIME := 0.06
 const ATTACK_TIME := 0.3
 const JUMP_BUFFER := 0.12
 const JUMP_CUT := 0.5
@@ -112,6 +113,8 @@ func _update_velocity(delta: float) -> void:
 		_slide_dir = -facing  # backdash: retreat while still facing forward
 		_sliding = true
 		_play_sfx("dash")
+	if Input.is_action_just_released("dash") and _dash_timer > DASH_MIN_TIME:
+		_dash_timer = DASH_MIN_TIME  # release cuts the slide, tap still gets a hop
 	if Input.is_action_just_pressed("fire") and _attack_timer <= 0 and not _sliding:
 		_attack()
 	if _sliding:
