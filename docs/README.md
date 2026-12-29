@@ -19,6 +19,7 @@ Small, single-topic files grouped by category. Update this index when adding or 
 | `development/ci.md` | GitHub Actions workflow (tests + exports) |
 | `development/toolchain.md` | Pinned Godot/FRT/GUT versions and coupling rules |
 | `development/conventions.md` | GDScript style and project layout |
+| `development/git-flow.md` | Branching + squash-merge rules; Rust crate dep discipline |
 | `platforms/android-touch-controls.md` | Touch buttons in the pillarbox margins (plan) |
 | `platforms/game-hat.md` | Waveshare Game HAT display/input specs |
 | `platforms/raspberry-pi.md` | Pi 3B constraints and the FRT/KMS decision |
