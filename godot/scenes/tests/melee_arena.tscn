@@ -16,11 +16,11 @@ script = ExtResource( 1 )
 [node name="Player" parent="." instance=ExtResource( 2 )]
 position = Vector2( 40, 100 )
 
+[node name="Camera" parent="Player" index="2"]
+limit_bottom = 200
+
 [node name="Enemy" parent="." instance=ExtResource( 3 )]
 position = Vector2( 215, 120 )
-
-[node name="Camera" parent="Player" index="2"]
-limit_bottom = 152
 
 [node name="Floor" type="StaticBody2D" parent="."]
 
@@ -41,4 +41,5 @@ polygon = PoolVector2Array( 0, 152, 720, 152, 720, 160, 0, 160 )
 [node name="CeilingVis" type="Polygon2D" parent="."]
 color = Color( 0.25, 0.27, 0.35, 1 )
 polygon = PoolVector2Array( 75, 114, 185, 114, 185, 122, 75, 122 )
+
 [editable path="Player"]

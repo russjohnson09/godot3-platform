@@ -82,7 +82,7 @@ func test_jump_height_scales_with_press_time():
 	var tap: float = yield(_apex_after_jump(1), "completed")
 	assert_gt(tap, full + 40.0, "released jump rises much lower than held")
 
-func test_dash_moves_faster_than_run():
+func test_dash_retreats_backward():
 	yield(_settle(), "completed")
 	watch_signals(_player)
 	var start_x: float = _player.position.x
@@ -90,7 +90,7 @@ func test_dash_moves_faster_than_run():
 	for _i in 12:
 		yield(get_tree(), "physics_frame")
 	var dash_dx: float = _player.position.x - start_x
-	assert_gt(dash_dx, 25.0, "dash covers ground fast")
+	assert_lt(dash_dx, -25.0, "dash retreats opposite to facing")
 	assert_signal_emitted_with_parameters(_player, "sfx", ["dash"], 0)
 	yield(_settle(), "completed")
 
@@ -118,9 +118,13 @@ func test_walk_blocked_by_low_ceiling():
 func test_slide_continues_until_standing_fits():
 	# Same gap - the 24 px slide body fits; when the dash ends with
 	# no headroom the slide keeps the last input direction until clear.
+	# Dash is a backdash: face away from the tunnel to slide into it.
 	_slab(Vector2(65, -39), Vector2(35, 4))
 	yield(_settle(), "completed")
-	Input.action_press("move_right")
+	Input.action_press("move_left")
+	for _i in 3:
+		yield(get_tree(), "physics_frame")
+	Input.action_release("move_left")
 	yield(_press("dash", 1), "completed")
 	var saw_blocked := false
 	for _i in 80:

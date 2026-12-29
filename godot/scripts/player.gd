@@ -109,8 +109,7 @@ func _update_velocity(delta: float) -> void:
 		_jump_buffer = JUMP_BUFFER
 	if Input.is_action_just_pressed("dash") and _dash_timer <= 0 and not _sliding:
 		_dash_timer = DASH_TIME
-		_slide_dir = int(sign(dir)) if dir != 0 else facing
-		facing = _slide_dir
+		_slide_dir = -facing  # backdash: retreat while still facing forward
 		_sliding = true
 		_play_sfx("dash")
 	if Input.is_action_just_pressed("fire") and _attack_timer <= 0 and not _sliding:
