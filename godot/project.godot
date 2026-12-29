@@ -120,6 +120,12 @@ start={
 
 pointing/emulate_touch_from_mouse=true
 
+[layer_names]
+
+2d_physics/layer_1="world"
+2d_physics/layer_2="player"
+2d_physics/layer_3="enemies"
+
 [rendering]
 
 quality/driver/driver_name="GLES2"
@@ -127,9 +133,3 @@ quality/driver/driver_name="GLES2"
 vram_compression/import_etc=true
 environment/default_clear_color=Color( 0.15, 0.15, 0.2, 1 )
 quality/2d/use_pixel_snap=true
-
-[layer_names]
-
-2d_physics/layer_1="world"
-2d_physics/layer_2="player"
-2d_physics/layer_3="enemies"

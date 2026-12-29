@@ -14,7 +14,7 @@ const SFX := {
 
 const GRAVITY := 1100.0
 const RUN_SPEED := 70.0
-const JUMP_SPEED := 260.0
+const JUMP_SPEED := 520.0
 const DASH_SPEED := 170.0
 const DASH_TIME := 0.18
 const ATTACK_TIME := 0.3

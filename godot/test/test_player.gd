@@ -57,7 +57,7 @@ func test_jump_leaves_floor():
 	yield(_settle(), "completed")
 	watch_signals(_player)
 	yield(_press("jump"), "completed")
-	for _i in 40:
+	for _i in 70:
 		yield(get_tree(), "physics_frame")
 	assert_signal_emitted_with_parameters(_player, "sfx", ["jump"], 0)
 	var params = get_signal_parameters(_player, "sfx")
