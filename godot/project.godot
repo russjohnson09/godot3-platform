@@ -33,6 +33,7 @@ run/main_scene="res://scenes/raspberry_pi_startup.tscn"
 [autoload]
 
 Pi="*res://autoload/pi.gd"
+WinSnap="*res://autoload/window_snap.gd"
 
 [display]
 
