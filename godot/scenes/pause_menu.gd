@@ -4,11 +4,15 @@ extends CanvasLayer
 # (pause_mode = PROCESS in the .tscn). start/select navigate;
 # scene hides itself until open(). Run standalone to preview.
 
+signal toggle_changed(on)
+
 const TITLE_SCENE := "res://scenes/game_start.tscn"
 const NAMES := ["resume", "title screen", "quit"]
 
 var title_scene := TITLE_SCENE # where "title screen" leads
 var controls_text := "" # per-game instructions; shown while paused
+var toggle_name := "" # extra on/off row after "resume" when non-empty
+var toggle_on := false
 var _selected := 0
 var _shot_path := ""
 var _frames := 0
@@ -18,6 +22,7 @@ onready var _options := [
 	$Center/Panel/VBox/Options/TitleScreen,
 	$Center/Panel/VBox/Options/Quit,
 ]
+onready var _toggle: Label = $Center/Panel/VBox/Options/Debug
 
 func _ready() -> void:
 	# Standalone run previews the real open() path (paused tree
@@ -63,20 +68,36 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("start"):
 		_activate(_selected)
 
+func _nav() -> Array:
+	var nav := _options.duplicate()
+	if toggle_name != "":
+		nav.insert(1, _toggle)
+	return nav
+
 func _move(dir: int) -> void:
-	_selected = posmod(_selected + dir, _options.size())
+	_selected = posmod(_selected + dir, _nav().size())
 	_refresh()
 
 func _refresh() -> void:
 	var controls: Label = $Center/Panel/VBox/Controls
 	controls.text = controls_text
 	controls.visible = controls_text != ""
-	for i in _options.size():
-		var prefix := "> " if i == _selected else "  "
-		_options[i].text = prefix + NAMES[i]
+	_toggle.visible = toggle_name != ""
+	var nav := _nav()
+	for i in nav.size():
+		var name: String = NAMES[_options.find(nav[i])]
+		if nav[i] == _toggle:
+			name = "%s: %s" % [toggle_name, "on" if toggle_on else "off"]
+		nav[i].text = ("> " if i == _selected else "  ") + name
 
 func _activate(index: int) -> void:
-	match index:
+	var nav := _nav()
+	if nav[index] == _toggle:
+		toggle_on = not toggle_on
+		emit_signal("toggle_changed", toggle_on)
+		_refresh()
+		return
+	match _options.find(nav[index]):
 		0:
 			close()
 		1:

@@ -48,9 +48,9 @@ const DOT_COLOR := Color(1.0, 0.85, 0.6)
 const FRIGHT_COLOR := Color(0.13, 0.26, 1.0)
 const EYES_COLOR := Color(0.9, 0.9, 1.0, 0.55)
 const DIR_ROT := [PI, -PI / 2, 0.0, PI / 2] # sprites face right
-# Debug overlay: draw each ghost's target tile (from ghost_target_x/y)
-# in its color. Off by default; flip on to inspect pathing.
-const DEBUG_TARGETS := false
+# Debug overlay: each ghost's target tile line + committed next-turn
+# tick (rust sim). On by default; pause-menu "ghost debug" toggles.
+var _debug_targets := true # ghost target/next-turn overlay; pause-menu toggle
 const GHOST_COLORS := [
 	Color(1.0, 0.1, 0.1), # blinky red
 	Color(1.0, 0.7, 0.9), # pinky pink
@@ -87,6 +87,9 @@ func _ready() -> void:
 	_pause = PAUSE_MENU.instance()
 	_pause.title_scene = "res://scenes/raspberry_pi_startup.tscn"
 	_pause.controls_text = "d-pad/arrows steer - eat all dots"
+	_pause.toggle_name = "ghost debug"
+	_pause.toggle_on = _debug_targets
+	_pause.connect("toggle_changed", self, "_on_debug_toggled")
 	add_child(_pause)
 	_score.add_font_override("font", load("res://assets/fonts/score-red.fnt"))
 	_banner.add_font_override("font", load("res://assets/fonts/score-blue.fnt"))
@@ -278,7 +281,7 @@ func _draw() -> void:
 	draw_line(
 		Vector2(13 * TILE, 12 * TILE + 4), Vector2(15 * TILE, 12 * TILE + 4),
 		DOOR_COLOR, 2.0)
-	if DEBUG_TARGETS and _sim != null:
+	if _debug_targets and _sim != null:
 		for i in 4:
 			var from := Vector2(_sim.ghost_x(i), _sim.ghost_y(i))
 			# committed next turn (rust sim only): tick in the next_dir
@@ -333,6 +336,10 @@ func _add_touch_controls() -> void:
 
 func _on_game_area_changed(area: Rect2) -> void:
 	position = area.position
+	update()
+
+func _on_debug_toggled(on: bool) -> void:
+	_debug_targets = on
 	update()
 
 func _fit_window() -> void:
