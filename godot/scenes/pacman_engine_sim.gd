@@ -101,6 +101,12 @@ func ghost_state(i: int) -> int:
 	return _ghosts[i].state
 
 
+# Per-ghost fright flag (arcade tracks fright per ghost — a
+# regenerated ghost re-emerges unfrightened and lethal mid-fright).
+func ghost_frightened(i: int) -> int:
+	return 1 if _ghosts[i].frightened else 0
+
+
 func mode() -> int:
 	return _mode
 
@@ -157,7 +163,7 @@ func _target_px(i: int) -> Vector2:
 	var g: Dictionary = _ghosts[i]
 	if g.state == Shared.G_EYES:
 		return Vector2(13 * Shared.TILE + 4, 11 * Shared.TILE + 4)
-	if g.state != Shared.G_ACTIVE or _mode == Shared.M_FRIGHT:
+	if g.state != Shared.G_ACTIVE or g.frightened:
 		return Vector2(-1, -1)
 	var t: Vector2 = ghost_target(i)
 	return t * Shared.TILE + Vector2(4, 4)
@@ -243,10 +249,10 @@ func _deal_positions() -> void:
 	_dots_eaten_life = 0
 	var g := Shared
 	_ghosts = [
-		{"x": g.DOOR_X, "y": g.DOOR_Y, "dir": g.DIR_LEFT, "state": g.G_ACTIVE, "house_timer": 0},
-		{"x": g.DOOR_X, "y": g.HOUSE_Y, "dir": g.DIR_DOWN, "state": g.G_HOUSE, "house_timer": 0},
-		{"x": g.DOOR_X - 16.0, "y": g.HOUSE_Y, "dir": g.DIR_UP, "state": g.G_HOUSE, "house_timer": 0},
-		{"x": g.DOOR_X + 16.0, "y": g.HOUSE_Y, "dir": g.DIR_UP, "state": g.G_HOUSE, "house_timer": 0},
+		{"x": g.DOOR_X, "y": g.DOOR_Y, "dir": g.DIR_LEFT, "state": g.G_ACTIVE, "house_timer": 0, "frightened": false},
+		{"x": g.DOOR_X, "y": g.HOUSE_Y, "dir": g.DIR_DOWN, "state": g.G_HOUSE, "house_timer": 0, "frightened": false},
+		{"x": g.DOOR_X - 16.0, "y": g.HOUSE_Y, "dir": g.DIR_UP, "state": g.G_HOUSE, "house_timer": 0, "frightened": false},
+		{"x": g.DOOR_X + 16.0, "y": g.HOUSE_Y, "dir": g.DIR_UP, "state": g.G_HOUSE, "house_timer": 0, "frightened": false},
 	]
 
 
@@ -335,6 +341,8 @@ func _tick_modes() -> void:
 		if _fright_timer == 0:
 			_mode = Shared.M_SCATTER if _mode_idx % 2 == 0 else Shared.M_CHASE
 			_ghost_chain = 0
+			for g in _ghosts:
+				g.frightened = false
 		return
 	_mode_timer -= 1
 	if _mode_timer <= 0 and _mode_idx < 7:
@@ -356,6 +364,12 @@ func _enter_fright() -> void:
 	if _fright_secs() > 0:
 		_mode = Shared.M_FRIGHT
 		_fright_timer = _fright_secs() * 60
+		# Energizers only affect bodied ghosts — eyes heading home are
+		# unaffected and regenerate lethal while the timer still runs.
+		for g in _ghosts:
+			if g.state == Shared.G_ACTIVE or g.state == Shared.G_HOUSE \
+					or g.state == Shared.G_LEAVING:
+				g.frightened = true
 
 
 func _tick_fruit() -> int:
@@ -546,11 +560,11 @@ func _travel_ghost(i: int) -> void:
 	var tx := int(g.x / Shared.TILE)
 	var ty := int(g.y / Shared.TILE)
 	var in_tunnel: bool = ty == 14 and (tx < 6 or tx > 21)
-	var spd: float = s[3] if _mode == Shared.M_FRIGHT else s[2]
+	var spd: float = s[3] if g.frightened else s[2]
 	if in_tunnel:
 		spd = s[4]
 	# Cruise Elroy: Blinky speeds up late in the level.
-	if i == 0 and _mode != Shared.M_FRIGHT:
+	if i == 0 and not g.frightened:
 		if _dots_left <= 10:
 			spd = s[2] * 1.15
 		elif _dots_left <= 20:
@@ -584,7 +598,7 @@ func _travel_to(i: int, spd: float, land_x: int, land_y: int) -> bool:
 
 func _choose_ghost_dir(i: int, tx: int, ty: int) -> int:
 	var g: Dictionary = _ghosts[i]
-	if _mode == Shared.M_FRIGHT and g.state != Shared.G_EYES:
+	if g.frightened and g.state != Shared.G_EYES:
 		return _fright_dir(g, tx, ty)
 	var target: Vector2 = ghost_target(i)
 	var pick := _astar_dir(Vector2(tx, ty), target)
@@ -692,8 +706,9 @@ func _collide() -> int:
 		var dy: float = g.y - _pac.y
 		if dx * dx + dy * dy >= COLLIDE_DIST2:
 			continue
-		if _mode == Shared.M_FRIGHT:
+		if g.frightened:
 			g.state = Shared.G_EYES
+			g.frightened = false
 			_score += 200 << int(min(_ghost_chain, 3))
 			_ghost_chain += 1
 			ev |= Shared.EV_GHOST_EATEN | _check_extra_life()

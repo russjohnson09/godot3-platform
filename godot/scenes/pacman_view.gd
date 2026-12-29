@@ -203,7 +203,7 @@ func _sync() -> void:
 		var st: int = _sim.ghost_state(i)
 		if st == G_EYES or st == G_ENTERING:
 			spr.modulate = EYES_COLOR
-		elif _sim.mode() == M_FRIGHT:
+		elif _sim.ghost_frightened(i) == 1:
 			spr.modulate = Color.white if _sim.fright_flash() == 1 else FRIGHT_COLOR
 		else:
 			spr.modulate = Color.white

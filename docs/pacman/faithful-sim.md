@@ -44,6 +44,9 @@ once "Cruise Elroy" kicks in (speed boost when few pellets remain).
   only; ignored while frightened.
 - Tunnel zone slows ghosts; frightened ghosts are slower everywhere;
   eyes are fast.
+- Fright is per-ghost: an energizer flags every bodied ghost; an eaten
+  ghost's eyes return home and it regenerates NORMAL and lethal, even
+  mid-fright — the same ghost can't be eaten twice on one energizer.
 - Ghost house exit rules: Pinky leaves immediately; Inky and Clyde
   exit on per-level pellet counters (plus the global counter used
   after a death).
@@ -102,6 +105,12 @@ Fixed against the audit (each maps to an `arcade-behavior.md` rule):
 - [x] **Cornering**: diagonal move onto the lane center within the
   turn window (window constants approximate).
 - [x] **Fruit TTL**: 600 frames (10 s), the ROM constant.
+- [x] **Per-ghost fright flag**: edibility, speed pattern, and turn
+  choice key off `ghost.frightened`, not the global mode — a
+  regenerated ghost re-emerges lethal while the fright timer runs
+  (`regenerated_ghost_is_lethal_mid_fright`). Exposed to the view as
+  `ghost_frightened(i)` so it renders in its own color while others
+  are still blue.
 
 Remaining deltas (accepted, minor):
 

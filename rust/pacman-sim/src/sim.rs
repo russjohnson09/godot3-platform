@@ -281,6 +281,12 @@ pub struct Ghost {
     /// A mode change happened while inside; exit veering right.
     pub exit_right: bool,
     pub state: i64,
+    /// Per-ghost fright flag (the arcade tracks this per ghost, not
+    /// globally): set by an energizer on every bodied ghost, cleared
+    /// when the ghost is eaten or the fright timer expires. A
+    /// regenerated ghost re-emerges unfrightened and lethal while the
+    /// fright timer still runs.
+    pub frightened: bool,
     /// Pattern rotation state: normal, fright, tunnel, elroy1, elroy2.
     pat: [u32; 5],
     /// Personal dot counter (ghosts 1-3); counts only while active.
@@ -360,6 +366,7 @@ impl Sim {
                 pending_reverse: false,
                 exit_right: false,
                 state: G_HOUSE,
+                frightened: false,
                 pat: [0; 5],
                 dot_counter: 0,
             }; 4],
@@ -483,6 +490,7 @@ impl Sim {
             pending_reverse: false,
             exit_right: false,
             state,
+            frightened: false,
             pat: [0; 5],
             dot_counter: counter,
         };
@@ -560,7 +568,7 @@ impl Sim {
         if g.state == G_EYES {
             return (13 * TILE_I + 4, YARD_Y);
         }
-        if g.state != G_ACTIVE || self.mode == M_FRIGHT {
+        if g.state != G_ACTIVE || g.frightened {
             return (-1, -1);
         }
         let (tx, ty) = self.ghost_target(i);
@@ -645,6 +653,9 @@ impl Sim {
             if self.fright_timer == 0 {
                 self.mode = if self.mode_idx % 2 == 0 { M_SCATTER } else { M_CHASE };
                 self.ghost_chain = 0;
+                for g in self.ghosts.iter_mut() {
+                    g.frightened = false;
+                }
                 // Fright-end is a mode change for house exit
                 // direction, but does NOT force a reversal.
                 self.flag_exit_right();
@@ -692,6 +703,14 @@ impl Sim {
         if self.fright_secs() > 0 {
             self.mode = M_FRIGHT;
             self.fright_timer = self.fright_secs() * 60;
+            // Energizers only affect bodied ghosts - a ghost already
+            // disembodied (eyes heading home) is unaffected and
+            // regenerates lethal, even if the timer is still running.
+            for g in self.ghosts.iter_mut() {
+                if g.state == G_ACTIVE || g.state == G_HOUSE || g.state == G_LEAVING {
+                    g.frightened = true;
+                }
+            }
         }
     }
 
@@ -1014,7 +1033,7 @@ impl Sim {
         // 3 elroy1, 4 elroy2 (see reset_patterns).
         let idx = if in_tunnel {
             2
-        } else if self.mode == M_FRIGHT {
+        } else if g.frightened {
             1
         } else if i == 0 {
             let e = elroy_dots(self.level);
@@ -1074,7 +1093,7 @@ impl Sim {
     /// the PRNG first-try + clockwise scan.
     pub fn choose_ghost_dir(&mut self, i: usize, tx: i32, ty: i32) -> Dir {
         let g = self.ghosts[i];
-        let frightened = self.mode == M_FRIGHT && g.state != G_EYES;
+        let frightened = g.frightened;
         let eyes = g.state == G_EYES;
         let mut options: Vec<Dir> = Vec::with_capacity(4);
         // Iteration order is the arcade tie-break: up>left>down>right.
@@ -1186,10 +1205,13 @@ impl Sim {
             if (tile_of(g.x), tile_of(g.y)) != pt {
                 continue;
             }
-            if self.mode == M_FRIGHT {
-                // Becoming eyes drops mode-change bookkeeping and
-                // keeps the current heading until the next decision.
+            if g.frightened {
+                // Becoming eyes drops mode-change bookkeeping, keeps
+                // the current heading until the next decision, and
+                // clears the fright flag so the ghost regenerates
+                // lethal when it leaves the house again.
                 self.ghosts[i].state = G_EYES;
+                self.ghosts[i].frightened = false;
                 self.ghosts[i].pending_reverse = false;
                 self.ghosts[i].next_dir = g.dir;
                 let chain = self.ghost_chain.min(3);

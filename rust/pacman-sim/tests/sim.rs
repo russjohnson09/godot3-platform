@@ -295,6 +295,7 @@ fn no_up_zones_exclude_up_but_not_in_fright() {
     // Frightened mode ignores the zones entirely: over many PRNG
     // decisions up must appear at least once.
     s.mode = M_FRIGHT;
+    s.ghosts[0].frightened = true;
     s.ghosts[0].dir = Dir::Left;
     let ups = (0..40)
         .filter(|_| s.choose_ghost_dir(0, 12, 11) == Dir::Up)
@@ -844,4 +845,47 @@ fn blocked_pac_turns_onto_any_open_lane() {
         }
     }
     assert!(cases > 800, "sweep covered only {} cases", cases);
+}
+
+/// The arcade tracks fright per ghost: an eaten ghost's eyes return
+/// home and the ghost regenerates NORMAL and lethal, even while the
+/// fright timer still runs. Regression for the global-mode bug where
+/// a regenerated ghost stayed edible and could be double-eaten.
+#[test]
+fn regenerated_ghost_is_lethal_mid_fright() {
+    let mut s = Sim::new();
+    into_play(&mut s);
+    park_ghosts(&mut s);
+    // Eat the bottom-right energizer: fright flags on all bodied.
+    park_pac(&mut s, 26, 23);
+    let mut ev = 0;
+    for _ in 0..10 {
+        ev = s.step(0);
+        if ev & EV_ENERGIZER != 0 {
+            break;
+        }
+    }
+    assert!(ev & EV_ENERGIZER != 0, "never reached energizer");
+    assert_eq!(s.mode, M_FRIGHT);
+    assert!(s.fright_timer > 0);
+    for g in s.ghosts.iter() {
+        assert!(g.frightened, "bodied ghost should be frightened");
+    }
+    // Eat ghost 1: park it on pac's tile.
+    s.ghosts[1].x = s.pac_x;
+    s.ghosts[1].y = s.pac_y;
+    let ev = s.step(0);
+    assert!(ev & EV_GHOST_EATEN != 0);
+    assert_eq!(s.ghosts[1].state, G_EYES);
+    assert!(!s.ghosts[1].frightened, "eaten ghost loses fright flag");
+    // Regenerate: back on pac's tile active while fright timer runs.
+    s.ghosts[1].state = G_ACTIVE;
+    s.ghosts[1].x = s.pac_x;
+    s.ghosts[1].y = s.pac_y;
+    let ev = s.step(0);
+    assert!(
+        ev & EV_DEATH != 0,
+        "regenerated ghost must kill, not be re-eaten"
+    );
+    assert_eq!(s.phase, P_DYING);
 }

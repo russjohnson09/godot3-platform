@@ -13,3 +13,5 @@
   which original bugs we reproduce, and the audited delta checklist
 - `engine-pathfinding.md` — the engine-nav variant
 - `comparison.md` — what we're actually comparing
+- `mame-verification.md` — MAME+Lua harness: run the real ROM
+  headless/windowed, read positions & palettes from RAM (`tools/mame/`)

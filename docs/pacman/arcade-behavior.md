@@ -94,6 +94,21 @@ table came from where. Numbers here are the authority for
 - Mode changes while a ghost is inside don't make it reverse (it's not
   on the map); the flag is what flips the exit direction.
 
+## Frightened mode & ghost regeneration
+
+- Fright is tracked **per ghost**, not globally: an energizer sets the
+  flag on every *bodied* ghost (active, in the house, or leaving).
+- Eating a ghost leaves only its **eyes**, which speed home
+  (2 px/frame), slide down into the pen, and the ghost **regenerates in
+  its normal, lethal state** — it can re-emerge and kill pac even while
+  the fright timer still runs. Eating the same ghost twice on a single
+  energizer is therefore impossible.
+- A ghost already disembodied (eyes) when a *second* energizer is eaten
+  is unaffected by it — it still regenerates lethal. A regenerated
+  ghost caught *bodied* by a later energizer is frightened normally and
+  can be eaten again for the chain.
+- The fright timer expiring clears the flag on everyone still alive.
+
 ## The safe spot ("hiding place")
 
 An emergent exploit, not a coded rule — reproduced in our sim:
@@ -234,6 +249,13 @@ Checked cell-for-cell against an independent reconstruction.
    fright times, and Elroy data compared against the
    `difficulty_entries` dump — the two agreed on every field
    (L14 → 3 s fright verified against source 2's own unit test).
+
+4. **Pac-Man Wiki — Power Pellet** —
+   <https://pacman.fandom.com/wiki/Power_Pellet>. Corroborates
+   per-ghost fright: ghosts already disembodied when a second
+   Energizer lands are unaffected and "once they regain their body"
+   return lethal — matching the Dossier's eyes-resurrect-in-the-pen
+   account.
 
 Caveats: source 2 derives from community reconstructions rather than
 a byte-level ROM read, so "verified" means "two independent community
