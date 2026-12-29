@@ -10,7 +10,7 @@
       "width": 372,
       "height": 54,
       "transparent_color": null,
-      "palette_id": "pal_1"
+      "palette_id": "pal_hunter"
     },
     {
       "id": "img_hunter_stand",
@@ -18,7 +18,7 @@
       "width": 62,
       "height": 54,
       "transparent_color": null,
-      "palette_id": "pal_1"
+      "palette_id": "pal_hunter"
     },
     {
       "id": "img_hunter_run",
@@ -26,7 +26,7 @@
       "width": 868,
       "height": 54,
       "transparent_color": null,
-      "palette_id": "pal_1"
+      "palette_id": "pal_hunter"
     },
     {
       "id": "img_hunter_jump",
@@ -34,7 +34,7 @@
       "width": 124,
       "height": 54,
       "transparent_color": null,
-      "palette_id": "pal_1"
+      "palette_id": "pal_hunter"
     },
     {
       "id": "img_hunter_fall",
@@ -42,7 +42,7 @@
       "width": 124,
       "height": 54,
       "transparent_color": null,
-      "palette_id": "pal_1"
+      "palette_id": "pal_hunter"
     },
     {
       "id": "img_hunter_crouch",
@@ -50,7 +50,7 @@
       "width": 186,
       "height": 54,
       "transparent_color": null,
-      "palette_id": "pal_1"
+      "palette_id": "pal_hunter"
     },
     {
       "id": "img_hunter_crouch_shoot",
@@ -58,7 +58,7 @@
       "width": 186,
       "height": 54,
       "transparent_color": null,
-      "palette_id": "pal_1"
+      "palette_id": "pal_hunter"
     },
     {
       "id": "img_hunter_shoot",
@@ -66,7 +66,7 @@
       "width": 186,
       "height": 54,
       "transparent_color": null,
-      "palette_id": "pal_1"
+      "palette_id": "pal_hunter"
     },
     {
       "id": "img_hunter_hurt",
@@ -74,7 +74,7 @@
       "width": 124,
       "height": 54,
       "transparent_color": null,
-      "palette_id": "pal_1"
+      "palette_id": "pal_hunter"
     },
     {
       "id": "img_hero_idle",
@@ -82,7 +82,7 @@
       "width": 400,
       "height": 59,
       "transparent_color": null,
-      "palette_id": "pal_1"
+      "palette_id": "pal_hero"
     },
     {
       "id": "img_hero_run",
@@ -90,7 +90,7 @@
       "width": 600,
       "height": 59,
       "transparent_color": null,
-      "palette_id": "pal_1"
+      "palette_id": "pal_hero"
     },
     {
       "id": "img_hero_jump",
@@ -98,7 +98,7 @@
       "width": 400,
       "height": 59,
       "transparent_color": null,
-      "palette_id": "pal_1"
+      "palette_id": "pal_hero"
     },
     {
       "id": "img_hero_crouch",
@@ -106,7 +106,7 @@
       "width": 100,
       "height": 59,
       "transparent_color": null,
-      "palette_id": "pal_1"
+      "palette_id": "pal_hero"
     },
     {
       "id": "img_hero_attack",
@@ -114,7 +114,7 @@
       "width": 500,
       "height": 59,
       "transparent_color": null,
-      "palette_id": "pal_1"
+      "palette_id": "pal_hero"
     },
     {
       "id": "img_hero_hurt",
@@ -122,7 +122,7 @@
       "width": 100,
       "height": 59,
       "transparent_color": null,
-      "palette_id": "pal_1"
+      "palette_id": "pal_hero"
     },
     {
       "id": "img_enemies_skeleton",
@@ -130,7 +130,7 @@
       "width": 352,
       "height": 52,
       "transparent_color": null,
-      "palette_id": "pal_1"
+      "palette_id": "pal_skeleton"
     },
     {
       "id": "img_enemies_skeleton_rise",
@@ -138,7 +138,7 @@
       "width": 264,
       "height": 52,
       "transparent_color": null,
-      "palette_id": "pal_1"
+      "palette_id": "pal_skeleton"
     },
     {
       "id": "img_enemies_skeleton_clothed",
@@ -146,7 +146,7 @@
       "width": 352,
       "height": 52,
       "transparent_color": null,
-      "palette_id": "pal_1"
+      "palette_id": "pal_skeleton_clothed"
     },
     {
       "id": "img_enemies_skeleton_rise_clothed",
@@ -154,7 +154,7 @@
       "width": 264,
       "height": 52,
       "transparent_color": null,
-      "palette_id": "pal_1"
+      "palette_id": "pal_skeleton_clothed"
     },
     {
       "id": "img_enemies_ghost",
@@ -162,7 +162,7 @@
       "width": 124,
       "height": 44,
       "transparent_color": null,
-      "palette_id": "pal_1"
+      "palette_id": "pal_ghost"
     },
     {
       "id": "img_enemies_ghost_cemetery",
@@ -170,7 +170,7 @@
       "width": 148,
       "height": 65,
       "transparent_color": null,
-      "palette_id": "pal_1"
+      "palette_id": "pal_ghost_cemetery"
     },
     {
       "id": "img_enemies_ghost_halo",
@@ -178,7 +178,7 @@
       "width": 148,
       "height": 65,
       "transparent_color": null,
-      "palette_id": "pal_1"
+      "palette_id": "pal_ghost_halo"
     },
     {
       "id": "img_enemies_hell_gato",
@@ -186,7 +186,7 @@
       "width": 384,
       "height": 53,
       "transparent_color": null,
-      "palette_id": "pal_1"
+      "palette_id": "pal_hell_gato"
     },
     {
       "id": "img_enemies_spider",
@@ -194,7 +194,7 @@
       "width": 128,
       "height": 21,
       "transparent_color": null,
-      "palette_id": "pal_1"
+      "palette_id": "pal_spider"
     },
     {
       "id": "img_enemies_thing",
@@ -202,13 +202,67 @@
       "width": 132,
       "height": 45,
       "transparent_color": null,
-      "palette_id": "pal_1"
+      "palette_id": "pal_thing"
     }
   ],
   "palettes": [
     {
-      "id": "pal_1",
-      "name": "Palette 1",
+      "id": "pal_hunter",
+      "name": "hunter",
+      "colours": null,
+      "cycles": []
+    },
+    {
+      "id": "pal_hero",
+      "name": "hero",
+      "colours": null,
+      "cycles": []
+    },
+    {
+      "id": "pal_skeleton",
+      "name": "skeleton",
+      "colours": null,
+      "cycles": []
+    },
+    {
+      "id": "pal_skeleton_clothed",
+      "name": "skeleton-clothed",
+      "colours": null,
+      "cycles": []
+    },
+    {
+      "id": "pal_ghost",
+      "name": "ghost",
+      "colours": null,
+      "cycles": []
+    },
+    {
+      "id": "pal_ghost_cemetery",
+      "name": "ghost-cemetery",
+      "colours": null,
+      "cycles": []
+    },
+    {
+      "id": "pal_ghost_halo",
+      "name": "ghost-halo",
+      "colours": null,
+      "cycles": []
+    },
+    {
+      "id": "pal_hell_gato",
+      "name": "hell-gato",
+      "colours": null,
+      "cycles": []
+    },
+    {
+      "id": "pal_spider",
+      "name": "spider",
+      "colours": null,
+      "cycles": []
+    },
+    {
+      "id": "pal_thing",
+      "name": "thing",
       "colours": null,
       "cycles": []
     }

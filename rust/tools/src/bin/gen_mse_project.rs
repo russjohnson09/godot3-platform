@@ -121,13 +121,25 @@ fn main() -> Result<(), String> {
     let data = data.as_object().ok_or("characters.json: not an object")?;
     let offs = offs.as_object().ok_or("anim_offsets.json: not an object")?;
 
+    let order = data["order"].as_array().ok_or("order: not an array")?;
+    // One palette per character: every frame draws from a single
+    // palette, like a hardware sprite on the Mega Drive. Shared
+    // palettes overflow the 15 slots (e.g. enemies/ = 41 colours).
+    let palettes: Vec<Value> = order
+        .iter()
+        .map(|cid| {
+            let cid = cid.as_str().unwrap();
+            json!({"id": format!("pal_{}", cid.replace('-', "_")),
+                   "name": cid, "colours": null, "cycles": []})
+        })
+        .collect();
+
     let mut proj = json!({
         "format_version": 9,
         "name": "Platform characters",
         "console": "megadrive",       // best-tested default; console exports unused
         "console_setup": "md_h40",
-        "images": [], "palettes": [
-            {"id": "pal_1", "name": "Palette 1", "colours": null, "cycles": []}],
+        "images": [], "palettes": palettes,
         "palette_swaps": [],
         "modules": [], "frames": [], "animations": [],
         "timeline_scenes": [], "mappings": [],
@@ -147,7 +159,7 @@ fn main() -> Result<(), String> {
     let mut image_ids: HashMap<String, String> = HashMap::new();
     let mut module_ids: HashMap<(String, usize), String> = HashMap::new();
 
-    for cid in data["order"].as_array().ok_or("order: not an array")? {
+    for cid in order {
         let cid = cid.as_str().ok_or("order entry: not a string")?;
         let cfg = map_at(data.get("characters").unwrap().as_object().unwrap(), cid)
             .ok_or_else(|| format!("no character {cid}"))?;
@@ -174,7 +186,7 @@ fn main() -> Result<(), String> {
                     "file_path": strip,
                     "width": w, "height": _h,
                     "transparent_color": null,
-                    "palette_id": "pal_1"}));
+                    "palette_id": format!("pal_{}", cid.replace('-', "_"))}));
                 id
             }).clone();
 
