@@ -27,6 +27,11 @@ things our in-house editors authored, plus frame sequencing:
   name tables - "hit", "hurt", "muzzle", "fire_projectile",
   "melee_contact" mean something only because our importer defines
   the mapping; MSE just stores them
+- Named points are the extension hook: any per-frame datum that is
+  a point becomes a `control_point` with a `ptype_*` entry (today:
+  `muzzle` for the shot offset; e.g. a `spin_center` would mark a
+  rotation pivot other than the axis - see `architecture/pivot.md`).
+  The role string is our contract, same as the type names.
 
 Not used: timeline scenes, mappings, palette swaps/cycles, nested
 frames, flips/rotations, and all console export machinery. The

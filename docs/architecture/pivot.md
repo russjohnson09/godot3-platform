@@ -61,6 +61,11 @@ transform itself.
 - **Per-sprite axes** (MUGEN-style, axis stored per frame) are only
   needed if we adopt irregular-frame sheets - that is the `.tres`
   SpriteFrames path in `architecture/animation.md`.
+- **A rotation hinge other than the axis** (e.g. spin around the
+  torso, not the feet) is data too: a named `control_point` on the
+  frame in `characters.mse.json` (`ptype_*` + `role`, same pattern
+  as `muzzle` - see `tooling/mse.md`). Runtime picks the point by
+  role; the axis stays the default.
 
 ## Sources
 
