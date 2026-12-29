@@ -1,0 +1,183 @@
+# Arcade mechanics reference
+
+Distilled from *The Pac-Man Dossier* (Jamey Pittman —
+pacman.holenet.info), the canonical disassembly-derived writeup.
+Everything a faithful clone needs, in one place. Numbers here are the
+authority for `rust/pacman-sim`.
+
+## Timebase & positions
+
+- Board runs at **~60.61 fps**, not 60.
+- 100% speed = **75.7576 px/s = 1.25 px/frame = 320/256 px** — actor
+  speeds are integer multiples of 1/256 px per frame: the arcade uses
+  **8.8 fixed-point** accumulators, emitting whole-pixel moves.
+  (320×80%=256 → L1 pac = exactly 1 px/frame.)
+- An actor's **tile** = the tile containing its *center point*; the
+  sprite overlapping neighbors is irrelevant. A center on a tile's top
+  edge still counts as inside that tile.
+- Distances for targeting are measured **in tiles** (Euclidean).
+
+## Pac-Man movement & cornering
+
+- Wish direction is queued; reversal is instant.
+- At a turn, pac can commit early: a **pre-turn** starts up to
+  **3 px before** the tile center when approaching from the left/top
+  (moving right/down), **4 px** when approaching from right/bottom.
+  **Post-turns** are allowed the same distance *past* the center
+  (4px/3px respectively).
+- During a pre/post-turn pac moves **diagonally**: 1 px in the new
+  direction for every 1 px in the old, until he crosses the new lane's
+  centerline — then he moves purely in the new direction. This is why
+  cornering is ~2× faster through the cut — speedrunners depend on it.
+- Eating a dot **stops pac for 1 frame**; an energizer stops him for
+  **3 frames**. (This is what produces the "~71% dots speed" column —
+  it's derived, not a separate speed.)
+- Pac is **immune** to the tunnel slowdown zones.
+
+## Ghost movement & decisions
+
+- **One-tile lookahead**: when a ghost's center *enters* a new tile, it
+  immediately examines the *next* tile along its direction and commits
+  to an exit. At the decision tile it discards: wall exits, its reverse
+  direction. Among remaining exits it picks the one whose *test tile*
+  (one tile beyond in that direction) is closest to the target.
+- **Tie-break order: up > left > down > right** (up most preferred).
+- **No voluntary reversal** — the only reversals are system-forced on
+  mode change: chase→scatter, chase→fright, scatter→chase,
+  scatter→fright. NOT on fright end.
+- **Reversals are queued, not instant**: the ghost obeys the reversal
+  signal when it next *enters a new tile* — ghosts don't flip
+  simultaneously.
+- **Frightened movement**: a PRNG picks a first-try direction; if it's
+  a wall or the reverse direction, the code rotates **clockwise** until
+  a legal exit is found. The PRNG reseeds identically each level/life,
+  so fright paths are deterministic for pattern play.
+- **Red zones** (no-up tiles at (12,14), (15,14), (12,26), (15,26)):
+  upward exits discarded in chase AND scatter — but **ignored entirely
+  while frightened**.
+- **Tunnel zones** (row 14, cols 0–5 and 22–27): ghost speed cut ~half
+  while inside; eyes unaffected; pac immune.
+- **Collision**: pac dies/eats a ghost iff pac's center tile == ghost's
+  center tile. No proximity check — this is what produces the famous
+  **pass-through bug** (simultaneous tile swap = no shared tile).
+
+## Ghost house
+
+- Blinky starts outside above the door; Pinky center, Inky left, Clyde
+  right inside. Only the door on top is passable, and only via the
+  scripted enter/exit sequence. Eyes return targeting the tile just
+  above the door, then descend.
+- **Personal dot counters**: each house ghost has a counter reset at
+  level start; **only one is active at a time**, in preference order
+  Pinky > Inky > Clyde. The active counter increments on each dot pac
+  eats; reaching the ghost's limit releases it and activates the next
+  waiting ghost's counter. Counters are deactivated but **not reset**
+  on release.
+  - Limits (Pinky/Inky/Clyde): L1 = 0/30/60, L2 = 0/0/50, L3+ = 0/0/0.
+  - Note: Clyde's 60 counts from *his activation* (after Inky exits),
+    not from level start — so ~90 dots total on L1.
+- **Global dot counter** (after a lost life): personal counters are
+  disabled (kept, not reset); the global counter restarts at 0 and
+  releases: Pinky at **7**, Inky at **17**, Clyde at **32** — checked
+  with *equality* against ghosts actually inside at that moment. The
+  counter deactivates **only if Clyde is inside** when it hits 32;
+  then personal counters resume (including Clyde's old value). If
+  Clyde is already out, the counter keeps counting forever and ghosts
+  that missed their windows can only leave via the idle timer — this
+  is the "keep them trapped" exploit.
+- **Idle timer**: resets whenever pac eats a dot. If it reaches its
+  limit (**4 s**, dropping to **3 s** at L5+), the most-preferred ghost
+  inside is force-released and the timer resets.
+- **Exit direction**: ghosts veer **left** out of the house; if a mode
+  change occurred while the ghost was inside, it veers **right**.
+- Mode changes while a ghost is inside don't make it reverse (it's not
+  on the map); the flag is what flips the exit direction.
+
+## Speed table (percentages of 75.7576 px/s)
+
+| Level | Pac | Ghost | Tunnel | Elroy1 dots/spd | Elroy2 dots/spd | Fright pac | Fright ghost | Fright s | Flashes |
+|---|---|---|---|---|---|---|---|---|---|
+| 1   | 80  | 75 | 40 | 20/80  | 10/85  | 90  | 50 | 6 | 5 |
+| 2   | 90  | 85 | 45 | 30/90  | 15/95  | 95  | 55 | 5 | 5 |
+| 3   | 90  | 85 | 45 | 40/90  | 20/95  | 95  | 55 | 4 | 5 |
+| 4   | 90  | 85 | 45 | 40/90  | 20/95  | 95  | 55 | 3 | 5 |
+| 5   | 100 | 95 | 50 | 40/100 | 20/105 | 100 | 60 | 2 | 5 |
+| 6   | 100 | 95 | 50 | 50/100 | 25/105 | 100 | 60 | 5 | 5 |
+| 7   | 100 | 95 | 50 | 50/100 | 25/105 | 100 | 60 | 2 | 5 |
+| 8   | 100 | 95 | 50 | 50/100 | 25/105 | 100 | 60 | 2 | 5 |
+| 9   | 100 | 95 | 50 | 60/100 | 30/105 | 100 | 60 | 1 | 3 |
+| 10  | 100 | 95 | 50 | 60/100 | 30/105 | 100 | 60 | 5 | 5 |
+| 11  | 100 | 95 | 50 | 60/100 | 30/105 | 100 | 60 | 2 | 5 |
+| 12  | 100 | 95 | 50 | 80/100 | 40/105 | 100 | 60 | 1 | 3 |
+| 13  | 100 | 95 | 50 | 80/100 | 40/105 | 100 | 60 | 1 | 3 |
+| 14  | 100 | 95 | 50 | 80/100 | 40/105 | 100 | 60 | 3 | 5 |
+| 15  | 100 | 95 | 50 | 100/100| 50/105 | 100 | 60 | 1 | 3 |
+| 16  | 100 | 95 | 50 | 100/100| 50/105 | 100 | 60 | 1 | 3 |
+| 17  | 100 | 95 | 50 | 100/100| 50/105 | —   | —  | 0 | — |
+| 18  | 100 | 95 | 50 | 100/100| 50/105 | 100 | 60 | 1 | 3 |
+| 19  | 100 | 95 | 50 | 120/100| 60/105 | —   | —  | 0 | — |
+| 20  | 100 | 95 | 50 | 120/100| 60/105 | —   | —  | 0 | — |
+| 21+ | 90  | 95 | 50 | 120/100| 60/105 | —   | —  | 0 | — |
+
+- Elroy speeds are **absolute**, not multipliers — and "Elroy dots" is
+  dots **left**, not eaten.
+- When Elroy is active, Blinky **chases even during scatter** (his
+  scatter target is overridden by pac's tile).
+- Flashes = number of white blinks near fright end (view-side detail).
+- Hard-DIP note (Table A.2): soldering the pads removes levels
+  1/3/6/19/20 from play — not implementing.
+
+## Scatter/chase schedule (seconds)
+
+| Level | S1 | C1 | S2 | C2 | S3 | C3 | S4 | C4 |
+|---|---|---|---|---|---|---|---|---|
+| 1   | 7 | 20 | 7 | 20 | 5 | 20   | 5   | ∞ |
+| 2–4 | 7 | 20 | 7 | 20 | 5 | 1033 | 1/60 | ∞ |
+| 5+  | 5 | 20 | 5 | 20 | 5 | 1037 | 1/60 | ∞ |
+
+- The schedule **resets to wave 1 on every life lost and every level**.
+- Fright time **pauses** the schedule timer (does not reset it).
+
+## Scatter targets (dead space, unreachable on purpose)
+
+Blinky (25,0) top-right, Pinky (2,0) top-left, Inky (27,35)
+bottom-right, Clyde (0,35) bottom-left — rows above/below the maze.
+Clyde's retreat target inside 8 tiles = his scatter corner.
+
+## Fruit & scoring
+
+- Fruit appears under the house at **70** and **170** dots eaten;
+  lifetime is **variable between 9 and 10 s** (not pattern-stable).
+- Point table: cherry 100, strawberry 300, orange 500 (L3–4), apple
+  700 (5–6), melon 1000 (7–8), galboss 2000 (9–10), bell 3000 (11–12),
+  key 5000 (13+). (Our FRUIT_KIND table used "peach" naming — same
+  values/order.)
+- Ghost chain per energizer: 200/400/800/1600.
+- Extra life at 10,000 (DIP default). Bottom-of-screen fruit counter
+  shows the last 6 completed levels + current = 7 symbols.
+
+## Kill screen (level 256)
+
+The level counter is a **u8 starting at 0**; reaching level 256
+increments 255→wraps to 0. The fruit-counter draw routine reads level
+0 (<7 branch) and loops 256 times, smearing garbage over the right
+half of the screen. That half keeps *invisible* maze logic (navigable
+but wrong); 114 dots left + 9 right + key; a level needs 244 dots so
+it can never end — you play until out of lives. 9 right-side dots
+reset per life lost (+90 pts per extra man).
+
+## Verified maze
+
+28×31 tiles, 224×248 px logical space. 240 dots + 4 energizers
+(junction tiles carry dots). Start: pac (14,23) facing left, two empty
+tiles ahead; Blinky above door (14,11); tunnel row 14 open at edges;
+door row 11 cols 13–14 solid for tile travel (scripted crossing only).
+Checked cell-for-cell against an independent reconstruction.
+
+## Still unverified (needs a second source)
+
+- READY! display duration and whether it re-shows after a lost life
+  (sim uses 150 frames everywhere).
+- Exact eyes speed vs normal ghost speed (sim uses 2.0 px/frame).
+- Whether pac's dot-eat freeze applies to the diagonal cornering move.
+- Attract-mode/demo behavior — out of scope.

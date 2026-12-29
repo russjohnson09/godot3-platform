@@ -40,7 +40,8 @@ once "Cruise Elroy" kicks in (speed boost when few pellets remain).
   mode change or frightened start.
 - Tie-break preference order: up > left > down > right.
 - No-up tiles: specific tiles (in front of the ghost house + two pairs
-  mid-maze) where ghosts may not turn upward — even in frightened.
+  mid-maze) where ghosts may not turn upward — in chase and scatter
+  only; ignored while frightened.
 - Tunnel zone slows ghosts; frightened ghosts are slower everywhere;
   eyes are fast.
 - Ghost house exit rules: Pinky leaves immediately; Inky and Clyde
@@ -61,32 +62,85 @@ once "Cruise Elroy" kicks in (speed boost when few pellets remain).
 
 ## Known deltas vs the arcade (todo)
 
-Verified faithful: the 28x31 maze (cell-for-cell against a second
-canonical source), 240 dots + 4 energizers, all start positions,
-speed percentages, schedules, counters, fruit/extra-life triggers,
-the up-target bug. These are the remaining gaps between the sim and
-cycle-exact arcade behavior — closest to the metal first:
+Audited line-by-line against `docs/pacman/arcade-behavior.md` (the
+Dossier digest). Verified faithful: the 28x31 maze cell-for-cell,
+240+4 pellets, start positions, chase/scatter/fright/tunnel speeds,
+the scatter/chase schedule, fruit triggers, the up-target bug, Elroy
+disabling scatter, red-zone tiles, eyes-return targeting.
 
-- [ ] **Fixed-point positions**: arcade tracks actors in sub-pixel
-  units; the sim uses f32 px stepping between tile centers. Same
-  landing points, not bit-exact between centers.
-- [ ] **60.61 Hz timebase**: sim steps at 60 Hz; the arcade board
-  runs ~60.61 fps — everything is a uniform ~1% slow (relative
-  speeds between actors are correct).
-- [ ] **Cornering turn window**: arcade pac can commit a queued turn
-  within a few px of a tile center and gains a diagonal shortcut on
-  corners. The sim only turns at exact centers — pac is slightly
-  slower through corners.
-- [ ] **Ghost one-tile lookahead**: arcade ghosts pick their next
-  direction when *entering* the tile before an intersection; the sim
-  decides at the intersection's center. Same routes, different
-  micro-timing at corners.
-- [ ] **Sprite-box collision**: sim uses <8 px center distance;
-  arcade uses sprite overlap boxes.
-- [ ] **Decision tie-break order**: arcade prefers up > left > down >
-  right on equidistant options; `choose_ghost_dir` iterates
-  left/up/right/down so left currently wins over up. Small ordering
-  fix, real behavior change at symmetric junctions.
+Ordered roughly by gameplay impact:
+
+**Behavioral bugs (wrong logic, not just precision)**
+
+- [ ] **Tie-break order**: `choose_ghost_dir` iterates
+  left/up/right/down so left wins ties; arcade prefers
+  **up > left > down > right**.
+- [ ] **Frightened ignores red zones**: arcade ghosts may turn up at
+  the no-up tiles while frightened; `choose_ghost_dir` applies
+  `NO_UP_TILES` unconditionally.
+- [ ] **House dot counters**: sim uses `dots_eaten_life >= limit` —
+  counts all dots this life. Arcade activates **one counter at a
+  time** (Pinky>Inky>Clyde), counts only while active, keeps the
+  value on deactivation. Clyde's L1 limit of 60 starts *after Inky
+  exits* (~90 total dots, not 60).
+- [ ] **House idle timer**: sim force-releases each ghost 4s/3s after
+  spawn (`house_timer`). Arcade resets a shared timer on *every dot
+  eaten* — with pac eating steadily, only dot counters free ghosts.
+- [ ] **Global counter semantics**: sim releases with `>=` whenever a
+  ghost is inside. Arcade checks **equality at count-time against
+  ghosts actually inside**; deactivates only if Clyde is inside at
+  32; ghosts that miss their window stay until the idle timer (the
+  "trapped ghosts" exploit).
+- [ ] **Schedule not reset on death**: `deal_positions` leaves
+  `mode_idx`/`mode_timer` running; arcade resets to scatter wave 1
+  on every life lost.
+- [ ] **Reversal timing**: mode changes flip `dir` instantly; arcade
+  queues the reversal until the ghost next **enters a new tile**.
+- [ ] **Collision model**: sim uses <8 px center distance (both more
+  and less deadly). Arcade: pac dies iff his center tile == ghost's
+  center tile — tile-based check also reproduces the pass-through
+  bug for free.
+- [ ] **Exit direction**: sim always exits left; arcade veers right
+  if a mode change happened while the ghost was inside.
+
+**Parameter errors**
+
+- [ ] **Elroy thresholds + speeds**: sim uses fixed 20/10 dots and
+  ×1.075/×1.15 multipliers. Arcade: per-level dot thresholds
+  (20/10 → 120/60) and **absolute** speeds (80/85% → 100/105%).
+- [ ] **L19 fright time**: sim has 1 s; Table A.1 says 0 (L17, L19,
+  L20, L21+ have no fright).
+- [ ] **Scatter targets**: sim uses in-maze corners (27,30)/(0,30);
+  arcade targets are in dead space — Inky (27,35), Clyde (0,35)
+  (Clyde's retreat target too).
+- [ ] **Fright flash count**: per-level 5 or 3 flashes (view-side);
+  sim flashes a fixed window.
+- [ ] **Frightened turn choice**: sim picks uniformly among legal
+  exits; arcade picks a PRNG first-try direction then rotates
+  **clockwise** until legal (different distribution).
+
+**Precision / cycle-level**
+
+- [ ] **Fixed-point positions**: arcade is 8.8 fixed-point
+  (100% = 320/256 px/frame — all table speeds are integers at that
+  quantum); sim uses f32.
+- [ ] **Cornering**: no pre/post-turn window (3px/4px asymmetric) and
+  no diagonal move; sim only turns at exact centers. Pac is slower
+  through corners than a skilled arcade player.
+- [ ] **Look-ahead**: sim decides at the intersection's center;
+  arcade commits on *entering* the previous tile — one tile earlier,
+  with slightly stale target info.
+- [ ] **60.61 Hz**: sim steps at 60 Hz — uniform ~1% slow.
+- [ ] **Fruit TTL**: fixed 9.5 s; arcade varies 9–10 s
+  non-deterministically. Acceptable.
+
+**Out of scope (documented, not planned)**
+
+- Level-256 kill screen (u8 level counter wrap → corrupted right
+  half, 114+9 dots, unwinnable). Would need a level-u8 counter and a
+  corrupted-maze mode.
+- READY!/death-phase exact timings vs arcade.
+- Attract mode, hard-DIP variant, coin-up UI.
 
 ## Architecture
 

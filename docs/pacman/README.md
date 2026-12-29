@@ -7,7 +7,9 @@
 | Ball-of-pain | everything including the original bugs | whatever the nav system produces |
 
 - `design.md` — shared rules, maze, controls, presentation (same for both)
+- `arcade-behavior.md` — distilled mechanics reference from the Pac-Man
+  Dossier (movement, cornering, house counters, speed/schedule tables)
 - `faithful-sim.md` — the arcade-accurate sim: ghost AI, mode schedule,
-  and which original bugs we reproduce
+  which original bugs we reproduce, and the audited delta checklist
 - `engine-pathfinding.md` — the engine-nav variant
 - `comparison.md` — what we're actually comparing
