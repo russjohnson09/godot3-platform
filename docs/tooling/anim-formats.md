@@ -122,7 +122,8 @@ Extensions/addons:
 - The newer importers (nklbdev, dot-aseprite-importer, velucio
   Sheet Importer) are all Godot 4 only.
 - For axis/offset editing specifically there is no Godot addon -
-  `anim_editor.tscn` fills that gap against our own data.
+  `anim_editor.tscn` filled that gap against our own data; we are
+  migrating to Modular Sprite Editor instead - see `tooling/mse.md`.
 
 ## Takeaways for this project
 
@@ -137,6 +138,9 @@ Extensions/addons:
 - Nothing above reads our `characters.json` - the value of
   this survey is convention alignment and reference
   implementations, not plug-in tooling.
+- Outcome: Modular Sprite Editor (MIT) was picked as the external
+  editor for axes/boxes/events - `tooling/mse.md` records the
+  decision and field mapping.
 
 ## See also
 

@@ -32,4 +32,5 @@ Small, single-topic files grouped by category. Update this index when adding or 
 | `testing/gut.md` | GUT test framework, layout, commands |
 | `testing/test-lab.md` | Graphics/physics/audio capability scenes |
 | `tooling/anim-formats.md` | Sprite anim data formats + open-source editor survey |
+| `tooling/mse.md` | Modular Sprite Editor: external art-data editor decision + field mapping |
 | `TODO.md` | Outstanding tasks |

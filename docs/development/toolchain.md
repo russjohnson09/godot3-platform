@@ -10,6 +10,7 @@ page (see `AGENTS.md` documentation conventions).
 | Export templates | official **3.6.3.stable** | bundled in the [3.6.3-stable release](https://github.com/godotengine/godot/releases/tag/3.6.3-stable) (`Godot_v3.6.3-stable_export_templates.tpz`); `godot/export_presets.cfg`; CI installs to `~/.local/share/godot/templates/3.6.3.stable` |
 | FRT (Pi template) | **3.6.3-1-trixie** arm64 | `VERSION` in `scripts/fetch-frt.sh`, fetched from [efornara/frt releases](https://github.com/efornara/frt/releases) -> `templates/frt/` (gitignored) |
 | GUT (test addon) | **7.4.3** | [bitwes/Gut](https://github.com/bitwes/Gut) ([releases](https://github.com/bitwes/Gut/releases)), vendored at `godot/addons/gut/` - see `docs/testing/gut.md` |
+| Modular Sprite Editor | **0.12.1** | [leissler/modular-sprite-editor releases](https://github.com/leissler/modular-sprite-editor/releases) (`ModularSpriteEditor-windows.zip`) -> `local/mse/` (gitignored) - see `docs/tooling/mse.md` |
 
 ## Coupling
 
