@@ -259,10 +259,10 @@ func _deal_positions() -> void:
 	_dots_eaten_life = 0
 	var g := Shared
 	_ghosts = [
-		{"x": g.DOOR_X, "y": g.DOOR_Y, "dir": g.DIR_LEFT, "state": g.G_ACTIVE, "house_timer": 0, "frightened": false},
-		{"x": g.DOOR_X, "y": g.HOUSE_Y, "dir": g.DIR_DOWN, "state": g.G_HOUSE, "house_timer": 0, "frightened": false},
-		{"x": g.DOOR_X - 16.0, "y": g.HOUSE_Y, "dir": g.DIR_UP, "state": g.G_HOUSE, "house_timer": 0, "frightened": false},
-		{"x": g.DOOR_X + 16.0, "y": g.HOUSE_Y, "dir": g.DIR_UP, "state": g.G_HOUSE, "house_timer": 0, "frightened": false},
+		{"x": g.DOOR_X, "y": g.DOOR_Y, "dir": g.DIR_LEFT, "state": g.G_ACTIVE, "house_timer": 0, "frightened": false, "pending_reverse": false},
+		{"x": g.DOOR_X, "y": g.HOUSE_Y, "dir": g.DIR_DOWN, "state": g.G_HOUSE, "house_timer": 0, "frightened": false, "pending_reverse": false},
+		{"x": g.DOOR_X - 16.0, "y": g.HOUSE_Y, "dir": g.DIR_UP, "state": g.G_HOUSE, "house_timer": 0, "frightened": false, "pending_reverse": false},
+		{"x": g.DOOR_X + 16.0, "y": g.HOUSE_Y, "dir": g.DIR_UP, "state": g.G_HOUSE, "house_timer": 0, "frightened": false, "pending_reverse": false},
 	]
 
 
@@ -367,17 +367,19 @@ func _tick_modes() -> void:
 		_mode_idx += 1
 		_mode_timer = _schedule()[_mode_idx] * 60
 		_mode = Shared.M_SCATTER if _mode_idx % 2 == 0 else Shared.M_CHASE
-		# Mode switches force every active ghost to reverse.
+		# Mode switches queue a reversal; it fires at the next tile
+		# entry (verified on hardware: ghosts keep heading to the tile
+		# center, then flip).
 		for g in _ghosts:
 			if g.state == Shared.G_ACTIVE:
-				g.dir = Shared.dir_reverse(g.dir)
+				g.pending_reverse = true
 
 
 func _enter_fright() -> void:
-	# Even at 0s duration the arcade still forces a reversal.
+	# Even at 0s duration the arcade still signals a reversal.
 	for g in _ghosts:
 		if g.state == Shared.G_ACTIVE:
-			g.dir = Shared.dir_reverse(g.dir)
+			g.pending_reverse = true
 	_ghost_chain = 0
 	if _fright_secs() > 0:
 		_mode = Shared.M_FRIGHT
@@ -610,7 +612,11 @@ func _travel_to(i: int, spd: float, land_x: int, land_y: int) -> bool:
 		var ty := int(c.y / Shared.TILE)
 		if land_x >= 0 and tx == land_x and ty == land_y:
 			return true
-		g.dir = _choose_ghost_dir(i, tx, ty)
+		if g.pending_reverse:
+			g.dir = Shared.dir_reverse(g.dir)
+			g.pending_reverse = false
+		else:
+			g.dir = _choose_ghost_dir(i, tx, ty)
 	return false
 
 
@@ -636,8 +642,8 @@ func _fright_dir(g: Dictionary, tx: int, ty: int) -> int:
 		var delta: Vector2 = Shared.DIR_DXDY[d]
 		if _is_solid(tx + int(delta.x), ty + int(delta.y)):
 			continue
-		if d == Shared.DIR_UP and Vector2(tx, ty) in Shared.NO_UP_TILES:
-			continue
+		# No-up zones don't apply while frightened (ROM fright legality
+		# check only tests wall/reverse).
 		options.append(d)
 	if options.empty():
 		return Shared.dir_reverse(g.dir)
@@ -720,13 +726,17 @@ func _collide() -> int:
 		var g: Dictionary = _ghosts[i]
 		if g.state != Shared.G_ACTIVE:
 			continue
-		var dx: float = g.x - _pac.x
-		var dy: float = g.y - _pac.y
-		if dx * dx + dy * dy >= COLLIDE_DIST2:
+		# Tile-occupancy collision: also reproduces the arcade's
+		# simultaneous-swap pass-through behavior.
+		if int(g.x / Shared.TILE) != int(_pac.x / Shared.TILE) \
+			or int(g.y / Shared.TILE) != int(_pac.y / Shared.TILE):
 			continue
 		if g.frightened:
+			# Becoming eyes drops mode-change bookkeeping and keeps the
+			# current heading until the next decision.
 			g.state = Shared.G_EYES
 			g.frightened = false
+			g.pending_reverse = false
 			_score += 200 << int(min(_ghost_chain, 3))
 			_ghost_chain += 1
 			_eat_pause = EAT_PAUSE_FRAMES
