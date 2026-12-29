@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=2]
+[gd_scene load_steps=7 format=2]
 
 [ext_resource path="res://scenes/tests/melee_arena.gd" type="Script" id=1]
 [ext_resource path="res://scenes/player.tscn" type="PackedScene" id=2]
 [ext_resource path="res://scenes/enemy.tscn" type="PackedScene" id=3]
+[ext_resource path="res://scenes/camera.tscn" type="PackedScene" id=4]
 
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 360, 4 )
@@ -18,6 +19,10 @@ position = Vector2( 40, 100 )
 
 [node name="Enemy" parent="." instance=ExtResource( 3 )]
 position = Vector2( 215, 120 )
+
+[node name="Camera" parent="." instance=ExtResource( 4 )]
+target_path = NodePath("../Player")
+limit_bottom = 152
 
 [node name="Floor" type="StaticBody2D" parent="."]
 
