@@ -21,17 +21,16 @@ var _selected := 0
 var _options := []
 
 func _ready() -> void:
-	# Re-launched scenes lose the editor's F5 debug flags, so collision
-	# shapes go undrawn. --debug-collisions restores them; only pass it to
-	# debug-capable binaries (release exports don't know the flag).
-	var dbg := " --debug-collisions" if OS.is_debug_build() else ""
-	var exe := OS.get_executable_path()
+	# Godot scenes switch in-process - instant, and they keep the debug
+	# hints (collision shapes etc.) an F5/editor run sets. "command" +
+	# re-exec is only for external programs (retroarch), which need this
+	# process to exit first so they can take KMS/DRM on the Pi.
 	_options = OPTIONS + [
-		{"label": "godot3-platform", "command": exe},
-		{"label": "Font test", "command": "\"%s\"%s \"res://scenes/raspberry_pi_font_test.tscn\"" % [exe, dbg]},
-		{"label": "Bitmap font test", "command": "\"%s\"%s \"res://scenes/tests/bitmap_font_test.tscn\"" % [exe, dbg]},
-		{"label": "Pong (extension)", "command": "\"%s\"%s \"res://scenes/pong_ext.tscn\"" % [exe, dbg]},
-		{"label": "Pong (physics)", "command": "\"%s\"%s \"res://scenes/pong_phys.tscn\"" % [exe, dbg]},
+		{"label": "godot3-platform", "scene": "res://scenes/raspberry_pi_startup.tscn"},
+		{"label": "Font test", "scene": "res://scenes/raspberry_pi_font_test.tscn"},
+		{"label": "Bitmap font test", "scene": "res://scenes/tests/bitmap_font_test.tscn"},
+		{"label": "Pong (extension)", "scene": "res://scenes/pong_ext.tscn"},
+		{"label": "Pong (physics)", "scene": "res://scenes/pong_phys.tscn"},
 	]
 	for i in QUIT_OPTION_COUNT:
 		_options.append({"label": "Quit %d" % (i + 1), "quit": true})

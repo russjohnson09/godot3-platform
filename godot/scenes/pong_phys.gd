@@ -38,7 +38,6 @@ func _ready() -> void:
 	# .fnt can't be a tscn ext_resource - load + apply here instead.
 	_score_l.add_font_override("font", load("res://assets/fonts/score-blue.fnt"))
 	_score_r.add_font_override("font", load("res://assets/fonts/score-red.fnt"))
-	_banner.add_font_override("font", load("res://assets/fonts/metallic.fnt"))
 	$GoalLeft.connect("body_entered", self, "_on_goal", [1])
 	$GoalRight.connect("body_entered", self, "_on_goal", [0])
 	_add_touch_controls()
@@ -122,7 +121,11 @@ func _on_goal(body: Node, scorer: int) -> void:
 	if _score[scorer] >= Pong.WIN_SCORE:
 		_phase = Phase.WIN
 		_vel = Vector2.ZERO
-		_banner.text = "BLUE WINS" if _score[0] > _score[1] else "RED WINS"
+		var blue_won: bool = _score[0] > _score[1]
+		_banner.add_font_override("font",
+				load("res://assets/fonts/score-blue.fnt" if blue_won
+						else "res://assets/fonts/score-red.fnt"))
+		_banner.text = "BLUE WINS" if blue_won else "RED WINS"
 		_banner.visible = true
 	else:
 		_reset_serve()

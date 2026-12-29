@@ -1,18 +1,17 @@
 extends Node2D
 
-# Isolated repro of the pong win banner: same Label setup as
-# pong_ext/pong_phys so the mangled-glyph issue can be verified
-# without playing a round. q or select quit.
+# Isolated view of the pong win banner: same Label setup as
+# pong_ext/pong_phys so the banner text can be verified without
+# playing a round. q or select quit.
 
 const TOUCH_CONTROLS := preload("res://scenes/touch_controls.tscn")
 const TOUCH_CONTROLS_GD := preload("res://scenes/touch_controls.gd")
 
-# Same rects/fonts as the pong scenes: first two mirror the $Banner
-# node exactly, the third is the score font as a known-good reference.
+# Same rects/fonts as the pong scenes: the banner uses the winning
+# player's score font.
 const LINES := [
-	{"text": "BLUE WINS", "font": "res://assets/fonts/metallic.fnt", "y": 40},
-	{"text": "RED WINS", "font": "res://assets/fonts/metallic.fnt", "y": 70},
-	{"text": "RED 7", "font": "res://assets/fonts/score-red.fnt", "y": 100},
+	{"text": "BLUE WINS", "font": "res://assets/fonts/score-blue.fnt", "y": 40},
+	{"text": "RED WINS", "font": "res://assets/fonts/score-red.fnt", "y": 80},
 ]
 
 var _shot_path := ""

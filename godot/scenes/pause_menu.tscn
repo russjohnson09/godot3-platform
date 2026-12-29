@@ -4,8 +4,8 @@
 [ext_resource path="res://assets/fonts/dogica_pixel_bold_16.tres" type="DynamicFont" id=2]
 
 [node name="PauseMenu" type="CanvasLayer"]
-layer = 10
 pause_mode = 2
+layer = 10
 visible = false
 script = ExtResource( 1 )
 
@@ -19,6 +19,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 
 [node name="Panel" type="PanelContainer" parent="Center"]
+margin_left = 113.0
+margin_top = 73.0
+margin_right = 127.0
+margin_bottom = 87.0
 
 [node name="VBox" type="VBoxContainer" parent="Center/Panel"]
 custom_constants/separation = 6

@@ -45,7 +45,6 @@ func _ready() -> void:
 	# .fnt can't be a tscn ext_resource - load + apply here instead.
 	_score_l.add_font_override("font", load("res://assets/fonts/score-blue.fnt"))
 	_score_r.add_font_override("font", load("res://assets/fonts/score-red.fnt"))
-	_banner.add_font_override("font", load("res://assets/fonts/metallic.fnt"))
 	_add_touch_controls()
 	# current_scene is not set during _ready - resize deferred.
 	call_deferred("_fit_window")
@@ -124,7 +123,11 @@ func _sync() -> void:
 		_score_l.text = str(sl)
 		_score_r.text = str(sr)
 	if _sim.phase() == PHASE_WIN:
-		_banner.text = "BLUE WINS" if sl > sr else "RED WINS"
+		var blue_won: bool = sl > sr
+		_banner.add_font_override("font",
+				load("res://assets/fonts/score-blue.fnt" if blue_won
+						else "res://assets/fonts/score-red.fnt"))
+		_banner.text = "BLUE WINS" if blue_won else "RED WINS"
 		_banner.visible = true
 
 func _restart() -> void:

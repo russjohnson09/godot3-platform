@@ -9,7 +9,6 @@ const TOUCH_CONTROLS_GD := preload("res://scenes/touch_controls.gd")
 const FONTS := [
 	{"name": "score red (riclmbr)", "res": "res://assets/fonts/score-red.fnt"},
 	{"name": "score blue (riclmbr)", "res": "res://assets/fonts/score-blue.fnt"},
-	{"name": "metallic (literallyvoid)", "res": "res://assets/fonts/metallic.fnt"},
 ]
 const PREVIEW_LINES := [
 	"0123456789",

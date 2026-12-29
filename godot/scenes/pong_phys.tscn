@@ -73,7 +73,6 @@ shape = SubResource( 3 )
 [node name="GoalLeft" type="Area2D" parent="."]
 position = Vector2( -12, 80 )
 collision_layer = 0
-monitoring = true
 
 [node name="Shape" type="CollisionShape2D" parent="GoalLeft"]
 shape = SubResource( 4 )
@@ -81,7 +80,6 @@ shape = SubResource( 4 )
 [node name="GoalRight" type="Area2D" parent="."]
 position = Vector2( 252, 80 )
 collision_layer = 0
-monitoring = true
 
 [node name="Shape" type="CollisionShape2D" parent="GoalRight"]
 shape = SubResource( 4 )
