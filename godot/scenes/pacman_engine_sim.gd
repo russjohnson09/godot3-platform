@@ -261,10 +261,10 @@ func _deal_positions() -> void:
 	_dot_idle = 0
 	var g := Shared
 	_ghosts = [
-		{"x": g.DOOR_X, "y": g.DOOR_Y, "dir": g.DIR_LEFT, "state": g.G_ACTIVE, "house_timer": 0, "frightened": false, "pending_reverse": false},
-		{"x": g.DOOR_X, "y": g.HOUSE_Y, "dir": g.DIR_DOWN, "state": g.G_HOUSE, "house_timer": 0, "frightened": false, "pending_reverse": false},
-		{"x": g.DOOR_X - 16.0, "y": g.HOUSE_Y, "dir": g.DIR_UP, "state": g.G_HOUSE, "house_timer": 0, "frightened": false, "pending_reverse": false},
-		{"x": g.DOOR_X + 16.0, "y": g.HOUSE_Y, "dir": g.DIR_UP, "state": g.G_HOUSE, "house_timer": 0, "frightened": false, "pending_reverse": false},
+		{"x": g.DOOR_X, "y": g.DOOR_Y, "dir": g.DIR_LEFT, "state": g.G_ACTIVE, "house_timer": 0, "frightened": false, "pending_reverse": false, "exit_right": false},
+		{"x": g.DOOR_X, "y": g.HOUSE_Y, "dir": g.DIR_DOWN, "state": g.G_HOUSE, "house_timer": 0, "frightened": false, "pending_reverse": false, "exit_right": false},
+		{"x": g.DOOR_X - 16.0, "y": g.HOUSE_Y, "dir": g.DIR_UP, "state": g.G_HOUSE, "house_timer": 0, "frightened": false, "pending_reverse": false, "exit_right": false},
+		{"x": g.DOOR_X + 16.0, "y": g.HOUSE_Y, "dir": g.DIR_UP, "state": g.G_HOUSE, "house_timer": 0, "frightened": false, "pending_reverse": false, "exit_right": false},
 	]
 
 
@@ -363,6 +363,11 @@ func _tick_modes() -> void:
 			_ghost_chain = 0
 			for g in _ghosts:
 				g.frightened = false
+				# Fright-end is a mode change for house exit
+				# direction, but does NOT force a reversal.
+				if g.state == Shared.G_HOUSE or g.state == Shared.G_LEAVING \
+						or g.state == Shared.G_ENTERING:
+					g.exit_right = true
 		return
 	_mode_timer -= 1
 	if _mode_timer <= 0 and _mode_idx < 7:
@@ -375,6 +380,9 @@ func _tick_modes() -> void:
 		for g in _ghosts:
 			if g.state == Shared.G_ACTIVE:
 				g.pending_reverse = true
+			elif g.state == Shared.G_HOUSE or g.state == Shared.G_LEAVING \
+					or g.state == Shared.G_ENTERING:
+				g.exit_right = true
 
 
 func _enter_fright() -> void:
@@ -382,6 +390,9 @@ func _enter_fright() -> void:
 	for g in _ghosts:
 		if g.state == Shared.G_ACTIVE:
 			g.pending_reverse = true
+		elif g.state == Shared.G_HOUSE or g.state == Shared.G_LEAVING \
+				or g.state == Shared.G_ENTERING:
+			g.exit_right = true
 	_ghost_chain = 0
 	if _fright_secs() > 0:
 		_mode = Shared.M_FRIGHT
