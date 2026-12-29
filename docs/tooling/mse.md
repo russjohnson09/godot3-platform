@@ -8,6 +8,37 @@ covering all three data types we author - pivots, hitboxes, and
 step events - with a documented JSON project format
 (`docs/FILE_FORMAT.md` in that repo, `format_version` 9 as of 0.12.1).
 
+## What we use it for (vs its intended use)
+
+MSE is built as an end-to-end Mega Drive / SNES homebrew pipeline:
+cut sheets into reusable modules, compose multi-part frames, build
+timeline scenes, manage console palettes, then export binary blobs
+consumed by a C runtime in an SGDK/PVSnesLib game.
+
+We use a narrow slice of it - as a **data editor** for the three
+things our in-house editors authored, plus frame sequencing:
+
+- `modules` are one strip cell each (we never compose multi-part
+  frames; `fmodules` always has one entry)
+- `frames` carry our hit/hurt boxes (`collision_rects`) and named
+  points (`control_points` - the hunter's muzzle)
+- `animations` carry fps, looping, and per-step events
+- `collision_types` / `point_types` / `event_types` are freeform
+  name tables - "hit", "hurt", "muzzle", "fire_projectile",
+  "melee_contact" mean something only because our importer defines
+  the mapping; MSE just stores them
+
+Not used: timeline scenes, mappings, palette swaps/cycles, nested
+frames, flips/rotations, and all console export machinery. The
+`console: megadrive`/`md_h40` fields are inert for us - they exist
+because the format requires them (and the test suite is tuned for
+MD). Palettes are format-required too; we keep one per character
+(`pal_<cid>`) so the inspector is warning-free, but nothing reads
+them. Likewise the Palettes tab, budget meters, and "Check
+Project" warnings (palette slots, hardware sprites, video memory)
+are console-export lint - informative, not actionable, unless we
+ever export through MSE's console exporters.
+
 - Install: `ModularSpriteEditor-windows.zip` release asset -> any
   machine-local dir (e.g. `D:\Program Files\ModularSpriteEditor\`);
   the exe accepts a project path as its first arg. Examples pack in
