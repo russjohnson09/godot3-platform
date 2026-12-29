@@ -51,10 +51,13 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           godot --version
 
-      # pong_ext's GDNative sim must be staged before tests; ubuntu-latest
-      # ships cargo preinstalled.
-      - name: Build pong GDNative library
-        run: ./scripts/build-pong-sim.sh
+      # The *_ext scenes' GDNative sims must be staged before tests;
+      # ubuntu-latest ships cargo preinstalled. `bash script` avoids
+      # depending on the committed exec bit (Windows checkouts lose it).
+      - name: Build GDNative libraries
+        run: |
+          bash scripts/build-pong-sim.sh
+          bash scripts/build-pacman-sim.sh
 
       # Tests load scenes/assets — .import/ isn't committed, so run one
       # editor pass to import resources first. The 3.x editor ignores -q
@@ -118,6 +121,27 @@ jobs:
 
       - name: Fetch FRT templates (Raspberry Pi)
         run: ./scripts/fetch-frt.sh
+
+      # Every .gdnlib entry is a pack dependency — exports fail if any
+      # referenced lib is missing. Build all three platform variants:
+      # host .so (X11.64), windows dll (Windows.64), arm64 .so
+      # (FRT/arm64 for the Pi preset).
+      - name: Install cross toolchains
+        run: |
+          sudo apt-get update && sudo apt-get install -y \
+            gcc-mingw-w64-x86-64 gcc-aarch64-linux-gnu
+          rustup target add x86_64-pc-windows-gnu aarch64-unknown-linux-gnu
+
+      - name: Build GDNative libraries (all targets)
+        env:
+          CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER: x86_64-w64-mingw32-gcc
+          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
+        run: |
+          for s in pong pacman; do
+            bash "scripts/build-${s}-sim.sh"
+            bash "scripts/build-${s}-sim.sh" x86_64-pc-windows-gnu
+            bash "scripts/build-${s}-sim.sh" aarch64-unknown-linux-gnu
+          done
 
       # Runs the editor once: generates a complete editor_settings-3.tres and
       # imports assets (.import/ isn't committed) before the exports. The 3.x
