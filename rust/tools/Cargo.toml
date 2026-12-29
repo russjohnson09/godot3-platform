@@ -9,4 +9,6 @@ edition = "2021"
 # Deps allowed - small, well-aged crates only (conventions.md).
 [dependencies]
 flate2 = "1"                                  # mse_version: zlib'd PYZ members
-serde_json = { version = "1", features = ["preserve_order"] }  # gen_mse_project
+serde_json = { version = "1", features = ["preserve_order"] }  # gen_mse_project, mse_to_gifs
+image = { version = "0.25", default-features = false, features = ["png"] }  # mse_to_gifs: strip decode
+gif = "0.13"                                  # mse_to_gifs: encoder

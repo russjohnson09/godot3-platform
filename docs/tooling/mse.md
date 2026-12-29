@@ -66,6 +66,10 @@ ever export through MSE's console exporters.
   useful as a project validator (`tools/gui_smoke.py` upstream).
   The console exporters (`export_megadrive`, `export_snes`) are the
   real build-script CLIs, irrelevant to us.
+- Preview: `scripts/mse-to-gifs.sh` renders one GIF per animation
+  (`<char>.<anim>.gif`) into `local/mse-gifs/` - collision rects,
+  control points, and frame timing overlaid. Quick sanity check
+  after editing axes/boxes in MSE.
 - `characters.mse.json` smoke test: 41 ok / 4 expected failures,
   all artifacts of our project shape, not corruption - full sheet
   coverage ("free space"), 1-part frames ("hardware sprites",
