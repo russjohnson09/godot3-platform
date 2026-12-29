@@ -7,7 +7,7 @@ will move as the game gets played; nothing below is a contract.
 
 ## Run
 
-- Left/right at ~70 px/s right now. No acceleration curve - input
+- Left/right at ~100 px/s right now (exported `run_speed` - the only cap on ground speed; nothing else clamps movement). No acceleration curve - input
   to full speed instantly, release to dead stop.
 - One `facing` value flips the sprite and mirrors all combat rects.
 
@@ -66,6 +66,6 @@ will move as the game gets played; nothing below is a contract.
 
 All tunable - these are where the feel landed, not targets.
 
-- Run 70 px/s, backdash 170 px/s, jump 520 px/s, gravity 1100 px/s^2.
+- Run 100 px/s, backdash 170 px/s, jump 520 px/s, gravity 1100 px/s^2.
 - Jump buffer 120 ms, coyote window 100 ms, minimum dash 60 ms,
   airborne-crouch 500 ms.

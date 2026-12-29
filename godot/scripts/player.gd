@@ -13,7 +13,6 @@ const SFX := {
 }
 
 const GRAVITY := 1100.0
-const RUN_SPEED := 70.0
 const JUMP_SPEED := 520.0
 const ATTACK_TIME := 0.3
 const JUMP_BUFFER := 0.12
@@ -22,6 +21,7 @@ const COYOTE_TIME := 0.1
 const SLIDE_AIR_TIME := 0.5
 
 export var character := "hero"  # FRAMES_BUILDER.DEFAULT
+export var run_speed := 100.0
 export var dash_speed := 170.0
 export var dash_time := 0.18
 export var dash_min_time := 0.06
@@ -136,7 +136,7 @@ func _update_velocity(delta: float) -> void:
 			_sliding = false
 			_set_body(_stand_rect)
 		return
-	velocity.x = 0.0 if _attack_timer > 0 else dir * RUN_SPEED
+	velocity.x = 0.0 if _attack_timer > 0 else dir * run_speed
 	velocity.y += GRAVITY * delta
 	if _jump_buffer > 0 and (is_on_floor() or _coyote > 0):
 		velocity.y = -JUMP_SPEED
