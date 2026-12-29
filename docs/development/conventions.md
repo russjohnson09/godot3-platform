@@ -28,7 +28,8 @@
 - Default to Rust for new scripts in `scripts/` (typed GDScript
   headless is fine for engine-adjacent work). Python is fine for
   `local/` scratch and quick one-offs.
-- Rust tool scripts target **Windows first, Linux second**;
+- Rust tool scripts live in `rust/tools/` (one bin per tool,
+  `src/bin/<name>.rs`) targeting **Windows first, Linux second**;
   Pi-specific tooling gets its own cargo project (`rust/pi-tools/`).
   Tool crates may take small, well-aged deps - see
   `docs/development/git-flow.md` for the scoped crate rules.

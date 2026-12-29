@@ -24,8 +24,7 @@ __pycache__/
 *.pyc
 
 # Rust
-rust/pong-sim/target/
-rust/pacman-sim/target/
+rust/*/target/
 
 # GDNative build outputs (rebuilt by scripts/build-pong-sim.sh)
 godot/gdnative/bin/

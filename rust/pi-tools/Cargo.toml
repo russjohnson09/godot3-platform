@@ -1,0 +1,10 @@
+[package]
+name = "pi-tools"
+version = "0.1.0"
+edition = "2021"
+
+# Pi-specific tool scripts, kept apart from rust/tools so the
+# general tools stay Windows+Linux. Target: aarch64-unknown-linux-gnu
+# (Pi OS Lite arm64) - build on-device or via cross toolchain.
+# One binary per tool: src/bin/<name>.rs.
+[dependencies]

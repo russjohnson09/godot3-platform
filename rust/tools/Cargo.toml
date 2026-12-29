@@ -1,0 +1,10 @@
+[package]
+name = "tools"
+version = "0.1.0"
+edition = "2021"
+
+# General-purpose tool scripts for scripts/*.sh pointers.
+# One binary per tool: drop src/bin/<name>.rs in and it's a target
+# (cargo run --bin <name>). Targets: Windows first, Linux second.
+# Deps allowed - small, well-aged crates only (conventions.md).
+[dependencies]
