@@ -121,9 +121,12 @@ const NO_UP_TILES: [(i32, i32); 4] = [(12, 11), (15, 11), (12, 23), (15, 23)];
 // Scatter/chase schedule in 60 Hz frames; alternates scatter,chase.
 // ROM phase thresholds (frames at 60.61 Hz) converted to durations:
 // L1 [7,20,7,20,5,20,5]; L2-4 S4 is a single frame; L5+ scatter 5s.
-const SCHED_L1: [i32; 8] = [7, 20, 7, 20, 5, 20, 5, i32::MAX];
-const SCHED_L2: [i32; 8] = [7, 20, 7, 20, 5, 1033, 1, i32::MAX];
-const SCHED_L5: [i32; 8] = [5, 20, 5, 20, 5, 1037, 1, i32::MAX];
+// Wave durations in frames (L1 verified frame-exact on hardware).
+// The L2+ wave-7 scatter lasts exactly ONE frame on hardware - the
+// famous single-tick scatter before permanent chase.
+const SCHED_L1: [i32; 8] = [420, 1200, 420, 1200, 300, 1200, 300, i32::MAX];
+const SCHED_L2: [i32; 8] = [420, 1200, 420, 1200, 300, 1033 * 60, 1, i32::MAX];
+const SCHED_L5: [i32; 8] = [300, 1200, 300, 1200, 300, 1037 * 60, 1, i32::MAX];
 
 // Frightened seconds per level (level 1..=21+, extras clamp). From
 // ROM frightened_timer_ticks at 120 Hz.
@@ -484,7 +487,7 @@ impl Sim {
         self.fruit_active = false;
         self.mode_idx = 0;
         self.mode = M_SCATTER;
-        self.mode_timer = self.schedule()[0] * 60;
+        self.mode_timer = self.schedule()[0];
         self.fright_timer = 0;
         self.ghost_chain = 0;
         self.dot_idle = 0;
@@ -509,7 +512,7 @@ impl Sim {
         // Schedule resets to wave 1 on every life lost.
         self.mode_idx = 0;
         self.mode = M_SCATTER;
-        self.mode_timer = self.schedule()[0] * 60;
+        self.mode_timer = self.schedule()[0];
         self.fright_timer = 0;
         self.ghost_chain = 0;
         let g = |x: i32, y: i32, dir: Dir, state: i64, counter: i32| Ghost {
@@ -706,7 +709,7 @@ impl Sim {
         self.mode_timer -= 1;
         if self.mode_timer <= 0 && self.mode_idx < 7 {
             self.mode_idx += 1;
-            self.mode_timer = self.schedule()[self.mode_idx].min(i32::MAX / 60) * 60;
+            self.mode_timer = self.schedule()[self.mode_idx];
             self.mode = if self.mode_idx % 2 == 0 { M_SCATTER } else { M_CHASE };
             self.signal_mode_change(true);
         }

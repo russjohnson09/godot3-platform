@@ -10,9 +10,9 @@ extends Reference
 
 const Shared := preload("res://scenes/pacman_shared.gd")
 
-const SCHED_L1 := [7, 20, 7, 20, 5, 20, 5, 2147483]
-const SCHED_L2 := [7, 20, 7, 20, 5, 1033, 1, 2147483]
-const SCHED_L5 := [5, 20, 5, 20, 5, 1037, 1, 2147483]
+const SCHED_L1 := [420, 1200, 420, 1200, 300, 1200, 300, 2147483647]
+const SCHED_L2 := [420, 1200, 420, 1200, 300, 1033 * 60, 1, 2147483647]
+const SCHED_L5 := [300, 1200, 300, 1200, 300, 1037 * 60, 1, 2147483647]
 const FRIGHT_SECS := [6, 5, 4, 3, 2, 5, 2, 2, 1, 5, 2, 1, 1, 3, 1, 1, 0, 1, 1, 0, 0]
 const FRUIT_KIND := [0, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 6]
 const FRUIT_POINTS := [100, 300, 500, 500, 700, 700, 1000, 1000, 2000, 2000, 3000, 3000, 5000]
@@ -242,7 +242,7 @@ func _deal_level() -> void:
 	_fruit_active = false
 	_mode_idx = 0
 	_mode = Shared.M_SCATTER
-	_mode_timer = _schedule()[0] * 60
+	_mode_timer = _schedule()[0]
 	_fright_timer = 0
 	_ghost_chain = 0
 	_deal_positions()
@@ -365,7 +365,7 @@ func _tick_modes() -> void:
 	_mode_timer -= 1
 	if _mode_timer <= 0 and _mode_idx < 7:
 		_mode_idx += 1
-		_mode_timer = _schedule()[_mode_idx] * 60
+		_mode_timer = _schedule()[_mode_idx]
 		_mode = Shared.M_SCATTER if _mode_idx % 2 == 0 else Shared.M_CHASE
 		# Mode switches queue a reversal; it fires at the next tile
 		# entry (verified on hardware: ghosts keep heading to the tile

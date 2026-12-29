@@ -253,29 +253,61 @@ emu.register_frame_done(function()
                 local t = failed[y * 32 + x]
                 return not t or f - t > 4000
             end
-            local dir, goal = bfs_dir(ptx, pty, function(x, y)
-                return isgoal(x, y) and warm(x, y)
-            end, function(x, y)
-                return (threat[y * 32 + x] or 99) < safe
-                    and not (x == ptx and y == pty)
-            end)
-            if dir == nil then
-                dir, goal = bfs_dir(ptx, pty, isgoal, function(x, y)
+            local dir, goal
+            if dots_left <= 4 then
+                -- Endgame: don't push into contested dots on a timer.
+                -- Only commit to a goal when its tile is currently
+                -- calm (threat >= 7) and a safe path exists; else hold
+                -- on the locally-safest ground until a gap opens.
+                dir, goal = bfs_dir(ptx, pty, function(x, y)
+                    return isgoal(x, y)
+                        and (threat[y * 32 + x] or 99) >= 7
+                end, function(x, y)
                     return (threat[y * 32 + x] or 99) < safe
                         and not (x == ptx and y == pty)
                 end)
+                if dir == nil then
+                    -- no calm goal: hold on the locally-safest tile
+                    local best, bestd = nil, -1
+                    for d = 1, 4 do
+                        local ex, ey = ptx + DX[d], pty + DY[d]
+                        if walk(ex, ey) then
+                            local dd = threat[ey * 32 + ex] or 99
+                            if dd > bestd then best, bestd = d, dd end
+                        end
+                    end
+                    dir = best
+                end
+            else
+                dir, goal = bfs_dir(ptx, pty, function(x, y)
+                    return isgoal(x, y) and warm(x, y)
+                end, function(x, y)
+                    return (threat[y * 32 + x] or 99) < safe
+                        and not (x == ptx and y == pty)
+                end)
+                if dir == nil then
+                    dir, goal = bfs_dir(ptx, pty, isgoal, function(x, y)
+                        return (threat[y * 32 + x] or 99) < safe
+                            and not (x == ptx and y == pty)
+                    end)
+                end
+                -- fully boxed in: drop the blocked mask and re-plan
+                if dir == nil then
+                    dir, goal = bfs_dir(ptx, pty, isgoal)
+                end
+                if goal then last_goal = goal end
+                dir = evade(dir)
             end
-            -- fully boxed in: drop the blocked mask and re-plan
-            if dir == nil then
-                dir, goal = bfs_dir(ptx, pty, isgoal)
-            end
-            if goal then last_goal = goal end
-            dir_i = evade(dir)
+            dir_i = dir
         end
-        clear_dirs()
-        if dir_i then
-            field(DIRS[dir_i]):set_value(1)
-            inp = DIRBIT[dir_i]
+        if live then
+            clear_dirs()
+            if dir_i then
+                field(DIRS[dir_i]):set_value(1)
+                inp = DIRBIT[dir_i]
+            end
+        else
+            inp = -1 -- attract/demo frame: no steering, marked in trace
         end
         out:write(string.format("%d,%d,%d,%d", f, inp, pacx, pacy))
         for g = 1, 4 do
