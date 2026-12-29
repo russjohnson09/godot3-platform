@@ -782,7 +782,14 @@ impl Sim {
         // From right/bottom (moving -): pre 4px, post 3px.
         let (pre, post) = if dx + dy > 0 { (3, 4) } else { (4, 3) };
         let ahead = (c - axis) * (dx + dy);
-        if !(ahead > 0 && ahead <= pre || ahead <= 0 && -ahead <= post) {
+        // A stopped pac turns whenever the side lane is open - the
+        // window only gates turns while moving. Without this, pac
+        // pinned at c-4 (a left/up wall face) sits outside the post
+        // window and can never turn.
+        let blocked = self.solid_px(self.pac_x + dx * STEP, self.pac_y + dy * STEP);
+        if !blocked
+            && !(ahead > 0 && ahead <= pre || ahead <= 0 && -ahead <= post)
+        {
             return;
         }
         // The turn lane runs through the tile holding center `c`.

@@ -774,3 +774,74 @@ fn safe_spot_below_house_survives() {
         eprintln!("safe spot held through 9000 frames");
     }
 }
+
+/// Sweep: park pac against every wall face in the maze, press each
+/// open perpendicular direction, and verify he turns. Regression for
+/// the dead-zone bug: a pac pinned at c-4 (left/up wall face) sat
+/// outside the post-turn window and could never turn while stopped.
+#[test]
+fn blocked_pac_turns_onto_any_open_lane() {
+    let dirs: &[(Dir, u32)] = &[
+        (Dir::Left, LEFT),
+        (Dir::Up, UP),
+        (Dir::Right, RIGHT),
+        (Dir::Down, DOWN),
+    ];
+    let dxy = |d: Dir| match d {
+        Dir::Left => (-1, 0),
+        Dir::Up => (0, -1),
+        Dir::Right => (1, 0),
+        Dir::Down => (0, 1),
+    };
+    let mut cases = 0;
+    for ty in 1..30 {
+        for tx in 1..27 {
+            // house interior is unreachable - skip it
+            if (13..=15).contains(&ty) && (10..=17).contains(&tx) {
+                continue;
+            }
+            let mut probe = Sim::new();
+            if probe.maze(tx, ty) == 1 {
+                continue;
+            }
+            for &(d, dbit) in dirs {
+                let (dx, dy) = dxy(d);
+                if probe.maze(tx + dx, ty + dy) != 1 {
+                    continue; // not a wall face
+                }
+                for &(w, wbit) in dirs {
+                    if w == d {
+                        continue;
+                    }
+                    let (wx, wy) = dxy(w);
+                    // only real perpendicular escapes, not reversals
+                    if wx == -dx && wy == -dy {
+                        continue;
+                    }
+                    if probe.maze(tx + wx, ty + wy) == 1 {
+                        continue;
+                    }
+                    cases += 1;
+                    let mut s = Sim::new();
+                    into_play(&mut s);
+                    park_ghosts(&mut s);
+                    park_pac(&mut s, tx, ty);
+                    s.pac_dir = d;
+                    for _ in 0..30 {
+                        s.step(dbit); // push into the wall
+                    }
+                    for i in 0..40 {
+                        s.step(wbit);
+                        assert_eq!(s.phase, P_PLAY);
+                        if s.pac_dir == w {
+                            break;
+                        }
+                        assert!(i < 39, "no turn at ({},{}) facing {:?} pressed {:?}", tx, ty, d, w);
+                    }
+                    assert_eq!(s.pac_dir, w, "blocked at ({},{}) facing {:?}, {:?} never took", tx, ty, d, w);
+                }
+            }
+        }
+    }
+    assert!(cases > 800, "sweep covered only {} cases", cases);
+}
