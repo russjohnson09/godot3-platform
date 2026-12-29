@@ -239,7 +239,8 @@ Checked cell-for-cell against an independent reconstruction.
   (positions re-dealt ~10f in, ~116f frozen). Level entry deals then
   holds ~118f before actors move. Sim: DYING 90 + READY 36 post-death,
   LEVEL_READY 120 at level start/clear.
-- Exact eyes speed vs normal ghost speed (sim uses 2.0 px/frame).
+- Exact eyes speed vs normal ghost speed — eyes measured at 2 px/frame
+  on hardware (sim uses 2.0).
 - Whether pac's dot-eat freeze applies to the diagonal cornering move.
 - Attract-mode/demo behavior — out of scope.
 

@@ -171,6 +171,14 @@ exactly by the new model. After the fix: seg0 pac mean error **1 px**
   the death sequence; `0x4e14` = lives remaining; `0x4e13` = level
   (0-based). The stage-clear driver gates dot-tracking on `4e02==0`
   so the attract demo can't pollute progress.
+- **Real dot count from VRAM**: maze cell (x,y) maps to tilemap
+  `0x4000 + (x+2)*32 + (y+1)`; `0x10` = dot, `0x14` = energizer
+  (verified: 233+4 at start minus eaten). Tracking "visited" tiles
+  by pac position over-counts — pac clips tile edges without eating
+  the dot — which faked earlier "clears". The driver now reads the
+  board directly.
+- **Death-state bytes**: `0x4e04` walks 3 -> 4,6,9,10 -> 3 through
+  each death (~118f); lives decrement lands on the kill frame.
 
 ## Known limits
 

@@ -51,11 +51,17 @@ end
 local function walk(x, y) local c = cell(x, y); return c ~= '#' and c ~= '-' end
 local function isdot(x, y) local c = cell(x, y); return c == '.' or c == 'o' end
 
-local visited = {}
+-- Real remaining-dot set is read from VRAM each frame:
+-- maze cell (x,y) -> tilemap 0x4000 + (x+2)*32 + (y+1),
+-- 0x10 = dot, 0x14 = energizer. Visit-tracking by pac tile
+-- over-counts (pac clips tiles without eating the dot).
+local function vdot(x, y)
+    local b = mem:read_u8(0x4000 + (x + 2) * 32 + (y + 1))
+    return b == 0x10 or b == 0x14
+end
 local failed = {}   -- tile -> frame of a death while heading there
 local total_dots = 0
 for y = 0, 30 do
-    visited[y] = {}
     for x = 0, 27 do if isdot(x, y) then total_dots = total_dots + 1 end end
 end
 local dots_left = total_dots
@@ -149,8 +155,11 @@ emu.register_frame_done(function()
         local f = frames - f0
         local pacx, pacy = px(5), py(5)
         local ptx, pty = math.floor(pacx / 8), math.floor(pacy / 8)
-        -- Level transitions tracked via 0x4e13 below; dots_left is
-        -- informational only (visit-tracking can miss tiles).
+        -- Count real dots from VRAM; no bookkeeping to go stale.
+        dots_left = 0
+        for y = 0, 30 do for x = 0, 27 do
+            if isdot(x, y) and vdot(x, y) then dots_left = dots_left + 1 end
+        end end
         -- Death: pac sprite vanished or teleported back to spawn while
         -- we were steering to a goal -> mark that goal as failed so
         -- BFS tries other dots first and retries it later.
@@ -167,19 +176,11 @@ emu.register_frame_done(function()
             print("death near goal at f" .. f)
         end
         last_pac_alive = pac_alive
-        if pac_alive and ptx >= 0 and ptx <= 27 and pty >= 0 and pty <= 30
-            and isdot(ptx, pty) and not visited[pty][ptx] then
-            visited[pty][ptx] = true
-            dots_left = dots_left - 1
-            last_progress = f
-        end
-        -- True level from hardware RAM, not our counting.
+        if pac_alive then last_progress = f end
+        -- True level from hardware RAM.
         if live and hwlevel ~= level_n then
             level_n = hwlevel
-            visited = {}
-            for y = 0, 30 do visited[y] = {} end
             failed = {}
-            dots_left = total_dots
             print("level " .. level_n .. " at f" .. f)
         end
 
@@ -247,7 +248,7 @@ emu.register_frame_done(function()
             -- targets: unvisited dots; recently-failed goals excluded
             -- while alternatives remain (they retry when cool again)
             local function isgoal(x, y)
-                return isdot(x, y) and not visited[y][x]
+                return isdot(x, y) and vdot(x, y)
             end
             local function warm(x, y)
                 local t = failed[y * 32 + x]
@@ -325,7 +326,8 @@ emu.register_frame_done(function()
         for s = 1, 4 do
             out:write(string.format(",%d", mem:read_u8(0x4c20 + s * 2 + 1)))
         end
-        out:write(string.format(",%d\n", dots_left))
+        out:write(string.format(",%d,%d,%d,%d\n", dots_left,
+            mem:read_u8(0x4e13), lives, mem:read_u8(0x4e04)))
         if f % 60 == 0 then out:flush() end
         if f >= cap then
             out:close()
