@@ -1,12 +1,10 @@
 {
   "format_version": 9,
   "name": "Platform characters",
-  "console": "megadrive",
-  "console_setup": "md_h40",
   "images": [
     {
       "id": "img_hero_idle",
-      "file_path": "hero/idle.png",
+      "file_path": "hero\\idle.png",
       "width": 400,
       "height": 59,
       "transparent_color": null,
@@ -14,7 +12,7 @@
     },
     {
       "id": "img_hero_run",
-      "file_path": "hero/run.png",
+      "file_path": "hero\\run.png",
       "width": 600,
       "height": 59,
       "transparent_color": null,
@@ -22,7 +20,7 @@
     },
     {
       "id": "img_hero_jump",
-      "file_path": "hero/jump.png",
+      "file_path": "hero\\jump.png",
       "width": 400,
       "height": 59,
       "transparent_color": null,
@@ -30,7 +28,7 @@
     },
     {
       "id": "img_hero_crouch",
-      "file_path": "hero/crouch.png",
+      "file_path": "hero\\crouch.png",
       "width": 100,
       "height": 59,
       "transparent_color": null,
@@ -38,7 +36,7 @@
     },
     {
       "id": "img_hero_attack",
-      "file_path": "hero/attack.png",
+      "file_path": "hero\\attack.png",
       "width": 500,
       "height": 59,
       "transparent_color": null,
@@ -46,7 +44,7 @@
     },
     {
       "id": "img_hero_hurt",
-      "file_path": "hero/hurt.png",
+      "file_path": "hero\\hurt.png",
       "width": 100,
       "height": 59,
       "transparent_color": null,
@@ -54,7 +52,7 @@
     },
     {
       "id": "img_enemies_skeleton",
-      "file_path": "enemies/skeleton.png",
+      "file_path": "enemies\\skeleton.png",
       "width": 352,
       "height": 52,
       "transparent_color": null,
@@ -62,7 +60,7 @@
     },
     {
       "id": "img_enemies_skeleton_rise",
-      "file_path": "enemies/skeleton-rise.png",
+      "file_path": "enemies\\skeleton-rise.png",
       "width": 264,
       "height": 52,
       "transparent_color": null,
@@ -70,7 +68,7 @@
     },
     {
       "id": "img_enemies_skeleton_clothed",
-      "file_path": "enemies/skeleton-clothed.png",
+      "file_path": "enemies\\skeleton-clothed.png",
       "width": 352,
       "height": 52,
       "transparent_color": null,
@@ -78,7 +76,7 @@
     },
     {
       "id": "img_enemies_skeleton_rise_clothed",
-      "file_path": "enemies/skeleton-rise-clothed.png",
+      "file_path": "enemies\\skeleton-rise-clothed.png",
       "width": 264,
       "height": 52,
       "transparent_color": null,
@@ -86,7 +84,7 @@
     },
     {
       "id": "img_enemies_ghost",
-      "file_path": "enemies/ghost.png",
+      "file_path": "enemies\\ghost.png",
       "width": 124,
       "height": 44,
       "transparent_color": null,
@@ -94,7 +92,7 @@
     },
     {
       "id": "img_enemies_ghost_cemetery",
-      "file_path": "enemies/ghost-cemetery.png",
+      "file_path": "enemies\\ghost-cemetery.png",
       "width": 148,
       "height": 65,
       "transparent_color": null,
@@ -102,7 +100,7 @@
     },
     {
       "id": "img_enemies_ghost_halo",
-      "file_path": "enemies/ghost-halo.png",
+      "file_path": "enemies\\ghost-halo.png",
       "width": 148,
       "height": 65,
       "transparent_color": null,
@@ -110,7 +108,7 @@
     },
     {
       "id": "img_enemies_hell_gato",
-      "file_path": "enemies/hell-gato.png",
+      "file_path": "enemies\\hell-gato.png",
       "width": 384,
       "height": 53,
       "transparent_color": null,
@@ -118,7 +116,7 @@
     },
     {
       "id": "img_enemies_spider",
-      "file_path": "enemies/spider.png",
+      "file_path": "enemies\\spider.png",
       "width": 128,
       "height": 21,
       "transparent_color": null,
@@ -126,70 +124,13 @@
     },
     {
       "id": "img_enemies_thing",
-      "file_path": "enemies/thing.png",
+      "file_path": "enemies\\thing.png",
       "width": 132,
       "height": 45,
       "transparent_color": null,
       "palette_id": "pal_thing"
     }
   ],
-  "palettes": [
-    {
-      "id": "pal_hero",
-      "name": "hero",
-      "colours": null,
-      "cycles": []
-    },
-    {
-      "id": "pal_skeleton",
-      "name": "skeleton",
-      "colours": null,
-      "cycles": []
-    },
-    {
-      "id": "pal_skeleton_clothed",
-      "name": "skeleton-clothed",
-      "colours": null,
-      "cycles": []
-    },
-    {
-      "id": "pal_ghost",
-      "name": "ghost",
-      "colours": null,
-      "cycles": []
-    },
-    {
-      "id": "pal_ghost_cemetery",
-      "name": "ghost-cemetery",
-      "colours": null,
-      "cycles": []
-    },
-    {
-      "id": "pal_ghost_halo",
-      "name": "ghost-halo",
-      "colours": null,
-      "cycles": []
-    },
-    {
-      "id": "pal_hell_gato",
-      "name": "hell-gato",
-      "colours": null,
-      "cycles": []
-    },
-    {
-      "id": "pal_spider",
-      "name": "spider",
-      "colours": null,
-      "cycles": []
-    },
-    {
-      "id": "pal_thing",
-      "name": "thing",
-      "colours": null,
-      "cycles": []
-    }
-  ],
-  "palette_swaps": [],
   "modules": [
     {
       "id": "mod_hero_idle_00",
@@ -202,7 +143,7 @@
         59
       ],
       "pivot": [
-        50.0,
+        50,
         59
       ],
       "type": "MD_IMAGE",
@@ -225,7 +166,7 @@
         59
       ],
       "pivot": [
-        50.0,
+        50,
         59
       ],
       "type": "MD_IMAGE",
@@ -248,7 +189,7 @@
         59
       ],
       "pivot": [
-        50.0,
+        50,
         59
       ],
       "type": "MD_IMAGE",
@@ -271,7 +212,7 @@
         59
       ],
       "pivot": [
-        50.0,
+        50,
         59
       ],
       "type": "MD_IMAGE",
@@ -294,7 +235,7 @@
         59
       ],
       "pivot": [
-        50.0,
+        50,
         59
       ],
       "type": "MD_IMAGE",
@@ -317,7 +258,7 @@
         59
       ],
       "pivot": [
-        50.0,
+        50,
         59
       ],
       "type": "MD_IMAGE",
@@ -340,7 +281,7 @@
         59
       ],
       "pivot": [
-        50.0,
+        50,
         59
       ],
       "type": "MD_IMAGE",
@@ -363,7 +304,7 @@
         59
       ],
       "pivot": [
-        50.0,
+        50,
         59
       ],
       "type": "MD_IMAGE",
@@ -386,7 +327,7 @@
         59
       ],
       "pivot": [
-        50.0,
+        50,
         59
       ],
       "type": "MD_IMAGE",
@@ -409,7 +350,7 @@
         59
       ],
       "pivot": [
-        50.0,
+        50,
         59
       ],
       "type": "MD_IMAGE",
@@ -432,7 +373,7 @@
         59
       ],
       "pivot": [
-        50.0,
+        50,
         59
       ],
       "type": "MD_IMAGE",
@@ -455,7 +396,7 @@
         59
       ],
       "pivot": [
-        50.0,
+        50,
         59
       ],
       "type": "MD_IMAGE",
@@ -478,7 +419,7 @@
         59
       ],
       "pivot": [
-        50.0,
+        50,
         59
       ],
       "type": "MD_IMAGE",
@@ -501,7 +442,7 @@
         59
       ],
       "pivot": [
-        50.0,
+        50,
         59
       ],
       "type": "MD_IMAGE",
@@ -524,7 +465,7 @@
         59
       ],
       "pivot": [
-        50.0,
+        50,
         59
       ],
       "type": "MD_IMAGE",
@@ -547,7 +488,7 @@
         59
       ],
       "pivot": [
-        50.0,
+        50,
         59
       ],
       "type": "MD_IMAGE",
@@ -570,7 +511,7 @@
         59
       ],
       "pivot": [
-        50.0,
+        50,
         59
       ],
       "type": "MD_IMAGE",
@@ -593,7 +534,7 @@
         59
       ],
       "pivot": [
-        50.0,
+        50,
         59
       ],
       "type": "MD_IMAGE",
@@ -616,7 +557,7 @@
         59
       ],
       "pivot": [
-        50.0,
+        50,
         59
       ],
       "type": "MD_IMAGE",
@@ -639,7 +580,7 @@
         59
       ],
       "pivot": [
-        50.0,
+        50,
         59
       ],
       "type": "MD_IMAGE",
@@ -662,7 +603,7 @@
         59
       ],
       "pivot": [
-        50.0,
+        50,
         59
       ],
       "type": "MD_IMAGE",
@@ -685,7 +626,7 @@
         52
       ],
       "pivot": [
-        22.0,
+        22,
         52
       ],
       "type": "MD_IMAGE",
@@ -708,7 +649,7 @@
         52
       ],
       "pivot": [
-        22.0,
+        22,
         52
       ],
       "type": "MD_IMAGE",
@@ -731,7 +672,7 @@
         52
       ],
       "pivot": [
-        22.0,
+        22,
         52
       ],
       "type": "MD_IMAGE",
@@ -754,7 +695,7 @@
         52
       ],
       "pivot": [
-        22.0,
+        22,
         52
       ],
       "type": "MD_IMAGE",
@@ -777,7 +718,7 @@
         52
       ],
       "pivot": [
-        22.0,
+        22,
         52
       ],
       "type": "MD_IMAGE",
@@ -800,7 +741,7 @@
         52
       ],
       "pivot": [
-        22.0,
+        22,
         52
       ],
       "type": "MD_IMAGE",
@@ -823,7 +764,7 @@
         52
       ],
       "pivot": [
-        22.0,
+        22,
         52
       ],
       "type": "MD_IMAGE",
@@ -846,7 +787,7 @@
         52
       ],
       "pivot": [
-        22.0,
+        22,
         52
       ],
       "type": "MD_IMAGE",
@@ -869,7 +810,7 @@
         52
       ],
       "pivot": [
-        22.0,
+        22,
         52
       ],
       "type": "MD_IMAGE",
@@ -892,7 +833,7 @@
         52
       ],
       "pivot": [
-        22.0,
+        22,
         52
       ],
       "type": "MD_IMAGE",
@@ -915,7 +856,7 @@
         52
       ],
       "pivot": [
-        22.0,
+        22,
         52
       ],
       "type": "MD_IMAGE",
@@ -938,7 +879,7 @@
         52
       ],
       "pivot": [
-        22.0,
+        22,
         52
       ],
       "type": "MD_IMAGE",
@@ -961,7 +902,7 @@
         52
       ],
       "pivot": [
-        22.0,
+        22,
         52
       ],
       "type": "MD_IMAGE",
@@ -984,7 +925,7 @@
         52
       ],
       "pivot": [
-        22.0,
+        22,
         52
       ],
       "type": "MD_IMAGE",
@@ -1007,7 +948,7 @@
         52
       ],
       "pivot": [
-        22.0,
+        22,
         52
       ],
       "type": "MD_IMAGE",
@@ -1030,7 +971,7 @@
         52
       ],
       "pivot": [
-        22.0,
+        22,
         52
       ],
       "type": "MD_IMAGE",
@@ -1053,7 +994,7 @@
         52
       ],
       "pivot": [
-        22.0,
+        22,
         52
       ],
       "type": "MD_IMAGE",
@@ -1076,7 +1017,7 @@
         52
       ],
       "pivot": [
-        22.0,
+        22,
         52
       ],
       "type": "MD_IMAGE",
@@ -1099,7 +1040,7 @@
         52
       ],
       "pivot": [
-        22.0,
+        22,
         52
       ],
       "type": "MD_IMAGE",
@@ -1122,7 +1063,7 @@
         52
       ],
       "pivot": [
-        22.0,
+        22,
         52
       ],
       "type": "MD_IMAGE",
@@ -1145,7 +1086,7 @@
         52
       ],
       "pivot": [
-        22.0,
+        22,
         52
       ],
       "type": "MD_IMAGE",
@@ -1168,7 +1109,7 @@
         52
       ],
       "pivot": [
-        22.0,
+        22,
         52
       ],
       "type": "MD_IMAGE",
@@ -1191,7 +1132,7 @@
         52
       ],
       "pivot": [
-        22.0,
+        22,
         52
       ],
       "type": "MD_IMAGE",
@@ -1214,7 +1155,7 @@
         52
       ],
       "pivot": [
-        22.0,
+        22,
         52
       ],
       "type": "MD_IMAGE",
@@ -1237,7 +1178,7 @@
         52
       ],
       "pivot": [
-        22.0,
+        22,
         52
       ],
       "type": "MD_IMAGE",
@@ -1260,7 +1201,7 @@
         52
       ],
       "pivot": [
-        22.0,
+        22,
         52
       ],
       "type": "MD_IMAGE",
@@ -1283,7 +1224,7 @@
         52
       ],
       "pivot": [
-        22.0,
+        22,
         52
       ],
       "type": "MD_IMAGE",
@@ -1306,7 +1247,7 @@
         52
       ],
       "pivot": [
-        22.0,
+        22,
         52
       ],
       "type": "MD_IMAGE",
@@ -1329,7 +1270,7 @@
         44
       ],
       "pivot": [
-        15.5,
+        15,
         44
       ],
       "type": "MD_IMAGE",
@@ -1352,7 +1293,7 @@
         44
       ],
       "pivot": [
-        15.5,
+        15,
         44
       ],
       "type": "MD_IMAGE",
@@ -1375,7 +1316,7 @@
         44
       ],
       "pivot": [
-        15.5,
+        15,
         44
       ],
       "type": "MD_IMAGE",
@@ -1398,7 +1339,7 @@
         44
       ],
       "pivot": [
-        15.5,
+        15,
         44
       ],
       "type": "MD_IMAGE",
@@ -1421,7 +1362,7 @@
         65
       ],
       "pivot": [
-        18.5,
+        18,
         65
       ],
       "type": "MD_IMAGE",
@@ -1444,7 +1385,7 @@
         65
       ],
       "pivot": [
-        18.5,
+        18,
         65
       ],
       "type": "MD_IMAGE",
@@ -1467,7 +1408,7 @@
         65
       ],
       "pivot": [
-        18.5,
+        18,
         65
       ],
       "type": "MD_IMAGE",
@@ -1490,7 +1431,7 @@
         65
       ],
       "pivot": [
-        18.5,
+        18,
         65
       ],
       "type": "MD_IMAGE",
@@ -1513,7 +1454,7 @@
         65
       ],
       "pivot": [
-        18.5,
+        18,
         65
       ],
       "type": "MD_IMAGE",
@@ -1536,7 +1477,7 @@
         65
       ],
       "pivot": [
-        18.5,
+        18,
         65
       ],
       "type": "MD_IMAGE",
@@ -1559,7 +1500,7 @@
         65
       ],
       "pivot": [
-        18.5,
+        18,
         65
       ],
       "type": "MD_IMAGE",
@@ -1582,7 +1523,7 @@
         65
       ],
       "pivot": [
-        18.5,
+        18,
         65
       ],
       "type": "MD_IMAGE",
@@ -1605,7 +1546,7 @@
         53
       ],
       "pivot": [
-        48.0,
+        48,
         53
       ],
       "type": "MD_IMAGE",
@@ -1628,7 +1569,7 @@
         53
       ],
       "pivot": [
-        48.0,
+        48,
         53
       ],
       "type": "MD_IMAGE",
@@ -1651,7 +1592,7 @@
         53
       ],
       "pivot": [
-        48.0,
+        48,
         53
       ],
       "type": "MD_IMAGE",
@@ -1674,7 +1615,7 @@
         53
       ],
       "pivot": [
-        48.0,
+        48,
         53
       ],
       "type": "MD_IMAGE",
@@ -1697,7 +1638,7 @@
         21
       ],
       "pivot": [
-        16.0,
+        16,
         21
       ],
       "type": "MD_IMAGE",
@@ -1720,7 +1661,7 @@
         21
       ],
       "pivot": [
-        16.0,
+        16,
         21
       ],
       "type": "MD_IMAGE",
@@ -1743,7 +1684,7 @@
         21
       ],
       "pivot": [
-        16.0,
+        16,
         21
       ],
       "type": "MD_IMAGE",
@@ -1766,7 +1707,7 @@
         21
       ],
       "pivot": [
-        16.0,
+        16,
         21
       ],
       "type": "MD_IMAGE",
@@ -1789,7 +1730,7 @@
         45
       ],
       "pivot": [
-        16.5,
+        16,
         45
       ],
       "type": "MD_IMAGE",
@@ -1812,7 +1753,7 @@
         45
       ],
       "pivot": [
-        16.5,
+        16,
         45
       ],
       "type": "MD_IMAGE",
@@ -1835,7 +1776,7 @@
         45
       ],
       "pivot": [
-        16.5,
+        16,
         45
       ],
       "type": "MD_IMAGE",
@@ -1858,7 +1799,7 @@
         45
       ],
       "pivot": [
-        16.5,
+        16,
         45
       ],
       "type": "MD_IMAGE",
@@ -1875,13 +1816,15 @@
     {
       "id": "frm_hero_idle_00",
       "name": "hero.idle.1",
+      "group": "hero",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_hero_idle_00",
           "ref_type": "module",
           "ref_id": "mod_hero_idle_00",
           "position": [
-            -13.0,
+            -13,
             0
           ],
           "flip_x": false,
@@ -1902,20 +1845,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "hero",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_hero_idle_01",
       "name": "hero.idle.2",
+      "group": "hero",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_hero_idle_01",
           "ref_type": "module",
           "ref_id": "mod_hero_idle_01",
           "position": [
-            -13.0,
+            -13,
             0
           ],
           "flip_x": false,
@@ -1936,20 +1879,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "hero",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_hero_idle_02",
       "name": "hero.idle.3",
+      "group": "hero",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_hero_idle_02",
           "ref_type": "module",
           "ref_id": "mod_hero_idle_02",
           "position": [
-            -13.0,
+            -13,
             0
           ],
           "flip_x": false,
@@ -1970,20 +1913,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "hero",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_hero_idle_03",
       "name": "hero.idle.4",
+      "group": "hero",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_hero_idle_03",
           "ref_type": "module",
           "ref_id": "mod_hero_idle_03",
           "position": [
-            -13.0,
+            -13,
             0
           ],
           "flip_x": false,
@@ -2004,20 +1947,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "hero",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_hero_run_00",
       "name": "hero.run.1",
+      "group": "hero",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_hero_run_00",
           "ref_type": "module",
           "ref_id": "mod_hero_run_00",
           "position": [
-            -17.0,
+            -17,
             0
           ],
           "flip_x": false,
@@ -2038,20 +1981,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "hero",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_hero_run_01",
       "name": "hero.run.2",
+      "group": "hero",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_hero_run_01",
           "ref_type": "module",
           "ref_id": "mod_hero_run_01",
           "position": [
-            -19.0,
+            -19,
             0
           ],
           "flip_x": false,
@@ -2072,20 +2015,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "hero",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_hero_run_02",
       "name": "hero.run.3",
+      "group": "hero",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_hero_run_02",
           "ref_type": "module",
           "ref_id": "mod_hero_run_02",
           "position": [
-            -19.0,
+            -19,
             0
           ],
           "flip_x": false,
@@ -2106,20 +2049,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "hero",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_hero_run_03",
       "name": "hero.run.4",
+      "group": "hero",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_hero_run_03",
           "ref_type": "module",
           "ref_id": "mod_hero_run_03",
           "position": [
-            -18.0,
+            -18,
             0
           ],
           "flip_x": false,
@@ -2140,20 +2083,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "hero",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_hero_run_04",
       "name": "hero.run.5",
+      "group": "hero",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_hero_run_04",
           "ref_type": "module",
           "ref_id": "mod_hero_run_04",
           "position": [
-            -19.0,
+            -19,
             0
           ],
           "flip_x": false,
@@ -2174,20 +2117,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "hero",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_hero_run_05",
       "name": "hero.run.6",
+      "group": "hero",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_hero_run_05",
           "ref_type": "module",
           "ref_id": "mod_hero_run_05",
           "position": [
-            -17.0,
+            -17,
             0
           ],
           "flip_x": false,
@@ -2208,20 +2151,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "hero",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_hero_jump_00",
       "name": "hero.jump.1",
+      "group": "hero",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_hero_jump_00",
           "ref_type": "module",
           "ref_id": "mod_hero_jump_00",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -2242,20 +2185,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "hero",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_hero_jump_01",
       "name": "hero.jump.2",
+      "group": "hero",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_hero_jump_01",
           "ref_type": "module",
           "ref_id": "mod_hero_jump_01",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -2276,20 +2219,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "hero",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_hero_fall_00",
       "name": "hero.fall.1",
+      "group": "hero",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_hero_fall_00",
           "ref_type": "module",
           "ref_id": "mod_hero_jump_02",
           "position": [
-            -3.0,
+            -3,
             0
           ],
           "flip_x": false,
@@ -2310,20 +2253,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "hero",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_hero_fall_01",
       "name": "hero.fall.2",
+      "group": "hero",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_hero_fall_01",
           "ref_type": "module",
           "ref_id": "mod_hero_jump_03",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -2344,20 +2287,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "hero",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_hero_dash_00",
       "name": "hero.dash.1",
+      "group": "hero",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_hero_dash_00",
           "ref_type": "module",
           "ref_id": "mod_hero_crouch_00",
           "position": [
-            -15.0,
+            -15,
             0
           ],
           "flip_x": false,
@@ -2378,20 +2321,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "hero",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_hero_crouch_00",
       "name": "hero.crouch.1",
+      "group": "hero",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_hero_crouch_00",
           "ref_type": "module",
           "ref_id": "mod_hero_crouch_00",
           "position": [
-            -15.0,
+            -15,
             0
           ],
           "flip_x": false,
@@ -2405,27 +2348,27 @@
           "type_id": "ctype_hurt",
           "rect": [
             -12,
-            -55,
-            24,
-            55
+            -24,
+            23,
+            24
           ],
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "hero",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_hero_attack_00",
       "name": "hero.attack.1",
+      "group": "hero",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_hero_attack_00",
           "ref_type": "module",
           "ref_id": "mod_hero_attack_00",
           "position": [
-            13.0,
+            13,
             0
           ],
           "flip_x": false,
@@ -2457,20 +2400,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "hero",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_hero_attack_01",
       "name": "hero.attack.2",
+      "group": "hero",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_hero_attack_01",
           "ref_type": "module",
           "ref_id": "mod_hero_attack_01",
           "position": [
-            13.0,
+            13,
             0
           ],
           "flip_x": false,
@@ -2491,20 +2434,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "hero",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_hero_attack_02",
       "name": "hero.attack.3",
+      "group": "hero",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_hero_attack_02",
           "ref_type": "module",
           "ref_id": "mod_hero_attack_02",
           "position": [
-            13.0,
+            13,
             0
           ],
           "flip_x": false,
@@ -2536,20 +2479,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "hero",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_hero_attack_03",
       "name": "hero.attack.4",
+      "group": "hero",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_hero_attack_03",
           "ref_type": "module",
           "ref_id": "mod_hero_attack_03",
           "position": [
-            13.0,
+            13,
             0
           ],
           "flip_x": false,
@@ -2581,20 +2524,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "hero",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_hero_attack_04",
       "name": "hero.attack.5",
+      "group": "hero",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_hero_attack_04",
           "ref_type": "module",
           "ref_id": "mod_hero_attack_04",
           "position": [
-            13.0,
+            13,
             0
           ],
           "flip_x": false,
@@ -2615,20 +2558,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "hero",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_hero_hurt_00",
       "name": "hero.hurt.1",
+      "group": "hero",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_hero_hurt_00",
           "ref_type": "module",
           "ref_id": "mod_hero_hurt_00",
           "position": [
-            -1.0,
+            -1,
             0
           ],
           "flip_x": false,
@@ -2649,20 +2592,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "hero",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_skeleton_walk_00",
       "name": "skeleton.walk.1",
+      "group": "skeleton",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_skeleton_walk_00",
           "ref_type": "module",
           "ref_id": "mod_enemies_skeleton_00",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -2683,20 +2626,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "skeleton",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_skeleton_walk_01",
       "name": "skeleton.walk.2",
+      "group": "skeleton",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_skeleton_walk_01",
           "ref_type": "module",
           "ref_id": "mod_enemies_skeleton_01",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -2717,20 +2660,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "skeleton",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_skeleton_walk_02",
       "name": "skeleton.walk.3",
+      "group": "skeleton",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_skeleton_walk_02",
           "ref_type": "module",
           "ref_id": "mod_enemies_skeleton_02",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -2751,20 +2694,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "skeleton",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_skeleton_walk_03",
       "name": "skeleton.walk.4",
+      "group": "skeleton",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_skeleton_walk_03",
           "ref_type": "module",
           "ref_id": "mod_enemies_skeleton_03",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -2785,20 +2728,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "skeleton",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_skeleton_walk_04",
       "name": "skeleton.walk.5",
+      "group": "skeleton",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_skeleton_walk_04",
           "ref_type": "module",
           "ref_id": "mod_enemies_skeleton_04",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -2819,20 +2762,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "skeleton",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_skeleton_walk_05",
       "name": "skeleton.walk.6",
+      "group": "skeleton",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_skeleton_walk_05",
           "ref_type": "module",
           "ref_id": "mod_enemies_skeleton_05",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -2853,20 +2796,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "skeleton",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_skeleton_walk_06",
       "name": "skeleton.walk.7",
+      "group": "skeleton",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_skeleton_walk_06",
           "ref_type": "module",
           "ref_id": "mod_enemies_skeleton_06",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -2887,20 +2830,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "skeleton",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_skeleton_walk_07",
       "name": "skeleton.walk.8",
+      "group": "skeleton",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_skeleton_walk_07",
           "ref_type": "module",
           "ref_id": "mod_enemies_skeleton_07",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -2921,20 +2864,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "skeleton",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_skeleton_rise_00",
       "name": "skeleton.rise.1",
+      "group": "skeleton",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_skeleton_rise_00",
           "ref_type": "module",
           "ref_id": "mod_enemies_skeleton_rise_00",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -2955,20 +2898,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "skeleton",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_skeleton_rise_01",
       "name": "skeleton.rise.2",
+      "group": "skeleton",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_skeleton_rise_01",
           "ref_type": "module",
           "ref_id": "mod_enemies_skeleton_rise_01",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -2989,20 +2932,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "skeleton",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_skeleton_rise_02",
       "name": "skeleton.rise.3",
+      "group": "skeleton",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_skeleton_rise_02",
           "ref_type": "module",
           "ref_id": "mod_enemies_skeleton_rise_02",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -3023,20 +2966,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "skeleton",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_skeleton_rise_03",
       "name": "skeleton.rise.4",
+      "group": "skeleton",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_skeleton_rise_03",
           "ref_type": "module",
           "ref_id": "mod_enemies_skeleton_rise_03",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -3057,20 +3000,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "skeleton",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_skeleton_rise_04",
       "name": "skeleton.rise.5",
+      "group": "skeleton",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_skeleton_rise_04",
           "ref_type": "module",
           "ref_id": "mod_enemies_skeleton_rise_04",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -3091,20 +3034,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "skeleton",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_skeleton_rise_05",
       "name": "skeleton.rise.6",
+      "group": "skeleton",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_skeleton_rise_05",
           "ref_type": "module",
           "ref_id": "mod_enemies_skeleton_rise_05",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -3125,20 +3068,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "skeleton",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_skeleton_clothed_walk_00",
       "name": "skeleton-clothed.walk.1",
+      "group": "skeleton-clothed",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_skeleton_clothed_walk_00",
           "ref_type": "module",
           "ref_id": "mod_enemies_skeleton_clothed_00",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -3159,20 +3102,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "skeleton-clothed",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_skeleton_clothed_walk_01",
       "name": "skeleton-clothed.walk.2",
+      "group": "skeleton-clothed",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_skeleton_clothed_walk_01",
           "ref_type": "module",
           "ref_id": "mod_enemies_skeleton_clothed_01",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -3193,20 +3136,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "skeleton-clothed",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_skeleton_clothed_walk_02",
       "name": "skeleton-clothed.walk.3",
+      "group": "skeleton-clothed",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_skeleton_clothed_walk_02",
           "ref_type": "module",
           "ref_id": "mod_enemies_skeleton_clothed_02",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -3227,20 +3170,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "skeleton-clothed",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_skeleton_clothed_walk_03",
       "name": "skeleton-clothed.walk.4",
+      "group": "skeleton-clothed",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_skeleton_clothed_walk_03",
           "ref_type": "module",
           "ref_id": "mod_enemies_skeleton_clothed_03",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -3261,20 +3204,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "skeleton-clothed",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_skeleton_clothed_walk_04",
       "name": "skeleton-clothed.walk.5",
+      "group": "skeleton-clothed",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_skeleton_clothed_walk_04",
           "ref_type": "module",
           "ref_id": "mod_enemies_skeleton_clothed_04",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -3295,20 +3238,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "skeleton-clothed",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_skeleton_clothed_walk_05",
       "name": "skeleton-clothed.walk.6",
+      "group": "skeleton-clothed",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_skeleton_clothed_walk_05",
           "ref_type": "module",
           "ref_id": "mod_enemies_skeleton_clothed_05",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -3329,20 +3272,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "skeleton-clothed",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_skeleton_clothed_walk_06",
       "name": "skeleton-clothed.walk.7",
+      "group": "skeleton-clothed",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_skeleton_clothed_walk_06",
           "ref_type": "module",
           "ref_id": "mod_enemies_skeleton_clothed_06",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -3363,20 +3306,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "skeleton-clothed",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_skeleton_clothed_walk_07",
       "name": "skeleton-clothed.walk.8",
+      "group": "skeleton-clothed",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_skeleton_clothed_walk_07",
           "ref_type": "module",
           "ref_id": "mod_enemies_skeleton_clothed_07",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -3397,20 +3340,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "skeleton-clothed",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_skeleton_clothed_rise_00",
       "name": "skeleton-clothed.rise.1",
+      "group": "skeleton-clothed",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_skeleton_clothed_rise_00",
           "ref_type": "module",
           "ref_id": "mod_enemies_skeleton_rise_clothed_00",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -3431,20 +3374,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "skeleton-clothed",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_skeleton_clothed_rise_01",
       "name": "skeleton-clothed.rise.2",
+      "group": "skeleton-clothed",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_skeleton_clothed_rise_01",
           "ref_type": "module",
           "ref_id": "mod_enemies_skeleton_rise_clothed_01",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -3465,20 +3408,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "skeleton-clothed",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_skeleton_clothed_rise_02",
       "name": "skeleton-clothed.rise.3",
+      "group": "skeleton-clothed",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_skeleton_clothed_rise_02",
           "ref_type": "module",
           "ref_id": "mod_enemies_skeleton_rise_clothed_02",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -3499,20 +3442,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "skeleton-clothed",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_skeleton_clothed_rise_03",
       "name": "skeleton-clothed.rise.4",
+      "group": "skeleton-clothed",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_skeleton_clothed_rise_03",
           "ref_type": "module",
           "ref_id": "mod_enemies_skeleton_rise_clothed_03",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -3533,20 +3476,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "skeleton-clothed",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_skeleton_clothed_rise_04",
       "name": "skeleton-clothed.rise.5",
+      "group": "skeleton-clothed",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_skeleton_clothed_rise_04",
           "ref_type": "module",
           "ref_id": "mod_enemies_skeleton_rise_clothed_04",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -3567,20 +3510,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "skeleton-clothed",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_skeleton_clothed_rise_05",
       "name": "skeleton-clothed.rise.6",
+      "group": "skeleton-clothed",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_skeleton_clothed_rise_05",
           "ref_type": "module",
           "ref_id": "mod_enemies_skeleton_rise_clothed_05",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -3601,20 +3544,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "skeleton-clothed",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_ghost_float_00",
       "name": "ghost.float.1",
+      "group": "ghost",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_ghost_float_00",
           "ref_type": "module",
           "ref_id": "mod_enemies_ghost_00",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -3635,20 +3578,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "ghost",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_ghost_float_01",
       "name": "ghost.float.2",
+      "group": "ghost",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_ghost_float_01",
           "ref_type": "module",
           "ref_id": "mod_enemies_ghost_01",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -3669,20 +3612,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "ghost",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_ghost_float_02",
       "name": "ghost.float.3",
+      "group": "ghost",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_ghost_float_02",
           "ref_type": "module",
           "ref_id": "mod_enemies_ghost_02",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -3703,20 +3646,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "ghost",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_ghost_float_03",
       "name": "ghost.float.4",
+      "group": "ghost",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_ghost_float_03",
           "ref_type": "module",
           "ref_id": "mod_enemies_ghost_03",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -3737,20 +3680,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "ghost",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_ghost_cemetery_float_00",
       "name": "ghost-cemetery.float.1",
+      "group": "ghost-cemetery",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_ghost_cemetery_float_00",
           "ref_type": "module",
           "ref_id": "mod_enemies_ghost_cemetery_00",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -3771,20 +3714,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "ghost-cemetery",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_ghost_cemetery_float_01",
       "name": "ghost-cemetery.float.2",
+      "group": "ghost-cemetery",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_ghost_cemetery_float_01",
           "ref_type": "module",
           "ref_id": "mod_enemies_ghost_cemetery_01",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -3805,20 +3748,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "ghost-cemetery",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_ghost_cemetery_float_02",
       "name": "ghost-cemetery.float.3",
+      "group": "ghost-cemetery",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_ghost_cemetery_float_02",
           "ref_type": "module",
           "ref_id": "mod_enemies_ghost_cemetery_02",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -3839,20 +3782,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "ghost-cemetery",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_ghost_cemetery_float_03",
       "name": "ghost-cemetery.float.4",
+      "group": "ghost-cemetery",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_ghost_cemetery_float_03",
           "ref_type": "module",
           "ref_id": "mod_enemies_ghost_cemetery_03",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -3873,20 +3816,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "ghost-cemetery",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_ghost_halo_float_00",
       "name": "ghost-halo.float.1",
+      "group": "ghost-halo",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_ghost_halo_float_00",
           "ref_type": "module",
           "ref_id": "mod_enemies_ghost_halo_00",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -3907,20 +3850,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "ghost-halo",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_ghost_halo_float_01",
       "name": "ghost-halo.float.2",
+      "group": "ghost-halo",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_ghost_halo_float_01",
           "ref_type": "module",
           "ref_id": "mod_enemies_ghost_halo_01",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -3941,20 +3884,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "ghost-halo",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_ghost_halo_float_02",
       "name": "ghost-halo.float.3",
+      "group": "ghost-halo",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_ghost_halo_float_02",
           "ref_type": "module",
           "ref_id": "mod_enemies_ghost_halo_02",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -3975,20 +3918,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "ghost-halo",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_ghost_halo_float_03",
       "name": "ghost-halo.float.4",
+      "group": "ghost-halo",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_ghost_halo_float_03",
           "ref_type": "module",
           "ref_id": "mod_enemies_ghost_halo_03",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -4009,20 +3952,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "ghost-halo",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_hell_gato_walk_00",
       "name": "hell-gato.walk.1",
+      "group": "hell-gato",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_hell_gato_walk_00",
           "ref_type": "module",
           "ref_id": "mod_enemies_hell_gato_00",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -4043,20 +3986,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "hell-gato",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_hell_gato_walk_01",
       "name": "hell-gato.walk.2",
+      "group": "hell-gato",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_hell_gato_walk_01",
           "ref_type": "module",
           "ref_id": "mod_enemies_hell_gato_01",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -4077,20 +4020,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "hell-gato",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_hell_gato_walk_02",
       "name": "hell-gato.walk.3",
+      "group": "hell-gato",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_hell_gato_walk_02",
           "ref_type": "module",
           "ref_id": "mod_enemies_hell_gato_02",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -4111,20 +4054,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "hell-gato",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_hell_gato_walk_03",
       "name": "hell-gato.walk.4",
+      "group": "hell-gato",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_hell_gato_walk_03",
           "ref_type": "module",
           "ref_id": "mod_enemies_hell_gato_03",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -4145,20 +4088,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "hell-gato",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_spider_walk_00",
       "name": "spider.walk.1",
+      "group": "spider",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_spider_walk_00",
           "ref_type": "module",
           "ref_id": "mod_enemies_spider_00",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -4179,20 +4122,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "spider",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_spider_walk_01",
       "name": "spider.walk.2",
+      "group": "spider",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_spider_walk_01",
           "ref_type": "module",
           "ref_id": "mod_enemies_spider_01",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -4213,20 +4156,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "spider",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_spider_walk_02",
       "name": "spider.walk.3",
+      "group": "spider",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_spider_walk_02",
           "ref_type": "module",
           "ref_id": "mod_enemies_spider_02",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -4247,20 +4190,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "spider",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_spider_walk_03",
       "name": "spider.walk.4",
+      "group": "spider",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_spider_walk_03",
           "ref_type": "module",
           "ref_id": "mod_enemies_spider_03",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -4281,20 +4224,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "spider",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_thing_walk_00",
       "name": "thing.walk.1",
+      "group": "thing",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_thing_walk_00",
           "ref_type": "module",
           "ref_id": "mod_enemies_thing_00",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -4315,20 +4258,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "thing",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_thing_walk_01",
       "name": "thing.walk.2",
+      "group": "thing",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_thing_walk_01",
           "ref_type": "module",
           "ref_id": "mod_enemies_thing_01",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -4349,20 +4292,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "thing",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_thing_walk_02",
       "name": "thing.walk.3",
+      "group": "thing",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_thing_walk_02",
           "ref_type": "module",
           "ref_id": "mod_enemies_thing_02",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -4383,20 +4326,20 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "thing",
-      "store_whole": false
+      "control_points": []
     },
     {
       "id": "frm_thing_walk_03",
       "name": "thing.walk.4",
+      "group": "thing",
+      "store_whole": false,
       "fmodules": [
         {
           "id": "fmod_thing_walk_03",
           "ref_type": "module",
           "ref_id": "mod_enemies_thing_03",
           "position": [
-            0.0,
+            0,
             0
           ],
           "flip_x": false,
@@ -4417,9 +4360,7 @@
           "role": ""
         }
       ],
-      "control_points": [],
-      "group": "thing",
-      "store_whole": false
+      "control_points": []
     }
   ],
   "animations": [
@@ -4430,11 +4371,45 @@
       "playback_type": "loop",
       "loop_count": 0,
       "fps": 6,
-      "loop_start": 0,
-      "next_animation_id": null,
       "aframes": [
         {
           "frame_id": "frm_hero_idle_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_crouch_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_crouch_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_crouch_00",
           "duration_frames": 1,
           "offset": [
             0,
@@ -4481,7 +4456,9 @@
           "rotation_degrees": 0.0,
           "events": []
         }
-      ]
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
     },
     {
       "id": "anim_hero_run",
@@ -4490,8 +4467,6 @@
       "playback_type": "loop",
       "loop_count": 0,
       "fps": 10,
-      "loop_start": 0,
-      "next_animation_id": null,
       "aframes": [
         {
           "frame_id": "frm_hero_run_00",
@@ -4565,7 +4540,9 @@
           "rotation_degrees": 0.0,
           "events": []
         }
-      ]
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
     },
     {
       "id": "anim_hero_jump",
@@ -4574,8 +4551,6 @@
       "playback_type": "forward",
       "loop_count": 0,
       "fps": 8,
-      "loop_start": 0,
-      "next_animation_id": null,
       "aframes": [
         {
           "frame_id": "frm_hero_jump_00",
@@ -4601,7 +4576,9 @@
           "rotation_degrees": 0.0,
           "events": []
         }
-      ]
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
     },
     {
       "id": "anim_hero_fall",
@@ -4610,8 +4587,6 @@
       "playback_type": "loop",
       "loop_count": 0,
       "fps": 4,
-      "loop_start": 0,
-      "next_animation_id": null,
       "aframes": [
         {
           "frame_id": "frm_hero_fall_00",
@@ -4637,7 +4612,9 @@
           "rotation_degrees": 0.0,
           "events": []
         }
-      ]
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
     },
     {
       "id": "anim_hero_dash",
@@ -4646,8 +4623,6 @@
       "playback_type": "loop",
       "loop_count": 0,
       "fps": 8,
-      "loop_start": 0,
-      "next_animation_id": null,
       "aframes": [
         {
           "frame_id": "frm_hero_dash_00",
@@ -4661,7 +4636,9 @@
           "rotation_degrees": 0.0,
           "events": []
         }
-      ]
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
     },
     {
       "id": "anim_hero_crouch",
@@ -4670,8 +4647,6 @@
       "playback_type": "loop",
       "loop_count": 0,
       "fps": 6,
-      "loop_start": 0,
-      "next_animation_id": null,
       "aframes": [
         {
           "frame_id": "frm_hero_crouch_00",
@@ -4685,7 +4660,9 @@
           "rotation_degrees": 0.0,
           "events": []
         }
-      ]
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
     },
     {
       "id": "anim_hero_attack",
@@ -4694,8 +4671,6 @@
       "playback_type": "forward",
       "loop_count": 0,
       "fps": 12,
-      "loop_start": 0,
-      "next_animation_id": null,
       "aframes": [
         {
           "frame_id": "frm_hero_attack_00",
@@ -4762,7 +4737,9 @@
           "rotation_degrees": 0.0,
           "events": []
         }
-      ]
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
     },
     {
       "id": "anim_hero_hurt",
@@ -4771,8 +4748,6 @@
       "playback_type": "forward",
       "loop_count": 0,
       "fps": 8,
-      "loop_start": 0,
-      "next_animation_id": null,
       "aframes": [
         {
           "frame_id": "frm_hero_hurt_00",
@@ -4786,7 +4761,9 @@
           "rotation_degrees": 0.0,
           "events": []
         }
-      ]
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
     },
     {
       "id": "anim_skeleton_walk",
@@ -4795,8 +4772,6 @@
       "playback_type": "loop",
       "loop_count": 0,
       "fps": 8,
-      "loop_start": 0,
-      "next_animation_id": null,
       "aframes": [
         {
           "frame_id": "frm_skeleton_walk_00",
@@ -4894,7 +4869,9 @@
           "rotation_degrees": 0.0,
           "events": []
         }
-      ]
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
     },
     {
       "id": "anim_skeleton_rise",
@@ -4903,8 +4880,6 @@
       "playback_type": "forward",
       "loop_count": 0,
       "fps": 8,
-      "loop_start": 0,
-      "next_animation_id": null,
       "aframes": [
         {
           "frame_id": "frm_skeleton_rise_00",
@@ -4978,7 +4953,9 @@
           "rotation_degrees": 0.0,
           "events": []
         }
-      ]
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
     },
     {
       "id": "anim_skeleton_clothed_walk",
@@ -4987,8 +4964,6 @@
       "playback_type": "loop",
       "loop_count": 0,
       "fps": 8,
-      "loop_start": 0,
-      "next_animation_id": null,
       "aframes": [
         {
           "frame_id": "frm_skeleton_clothed_walk_00",
@@ -5086,7 +5061,9 @@
           "rotation_degrees": 0.0,
           "events": []
         }
-      ]
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
     },
     {
       "id": "anim_skeleton_clothed_rise",
@@ -5095,8 +5072,6 @@
       "playback_type": "forward",
       "loop_count": 0,
       "fps": 8,
-      "loop_start": 0,
-      "next_animation_id": null,
       "aframes": [
         {
           "frame_id": "frm_skeleton_clothed_rise_00",
@@ -5170,7 +5145,9 @@
           "rotation_degrees": 0.0,
           "events": []
         }
-      ]
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
     },
     {
       "id": "anim_ghost_float",
@@ -5179,8 +5156,6 @@
       "playback_type": "loop",
       "loop_count": 0,
       "fps": 6,
-      "loop_start": 0,
-      "next_animation_id": null,
       "aframes": [
         {
           "frame_id": "frm_ghost_float_00",
@@ -5230,7 +5205,9 @@
           "rotation_degrees": 0.0,
           "events": []
         }
-      ]
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
     },
     {
       "id": "anim_ghost_cemetery_float",
@@ -5239,8 +5216,6 @@
       "playback_type": "loop",
       "loop_count": 0,
       "fps": 6,
-      "loop_start": 0,
-      "next_animation_id": null,
       "aframes": [
         {
           "frame_id": "frm_ghost_cemetery_float_00",
@@ -5290,7 +5265,9 @@
           "rotation_degrees": 0.0,
           "events": []
         }
-      ]
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
     },
     {
       "id": "anim_ghost_halo_float",
@@ -5299,8 +5276,6 @@
       "playback_type": "loop",
       "loop_count": 0,
       "fps": 6,
-      "loop_start": 0,
-      "next_animation_id": null,
       "aframes": [
         {
           "frame_id": "frm_ghost_halo_float_00",
@@ -5350,7 +5325,9 @@
           "rotation_degrees": 0.0,
           "events": []
         }
-      ]
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
     },
     {
       "id": "anim_hell_gato_walk",
@@ -5359,8 +5336,6 @@
       "playback_type": "loop",
       "loop_count": 0,
       "fps": 8,
-      "loop_start": 0,
-      "next_animation_id": null,
       "aframes": [
         {
           "frame_id": "frm_hell_gato_walk_00",
@@ -5410,7 +5385,9 @@
           "rotation_degrees": 0.0,
           "events": []
         }
-      ]
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
     },
     {
       "id": "anim_spider_walk",
@@ -5419,8 +5396,6 @@
       "playback_type": "loop",
       "loop_count": 0,
       "fps": 8,
-      "loop_start": 0,
-      "next_animation_id": null,
       "aframes": [
         {
           "frame_id": "frm_spider_walk_00",
@@ -5470,7 +5445,9 @@
           "rotation_degrees": 0.0,
           "events": []
         }
-      ]
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
     },
     {
       "id": "anim_thing_walk",
@@ -5479,8 +5456,6 @@
       "playback_type": "loop",
       "loop_count": 0,
       "fps": 6,
-      "loop_start": 0,
-      "next_animation_id": null,
       "aframes": [
         {
           "frame_id": "frm_thing_walk_00",
@@ -5530,7 +5505,9 @@
           "rotation_degrees": 0.0,
           "events": []
         }
-      ]
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
     }
   ],
   "timeline_scenes": [],
@@ -5585,5 +5562,513 @@
         80
       ]
     }
-  ]
+  ],
+  "console": "megadrive",
+  "console_setup": "md_h40",
+  "palettes": [
+    {
+      "id": "pal_hero",
+      "name": "hero",
+      "colours": [
+        [
+          26,
+          24,
+          52
+        ],
+        [
+          58,
+          27,
+          99
+        ],
+        [
+          43,
+          20,
+          113
+        ],
+        [
+          138,
+          121,
+          112
+        ],
+        [
+          213,
+          182,
+          162
+        ],
+        [
+          255,
+          217,
+          185
+        ],
+        [
+          96,
+          33,
+          128
+        ],
+        [
+          187,
+          110,
+          62
+        ],
+        [
+          156,
+          5,
+          101
+        ],
+        [
+          152,
+          62,
+          29
+        ],
+        [
+          58,
+          47,
+          155
+        ],
+        [
+          225,
+          146,
+          77
+        ],
+        [
+          140,
+          36,
+          139
+        ],
+        [
+          213,
+          9,
+          100
+        ]
+      ],
+      "cycles": []
+    },
+    {
+      "id": "pal_skeleton",
+      "name": "skeleton",
+      "colours": [
+        [
+          51,
+          26,
+          25
+        ],
+        [
+          92,
+          55,
+          71
+        ],
+        [
+          137,
+          65,
+          77
+        ],
+        [
+          184,
+          89,
+          62
+        ],
+        [
+          197,
+          120,
+          90
+        ],
+        [
+          128,
+          68,
+          77
+        ],
+        [
+          0,
+          0,
+          34
+        ]
+      ],
+      "cycles": []
+    },
+    {
+      "id": "pal_skeleton_clothed",
+      "name": "skeleton-clothed",
+      "colours": [
+        [
+          51,
+          26,
+          25
+        ],
+        [
+          92,
+          55,
+          71
+        ],
+        [
+          137,
+          65,
+          77
+        ],
+        [
+          138,
+          11,
+          65
+        ],
+        [
+          184,
+          89,
+          62
+        ],
+        [
+          206,
+          32,
+          56
+        ],
+        [
+          197,
+          120,
+          90
+        ],
+        [
+          128,
+          68,
+          77
+        ],
+        [
+          0,
+          0,
+          34
+        ]
+      ],
+      "cycles": []
+    },
+    {
+      "id": "pal_ghost",
+      "name": "ghost",
+      "colours": [
+        [
+          50,
+          34,
+          46
+        ],
+        [
+          0,
+          185,
+          255
+        ],
+        [
+          0,
+          141,
+          240
+        ],
+        [
+          140,
+          76,
+          53
+        ],
+        [
+          92,
+          55,
+          71
+        ],
+        [
+          0,
+          255,
+          240
+        ],
+        [
+          179,
+          128,
+          74
+        ],
+        [
+          206,
+          175,
+          71
+        ]
+      ],
+      "cycles": []
+    },
+    {
+      "id": "pal_ghost_cemetery",
+      "name": "ghost-cemetery",
+      "colours": [
+        [
+          26,
+          24,
+          52
+        ],
+        [
+          64,
+          32,
+          106
+        ],
+        [
+          43,
+          20,
+          113
+        ],
+        [
+          96,
+          33,
+          128
+        ],
+        [
+          92,
+          55,
+          71
+        ],
+        [
+          51,
+          26,
+          25
+        ],
+        [
+          137,
+          65,
+          77
+        ],
+        [
+          206,
+          32,
+          56
+        ],
+        [
+          124,
+          26,
+          157
+        ],
+        [
+          229,
+          99,
+          53
+        ]
+      ],
+      "cycles": []
+    },
+    {
+      "id": "pal_ghost_halo",
+      "name": "ghost-halo",
+      "colours": [
+        [
+          26,
+          24,
+          52
+        ],
+        [
+          0,
+          98,
+          124
+        ],
+        [
+          64,
+          32,
+          106
+        ],
+        [
+          0,
+          174,
+          215
+        ],
+        [
+          43,
+          20,
+          113
+        ],
+        [
+          96,
+          33,
+          128
+        ],
+        [
+          96,
+          221,
+          243
+        ],
+        [
+          92,
+          55,
+          71
+        ],
+        [
+          51,
+          26,
+          25
+        ],
+        [
+          137,
+          65,
+          77
+        ],
+        [
+          206,
+          32,
+          56
+        ],
+        [
+          124,
+          26,
+          157
+        ],
+        [
+          229,
+          99,
+          53
+        ]
+      ],
+      "cycles": []
+    },
+    {
+      "id": "pal_hell_gato",
+      "name": "hell-gato",
+      "colours": [
+        [
+          64,
+          32,
+          106
+        ],
+        [
+          26,
+          24,
+          52
+        ],
+        [
+          96,
+          33,
+          128
+        ],
+        [
+          43,
+          20,
+          113
+        ],
+        [
+          97,
+          28,
+          70
+        ],
+        [
+          124,
+          26,
+          157
+        ],
+        [
+          92,
+          55,
+          71
+        ],
+        [
+          144,
+          26,
+          168
+        ],
+        [
+          184,
+          89,
+          62
+        ],
+        [
+          171,
+          9,
+          112
+        ]
+      ],
+      "cycles": []
+    },
+    {
+      "id": "pal_spider",
+      "name": "spider",
+      "colours": [
+        [
+          138,
+          11,
+          54
+        ],
+        [
+          206,
+          175,
+          71
+        ],
+        [
+          88,
+          86,
+          81
+        ],
+        [
+          50,
+          34,
+          46
+        ],
+        [
+          206,
+          32,
+          56
+        ],
+        [
+          149,
+          119,
+          87
+        ],
+        [
+          255,
+          34,
+          69
+        ],
+        [
+          136,
+          140,
+          120
+        ],
+        [
+          92,
+          55,
+          71
+        ],
+        [
+          255,
+          143,
+          143
+        ],
+        [
+          252,
+          252,
+          252
+        ],
+        [
+          252,
+          233,
+          69
+        ]
+      ],
+      "cycles": []
+    },
+    {
+      "id": "pal_thing",
+      "name": "thing",
+      "colours": [
+        [
+          1,
+          147,
+          63
+        ],
+        [
+          10,
+          93,
+          69
+        ],
+        [
+          74,
+          185,
+          7
+        ],
+        [
+          50,
+          55,
+          81
+        ],
+        [
+          167,
+          237,
+          0
+        ]
+      ],
+      "cycles": []
+    }
+  ],
+  "palette_swaps": []
 }

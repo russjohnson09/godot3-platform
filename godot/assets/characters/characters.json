@@ -9,19 +9,31 @@
       "attack_time": 0.45,
       "anims": {
         "idle": {
-          "strip": "hero/idle.png",
-          "frames": [0, 1, 2, 3],
+          "strip": "hero\\idle.png",
+          "frames": [0, 0, 0, 0, 1, 2, 3],
           "fps": 6,
           "loop": true,
           "axes": {
             "0": [63, 59],
-            "1": [63, 59],
-            "2": [63, 59],
-            "3": [63, 59]
+            "1": [65, 59],
+            "2": [65, 59],
+            "3": [65, 59],
+            "4": [63, 59],
+            "5": [63, 59],
+            "6": [63, 59]
+          },
+          "hurt": {
+            "0": [-12, -55, 12, 0],
+            "1": [-12, -24, 11, 0],
+            "2": [-12, -24, 11, 0],
+            "3": [-12, -24, 11, 0],
+            "4": [-12, -55, 12, 0],
+            "5": [-12, -55, 12, 0],
+            "6": [-12, -55, 12, 0]
           }
         },
         "run": {
-          "strip": "hero/run.png",
+          "strip": "hero\\run.png",
           "frames": [0, 1, 2, 3, 4, 5],
           "fps": 10,
           "loop": true,
@@ -32,43 +44,58 @@
             "3": [68, 59],
             "4": [69, 59],
             "5": [67, 59]
+          },
+          "hurt": {
+            "default": [-12, -55, 12, 0]
           }
         },
         "jump": {
-          "strip": "hero/jump.png",
+          "strip": "hero\\jump.png",
           "frames": [0, 1],
           "fps": 8,
-          "loop": false
+          "loop": false,
+          "hurt": {
+            "default": [-12, -55, 12, 0]
+          }
         },
         "fall": {
-          "strip": "hero/jump.png",
+          "strip": "hero\\jump.png",
           "frames": [2, 3],
           "fps": 4,
           "loop": true,
           "axes": {
             "0": [53, 59]
+          },
+          "hurt": {
+            "default": [-12, -55, 12, 0]
           }
         },
         "dash": {
-          "strip": "hero/crouch.png",
+          "strip": "hero\\crouch.png",
           "frames": [0],
           "fps": 8,
           "loop": true,
           "axes": {
             "0": [65, 59]
+          },
+          "hurt": {
+            "default": [-12, -55, 12, 0]
           }
         },
         "crouch": {
-          "strip": "hero/crouch.png",
+          "strip": "hero\\crouch.png",
           "frames": [0],
           "fps": 6,
           "loop": true,
           "axes": {
             "0": [65, 59]
+          },
+          "hurt": {
+            "default": [-12, -24, 11, 0]
           }
         },
         "attack": {
-          "strip": "hero/attack.png",
+          "strip": "hero\\attack.png",
           "frames": [0, 1, 2, 3, 4],
           "fps": 12,
           "loop": false,
@@ -86,20 +113,23 @@
             "0": [-1, -37, 1, -33],
             "2": [5, -50, 45, -20],
             "3": [5, -50, 45, -20]
+          },
+          "hurt": {
+            "default": [-12, -55, 12, 0]
           }
         },
         "hurt": {
-          "strip": "hero/hurt.png",
+          "strip": "hero\\hurt.png",
           "frames": [0],
           "fps": 8,
           "loop": false,
           "axes": {
             "0": [51, 59]
+          },
+          "hurt": {
+            "default": [-12, -55, 12, 0]
           }
         }
-      },
-      "hurt": {
-        "default": [-12, -55, 12, 0]
       }
     },
     "skeleton": {
@@ -107,13 +137,13 @@
       "sprite_y": -26,
       "anims": {
         "walk": {
-          "strip": "enemies/skeleton.png",
+          "strip": "enemies\\skeleton.png",
           "frames": [0, 1, 2, 3, 4, 5, 6, 7],
           "fps": 8,
           "loop": true
         },
         "rise": {
-          "strip": "enemies/skeleton-rise.png",
+          "strip": "enemies\\skeleton-rise.png",
           "frames": [0, 1, 2, 3, 4, 5],
           "fps": 8,
           "loop": false
@@ -128,13 +158,13 @@
       "sprite_y": -26,
       "anims": {
         "walk": {
-          "strip": "enemies/skeleton-clothed.png",
+          "strip": "enemies\\skeleton-clothed.png",
           "frames": [0, 1, 2, 3, 4, 5, 6, 7],
           "fps": 8,
           "loop": true
         },
         "rise": {
-          "strip": "enemies/skeleton-rise-clothed.png",
+          "strip": "enemies\\skeleton-rise-clothed.png",
           "frames": [0, 1, 2, 3, 4, 5],
           "fps": 8,
           "loop": false
@@ -149,7 +179,7 @@
       "sprite_y": -22,
       "anims": {
         "float": {
-          "strip": "enemies/ghost.png",
+          "strip": "enemies\\ghost.png",
           "frames": [0, 1, 2, 3],
           "fps": 6,
           "loop": true
@@ -164,7 +194,7 @@
       "sprite_y": -32.5,
       "anims": {
         "float": {
-          "strip": "enemies/ghost-cemetery.png",
+          "strip": "enemies\\ghost-cemetery.png",
           "frames": [0, 1, 2, 3],
           "fps": 6,
           "loop": true
@@ -179,7 +209,7 @@
       "sprite_y": -32.5,
       "anims": {
         "float": {
-          "strip": "enemies/ghost-halo.png",
+          "strip": "enemies\\ghost-halo.png",
           "frames": [0, 1, 2, 3],
           "fps": 6,
           "loop": true
@@ -194,7 +224,7 @@
       "sprite_y": -26.5,
       "anims": {
         "walk": {
-          "strip": "enemies/hell-gato.png",
+          "strip": "enemies\\hell-gato.png",
           "frames": [0, 1, 2, 3],
           "fps": 8,
           "loop": true
@@ -209,7 +239,7 @@
       "sprite_y": -10.5,
       "anims": {
         "walk": {
-          "strip": "enemies/spider.png",
+          "strip": "enemies\\spider.png",
           "frames": [0, 1, 2, 3],
           "fps": 8,
           "loop": true
@@ -224,7 +254,7 @@
       "sprite_y": -22.5,
       "anims": {
         "walk": {
-          "strip": "enemies/thing.png",
+          "strip": "enemies\\thing.png",
           "frames": [0, 1, 2, 3],
           "fps": 6,
           "loop": true
