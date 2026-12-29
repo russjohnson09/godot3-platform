@@ -61,9 +61,11 @@ godot/gdnative/pong_sim.gdns     NativeScript the scene references
 
 ## Build
 
-- `scripts/build-pong-sim.sh` -> `cargo build --release` ->
-  `target/<triple>/release/libpong_sim.{so,dll}` copied into
-  `godot/gdnative/bin/`.
+- `scripts/build-sims.sh [triple...]` builds every sim crate for the
+  host plus any extra triples — the one command for local use and CI.
+  Per-crate wrappers `scripts/build-{pong,pacman}-sim.sh` do
+  `cargo build --release` and copy
+  `target/<triple>/release/*_sim.{so,dll}` into `godot/gdnative/bin/`.
 - Dev targets: `x86_64-pc-windows-msvc` (this machine),
   `x86_64-unknown-linux-gnu`; Pi needs
   `rustup target add aarch64-unknown-linux-gnu` + an aarch64 linker,
