@@ -128,6 +128,69 @@ fn geom(
 
 // ---- raster ----
 
+// 5x7 pixel font (rows top->bottom, '#' = on). Enough for labels:
+// A-Z, 0-9, space, '_', '-', '.', ':', '!'. Case-insensitive.
+fn glyph(c: char) -> [&'static str; 7] {
+    match c.to_ascii_uppercase() {
+        ' ' => ["     ", "     ", "     ", "     ", "     ", "     ", "     "],
+        'A' => [" ### ", "#   #", "#   #", "#####", "#   #", "#   #", "#   #"],
+        'B' => ["#### ", "#   #", "#   #", "#### ", "#   #", "#   #", "#### "],
+        'C' => [" ### ", "#   #", "#    ", "#    ", "#    ", "#   #", " ### "],
+        'D' => ["#### ", "#   #", "#   #", "#   #", "#   #", "#   #", "#### "],
+        'E' => ["#####", "#    ", "#    ", "#### ", "#    ", "#    ", "#####"],
+        'F' => ["#####", "#    ", "#    ", "#### ", "#    ", "#    ", "#    "],
+        'G' => [" ### ", "#   #", "#    ", "#  ##", "#   #", "#   #", " ####"],
+        'H' => ["#   #", "#   #", "#   #", "#####", "#   #", "#   #", "#   #"],
+        'I' => [" ### ", "  #  ", "  #  ", "  #  ", "  #  ", "  #  ", " ### "],
+        'J' => ["#####", "    #", "    #", "    #", "    #", "#   #", " ### "],
+        'K' => ["#   #", "#  # ", "# #  ", "##   ", "# #  ", "#  # ", "#   #"],
+        'L' => ["#    ", "#    ", "#    ", "#    ", "#    ", "#    ", "#####"],
+        'M' => ["#   #", "## ##", "# # #", "# # #", "#   #", "#   #", "#   #"],
+        'N' => ["#   #", "#   #", "##  #", "# # #", "#  ##", "#   #", "#   #"],
+        'O' => [" ### ", "#   #", "#   #", "#   #", "#   #", "#   #", " ### "],
+        'P' => ["#### ", "#   #", "#   #", "#### ", "#    ", "#    ", "#    "],
+        'Q' => [" ### ", "#   #", "#   #", "#   #", "# # #", "#  # ", " ## #"],
+        'R' => ["#### ", "#   #", "#   #", "#### ", "# #  ", "#  # ", "#   #"],
+        'S' => [" ####", "#    ", "#    ", " ### ", "    #", "    #", "#### "],
+        'T' => ["#####", "  #  ", "  #  ", "  #  ", "  #  ", "  #  ", "  #  "],
+        'U' => ["#   #", "#   #", "#   #", "#   #", "#   #", "#   #", " ### "],
+        'V' => ["#   #", "#   #", "#   #", "#   #", "#   #", " # # ", "  #  "],
+        'W' => ["#   #", "#   #", "#   #", "# # #", "# # #", "## ##", "#   #"],
+        'X' => ["#   #", "#   #", " # # ", "  #  ", " # # ", "#   #", "#   #"],
+        'Y' => ["#   #", "#   #", " # # ", "  #  ", "  #  ", "  #  ", "  #  "],
+        'Z' => ["#####", "    #", "   # ", "  #  ", " #   ", "#    ", "#####"],
+        '0' => [" ### ", "#   #", "#  ##", "# # #", "##  #", "#   #", " ### "],
+        '1' => ["  #  ", " ##  ", "# #  ", "  #  ", "  #  ", "  #  ", "#####"],
+        '2' => [" ### ", "#   #", "    #", "   # ", "  #  ", " #   ", "#####"],
+        '3' => ["#### ", "    #", "    #", " ### ", "    #", "    #", "#### "],
+        '4' => ["   # ", "  ## ", " # # ", "#  # ", "#####", "   # ", "   # "],
+        '5' => ["#####", "#    ", "#### ", "    #", "    #", "#   #", " ### "],
+        '6' => [" ### ", "#    ", "#    ", "#### ", "#   #", "#   #", " ### "],
+        '7' => ["#####", "    #", "   # ", "  #  ", " #   ", " #   ", " #   "],
+        '8' => [" ### ", "#   #", "#   #", " ### ", "#   #", "#   #", " ### "],
+        '9' => [" ### ", "#   #", "#   #", " ####", "    #", "    #", " ### "],
+        '_' => ["     ", "     ", "     ", "     ", "     ", "     ", "#####"],
+        '-' => ["     ", "     ", "     ", " ### ", "     ", "     ", "     "],
+        '.' => ["     ", "     ", "     ", "     ", "     ", " ##  ", " ##  "],
+        ':' => ["     ", " ##  ", " ##  ", "     ", " ##  ", " ##  ", "     "],
+        '!' => ["  #  ", "  #  ", "  #  ", "  #  ", "  #  ", "     ", "  #  "],
+        _ => ["#####", "#   #", "#   #", "#   #", "#   #", "#   #", "#####"],
+    }
+}
+
+fn text(buf: &mut RgbaImage, x: i64, y: i64, s: &str, c: [u8; 3]) {
+    let col = [c[0], c[1], c[2], 255];
+    for (i, ch) in s.chars().enumerate() {
+        for (dy, row) in glyph(ch).iter().enumerate() {
+            for (dx, bit) in row.chars().enumerate() {
+                if bit == '#' {
+                    px(buf, x + (i * 6 + dx) as i64, y + dy as i64, col);
+                }
+            }
+        }
+    }
+}
+
 fn px(buf: &mut RgbaImage, x: i64, y: i64, c: [u8; 4]) {
     if x >= 0 && y >= 0 && (x as u32) < buf.width() && (y as u32) < buf.height() {
         buf.put_pixel(x as u32, y as u32, Rgba(c));
@@ -151,6 +214,17 @@ fn cross(buf: &mut RgbaImage, at: [f64; 2], c: [u8; 3]) {
     let (x, y) = (at[0] as i64, at[1] as i64);
     let col = [c[0], c[1], c[2], 255];
     for d in -1..=1i64 {
+        px(buf, x + d, y, col);
+        px(buf, x, y + d, col);
+    }
+}
+
+// The frame-space origin - the character axis point everything
+// registers against. Bigger than a control-point cross.
+fn axis(buf: &mut RgbaImage, at: [f64; 2], c: [u8; 3]) {
+    let (x, y) = (at[0] as i64, at[1] as i64);
+    let col = [c[0], c[1], c[2], 255];
+    for d in -2..=2i64 {
         px(buf, x + d, y, col);
         px(buf, x, y + d, col);
     }
@@ -236,6 +310,39 @@ fn run() -> Res<()> {
     for anim in p["animations"].as_array().cloned().unwrap_or_default() {
         let fps = f64v(&anim["fps"]).max(1.0);
         let aframes = anim["aframes"].as_array().cloned().unwrap_or_default();
+        let etypes: HashMap<String, (String, [u8; 3])> = p["event_types"]
+            .as_array()
+            .cloned()
+            .unwrap_or_default()
+            .iter()
+            .map(|t| {
+                (
+                    t["id"].as_str().unwrap_or("").to_string(),
+                    (t["name"].as_str().unwrap_or("").to_string(), rgb(&t["color"])),
+                )
+            })
+            .collect();
+        // per-step event labels: (name, colour) stacked top-left
+        let events: Vec<Vec<(String, [u8; 3])>> = aframes
+            .iter()
+            .map(|af| {
+                af["events"]
+                    .as_array()
+                    .cloned()
+                    .unwrap_or_default()
+                    .iter()
+                    .map(|e| {
+                        let tid = e["type_id"].as_str().unwrap_or("");
+                        let v = f64v(&e["value"]);
+                        match etypes.get(tid) {
+                            Some((n, c)) if v != 0.0 => (format!("{n}:{v}"), *c),
+                            Some((n, c)) => (n.clone(), *c),
+                            None => (tid.to_string(), [255, 255, 255]),
+                        }
+                    })
+                    .collect()
+            })
+            .collect();
         let geoms: Vec<FrameGeom> = aframes
             .iter()
             .map(|af| {
@@ -259,6 +366,8 @@ fn run() -> Res<()> {
             max[0] = max[0].max(x);
             max[1] = max[1].max(y);
         };
+        grow(-2.0, -2.0); // the axis point is always drawn
+        grow(2.0, 2.0);
         for g in &geoms {
             for d in &g.parts {
                 grow(d.at[0], d.at[1]);
@@ -277,9 +386,23 @@ fn run() -> Res<()> {
             continue;
         }
         let shift = [-(min[0] as i64) + 1, -(min[1] as i64) + 1];
+        // labels draw top-left: canvas must fit the widest one
+        let label_w = events
+            .iter()
+            .flatten()
+            .map(|(n, _)| n.chars().count() as u32 * 6)
+            .max()
+            .unwrap_or(0)
+            + 2;
+        let label_h = events
+            .iter()
+            .map(|e| e.len() as u32 * 8)
+            .max()
+            .unwrap_or(0)
+            + 1;
         let (w, h) = (
-            (max[0] - min[0]) as u32 + 2,
-            (max[1] - min[1]) as u32 + 2,
+            ((max[0] - min[0]) as u32 + 2).max(label_w),
+            ((max[1] - min[1]) as u32 + 2).max(label_h),
         );
 
         let name = anim["name"].as_str().unwrap_or("anim").replace(['/', '\\'], "_");
@@ -289,7 +412,7 @@ fn run() -> Res<()> {
             .map_err(|e| e.to_string())?;
         enc.set_repeat(Repeat::Infinite).map_err(|e| e.to_string())?;
 
-        for (af, g) in aframes.iter().zip(&geoms) {
+        for ((af, g), ev) in aframes.iter().zip(&geoms).zip(&events) {
             let mut canvas = RgbaImage::from_pixel(w, h, Rgba(BG));
             for d in &g.parts {
                 blit(&mut canvas, &img_dims[d.img as usize], d, shift);
@@ -299,6 +422,10 @@ fn run() -> Res<()> {
             }
             for (pt, c) in &g.cpoints {
                 cross(&mut canvas, [pt[0] + shift[0] as f64, pt[1] + shift[1] as f64], *c);
+            }
+            axis(&mut canvas, [shift[0] as f64, shift[1] as f64], [80, 220, 80]);
+            for (i, (n, c)) in ev.iter().enumerate() {
+                text(&mut canvas, 1, 1 + i as i64 * 8, n, *c);
             }
             let mut buf = upscale(&canvas, scale).into_raw();
             let mut frame =
