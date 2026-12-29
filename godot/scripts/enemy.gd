@@ -6,8 +6,8 @@ extends KinematicBody2D
 # docs/design/combat.md). Skeletons play "rise" on spawn.
 #
 # Placed as scenes/enemy.tscn - tune the exports per instance in
-# the editor. Script-spawned instances without the scene nodes get
-# an auto-created Sprite + CollisionShape.
+# the editor; the scene provides the $Sprite + $CollisionShape
+# nodes this script drives.
 
 signal died(enemy)
 
@@ -30,14 +30,11 @@ var _dead := false
 var _rising := false
 var _death_timer := 0.0
 
-var _sprite: AnimatedSprite
+onready var _sprite: AnimatedSprite = $Sprite
+onready var _col: CollisionShape2D = $CollisionShape
 
 func _ready() -> void:
 	add_to_group("enemies")
-	_sprite = get_node_or_null("Sprite")
-	if _sprite == null:
-		_sprite = AnimatedSprite.new()
-		add_child(_sprite)
 	_sprite.frames = FRAMES_BUILDER.build(character)
 	_sprite.position.y = FRAMES_BUILDER.char_meta(character).sprite_y
 	_sprite.connect("frame_changed", self, "_on_frame_changed")
@@ -57,21 +54,14 @@ func _walk_anim() -> String:
 
 func _fit_body_shape() -> void:
 	# Body-vs-geometry shape from the char-level hurt default so it
-	# matches the sprite; resized in place when the scene provides
-	# one (enemy.tscn), else created for script spawns.
+	# matches the sprite; refits the scene's CollisionShape node.
 	var meta: Dictionary = FRAMES_BUILDER.char_meta(character)
 	var r := Rect2(-8, -40, 16, 40)
 	if meta.has("hurt") and meta.hurt.has("default"):
 		var v: Array = meta.hurt["default"]
 		r = Rect2(v[0], v[1], v[2] - v[0], v[3] - v[1])
-	var col: CollisionShape2D = get_node_or_null("CollisionShape")
-	if col == null:
-		col = CollisionShape2D.new()
-		add_child(col)
-	col.position = r.position + r.size / 2
-	var shape := RectangleShape2D.new()
-	shape.extents = r.size / 2
-	col.shape = shape
+	_col.position = r.position + r.size / 2
+	(_col.shape as RectangleShape2D).extents = r.size / 2
 
 func _physics_process(delta: float) -> void:
 	if _dead:

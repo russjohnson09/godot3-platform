@@ -38,3 +38,10 @@
 
 - New logic ships with a GUT test where testable - `./scripts/run-tests.sh`
 - Verify releases with `./scripts/build-all.sh` before shipping
+- **Scenes over scripts**: node trees, placed instances, exported
+  property values, and level geometry belong in `.tscn` files, not
+  in code (`X.new()` + property writes to fake a scene, programmatic
+  `CollisionShape`/`Polygon2D` level building). Behavior lives on
+  the entity's own scene; a host scene places instances and tweaks
+  their exports. Runtime exceptions are narrow: transient effects
+  (per-shot SFX players), and tests instancing scenes as fixtures.

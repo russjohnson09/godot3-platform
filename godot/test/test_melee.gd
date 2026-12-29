@@ -4,7 +4,7 @@ extends "res://addons/gut/test.gd"
 # An enemy takes at most one hit per swing; death removes it.
 
 const PLAYER_SCENE := "res://scenes/player.tscn"
-const ENEMY_SCRIPT: Script = preload("res://scripts/enemy.gd")
+const ENEMY_SCENE := "res://scenes/enemy.tscn"
 const SETTLE_FRAMES := 30
 
 var _player: KinematicBody2D = null
@@ -23,13 +23,7 @@ func before_each() -> void:
 	_player.character = "hero"
 	_player._apply_character()
 	_player.position = Vector2(0, -30)
-	_enemy = ENEMY_SCRIPT.new()
-	_enemy.character = "skeleton"
-	_enemy.hp = 1
-	_enemy.position = Vector2(28, -30)  # set before add - a position
-	# written after add_child leaves the physics shape at (0,0) for
-	# one frame and it can eject whatever it overlaps
-	add_child_autofree(_enemy)
+	_enemy = _spawn("skeleton", 1, Vector2(28, -30))
 
 func after_each() -> void:
 	Input.action_release("fire")
@@ -47,6 +41,16 @@ func _press_fire(frames := 2) -> void:
 func _run_frames(n := 40) -> void:
 	for _i in n:
 		yield(get_tree(), "physics_frame")
+
+func _spawn(character: String, hp: int, pos: Vector2) -> KinematicBody2D:
+	# position is set before add - a position written after
+	# add_child leaves the physics shape at (0,0) for one frame and
+	# it can eject whatever it overlaps
+	var e: KinematicBody2D = load(ENEMY_SCENE).instance()
+	e.character = character
+	e.hp = hp
+	e.position = pos
+	return add_child_autofree(e)
 
 func test_enemy_loads_with_hurt_rect():
 	yield(_settle(), "completed")
@@ -79,11 +83,7 @@ func test_short_enemy_whiffs_under_the_swing():
 	# fudge). Crouch attack would be needed to hit it.
 	_enemy.queue_free()
 	yield(get_tree(), "idle_frame")
-	_enemy = ENEMY_SCRIPT.new()
-	_enemy.character = "spider"
-	_enemy.hp = 1
-	_enemy.position = Vector2(28, -30)
-	add_child_autofree(_enemy)
+	_enemy = _spawn("spider", 1, Vector2(28, -30))
 	yield(_settle(), "completed")
 	yield(_press_fire(), "completed")
 	yield(_run_frames(), "completed")
