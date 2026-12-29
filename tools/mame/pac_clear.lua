@@ -149,29 +149,38 @@ emu.register_frame_done(function()
         local f = frames - f0
         local pacx, pacy = px(5), py(5)
         local ptx, pty = math.floor(pacx / 8), math.floor(pacy / 8)
-        -- Level clear: board refilled -> restart dot tracking.
-        if dots_left == 0 then
-            dots_left = total_dots
-            visited = {}
-            for y = 0, 30 do visited[y] = {} end
-            failed = {}
-            level_n = level_n + 1
-            print("level " .. level_n .. " at f" .. f)
-        end
+        -- Level transitions tracked via 0x4e13 below; dots_left is
+        -- informational only (visit-tracking can miss tiles).
         -- Death: pac sprite vanished or teleported back to spawn while
         -- we were steering to a goal -> mark that goal as failed so
         -- BFS tries other dots first and retries it later.
-        local pac_alive = pacx > 0 and pacx < 230 and pacy < 240
+        -- Live-play gate: 4e02 is 0 during play, non-0 in attract
+        -- (the demo also eats dots and would pollute tracking).
+        local live = mem:read_u8(0x4e02) == 0
+        local dying = mem:read_u8(0x4e04) == 10
+        local lives = mem:read_u8(0x4e14)
+        local hwlevel = mem:read_u8(0x4e13) + 1
+        local pac_alive = live and not dying
+            and pacx > 0 and pacx < 230 and pacy < 240
         if last_pac_alive and not pac_alive and last_goal then
             failed[last_goal] = f
             print("death near goal at f" .. f)
         end
         last_pac_alive = pac_alive
-        if ptx >= 0 and ptx <= 27 and pty >= 0 and pty <= 30
+        if pac_alive and ptx >= 0 and ptx <= 27 and pty >= 0 and pty <= 30
             and isdot(ptx, pty) and not visited[pty][ptx] then
             visited[pty][ptx] = true
             dots_left = dots_left - 1
             last_progress = f
+        end
+        -- True level from hardware RAM, not our counting.
+        if live and hwlevel ~= level_n then
+            level_n = hwlevel
+            visited = {}
+            for y = 0, 30 do visited[y] = {} end
+            failed = {}
+            dots_left = total_dots
+            print("level " .. level_n .. " at f" .. f)
         end
 
         local inp = 0

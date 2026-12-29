@@ -234,8 +234,11 @@ Checked cell-for-cell against an independent reconstruction.
 
 ## Still unverified (needs a second source)
 
-- READY! display duration and whether it re-shows after a lost life
-  (sim uses 150 frames everywhere).
+- READY! display duration and whether it re-shows after a lost life —
+  measured on hardware: kill -> moving again is 126 frames total
+  (positions re-dealt ~10f in, ~116f frozen). Level entry deals then
+  holds ~118f before actors move. Sim: DYING 90 + READY 36 post-death,
+  LEVEL_READY 120 at level start/clear.
 - Exact eyes speed vs normal ghost speed (sim uses 2.0 px/frame).
 - Whether pac's dot-eat freeze applies to the diagonal cornering move.
 - Attract-mode/demo behavior — out of scope.

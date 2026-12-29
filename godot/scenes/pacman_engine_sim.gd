@@ -20,9 +20,12 @@ const FRUIT_POINTS := [100, 300, 500, 500, 700, 700, 1000, 1000, 2000, 2000, 300
 const FULL_SPEED := 1.25 # px/frame at 60 Hz (arcade ~75.75 px/s)
 const EYES_SPEED := 2.0
 const COLLIDE_DIST2 := 64.0 # <8px between centers
-const FRUIT_TTL := 570 # ~9.5s
-const READY_FRAMES := 150
-const DYING_FRAMES := 150
+const FRUIT_TTL := 600 # ROM fruit_reset_timer = 10.0s
+# Death->respawn on hardware: 126f kill->move (anim ~90f + READY ~36f).
+# Level entry holds ~118f while READY! displays.
+const READY_FRAMES := 36
+const LEVEL_READY_FRAMES := 120
+const DYING_FRAMES := 90
 const CLEAR_FRAMES := 150
 const EAT_PAUSE_FRAMES := 55 # ghost-eaten freeze, measured on hardware
 const TUNNEL_COST := 2.0 # tile-equivalents through the wrap edge
@@ -67,7 +70,7 @@ func reset() -> void:
 	_level = 1
 	_extra_given = false
 	_phase = Shared.P_READY
-	_phase_timer = READY_FRAMES
+	_phase_timer = LEVEL_READY_FRAMES
 	_frame = 0
 	_deal_level()
 
@@ -320,7 +323,7 @@ func step(input: int) -> int:
 				_level += 1
 				_deal_level()
 				_phase = Shared.P_READY
-				_phase_timer = READY_FRAMES
+				_phase_timer = LEVEL_READY_FRAMES
 			return 0
 		Shared.P_GAME_OVER:
 			return 0

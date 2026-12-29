@@ -160,6 +160,17 @@ exactly by the new model. After the fix: seg0 pac mean error **1 px**
   (~f7800) after a failed-goal cooldown was added — naive
   nearest-dot steering game-overs on the last contested dots
   ((15,3)/(15,4) top corridor).
+- **Death/respawn cycle**: `0x4e04` (main state) goes 3 -> 4,6,9,10
+  at the kill and returns to 3 ~123f later; pac's sprite re-appears
+  at spawn ~10f in and starts moving ~3f after state 3 resumes
+  (126f total kill->move). Level-start: spawn sprite ~2f after start,
+  moves ~118f later (READY! hold). Sim retimed to match: DYING 90 +
+  READY 36 mid-life, LEVEL_READY 120 at level entry.
+- **Live-play discriminator**: `0x4e02 == 0` during live play, walks
+  3->9->15->...->35 through the attract demo; `0x4e04 == 10` marks
+  the death sequence; `0x4e14` = lives remaining; `0x4e13` = level
+  (0-based). The stage-clear driver gates dot-tracking on `4e02==0`
+  so the attract demo can't pollute progress.
 
 ## Known limits
 
@@ -170,5 +181,5 @@ exactly by the new model. After the fix: seg0 pac mean error **1 px**
   reliably; sparse corner waypoints get pac pinned on walls.
 - After a pac death the sprite slot decodes as garbage until respawn
   — split segments there rather than comparing raw positions.
-- `0x4e00 == 3` fires in attract too; detect live play via the spawn
-  layout (pac ≈ (112,188), ghosts in pen), not the state byte.
+- `0x4e00 == 3` fires in attract too; detect live play via
+  `0x4e02 == 0` (verified: 0 during play, non-0 through the demo).

@@ -214,8 +214,12 @@ const DOOR_X: i32 = 112; // lane between cols 13/14
 const YARD_Y: i32 = 11 * TILE_I + 4; // corridor lane in front of the door
 const HOUSE_Y: i32 = 14 * TILE_I + 4; // interior bob line
 const FRUIT_TTL: i32 = 600; // 10s (ROM fruit_reset_timer = 10.0s)
-const READY_FRAMES: i32 = 150;
-const DYING_FRAMES: i32 = 150;
+// Death->respawn measured on hardware: kill -> +10f positions re-dealt
+// -> ~116f frozen -> pac moves (126f total). Level entry deals then
+// holds ~118f while READY! displays.
+const READY_FRAMES: i32 = 36;
+const LEVEL_READY_FRAMES: i32 = 120;
+const DYING_FRAMES: i32 = 90;
 const CLEAR_FRAMES: i32 = 150;
 // All actors freeze while the ghost-eaten score displays; restarts
 // per eat. Measured on hardware (MAME): ~55 frames per eat.
@@ -409,7 +413,7 @@ impl Sim {
             fruit_active: false,
             fruit_ttl: 0,
             phase: P_READY,
-            phase_timer: READY_FRAMES,
+            phase_timer: LEVEL_READY_FRAMES,
             frame: 0,
             extra_given: false,
             fright_i: 0,
@@ -648,7 +652,7 @@ impl Sim {
                     self.level += 1;
                     self.deal_level();
                     self.phase = P_READY;
-                    self.phase_timer = READY_FRAMES;
+                    self.phase_timer = LEVEL_READY_FRAMES;
                 }
                 0
             }
