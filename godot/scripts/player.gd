@@ -34,6 +34,10 @@ var _anim_events := {}
 var _anim_boxes := {}
 var _swing_hits := {}
 var _last_event_key := ""
+var _sliding := false
+var _slide_dir := 1
+var _stand_rect := Rect2(-8, -44, 8, 0)
+var _crouch_rect := Rect2()
 
 onready var _sprite: AnimatedSprite = $Sprite
 onready var _col: CollisionShape2D = $CollisionShape
@@ -49,18 +53,38 @@ func _apply_character() -> void:
 	_anim_offs = FRAMES_BUILDER.anim_offs(character)
 	_anim_events = FRAMES_BUILDER.anim_events(character)
 	_anim_boxes = FRAMES_BUILDER.anim_boxes(character)
-	_fit_body_shape()
+	_stand_rect = _anim_hurt("idle")
+	if _stand_rect.size == Vector2.ZERO:
+		_stand_rect = Rect2(-8, -44, 8, 0)
+	_crouch_rect = _anim_hurt("crouch")
+	if _crouch_rect.size == Vector2.ZERO:
+		_crouch_rect = _stand_rect
+	_set_body(_stand_rect)
 
-func _fit_body_shape() -> void:
-	# Body-vs-geometry shape from the char-level hurt default so it
-	# matches the sprite (same as enemy.gd); refits the scene's
-	# CollisionShape node.
-	var meta: Dictionary = FRAMES_BUILDER.char_meta(character)
-	if meta.has("hurt") and meta.hurt.has("default"):
-		var v: Array = meta.hurt["default"]
-		var r := Rect2(v[0], v[1], v[2] - v[0], v[3] - v[1])
-		_col.position = r.position + r.size / 2
-		(_col.shape as RectangleShape2D).extents = r.size / 2
+func _anim_hurt(anim_name: String) -> Rect2:
+	# Representative hurt rect for an anim: its "default", else frame
+	# 0 (per-frame anims like idle still start standing).
+	var m: Dictionary = _anim_boxes.get(anim_name, {}).get("hurt", {})
+	return m.get("default", m.get(0, Rect2()))
+
+func _set_body(r: Rect2) -> void:
+	# Body-vs-geometry shape tracks the current stance rect (feet
+	# origin - the rect only ever grows upward toward the head).
+	_col.position = r.position + r.size / 2
+	(_col.shape as RectangleShape2D).extents = r.size / 2
+
+func _can_stand() -> bool:
+	# Headroom test with the standing shape - the slide continues
+	# until the tall body would fit (no depenetration ejects).
+	var shape := RectangleShape2D.new()
+	shape.extents = _stand_rect.size / 2
+	var params := Physics2DShapeQueryParameters.new()
+	params.set_shape(shape)
+	params.transform = Transform2D(0.0,
+		position + _stand_rect.position + _stand_rect.size / 2)
+	params.collision_layer = 1  # world layer - enemies don't block standing
+	params.exclude = [self]
+	return get_world_2d().direct_space_state.intersect_shape(params).empty()
 
 func _physics_process(delta: float) -> void:
 	_tick_timers(delta)
@@ -82,13 +106,24 @@ func _update_velocity(delta: float) -> void:
 	var dir := Input.get_axis("move_left", "move_right")
 	if Input.is_action_just_pressed("jump"):
 		_jump_buffer = JUMP_BUFFER
-	if Input.is_action_just_pressed("dash") and _dash_timer <= 0:
+	if Input.is_action_just_pressed("dash") and _dash_timer <= 0 and not _sliding:
 		_dash_timer = DASH_TIME
+		_slide_dir = int(sign(dir)) if dir != 0 else facing
+		facing = _slide_dir
+		_sliding = true
 		_play_sfx("dash")
-	if Input.is_action_just_pressed("fire") and _attack_timer <= 0:
+	if Input.is_action_just_pressed("fire") and _attack_timer <= 0 and not _sliding:
 		_attack()
-	if _dash_timer > 0:
-		velocity = Vector2(facing * DASH_SPEED, 0)
+	if _sliding:
+		_jump_buffer = 0
+		_set_body(_crouch_rect)
+		velocity = Vector2(_slide_dir * DASH_SPEED, 0)
+		# Dash end doesn't stand you up under a low ceiling - the
+		# slide continues in the last input direction until the
+		# standing body fits again.
+		if _dash_timer <= 0 and _can_stand():
+			_sliding = false
+			_set_body(_stand_rect)
 		return
 	velocity.x = dir * RUN_SPEED
 	velocity.y += GRAVITY * delta
@@ -133,7 +168,7 @@ func _check_landed() -> void:
 
 func _update_facing() -> void:
 	var dir := Input.get_axis("move_left", "move_right")
-	if dir != 0 and _dash_timer <= 0:
+	if dir != 0 and not _sliding:
 		facing = int(sign(dir))
 	_sprite.flip_h = facing < 0
 	_apply_frame_offset()
@@ -141,8 +176,8 @@ func _update_facing() -> void:
 func _update_animation() -> void:
 	if _attack_timer > 0:
 		_set_anim("attack")
-	elif _dash_timer > 0:
-		_set_anim("dash")
+	elif _sliding:
+		_set_anim("crouch")
 	elif not is_on_floor():
 		_set_anim("jump" if velocity.y < 0 else "fall")
 	elif velocity.x != 0:

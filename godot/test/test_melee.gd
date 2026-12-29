@@ -52,6 +52,16 @@ func _spawn(character: String, hp: int, pos: Vector2) -> KinematicBody2D:
 	e.position = pos
 	return add_child_autofree(e)
 
+func test_player_does_not_collide_with_enemy():
+	# Player/enemy are on separate physics layers - bodies overlap
+	# freely; contact damage is rect data, not body physics.
+	yield(_settle(), "completed")
+	Input.action_press("move_right")
+	yield(_run_frames(60), "completed")
+	Input.action_release("move_right")
+	assert_gt(_player.position.x, _enemy.position.x + 5,
+		"walked through the enemy")
+
 func test_enemy_loads_with_hurt_rect():
 	yield(_settle(), "completed")
 	assert_true(_enemy.hurt_rect().size.x > 0, "enemy exposes a world-space hurt rect")

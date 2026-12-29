@@ -36,7 +36,7 @@ a standalone test scene has no quit key):
 | 8 | ~~`anim_editor.tscn`~~ | **Removed** - axis/event authoring lives in Modular Sprite Editor (`characters.mse.json` -> `mse-to-characters.sh`) | - |
 | 9 | ~~`hitbox_editor.tscn`~~ | **Removed** - box/event authoring lives in Modular Sprite Editor | - |
 | 0 | `bitmap_font_test.tscn` | BitmapFont (.fnt) preview: gradient score-red/score-blue | arrows/dpad cycle font, q/sel quit |
-| M | `melee_arena.tscn` | Hero vs a killable enemy placed in the scene - no spawn script; attack `hit` rects vs enemy `hurt` rects (one hit per swing, integer HP). Enemies are `enemy.tscn` instances with `character`/`hp`/`patrol_*` exports | arrows/A,D move, Z/Space jump, X attack, C/Shift dash |
+| M | `melee_arena.tscn` | Hero vs a killable enemy placed in the scene - no spawn script; attack `hit` rects vs enemy `hurt` rects (one hit per swing, integer HP). Enemies are `enemy.tscn` instances with `character`/`hp`/`patrol_*` exports. Low ceiling mid-floor: standing can't fit - dash to slide under (slide continues until there's headroom) | arrows/A,D move, Z/Space jump, X attack, C/Shift dash (slide) |
 
 HUD shows live fps + worst fps per 0.5 s window.
 

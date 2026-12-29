@@ -75,6 +75,45 @@ func test_dash_moves_faster_than_run():
 	assert_signal_emitted_with_parameters(_player, "sfx", ["dash"], 0)
 	yield(_settle(), "completed")
 
+func _slab(center: Vector2, extents: Vector2) -> void:
+	# Low ceiling: StaticBody2D on the world layer.
+	var slab := StaticBody2D.new()
+	var col := CollisionShape2D.new()
+	var shape := RectangleShape2D.new()
+	shape.extents = extents
+	col.shape = shape
+	col.position = center
+	slab.add_child(col)
+	add_child_autofree(slab)
+
+func test_walk_blocked_by_low_ceiling():
+	# 30 px gap over the floor - the 55 px standing body can't fit.
+	_slab(Vector2(65, -39), Vector2(35, 4))
+	yield(_settle(), "completed")
+	Input.action_press("move_right")
+	for _i in 60:
+		yield(get_tree(), "physics_frame")
+	Input.action_release("move_right")
+	assert_lt(_player.position.x, 30.0, "standing body can't fit the gap")
+
+func test_slide_continues_until_standing_fits():
+	# Same gap - the 24 px slide body fits; when the dash ends with
+	# no headroom the slide keeps the last input direction until clear.
+	_slab(Vector2(65, -39), Vector2(35, 4))
+	yield(_settle(), "completed")
+	Input.action_press("move_right")
+	yield(_press("dash", 1), "completed")
+	var saw_blocked := false
+	for _i in 80:
+		yield(get_tree(), "physics_frame")
+		if _player._dash_timer <= 0 and _player._sliding:
+			saw_blocked = true
+			assert_eq(_player.get_state(), "crouch",
+				"keeps sliding while the ceiling blocks standing")
+	Input.action_release("move_right")
+	assert_true(saw_blocked, "slide auto-continued past the dash timer")
+	assert_gt(_player.position.x, 100.0, "slid under the ceiling to the far side")
+
 func test_fire_plays_melee_attack():
 	yield(_settle(), "completed")
 	watch_signals(_player)
