@@ -63,6 +63,11 @@ output directory must already exist, or the export fails silently.
 Keep a `.gdignore` file in `godot/builds/` (untracked) so re-exporting
 doesn't reimport exported PNGs/wasm as project resources.
 
+CI: not part of `build-all.sh` (emsdk isn't a general build
+dependency) — the **`Web Build` workflow** (`.github/workflows/web.yml`)
+runs it on manual `workflow_dispatch` and uploads
+`godot3-platform-web`.
+
 ## Windows installer
 
 `./scripts/build-windows-installer.sh` packages the Windows export
