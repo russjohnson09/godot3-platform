@@ -34,10 +34,11 @@ pub extern "C" fn godot_gdnative_init(opts: *mut GdnativeInitOptions) {
 pub extern "C" fn godot_gdnative_terminate(_opts: *mut c_void) {}
 
 #[no_mangle]
-pub extern "C" fn godot_nativescript_init(handle: *mut c_void) -> u8 {
+pub extern "C" fn godot_nativescript_init(handle: *mut c_void) {
+    // void return: the engine invokes this through (void (*)(void *))
+    // and wasm call_indirect type-checks the signature exactly.
     unsafe {
         register_class(handle);
-        1
     }
 }
 
