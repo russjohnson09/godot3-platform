@@ -267,16 +267,25 @@ emu.register_frame_done(function()
                         and not (x == ptx and y == pty)
                 end)
                 if dir == nil then
-                    -- no calm goal: hold on the locally-safest tile
-                    local best, bestd = nil, -1
-                    for d = 1, 4 do
-                        local ex, ey = ptx + DX[d], pty + DY[d]
-                        if walk(ex, ey) then
-                            local dd = threat[ey * 32 + ex] or 99
-                            if dd > bestd then best, bestd = d, dd end
+                    -- no calm goal: retreat to the (15,20) safe-spot
+                    -- alley (verified ghost-free on hardware) and wait
+                    -- for the contested zone to clear
+                    dir = bfs_dir(ptx, pty, function(x, y)
+                        return x == 15 and y == 20
+                    end, function(x, y)
+                        return (threat[y * 32 + x] or 99) < 3
+                    end)
+                    if dir == nil then
+                        local best, bestd = nil, -1
+                        for d = 1, 4 do
+                            local ex, ey = ptx + DX[d], pty + DY[d]
+                            if walk(ex, ey) then
+                                local dd = threat[ey * 32 + ex] or 99
+                                if dd > bestd then best, bestd = d, dd end
+                            end
                         end
+                        dir = best
                     end
-                    dir = best
                 end
             else
                 dir, goal = bfs_dir(ptx, pty, function(x, y)

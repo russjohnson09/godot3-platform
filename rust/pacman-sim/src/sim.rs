@@ -227,10 +227,11 @@ const CLEAR_FRAMES: i32 = 150;
 // All actors freeze while the ghost-eaten score displays; restarts
 // per eat. Measured on hardware (MAME): ~55 frames per eat.
 const EAT_PAUSE_FRAMES: i32 = 55;
-// Idle-since-last-dot force-release: 4s for L1-4, 3s for L5+
-// (ROM release_timer_frames = 240,240,180 frames at 60.61 fps).
+// Idle-since-last-dot force-release: 4s L1, 3s L2-5, 2s L6+
+// (ROM release_timer_frames = 240,180,120 frames at 60.61 fps).
 const IDLE_RELEASE_L1: i32 = 240;
-const IDLE_RELEASE_L5: i32 = 180;
+const IDLE_RELEASE_L2: i32 = 180;
+const IDLE_RELEASE_L6: i32 = 120;
 // Fright flash half-period from the ROM constant (14 ticks at
 // 120 Hz = 7 frames at 60 Hz).
 const FLASH_HALF_FRAMES: i32 = 14 / 2;
@@ -443,8 +444,12 @@ impl Sim {
     }
 
     fn idle_release(&self) -> i32 {
-        if self.level >= 5 {
-            IDLE_RELEASE_L5
+        // Dossier: pac must keep eating or a ghost is forced out --
+        // 4s on level 1, 3s on levels 2-5, 2s on level 6+.
+        if self.level >= 6 {
+            IDLE_RELEASE_L6
+        } else if self.level >= 2 {
+            IDLE_RELEASE_L2
         } else {
             IDLE_RELEASE_L1
         }

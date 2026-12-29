@@ -43,6 +43,7 @@ var _ghost_chain := 0
 var _dots_left := 0
 var _dots_eaten_level := 0
 var _dots_eaten_life := 0
+var _dot_idle := 0
 var _global_counter := 0
 var _use_global := false
 var _score := 0
@@ -257,6 +258,7 @@ func _deal_positions() -> void:
 	_eat_pause = 0
 	_pending_fright = false
 	_dots_eaten_life = 0
+	_dot_idle = 0
 	var g := Shared
 	_ghosts = [
 		{"x": g.DOOR_X, "y": g.DOOR_Y, "dir": g.DIR_LEFT, "state": g.G_ACTIVE, "house_timer": 0, "frightened": false, "pending_reverse": false},
@@ -476,6 +478,7 @@ func _eat_common(points: int, freeze: int) -> int:
 	_dots_left -= 1
 	_dots_eaten_level += 1
 	_dots_eaten_life += 1
+	_dot_idle = 0
 	if _use_global:
 		_global_counter += 1
 	_score += points
@@ -502,6 +505,21 @@ func _wrap_x(e: Dictionary) -> void:
 # ---- ghosts ---------------------------------------------------------
 
 func _move_ghosts() -> void:
+	# Shared idle-since-last-dot clock: force the lowest-index housed
+	# ghost out when pac hasn't eaten for a while (4s L1, 3s L2-5,
+	# 2s L6+ on hardware).
+	_dot_idle += 1
+	var idle_limit := 240
+	if _level >= 6:
+		idle_limit = 120
+	elif _level >= 2:
+		idle_limit = 180
+	if _dot_idle >= idle_limit:
+		for i in 4:
+			if _ghosts[i].state == Shared.G_HOUSE:
+				_ghosts[i].state = Shared.G_LEAVING
+				break
+		_dot_idle = 0
 	for i in 4:
 		var g: Dictionary = _ghosts[i]
 		match g.state:
@@ -536,9 +554,8 @@ func _house_bounce(g: Dictionary, i: int) -> void:
 func _should_release(i: int) -> bool:
 	if i == 0:
 		return true # Blinky is never held in the house
-	var limit := 180 if _level >= 5 else 240
-	if _ghosts[i].house_timer > limit:
-		return true
+	# Release is driven by the shared idle clock (_move_ghosts) and
+	# the dot counters below -- not by time spent inside.
 	if _use_global:
 		return _global_counter >= [7, 17, 32][i - 1]
 	var thresholds: Array = [0, 30, 60] if _level == 1 \
