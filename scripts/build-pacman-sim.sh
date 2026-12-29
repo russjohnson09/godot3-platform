@@ -21,7 +21,7 @@ if [ "$TRIPLE" = "wasm32-unknown-emscripten" ]; then
 		--manifest-path rust/pacman-sim/Cargo.toml
 	mkdir -p godot/gdnative/bin
 	cp rust/pacman-sim/target/$TRIPLE/release/pacman_sim.wasm \
-		godot/gdnative/bin/libpacman_sim.wasm
+		godot/gdnative/bin/libpacman_sim_web.so
 	echo "staged: $(ls godot/gdnative/bin)"
 	exit 0
 fi

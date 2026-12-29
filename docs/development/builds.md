@@ -46,10 +46,22 @@ Then:
     godot --no-window --path godot --export "HTML5" builds/web/index.html
 
 The output (`index.html` + `index.js` + `index.wasm` +
-`index.side.wasm` + `index.pck` + `libpacman_sim.wasm`) is fully
+`index.side.wasm` + `index.pck` + `libpacman_sim_web.so`) is fully
 static - serve over HTTP (wasm can't load from file://), e.g.
 `python -m http.server` for local testing. Not part of
 `build-all.sh`; emsdk isn't a general build dependency.
+
+The side module must ship with a **`.so` name**, not `.wasm`: the
+export template's `locateFile` rewrites every `*.wasm` path to
+`index.wasm`, so a `.wasm`-named lib would fetch the engine binary
+and dlsym would fail to find `godot_gdnative_init`. See
+`wasm-gdnative.md` for the full debugging history.
+
+Also: the export path argument is **project-relative**
+(`builds/web/index.html`, not `godot/builds/web/index.html`) and the
+output directory must already exist, or the export fails silently.
+Keep a `.gdignore` file in `godot/builds/` (untracked) so re-exporting
+doesn't reimport exported PNGs/wasm as project resources.
 
 ## Windows installer
 

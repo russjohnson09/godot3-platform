@@ -18,6 +18,7 @@ Small, single-topic files grouped by category. Update this index when adding or 
 | `development/builds.md` | Export/verify commands per platform |
 | `development/ci.md` | GitHub Actions workflow (tests + exports) |
 | `development/toolchain.md` | Pinned Godot/FRT/GUT versions and coupling rules |
+| `development/wasm-gdnative.md` | HTML5 GDNative-over-wasm build history: toolchain pins, locateFile bug, `.so` naming fix |
 | `development/conventions.md` | GDScript style and project layout |
 | `development/git-flow.md` | Branching + squash-merge rules; Rust crate dep discipline |
 | `platforms/android-emulator.md` | Build + boot + install + screenshot on the Android emulator |
