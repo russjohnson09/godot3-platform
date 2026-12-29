@@ -21,6 +21,10 @@
 
 ## Repo scripts (`scripts/`)
 
+- `.sh` files stay thin: entry points and glue. Normally a pointer
+  to a Rust tool (build it, run it) plus simple orchestration
+  (`build-all.sh`, `run-tests.sh`, `pi-playtest.sh`). New logic
+  goes in the Rust crate, not in the shell.
 - Default to Rust for new scripts in `scripts/` (typed GDScript
   headless is fine for engine-adjacent work). Python is fine for
   `local/` scratch and quick one-offs.
