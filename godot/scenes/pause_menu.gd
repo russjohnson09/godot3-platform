@@ -22,8 +22,9 @@ onready var _options := [
 func _ready() -> void:
 	# Standalone run previews the real open() path (paused tree
 	# included); instanced in-game it stays hidden until opened.
-	if get_tree().current_scene == self:
-		open()
+	if get_tree().current_scene != self:
+		return
+	open()
 	var i: int = OS.get_cmdline_args().find("--screenshot")
 	if i >= 0 and i + 1 < OS.get_cmdline_args().size():
 		_shot_path = OS.get_cmdline_args()[i + 1]
