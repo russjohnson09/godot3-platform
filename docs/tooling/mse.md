@@ -27,7 +27,10 @@ step events - with a documented JSON project format
   `attack_time`, `cell`, `order` - stay in `characters.json`.
 - No CLI on the editor exe: argv[0] = project path to open; no
   `--version` and no exe version metadata (version lives in
-  `app.py:APP_VERSION`, About box only). Hidden flag:
+  `app.py:APP_VERSION`, About box only). `scripts/mse-version.py`
+  recovers it offline - unpacks the PyInstaller bundle and reads
+  the `APP_VERSION` const out of the marshalled `app` module.
+  Hidden flag:
   `--smoke-test PROJECT.json LOG` drives every tab and exits 0/1 -
   useful as a project validator (`tools/gui_smoke.py` upstream).
   The console exporters (`export_megadrive`, `export_snes`) are the
