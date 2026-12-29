@@ -56,8 +56,9 @@ table came from where. Numbers here are the authority for
 - **Red zones** (no-up tiles at (12,14), (15,14), (12,26), (15,26)):
   upward exits discarded in chase AND scatter — but **ignored entirely
   while frightened**.
-- **Tunnel zones** (row 14, cols 0–5 and 22–27): ghost speed cut ~half
-  while inside; eyes unaffected; pac immune.
+- **Tunnel zones** (row 14, cols 0–5 and 23–27): ghost speed cut ~half
+  while inside; eyes unaffected; pac immune. (Cols 6–22 measured full
+  speed on hardware — the zones are only the outer margins.)
 - **Collision**: pac dies/eats a ghost iff pac's center tile == ghost's
   center tile. No proximity check — this is what produces the famous
   **pass-through bug** (simultaneous tile swap = no shared tile).

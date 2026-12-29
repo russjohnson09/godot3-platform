@@ -567,7 +567,7 @@ func _travel_ghost(i: int) -> void:
 	var g: Dictionary = _ghosts[i]
 	var tx := int(g.x / Shared.TILE)
 	var ty := int(g.y / Shared.TILE)
-	var in_tunnel: bool = ty == 14 and (tx < 6 or tx > 21)
+	var in_tunnel: bool = ty == 14 and (tx < 6 or tx > 22)
 	var spd: float = s[3] if g.frightened else s[2]
 	if in_tunnel:
 		spd = s[4]

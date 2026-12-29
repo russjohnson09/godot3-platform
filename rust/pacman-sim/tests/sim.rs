@@ -929,3 +929,67 @@ fn ghost_eat_freezes_all_actors() {
     }
     assert!(s.fright_timer < fright_at_eat);
 }
+
+#[test]
+fn level_clear_advances_to_level_2() {
+    let mut s = Sim::new();
+    while s.phase == P_READY {
+        s.step(0);
+    }
+    // One dot left; park pac on a surviving dot tile.
+    s.dots_left = 1;
+    s.pac_x = 2 * 8 + 4;
+    s.pac_y = 1 * 8 + 4;
+    let mut ev = 0;
+    for _ in 0..10 {
+        ev |= s.step(0);
+    }
+    assert!(ev & EV_LEVEL_CLEAR != 0, "last dot must fire EV_LEVEL_CLEAR");
+    assert_eq!(s.phase, P_LEVEL_CLEAR);
+    while s.phase == P_LEVEL_CLEAR {
+        s.step(0);
+    }
+    assert_eq!(s.phase, P_READY);
+    while s.phase == P_READY {
+        s.step(0);
+    }
+    assert_eq!(s.level, 2);
+    assert_eq!(s.dots_left, 244);
+    assert_eq!(s.mode, M_SCATTER);
+    assert_eq!(s.dots_eaten_level, 0);
+    // Maze restored: the eaten tile holds a dot again.
+    assert_eq!(s.maze(2, 1), T_DOT);
+}
+
+#[test]
+fn tunnel_zone_boundary() {
+    // Hardware-measured: cols 0-5 & 23-27 run at the tunnel pattern
+    // (~0.5px/f); cols 6-22 are full speed.
+    let mut s = Sim::new();
+    into_play(&mut s);
+    park_ghosts(&mut s);
+
+    // Ghost at col 22 moving left stays full speed through cols 22-18.
+    s.ghosts[0].x = 22 * 8 + 4;
+    s.ghosts[0].y = 14 * 8 + 4;
+    s.ghosts[0].dir = Dir::Left;
+    s.ghosts[0].next_dir = Dir::Left;
+    let x0 = s.ghosts[0].x;
+    for _ in 0..16 {
+        s.step(0);
+    }
+    let fast = x0 - s.ghosts[0].x;
+    assert!(fast >= 12, "col22 should be full speed, moved {}px", fast);
+
+    // Ghost at col 23 moving right stays in the slow zone.
+    s.ghosts[0].x = 23 * 8 + 4;
+    s.ghosts[0].y = 14 * 8 + 4;
+    s.ghosts[0].dir = Dir::Right;
+    s.ghosts[0].next_dir = Dir::Right;
+    let x0 = s.ghosts[0].x;
+    for _ in 0..16 {
+        s.step(0);
+    }
+    let slow = s.ghosts[0].x - x0;
+    assert!(slow <= 10 && slow >= 4, "col23 should be ~0.5px/f, moved {}px", slow);
+}

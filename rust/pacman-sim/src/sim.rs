@@ -1046,7 +1046,7 @@ impl Sim {
     fn travel_ghost(&mut self, i: usize) {
         let g = self.ghosts[i];
         let (tx, ty) = (tile_of(g.x), tile_of(g.y));
-        let in_tunnel = ty == 14 && (tx < 6 || tx > 21);
+        let in_tunnel = ty == 14 && (tx < 6 || tx > 22);
         // Indices into Ghost.pat: 0 normal, 1 fright, 2 tunnel,
         // 3 elroy1, 4 elroy2 (see reset_patterns).
         let idx = if in_tunnel {

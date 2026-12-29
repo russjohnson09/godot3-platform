@@ -1,0 +1,242 @@
+-- Stage-clear + safe-spot run: BFS-steer pac to the nearest unvisited
+-- dot tile (robust across deaths — eaten dots stay eaten), then park
+-- at the (15,20) safe-spot alley cap facing Up for the rest of the run.
+-- CSV: f,input,pacx,pacy,g0x..g3y,pal0..pal3,dots
+local machine = manager.machine
+local iop = machine.ioport
+local mem = machine.devices[":maincpu"].spaces["program"]
+local field = function(n) return iop.ports[":IN0"].fields[n] end
+local DIRS = {"P1 Left", "P1 Up", "P1 Right", "P1 Down"}
+local DIRBIT = {1, 2, 4, 8}
+local DX = {-1, 0, 1, 0}
+local DY = {0, -1, 0, 1}
+
+local MAZE = {
+"############################",
+"#............##............#",
+"#.####.#####.##.#####.####.#",
+"#o####.#####.##.#####.####o#",
+"#.####.#####.##.#####.####.#",
+"#..........................#",
+"#.####.##.########.##.####.#",
+"#.####.##.########.##.####.#",
+"#......##....##....##......#",
+"######.##### ## #####.######",
+"     #.##### ## #####.#     ",
+"     #.##          ##.#     ",
+"     #.## ###--### ##.#     ",
+"######.## #      # ##.######",
+"      .   #      #   .      ",
+"######.## #      # ##.######",
+"     #.## ######## ##.#     ",
+"     #.##          ##.#     ",
+"     #.## ######## ##.#     ",
+"######.## ######## ##.######",
+"#............##............#",
+"#.####.#####.##.#####.####.#",
+"#.####.#####.##.#####.####.#",
+"#o..##.......  .......##..o#",
+"###.##.##.########.##.##.###",
+"###.##.##.########.##.##.###",
+"#......##....##....##......#",
+"#.##########.##.##########.#",
+"#.##########.##.##########.#",
+"#..........................#",
+"############################",
+}
+local function cell(x, y)
+    if x < 0 or x > 27 or y < 0 or y > 30 then return '#' end
+    return MAZE[y + 1]:sub(x + 1, x + 1)
+end
+local function walk(x, y) local c = cell(x, y); return c ~= '#' and c ~= '-' end
+local function isdot(x, y) local c = cell(x, y); return c == '.' or c == 'o' end
+
+local visited = {}
+local total_dots = 0
+for y = 0, 30 do
+    visited[y] = {}
+    for x = 0, 27 do if isdot(x, y) then total_dots = total_dots + 1 end end
+end
+local dots_left = total_dots
+
+-- BFS from (sx,sy) to nearest tile satisfying pred; returns first-step
+-- direction index or nil. blocked(x,y) excludes tiles from the path.
+local function bfs_dir(sx, sy, pred, blocked)
+    local prev = {}
+    local q = {sy * 32 + sx}
+    prev[q[1]] = -1
+    local head = 1
+    while head <= #q do
+        local cur = q[head]; head = head + 1
+        local cx, cy = cur % 32, math.floor(cur / 32)
+        if pred(cx, cy) and not (cx == sx and cy == sy) then
+            -- walk back to the first step
+            local node = cur
+            while prev[node] ~= sx + sy * 32 do node = prev[node] end
+            local px_, py_ = node % 32, math.floor(node / 32)
+            for d = 1, 4 do
+                if px_ == sx + DX[d] and py_ == sy + DY[d] then return d end
+            end
+            return nil
+        end
+        for d = 1, 4 do
+            local nx_, ny_ = cx + DX[d], cy + DY[d]
+            local nk = ny_ * 32 + nx_
+            if nx_ >= 0 and nx_ < 32 and ny_ >= 0 and ny_ < 31
+                and prev[nk] == nil and walk(nx_, ny_)
+                and not (blocked and blocked(nx_, ny_)) then
+                prev[nk] = cur
+                q[#q + 1] = nk
+            end
+        end
+    end
+    return nil
+end
+
+local out = io.open("mame_clear.csv", "w")
+local frames = 0
+local f0 = nil
+local spawn_frames = 0
+local cap = 32000
+-- Park in the safe spot FIRST: the documented break-in window (~84s,
+-- when the 4th scatter ends and permanent chase begins) only exists
+-- early. 5400 frames ≈ 89s covers the transition, then clear the maze.
+local PARK_UNTIL = 0
+
+local function px(s) return 246 - mem:read_u8(0x4c30 + s * 2) end
+local function py(s) return 256 - mem:read_u8(0x4c30 + s * 2 + 1) end
+local function clear_dirs()
+    for _, d in ipairs(DIRS) do field(d):set_value(0) end
+end
+
+emu.register_frame_done(function()
+    frames = frames + 1
+    if frames == 950 then field("Coin 1"):set_value(1)
+    elseif frames == 1000 then
+        field("Coin 1"):set_value(0)
+        iop.ports[":IN1"].fields["1 Player Start"]:set_value(1)
+    elseif frames == 1050 then iop.ports[":IN1"].fields["1 Player Start"]:set_value(0) end
+
+    if f0 == nil then
+        local expect = {{112, 92}, {112, 116}, {92, 116}, {124, 116}}
+        local ok = math.abs(px(5) - 112) < 10 and math.abs(py(5) - 188) < 10
+        if ok then
+            for g = 1, 4 do
+                if math.abs(px(g) - expect[g][1]) > 10
+                    or math.abs(py(g) - expect[g][2]) > 10 then
+                    ok = false break
+                end
+            end
+        end
+        if ok then
+            spawn_frames = spawn_frames + 1
+            if px(1) ~= 112 or py(1) ~= 92 then
+                f0 = frames
+                print("play start F" .. frames)
+            end
+        else
+            spawn_frames = 0
+        end
+    end
+
+    if f0 ~= nil then
+        local f = frames - f0
+        local pacx, pacy = px(5), py(5)
+        local ptx, pty = math.floor(pacx / 8), math.floor(pacy / 8)
+        if ptx >= 0 and ptx <= 27 and pty >= 0 and pty <= 30
+            and isdot(ptx, pty) and not visited[pty][ptx] then
+            visited[pty][ptx] = true
+            dots_left = dots_left - 1
+        end
+
+        local inp = 0
+        local dir_i
+        -- lethal ghosts: normal palettes only. 17/18 = frightened
+        -- (edible), 9 = eyes returning home (harmless).
+        local lethal = {}
+        for g = 1, 4 do
+            local pal = mem:read_u8(0x4c20 + g * 2 + 1)
+            if pal ~= 17 and pal ~= 18 and pal ~= 9 then
+                lethal[#lethal + 1] = {px(g), py(g)}
+            end
+        end
+        -- threat map: one multi-source BFS seeds every lethal ghost's
+        -- tile; threat[y*32+x] = maze distance to the nearest one.
+        local threat = {}
+        local q, head = {}, 1
+        for _, gp in ipairs(lethal) do
+            local k = math.floor(gp[2] / 8) * 32 + math.floor(gp[1] / 8)
+            if threat[k] == nil then threat[k] = 0; q[#q + 1] = k end
+        end
+        while head <= #q do
+            local cur = q[head]; head = head + 1
+            local cx, cy = cur % 32, math.floor(cur / 32)
+            for d = 1, 4 do
+                local nx_, ny_ = cx + DX[d], cy + DY[d]
+                local k = ny_ * 32 + nx_
+                if threat[k] == nil and walk(nx_, ny_) then
+                    threat[k] = threat[cur] + 1
+                    q[#q + 1] = k
+                end
+            end
+        end
+        -- plan-level avoidance: BFS to nearest unvisited dot through
+        -- tiles at threat >= SAFE; falls back to max-threat neighbor.
+        local SAFE = 5
+        local function evade(dir)
+            if dir == nil then return nil end
+            local nx_, ny_ = ptx + DX[dir], pty + DY[dir]
+            if (threat[ny_ * 32 + nx_] or 99) >= SAFE then return dir end
+            local best, bestd = nil, -1
+            for d = 1, 4 do
+                local ex, ey = ptx + DX[d], pty + DY[d]
+                if walk(ex, ey) then
+                    local dd = threat[ey * 32 + ex] or 99
+                    if dd > bestd then best, bestd = d, dd end
+                end
+            end
+            return best
+        end
+        if f < PARK_UNTIL then
+            -- park at the (15,20) cap, face Up into the wall
+            if ptx ~= 15 or pty ~= 20 then
+                dir_i = bfs_dir(ptx, pty, function(x, y) return x == 15 and y == 20 end)
+            else
+                dir_i = 2 -- hold Up
+            end
+        else
+            local dir = bfs_dir(ptx, pty, function(x, y)
+                return isdot(x, y) and not visited[y][x]
+            end, function(x, y)
+                return (threat[y * 32 + x] or 99) < SAFE
+                    and not (x == ptx and y == pty)
+            end)
+            -- fully boxed in: drop the blocked mask and re-plan
+            if dir == nil then
+                dir = bfs_dir(ptx, pty, function(x, y)
+                    return isdot(x, y) and not visited[y][x]
+                end)
+            end
+            dir_i = evade(dir)
+        end
+        clear_dirs()
+        if dir_i then
+            field(DIRS[dir_i]):set_value(1)
+            inp = DIRBIT[dir_i]
+        end
+        out:write(string.format("%d,%d,%d,%d", f, inp, pacx, pacy))
+        for g = 1, 4 do
+            out:write(string.format(",%d,%d", px(g), py(g)))
+        end
+        for s = 1, 4 do
+            out:write(string.format(",%d", mem:read_u8(0x4c20 + s * 2 + 1)))
+        end
+        out:write(string.format(",%d\n", dots_left))
+        if f % 60 == 0 then out:flush() end
+        if f >= cap then
+            out:close()
+            print("trace done")
+            machine:exit()
+        end
+    end
+end)

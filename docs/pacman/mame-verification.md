@@ -127,6 +127,20 @@ exactly by the new model. After the fix: seg0 pac mean error **1 px**
   fright, flipped ~f842 — matches to within measurement slop.
 - **Cornering offsets**: hardware turns observed at −3..+2 px from
   lane center; our ±3/4 px window covers the observed range.
+- **Mode schedule frame-exact**: synchronized ghost reversals at
+  f419, 1622, 2043, 3244, 3542, 4743, 5045 vs our table's
+  420/1620/2040/3240/3540/4740/5040 — the whole L1 scatter/chase
+  wave table confirmed to within queued-reversal slop.
+- **Fright-entry reversal confirmed**: bodied ghosts reverse ~1–7
+  frames after the energizer palette flip, at tile centers — the
+  queued `pending_reverse` model matches. Eyes (pal 9) and housed
+  ghosts don't reverse; eyes never get the signal.
+- **Tunnel zone measured**: slowdown applies only in the outer
+  margins — cols 0–5 & 23–27 at ~0.50 px/f; cols 6–22 run full
+  speed. Zone corrected from `tx > 21` to `tx > 22`.
+- **Safe spot**: pac parked at the (15,20) alley cap survived the
+  full 5400-frame window including the permanent-chase transition
+  (~f5045) — the documented break-in didn't occur.
 
 ## Known limits
 
