@@ -42,6 +42,8 @@ var _last_event_key := ""
 var _sliding := false
 var _slide_dir := 1
 var _air_time := 0.0
+var _air_carry := Vector2.ZERO
+var _floor_vel := Vector2.ZERO
 var _stand_rect := Rect2(-8, -44, 8, 0)
 var _crouch_rect := Rect2()
 
@@ -95,8 +97,17 @@ func _can_stand() -> bool:
 func _physics_process(delta: float) -> void:
 	_tick_timers(delta)
 	_update_velocity(delta)
-	velocity = move_and_slide(velocity, Vector2.UP)
+	# Platform momentum: carried motion is added to the move only while
+	# airborne (the engine handles the carry while on the floor), so a
+	# jump keeps following the platform instead of jumping "off" it.
+	var carry: Vector2 = Vector2.ZERO if is_on_floor() else _air_carry
+	velocity = move_and_slide(velocity + carry, Vector2.UP) - carry
 	_coyote = COYOTE_TIME if is_on_floor() else max(0.0, _coyote - delta)
+	if is_on_floor():
+		_floor_vel = get_floor_velocity()
+		_air_carry = Vector2.ZERO
+	elif _air_carry == Vector2.ZERO:
+		_air_carry = _floor_vel
 	_check_landed()
 	_update_facing()
 	_update_animation()

@@ -62,6 +62,24 @@ func test_player_rides_very_fast_platform():
 		yield(get_tree(), "physics_frame")
 	assert_gt(_player.position.x, start + 150.0, "carried at 400 px/s")
 
+func test_jump_keeps_platform_momentum():
+	# Jumping off a fast platform keeps its horizontal velocity - the
+	# rider follows the platform through the air instead of lagging off.
+	_setup(Vector2(300, 0), 400.0, 0.6)
+	_player.position = Vector2(0, -33)
+	yield(_settle(), "completed")
+	for _i in 10:
+		yield(get_tree(), "physics_frame")  # riding at platform speed
+	Input.action_press("jump")
+	for _i in 3:
+		yield(get_tree(), "physics_frame")
+	Input.action_release("jump")
+	var x0: float = _player.position.x
+	for _i in 10:
+		yield(get_tree(), "physics_frame")
+	assert_gt(_player.position.x - x0, 55.0,
+		"airborne momentum ~ platform speed (400 px/s)")
+
 func test_platform_returns_to_start():
 	_setup(Vector2(30, 0), 60.0, 0.0)
 	var max_x := 0.0

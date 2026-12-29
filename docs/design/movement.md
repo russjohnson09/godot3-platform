@@ -23,6 +23,9 @@ will move as the game gets played; nothing below is a contract.
 - Coyote time: jump pressed just after stepping off a ledge still
   fires (~100 ms today) - the two forgivenesses stack, so pressing
   a little early or a little late both work.
+- Platform momentum: leaving a moving platform (jump or walk-off)
+  keeps its velocity through the air - you follow the platform
+  instead of jumping "off" it. Run input still steers on top.
 
 ## Backdash / slide
 

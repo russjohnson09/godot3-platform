@@ -15,11 +15,24 @@ extents = Vector2( 55, 4 )
 script = ExtResource( 1 )
 
 [node name="Player" parent="." instance=ExtResource( 2 )]
-position = Vector2( 40, 100 )
+position = Vector2( 75, 13 )
 dash_time = 5.0
+
+[node name="CollisionShape" parent="Player" index="0"]
+__meta__ = {
+"_edit_lock_": true
+}
+
+[node name="Sprite" parent="Player" index="1"]
+__meta__ = {
+"_edit_lock_": true
+}
 
 [node name="Camera" parent="Player" index="2"]
 limit_bottom = 200
+__meta__ = {
+"_edit_lock_": true
+}
 
 [node name="Enemy" parent="." instance=ExtResource( 3 )]
 position = Vector2( 215, 120 )
@@ -52,7 +65,7 @@ offset = Vector2( 200, -100 )
 speed = 90.0
 
 [node name="PlatformX" parent="." instance=ExtResource( 4 )]
-position = Vector2( 80, 60 )
+position = Vector2( 84, 21 )
 offset = Vector2( 560, 0 )
 speed = 400.0
 wait = 1.0

@@ -39,11 +39,12 @@ travel velocity (0 while waiting at an end).
   keeps it - jumping off a rising platform jumps higher, off a
   falling one lower. `UPWARD_ONLY` preserves full jump height when
   descending. Ours is default.
-- Horizontal caveat: `player.gd` reassigns `velocity.x` from run
-  input each frame, so carried horizontal momentum survives only the
-  leave frame. Vertical carry persists because `velocity.y`
-  accumulates. If air momentum should stick, accumulate instead of
-  assign.
+- Momentum on leaving: the engine's one-shot on-leave velocity is
+  not enough because `player.gd` reassigns `velocity.x` from run
+  input every frame. The player keeps the last floor velocity as an
+  airborne *carry* added to each move until landing - jumping off a
+  fast platform follows it rather than jumping "off" it. Vertical
+  carry persists through `velocity.y` accumulation.
 
 ## Conventions
 
