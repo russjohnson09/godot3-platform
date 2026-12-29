@@ -33,8 +33,8 @@ a standalone test scene has no quit key):
 | 5 | `anim_viewer.tscn` | Player animation viewer (1x + 2x preview) | <-/-> cycle anim, Space replay, F flip, S sfx |
 | 6 | `credits.tscn` | CREDITS.txt slow vertical scroll | - |
 | 7 | `sprite_gallery.tscn` | All asset strips/images on one pannable canvas | arrows pan, ,/. zoom, R reset |
-| 8 | `anim_editor.tscn` | **Deprecated** - axis/event authoring moved to Modular Sprite Editor (`characters.mse.json` -> `mse-to-characters.sh`); this scene is slated for removal (see TODO). Per-frame axis + frame-event editor (saves `anim_offsets.json` + `characters.json`; dirty edits autosave on exit so 8<->4 round-trips stay live). Widens the window - left 240x160 is the exact in-game render, right panel holds the UI | ,/. anim, Space frame, arrows nudge (Shift x5), A play, R reset, E edit frame event (Enter commit, Esc cancel), F flip, V char, W save |
-| 9 | `hitbox_editor.tscn` | **Deprecated** - box/event authoring moved to Modular Sprite Editor; slated for removal (see TODO). Mouse-driven hit/hurt box + event workbench (writes `characters.json`). Standalone-friendly: opens its own 900x720 window at native UI resolution with a 240x160-accurate preview viewport | drag empty = draw box, drag inside box = move, panel: char/anim/frame pickers, hit/hurt kind, apply-to-all-frames, clear, event assign; W save |
+| 8 | ~~`anim_editor.tscn`~~ | **Removed** - axis/event authoring lives in Modular Sprite Editor (`characters.mse.json` -> `mse-to-characters.sh`) | - |
+| 9 | ~~`hitbox_editor.tscn`~~ | **Removed** - box/event authoring lives in Modular Sprite Editor | - |
 | 0 | `bitmap_font_test.tscn` | BitmapFont (.fnt) preview: gradient score-red/score-blue | arrows/dpad cycle font, q/sel quit |
 | M | `melee_arena.tscn` | Hero vs a killable enemy placed in the scene - no spawn script; attack `hit` rects vs enemy `hurt` rects (one hit per swing, integer HP). Enemies are `enemy.tscn` instances with `character`/`hp`/`patrol_*` exports | arrows/A,D move, Z/Space jump, X attack, C/Shift dash, V swap |
 

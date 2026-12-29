@@ -122,8 +122,8 @@ Extensions/addons:
 - The newer importers (nklbdev, dot-aseprite-importer, velucio
   Sheet Importer) are all Godot 4 only.
 - For axis/offset editing specifically there is no Godot addon -
-  `anim_editor.tscn` filled that gap against our own data; we are
-  migrating to Modular Sprite Editor instead - see `tooling/mse.md`.
+  the in-house editors filled that gap and were replaced by
+  Modular Sprite Editor - see `tooling/mse.md`.
 
 ## Takeaways for this project
 
@@ -146,4 +146,4 @@ Extensions/addons:
 
 - `architecture/pivot.md` - the pivot/axis concept and our rules
 - `architecture/animation.md` - anim table vs `.tres`, frame events
-- `testing/test-lab.md` - `anim_editor.tscn` (key 8) controls
+- `testing/test-lab.md` - capability/perf scenes

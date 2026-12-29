@@ -30,10 +30,9 @@ Damage, i-frames, commit windows live in gameplay timers.
    (`"events": {frame: "method"}`), dispatched on
    `AnimatedSprite.frame_changed` - hunter `fire_projectile` on the
    muzzle frame, hero `melee_contact` on the strike frame.
-   Editable in `anim_editor.tscn` (E key on the target frame);
-   names resolve via `has_method` at dispatch time - the editor
-   warns on unknown methods but still saves them (validating
-   against `player.gd`, the current dispatch target).
+   Authored in MSE (`aframes[].events`), regenerated into
+   `characters.json` by `mse-to-characters.sh`; names resolve via
+   `has_method` at dispatch time.
    Per-frame `hit`/`hurt` boxes (MUGEN Clsn1/Clsn2) live in the
    same file as geometry - char-level `{"default": rect}` plus
    per-anim/per-frame rects, `anim_boxes()` resolves the merge.

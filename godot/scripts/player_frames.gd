@@ -94,69 +94,6 @@ static func anim_offs(character := DEFAULT, path := OFFSETS_PATH) -> Dictionary:
 			out[anim][fi] = Vector2(cell.x / 2 - axis.x, cell.y - axis.y)
 	return out
 
-static func save_offsets(character: String, offs: Dictionary, path := OFFSETS_PATH) -> void:
-	# offs are content deltas (editor nudges); the file stores axes:
-	# delta d moves content right/down, so axis = center - d.
-	var cell: Vector2 = _data().characters[character].cell
-	var data := {}
-	var f := File.new()
-	if f.file_exists(path):
-		f.open(path, File.READ)
-		var parsed = parse_json(f.get_as_text())
-		f.close()
-		if typeof(parsed) == TYPE_DICTIONARY:
-			data = parsed
-	var entry := {}
-	for anim in offs:
-		var a := {}
-		for fi in offs[anim]:
-			var v: Vector2 = offs[anim][fi]
-			if v != Vector2.ZERO:
-				a[str(fi)] = [cell.x / 2 - v.x, cell.y - v.y]
-		if not a.empty():
-			entry[anim] = a
-	data[character] = entry
-	if f.open(path, File.WRITE) == OK:
-		f.store_string(json_pretty(data) + "\n")
-		f.close()
-
-# Indented JSON with scalar arrays kept inline - "frames": [0, 1, 2],
-# "0": [37, 59] - readable for this data shape and hand-editable.
-static func json_pretty(v, indent := "  ") -> String:
-	return _pretty(v, indent, 0)
-
-static func _pretty(v, indent: String, depth: int) -> String:
-	match typeof(v):
-		TYPE_DICTIONARY:
-			if v.empty():
-				return "{}"
-			var parts := []
-			for k in v:
-				parts.append("%s%s: %s" % [_pad(indent, depth + 1), to_json(k),
-						_pretty(v[k], indent, depth + 1)])
-			return "{\n%s\n%s}" % [PoolStringArray(parts).join(",\n"), _pad(indent, depth)]
-		TYPE_ARRAY:
-			var scalars := true
-			for e in v:
-				if typeof(e) == TYPE_ARRAY or typeof(e) == TYPE_DICTIONARY:
-					scalars = false
-			if scalars:
-				var inline := []
-				for e in v:
-					inline.append(to_json(e))
-				return "[%s]" % PoolStringArray(inline).join(", ")
-			var parts := []
-			for e in v:
-				parts.append(_pad(indent, depth + 1) + _pretty(e, indent, depth + 1))
-			return "[\n%s\n%s]" % [PoolStringArray(parts).join(",\n"), _pad(indent, depth)]
-	return to_json(v)
-
-static func _pad(indent: String, depth: int) -> String:
-	var s := ""
-	for _i in depth:
-		s += indent
-	return s
-
 # Frame-keyed events, {anim: {frame_idx: "method"}} - gameplay
 # constants in characters.json, dispatched on frame_changed.
 static func anim_events(character := DEFAULT, path := CHARACTERS_PATH) -> Dictionary:
@@ -174,27 +111,6 @@ static func anim_events(character := DEFAULT, path := CHARACTERS_PATH) -> Dictio
 				events[int(fi)] = a.events[fi]
 			out[anim] = events
 	return out
-
-# Event writer for anim_editor: mirrors the events map into
-# characters.json for every anim of the character (absent/empty
-# anims get no "events" key). Everything else is preserved.
-static func save_events(character: String, events: Dictionary, path := CHARACTERS_PATH) -> void:
-	var f := File.new()
-	f.open(path, File.READ)
-	var data: Dictionary = parse_json(f.get_as_text())
-	f.close()
-	for anim in data.characters[character].anims:
-		var a: Dictionary = data.characters[character].anims[anim]
-		var e := {}
-		for fi in events.get(anim, {}):
-			e[str(fi)] = events[anim][fi]
-		if e.empty():
-			a.erase("events")
-		else:
-			a["events"] = e
-	if f.open(path, File.WRITE) == OK:
-		f.store_string(json_pretty(data) + "\n")
-		f.close()
 
 # Hit/hurt boxes, {anim: {"hit"|"hurt": {frame_idx|"default": Rect2}}}.
 # The .air Clsn1/Clsn2 roles: "hit" = attack box, "hurt" = hittable
@@ -224,29 +140,6 @@ static func anim_boxes(character := DEFAULT, path := CHARACTERS_PATH) -> Diction
 		if not entry.empty():
 			out[anim] = entry
 	return out
-
-# Box writer for hitbox_editor: mirrors per-anim hit/hurt maps into
-# characters.json (char-level boxes preserved). Rect2 -> [x1,y1,x2,y2].
-static func save_boxes(character: String, boxes: Dictionary, path := CHARACTERS_PATH) -> void:
-	var f := File.new()
-	f.open(path, File.READ)
-	var data: Dictionary = parse_json(f.get_as_text())
-	f.close()
-	for anim in data.characters[character].anims:
-		var a: Dictionary = data.characters[character].anims[anim]
-		for kind in ["hit", "hurt"]:
-			var src: Dictionary = boxes.get(anim, {}).get(kind, {})
-			var out := {}
-			for fi in src:
-				var r: Rect2 = src[fi]
-				out[str(fi)] = [r.position.x, r.position.y, r.end.x, r.end.y]
-			if out.empty():
-				a.erase(kind)
-			else:
-				a[kind] = out
-	if f.open(path, File.WRITE) == OK:
-		f.store_string(json_pretty(data) + "\n")
-		f.close()
 
 static func _box_key(fi):
 	return "default" if fi == "default" else int(fi)

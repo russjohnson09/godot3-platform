@@ -77,7 +77,7 @@ Per-anim keys (`anims.<name>`):
 ## anim_offsets.json (retired)
 
 Per-frame axis overrides previously lived in `anim_offsets.json`,
-written by the anim_editor test scene. Its values are folded into
+written by the (since removed) anim_editor test scene. Its values are folded into
 `characters.json` `axes` at regeneration time, so the file is
 gone; `player_frames.gd` still accepts it (a `user://`-style
 override layer) if one reappears.
