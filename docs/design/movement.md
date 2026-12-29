@@ -20,8 +20,9 @@ will move as the game gets played; nothing below is a contract.
 - Variable height: releasing jump while rising halves the upward
   speed. Tap = short hop, hold = full jump. Once falling, release
   does nothing.
-- No coyote time - stepping off a ledge forfeits the jump. Deliberate
-  gap for now, may revisit.
+- Coyote time: jump pressed just after stepping off a ledge still
+  fires (~100 ms today) - the two forgivenesses stack, so pressing
+  a little early or a little late both work.
 
 ## Backdash / slide
 
@@ -66,4 +67,5 @@ will move as the game gets played; nothing below is a contract.
 All tunable - these are where the feel landed, not targets.
 
 - Run 70 px/s, backdash 170 px/s, jump 520 px/s, gravity 1100 px/s^2.
-- Jump buffer 120 ms, minimum dash 60 ms, airborne-crouch 500 ms.
+- Jump buffer 120 ms, coyote window 100 ms, minimum dash 60 ms,
+  airborne-crouch 500 ms.

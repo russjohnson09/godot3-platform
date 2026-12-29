@@ -18,6 +18,7 @@ const JUMP_SPEED := 520.0
 const ATTACK_TIME := 0.3
 const JUMP_BUFFER := 0.12
 const JUMP_CUT := 0.5
+const COYOTE_TIME := 0.1
 const SLIDE_AIR_TIME := 0.5
 
 export var character := "hero"  # FRAMES_BUILDER.DEFAULT
@@ -31,6 +32,7 @@ var facing := 1
 var _dash_timer := 0.0
 var _attack_timer := 0.0
 var _jump_buffer := 0.0
+var _coyote := 0.0
 var _was_on_floor := false
 var _anim_offs := {}
 var _anim_events := {}
@@ -94,6 +96,7 @@ func _physics_process(delta: float) -> void:
 	_tick_timers(delta)
 	_update_velocity(delta)
 	velocity = move_and_slide(velocity, Vector2.UP)
+	_coyote = COYOTE_TIME if is_on_floor() else max(0.0, _coyote - delta)
 	_check_landed()
 	_update_facing()
 	_update_animation()
@@ -135,9 +138,10 @@ func _update_velocity(delta: float) -> void:
 		return
 	velocity.x = 0.0 if _attack_timer > 0 else dir * RUN_SPEED
 	velocity.y += GRAVITY * delta
-	if _jump_buffer > 0 and is_on_floor():
+	if _jump_buffer > 0 and (is_on_floor() or _coyote > 0):
 		velocity.y = -JUMP_SPEED
 		_jump_buffer = 0
+		_coyote = 0.0
 		_play_sfx("jump")
 	if Input.is_action_just_released("jump") and velocity.y < 0:
 		velocity.y *= JUMP_CUT

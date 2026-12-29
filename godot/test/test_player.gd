@@ -156,6 +156,42 @@ func test_slide_continues_until_standing_fits():
 	assert_true(saw_blocked, "slide auto-continued past the dash timer")
 	assert_gt(_player.position.x, 100.0, "slid under the ceiling to the far side")
 
+func test_coyote_jump_fires_just_after_ledge():
+	# Jump pressed shortly after stepping off the floor still fires.
+	yield(_settle(), "completed")
+	_player.position = Vector2(-110, -5)  # a step from the floor edge
+	Input.action_press("move_left")
+	for _i in 30:
+		yield(get_tree(), "physics_frame")
+		if not _player.is_on_floor():
+			break
+	Input.action_release("move_left")
+	assert_false(_player.is_on_floor(), "walked off the ledge")
+	for _i in 3:  # inside the coyote window
+		yield(get_tree(), "physics_frame")
+	yield(_press("jump"), "completed")
+	for _i in 10:
+		yield(get_tree(), "physics_frame")
+	assert_lt(_player.velocity.y, 0.0, "coyote jump fired")
+	assert_eq(_player.get_state(), "jump")
+
+func test_late_jump_after_ledge_does_not_fire():
+	# Past the coyote window the jump buffer alone doesn't lift you.
+	yield(_settle(), "completed")
+	_player.position = Vector2(-110, -5)
+	Input.action_press("move_left")
+	for _i in 30:
+		yield(get_tree(), "physics_frame")
+		if not _player.is_on_floor():
+			break
+	Input.action_release("move_left")
+	for _i in 15:  # well past the coyote window
+		yield(get_tree(), "physics_frame")
+	yield(_press("jump"), "completed")
+	for _i in 10:
+		yield(get_tree(), "physics_frame")
+	assert_gt(_player.velocity.y, 0.0, "kept falling - no late jump")
+
 func test_airborne_slide_forces_stand_after_half_second():
 	# A long-held dash keeps _sliding alive past the ledge; half a
 	# second off the floor breaks the crouch and gravity takes over.
