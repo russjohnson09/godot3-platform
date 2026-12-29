@@ -40,12 +40,12 @@ units against `get_viewport().get_visible_rect()`:
 TouchControls (scenes/touch_controls.tscn - instanced anywhere;
                preview in scenes/tests/touch_controls_test.tscn)
 +- CanvasLayer (above the game)
-   +- LeftCluster   - D-pad in the left margin
+   +- LeftCluster   - D-pad cross in the left margin, ~55% height
    |   +- TouchScreenButton -> move_up/left/right/down
-   |   +- TouchScreenButton -> select (below the pad)
-   +- RightCluster  - action diamond + pill in the right margin
-       +- TouchScreenButton -> dash (X), fire (Y), swap_character (A), jump (B)
-       +- TouchScreenButton -> start (below the diamond)
+   +- RightCluster  - X/Y/A/B circle diamond in the right margin
+   |   +- TouchScreenButton -> dash (X), fire (Y), swap_character (A), jump (B)
+   +- select (small rect, bottom-left corner)
+   +- start (triangle, bottom-right corner)
 ```
 
 Platform model is "Pi vs not Pi" (`is_pi()` = `OS.has_feature("FRT")`,
@@ -77,11 +77,22 @@ can align a game view.
 
 ## Buttons and art
 
-Using **EverCrazy Onscreen Controls** (CC0, OGA): 20 sprites in
-`godot/assets/ui/touch/` (`dpad_{up,down,left,right}`,
-`btn_{a,b,x,y,select,start}` + `_pressed` for each). Registered in
-`docs/assets/manifest.md`. Dark navy palette - recolor/tint if too
-muted over the world.
+Sprites are the **neo-retropad set from libretro common-overlays**
+(CC BY 4.0): 10 sprites in `godot/assets/ui/touch/`
+(`dpad_{up,down,left,right}`, `btn_{a,b,x,y,select,start}`).
+Registered in `docs/assets/manifest.md`; credit in `godot/CREDITS.txt`.
+They are grey-filled shapes with light outlines, drawn translucent
+(self_modulate alpha 0.55) so the touch area reads over the black
+margins. Layout follows `neo-retropad.cfg` normalized positions: each
+side's buttons sit under a `Node2D` pad in the .tscn (`PadLeft` = d-pad
++ select, `PadRight` = X/Y/A/B + start), so per-button spacing is edited
+in the scene; the script only positions each pad (~0.095/0.905 x 0.556
+of the safe-area rect) and scales it to the current `u`. D-pad
+pentagons point inward and nearly meet (thin gaps), X/Y/A/B form a wide
+diamond, select/start hang below the pads. The 240x160 game area
+centers inside the safe area (`OS.get_window_safe_area`), not the full
+window - on notched phones the game shifts away from the cutout like
+RetroArch.
 
 ## Test scene
 
@@ -94,9 +105,13 @@ buttons via `input_devices/pointing/emulate_touch_from_mouse=true` in
 `project.godot` - it must be a startup setting: the flag is read once at
 boot in `main.cpp` and is not exposed to GDScript at runtime. Harmless
 globally: GUI still receives normal mouse events; the setting only adds
-synthesized ScreenTouch copies. Pressed buttons swap to their `_pressed` sprite and dim
-(self_modulate 0.55) for clear feedback; HUD shows live held actions.
+synthesized ScreenTouch copies. Idle buttons render translucent
+(self_modulate alpha 0.55) and brighten to full alpha while held;
+HUD shows live held actions.
 `q` quits.
+
+On a real Android target, verify in the emulator - see
+`platforms/android-emulator.md`.
 
 GUT coverage in `test/test_touch_controls.gd` - asserts all 10 buttons
 build and that an `InputEventScreenTouch` on the B button presses and

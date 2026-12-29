@@ -34,10 +34,11 @@ pub extern "C" fn godot_gdnative_init(opts: *mut GdnativeInitOptions) {
 pub extern "C" fn godot_gdnative_terminate(_opts: *mut c_void) {}
 
 #[no_mangle]
-pub extern "C" fn godot_nativescript_init(handle: *mut c_void) -> u8 {
+pub extern "C" fn godot_nativescript_init(handle: *mut c_void) {
+    // void return: the engine invokes this through (void (*)(void *))
+    // and wasm call_indirect type-checks the signature exactly.
     unsafe {
         register_class(handle);
-        1
     }
 }
 
@@ -78,6 +79,12 @@ unsafe fn register_class(handle: *mut c_void) {
     register_method(handle, b"level\0", 11);
     register_method(handle, b"dots_left\0", 12);
     register_method(handle, b"mode\0", 13);
+    // tags 14-19: phase, fright_timer, fruit_x/y, fruit_kind, reset
+    register_method(handle, b"ghost_target_x\0", 20);
+    register_method(handle, b"ghost_target_y\0", 21);
+    register_method(handle, b"fright_flash\0", 22);
+    register_method(handle, b"ghost_frightened\0", 23);
+    register_method(handle, b"ghost_next_dir\0", 24);
     register_method(handle, b"phase\0", 14);
     register_method(handle, b"fright_timer\0", 15);
     register_method(handle, b"fruit_x\0", 16);
@@ -166,6 +173,11 @@ unsafe extern "C" fn dispatch(
             *sim = Sim::new();
             nil()
         }
+        20 => ret_int(sim.ghost_target_px(arg_int(args, 0) as usize).0 as i64),
+        21 => ret_int(sim.ghost_target_px(arg_int(args, 0) as usize).1 as i64),
+        22 => ret_int(sim.fright_flash_on() as i64),
+        23 => ret_int(sim.ghosts[arg_int(args, 0) as usize].frightened as i64),
+        24 => ret_int(sim.ghost_next_dir_i(arg_int(args, 0) as usize)),
         _ => nil(),
     }
 }

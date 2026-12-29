@@ -10,9 +10,9 @@ extends Reference
 
 const Shared := preload("res://scenes/pacman_shared.gd")
 
-const SCHED_L1 := [7, 20, 7, 20, 5, 20, 5, 2147483]
-const SCHED_L2 := [7, 20, 7, 20, 5, 1033, 1, 2147483]
-const SCHED_L5 := [5, 20, 5, 20, 5, 1037, 1, 2147483]
+const SCHED_L1 := [420, 1200, 420, 1200, 300, 1200, 300, 2147483647]
+const SCHED_L2 := [420, 1200, 420, 1200, 300, 1033 * 60, 1, 2147483647]
+const SCHED_L5 := [300, 1200, 300, 1200, 300, 1037 * 60, 1, 2147483647]
 const FRIGHT_SECS := [6, 5, 4, 3, 2, 5, 2, 2, 1, 5, 2, 1, 1, 3, 1, 1, 0, 1, 1, 0, 0]
 const FRUIT_KIND := [0, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 6]
 const FRUIT_POINTS := [100, 300, 500, 500, 700, 700, 1000, 1000, 2000, 2000, 3000, 3000, 5000]
@@ -20,10 +20,14 @@ const FRUIT_POINTS := [100, 300, 500, 500, 700, 700, 1000, 1000, 2000, 2000, 300
 const FULL_SPEED := 1.25 # px/frame at 60 Hz (arcade ~75.75 px/s)
 const EYES_SPEED := 2.0
 const COLLIDE_DIST2 := 64.0 # <8px between centers
-const FRUIT_TTL := 570 # ~9.5s
-const READY_FRAMES := 150
-const DYING_FRAMES := 150
+const FRUIT_TTL := 600 # ROM fruit_reset_timer = 10.0s
+# Death->respawn on hardware: 126f kill->move (anim ~90f + READY ~36f).
+# Level entry holds ~118f while READY! displays.
+const READY_FRAMES := 36
+const LEVEL_READY_FRAMES := 120
+const DYING_FRAMES := 90
 const CLEAR_FRAMES := 150
+const EAT_PAUSE_FRAMES := 55 # ghost-eaten freeze, measured on hardware
 const TUNNEL_COST := 2.0 # tile-equivalents through the wrap edge
 const TUNNEL_MOUTHS := [Vector2(0, 14), Vector2(27, 14)]
 
@@ -39,6 +43,7 @@ var _ghost_chain := 0
 var _dots_left := 0
 var _dots_eaten_level := 0
 var _dots_eaten_life := 0
+var _dot_idle := 0
 var _global_counter := 0
 var _use_global := false
 var _score := 0
@@ -48,6 +53,10 @@ var _fruit_active := false
 var _fruit_ttl := 0
 var _phase := Shared.P_READY
 var _phase_timer := 0
+var _eat_pause := 0
+# Energizer eaten this frame: fright takes effect after the collision
+# check — on hardware a live ghost on the tile still kills that frame.
+var _pending_fright := false
 var _frame := 0
 var _extra_given := false
 
@@ -62,7 +71,7 @@ func reset() -> void:
 	_level = 1
 	_extra_given = false
 	_phase = Shared.P_READY
-	_phase_timer = READY_FRAMES
+	_phase_timer = LEVEL_READY_FRAMES
 	_frame = 0
 	_deal_level()
 
@@ -99,6 +108,12 @@ func ghost_dir(i: int) -> int:
 
 func ghost_state(i: int) -> int:
 	return _ghosts[i].state
+
+
+# Per-ghost fright flag (arcade tracks fright per ghost — a
+# regenerated ghost re-emerges unfrightened and lethal mid-fright).
+func ghost_frightened(i: int) -> int:
+	return 1 if _ghosts[i].frightened else 0
 
 
 func mode() -> int:
@@ -139,6 +154,36 @@ func fruit_y() -> float:
 
 func fruit_kind() -> int:
 	return _fruit_kind(_level) if _fruit_active else -1
+
+
+# Ghost's current target tile center in sim pixels, for the debug
+# overlay. -1 when in the house or frightened (no meaningful target).
+func ghost_target_x(i: int) -> int:
+	var t: Vector2 = _target_px(i)
+	return int(t.x)
+
+
+func ghost_target_y(i: int) -> int:
+	var t: Vector2 = _target_px(i)
+	return int(t.y)
+
+
+func _target_px(i: int) -> Vector2:
+	var g: Dictionary = _ghosts[i]
+	if g.state == Shared.G_EYES:
+		return Vector2(13 * Shared.TILE + 4, 11 * Shared.TILE + 4)
+	if g.state != Shared.G_ACTIVE or g.frightened:
+		return Vector2(-1, -1)
+	var t: Vector2 = ghost_target(i)
+	return t * Shared.TILE + Vector2(4, 4)
+
+
+# Whether frightened ghosts render the white flash phase — 5 on/off
+# flashes of 7 frames each at the end of fright (engine sim uses one
+# flash count; the rust sim's is per-level).
+func fright_flash() -> int:
+	return 1 if _fright_timer > 0 and _fright_timer <= 5 * 14 \
+		and int(_fright_timer / 7) % 2 == 0 else 0
 
 
 # ---- internals ------------------------------------------------------
@@ -198,7 +243,7 @@ func _deal_level() -> void:
 	_fruit_active = false
 	_mode_idx = 0
 	_mode = Shared.M_SCATTER
-	_mode_timer = _schedule()[0] * 60
+	_mode_timer = _schedule()[0]
 	_fright_timer = 0
 	_ghost_chain = 0
 	_deal_positions()
@@ -210,13 +255,16 @@ func _deal_positions() -> void:
 	_pac.dir = Shared.DIR_LEFT
 	_pac.wish = Shared.DIR_LEFT
 	_pac.freeze = 0
+	_eat_pause = 0
+	_pending_fright = false
 	_dots_eaten_life = 0
+	_dot_idle = 0
 	var g := Shared
 	_ghosts = [
-		{"x": g.DOOR_X, "y": g.DOOR_Y, "dir": g.DIR_LEFT, "state": g.G_ACTIVE, "house_timer": 0},
-		{"x": g.DOOR_X, "y": g.HOUSE_Y, "dir": g.DIR_DOWN, "state": g.G_HOUSE, "house_timer": 0},
-		{"x": g.DOOR_X - 16.0, "y": g.HOUSE_Y, "dir": g.DIR_UP, "state": g.G_HOUSE, "house_timer": 0},
-		{"x": g.DOOR_X + 16.0, "y": g.HOUSE_Y, "dir": g.DIR_UP, "state": g.G_HOUSE, "house_timer": 0},
+		{"x": g.DOOR_X, "y": g.DOOR_Y, "dir": g.DIR_LEFT, "state": g.G_ACTIVE, "house_timer": 0, "frightened": false, "pending_reverse": false, "exit_right": false},
+		{"x": g.DOOR_X, "y": g.HOUSE_Y, "dir": g.DIR_DOWN, "state": g.G_HOUSE, "house_timer": 0, "frightened": false, "pending_reverse": false, "exit_right": false},
+		{"x": g.DOOR_X - 16.0, "y": g.HOUSE_Y, "dir": g.DIR_UP, "state": g.G_HOUSE, "house_timer": 0, "frightened": false, "pending_reverse": false, "exit_right": false},
+		{"x": g.DOOR_X + 16.0, "y": g.HOUSE_Y, "dir": g.DIR_UP, "state": g.G_HOUSE, "house_timer": 0, "frightened": false, "pending_reverse": false, "exit_right": false},
 	]
 
 
@@ -277,7 +325,7 @@ func step(input: int) -> int:
 				_level += 1
 				_deal_level()
 				_phase = Shared.P_READY
-				_phase_timer = READY_FRAMES
+				_phase_timer = LEVEL_READY_FRAMES
 			return 0
 		Shared.P_GAME_OVER:
 			return 0
@@ -286,12 +334,20 @@ func step(input: int) -> int:
 
 
 func _play() -> int:
+	# Ghost-eaten freeze (~55 frames on hardware): everything halts but
+	# the collision check so chain-eats during the pause still land.
+	if _eat_pause > 0:
+		_eat_pause -= 1
+		return _collide()
 	var ev := 0
 	_tick_modes()
 	ev |= _move_pac()
 	ev |= _tick_fruit()
 	_move_ghosts()
 	ev |= _collide()
+	if _pending_fright:
+		_pending_fright = false
+		_enter_fright()
 	if _dots_left == 0:
 		_phase = Shared.P_LEVEL_CLEAR
 		_phase_timer = CLEAR_FRAMES
@@ -305,27 +361,48 @@ func _tick_modes() -> void:
 		if _fright_timer == 0:
 			_mode = Shared.M_SCATTER if _mode_idx % 2 == 0 else Shared.M_CHASE
 			_ghost_chain = 0
+			for g in _ghosts:
+				g.frightened = false
+				# Fright-end is a mode change for house exit
+				# direction, but does NOT force a reversal.
+				if g.state == Shared.G_HOUSE or g.state == Shared.G_LEAVING \
+						or g.state == Shared.G_ENTERING:
+					g.exit_right = true
 		return
 	_mode_timer -= 1
 	if _mode_timer <= 0 and _mode_idx < 7:
 		_mode_idx += 1
-		_mode_timer = _schedule()[_mode_idx] * 60
+		_mode_timer = _schedule()[_mode_idx]
 		_mode = Shared.M_SCATTER if _mode_idx % 2 == 0 else Shared.M_CHASE
-		# Mode switches force every active ghost to reverse.
+		# Mode switches queue a reversal; it fires at the next tile
+		# entry (verified on hardware: ghosts keep heading to the tile
+		# center, then flip).
 		for g in _ghosts:
 			if g.state == Shared.G_ACTIVE:
-				g.dir = Shared.dir_reverse(g.dir)
+				g.pending_reverse = true
+			elif g.state == Shared.G_HOUSE or g.state == Shared.G_LEAVING \
+					or g.state == Shared.G_ENTERING:
+				g.exit_right = true
 
 
 func _enter_fright() -> void:
-	# Even at 0s duration the arcade still forces a reversal.
+	# Even at 0s duration the arcade still signals a reversal.
 	for g in _ghosts:
 		if g.state == Shared.G_ACTIVE:
-			g.dir = Shared.dir_reverse(g.dir)
+			g.pending_reverse = true
+		elif g.state == Shared.G_HOUSE or g.state == Shared.G_LEAVING \
+				or g.state == Shared.G_ENTERING:
+			g.exit_right = true
 	_ghost_chain = 0
 	if _fright_secs() > 0:
 		_mode = Shared.M_FRIGHT
 		_fright_timer = _fright_secs() * 60
+		# Energizers only affect bodied ghosts — eyes heading home are
+		# unaffected and regenerate lethal while the timer still runs.
+		for g in _ghosts:
+			if g.state == Shared.G_ACTIVE or g.state == Shared.G_HOUSE \
+					or g.state == Shared.G_LEAVING:
+				g.frightened = true
 
 
 func _tick_fruit() -> int:
@@ -396,7 +473,7 @@ func _eat_here() -> int:
 			return Shared.EV_DOT | _eat_common(10, 1)
 		Shared.T_ENERGIZER:
 			_cells[idx] = Shared.T_EMPTY
-			_enter_fright()
+			_pending_fright = true
 			return Shared.EV_ENERGIZER | _eat_common(50, 3)
 		_:
 			if _fruit_active \
@@ -412,6 +489,7 @@ func _eat_common(points: int, freeze: int) -> int:
 	_dots_left -= 1
 	_dots_eaten_level += 1
 	_dots_eaten_life += 1
+	_dot_idle = 0
 	if _use_global:
 		_global_counter += 1
 	_score += points
@@ -438,6 +516,21 @@ func _wrap_x(e: Dictionary) -> void:
 # ---- ghosts ---------------------------------------------------------
 
 func _move_ghosts() -> void:
+	# Shared idle-since-last-dot clock: force the lowest-index housed
+	# ghost out when pac hasn't eaten for a while (4s L1, 3s L2-5,
+	# 2s L6+ on hardware).
+	_dot_idle += 1
+	var idle_limit := 240
+	if _level >= 6:
+		idle_limit = 120
+	elif _level >= 2:
+		idle_limit = 180
+	if _dot_idle >= idle_limit:
+		for i in 4:
+			if _ghosts[i].state == Shared.G_HOUSE:
+				_ghosts[i].state = Shared.G_LEAVING
+				break
+		_dot_idle = 0
 	for i in 4:
 		var g: Dictionary = _ghosts[i]
 		match g.state:
@@ -472,9 +565,8 @@ func _house_bounce(g: Dictionary, i: int) -> void:
 func _should_release(i: int) -> bool:
 	if i == 0:
 		return true # Blinky is never held in the house
-	var limit := 180 if _level >= 5 else 240
-	if _ghosts[i].house_timer > limit:
-		return true
+	# Release is driven by the shared idle clock (_move_ghosts) and
+	# the dot counters below -- not by time spent inside.
 	if _use_global:
 		return _global_counter >= [7, 17, 32][i - 1]
 	var thresholds: Array = [0, 30, 60] if _level == 1 \
@@ -515,12 +607,12 @@ func _travel_ghost(i: int) -> void:
 	var g: Dictionary = _ghosts[i]
 	var tx := int(g.x / Shared.TILE)
 	var ty := int(g.y / Shared.TILE)
-	var in_tunnel: bool = ty == 14 and (tx < 6 or tx > 21)
-	var spd: float = s[3] if _mode == Shared.M_FRIGHT else s[2]
+	var in_tunnel: bool = ty == 14 and (tx < 6 or tx > 22)
+	var spd: float = s[3] if g.frightened else s[2]
 	if in_tunnel:
 		spd = s[4]
 	# Cruise Elroy: Blinky speeds up late in the level.
-	if i == 0 and _mode != Shared.M_FRIGHT:
+	if i == 0 and not g.frightened:
 		if _dots_left <= 10:
 			spd = s[2] * 1.15
 		elif _dots_left <= 20:
@@ -548,13 +640,17 @@ func _travel_to(i: int, spd: float, land_x: int, land_y: int) -> bool:
 		var ty := int(c.y / Shared.TILE)
 		if land_x >= 0 and tx == land_x and ty == land_y:
 			return true
-		g.dir = _choose_ghost_dir(i, tx, ty)
+		if g.pending_reverse:
+			g.dir = Shared.dir_reverse(g.dir)
+			g.pending_reverse = false
+		else:
+			g.dir = _choose_ghost_dir(i, tx, ty)
 	return false
 
 
 func _choose_ghost_dir(i: int, tx: int, ty: int) -> int:
 	var g: Dictionary = _ghosts[i]
-	if _mode == Shared.M_FRIGHT and g.state != Shared.G_EYES:
+	if g.frightened and g.state != Shared.G_EYES:
 		return _fright_dir(g, tx, ty)
 	var target: Vector2 = ghost_target(i)
 	var pick := _astar_dir(Vector2(tx, ty), target)
@@ -574,8 +670,8 @@ func _fright_dir(g: Dictionary, tx: int, ty: int) -> int:
 		var delta: Vector2 = Shared.DIR_DXDY[d]
 		if _is_solid(tx + int(delta.x), ty + int(delta.y)):
 			continue
-		if d == Shared.DIR_UP and Vector2(tx, ty) in Shared.NO_UP_TILES:
-			continue
+		# No-up zones don't apply while frightened (ROM fright legality
+		# check only tests wall/reverse).
 		options.append(d)
 	if options.empty():
 		return Shared.dir_reverse(g.dir)
@@ -658,14 +754,20 @@ func _collide() -> int:
 		var g: Dictionary = _ghosts[i]
 		if g.state != Shared.G_ACTIVE:
 			continue
-		var dx: float = g.x - _pac.x
-		var dy: float = g.y - _pac.y
-		if dx * dx + dy * dy >= COLLIDE_DIST2:
+		# Tile-occupancy collision: also reproduces the arcade's
+		# simultaneous-swap pass-through behavior.
+		if int(g.x / Shared.TILE) != int(_pac.x / Shared.TILE) \
+			or int(g.y / Shared.TILE) != int(_pac.y / Shared.TILE):
 			continue
-		if _mode == Shared.M_FRIGHT:
+		if g.frightened:
+			# Becoming eyes drops mode-change bookkeeping and keeps the
+			# current heading until the next decision.
 			g.state = Shared.G_EYES
+			g.frightened = false
+			g.pending_reverse = false
 			_score += 200 << int(min(_ghost_chain, 3))
 			_ghost_chain += 1
+			_eat_pause = EAT_PAUSE_FRAMES
 			ev |= Shared.EV_GHOST_EATEN | _check_extra_life()
 		else:
 			_lives -= 1

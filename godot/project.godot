@@ -28,6 +28,7 @@ _global_script_class_icons={
 
 config/name="godot3-platform"
 run/main_scene="res://scenes/raspberry_pi_startup.tscn"
+#Webexportsbootstraightintotherust-simpacman(thebootmenuis#alauncherforthefullplatformbuildrun/main_scene.HTML5="res://scenes/pacman_ext.tscn"
 
 [autoload]
 

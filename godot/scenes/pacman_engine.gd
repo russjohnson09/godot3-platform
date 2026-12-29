@@ -7,5 +7,5 @@ extends "res://scenes/pacman_view.gd"
 
 const EngineSim := preload("res://scenes/pacman_engine_sim.gd")
 
-func _make_sim() -> Reference:
+func _make_sim() -> Object:
 	return EngineSim.new()

@@ -43,6 +43,10 @@ align = 1
 text = "resume"
 align = 1
 
+[node name="Debug" type="Label" parent="Center/Panel/VBox/Options"]
+visible = false
+align = 1
+
 [node name="TitleScreen" type="Label" parent="Center/Panel/VBox/Options"]
 text = "title screen"
 align = 1

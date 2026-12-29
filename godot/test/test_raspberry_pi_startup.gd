@@ -57,7 +57,7 @@ func test_pacman_scenes_are_menu_options():
 	var labels := []
 	for i in menu.get_child_count():
 		labels.append(menu.get_child(i).text)
-	assert_true(labels.has("  Pac-Man (rust sim)") or labels.has("> Pac-Man (rust sim)"),
+	assert_true(labels.has("  \"technically pacman\"") or labels.has("> \"technically pacman\""),
 		"pacman extension-sim appears in the boot menu")
 	assert_true(labels.has("  Pac-Man (engine)") or labels.has("> Pac-Man (engine)"),
 		"pacman engine-pathfinding appears in the boot menu")

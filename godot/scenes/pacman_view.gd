@@ -16,6 +16,7 @@ const IN_LEFT := 1
 const IN_UP := 2
 const IN_RIGHT := 4
 const IN_DOWN := 8
+const DIR_DXDY := [Vector2(-1, 0), Vector2(0, -1), Vector2(1, 0), Vector2(0, 1)]
 const EV_DOT := 1
 const EV_ENERGIZER := 2
 const EV_GHOST_EATEN := 4
@@ -47,8 +48,17 @@ const DOT_COLOR := Color(1.0, 0.85, 0.6)
 const FRIGHT_COLOR := Color(0.13, 0.26, 1.0)
 const EYES_COLOR := Color(0.9, 0.9, 1.0, 0.55)
 const DIR_ROT := [PI, -PI / 2, 0.0, PI / 2] # sprites face right
+# Debug overlay: each ghost's target tile line + committed next-turn
+# tick (rust sim). On by default; pause-menu "ghost debug" toggles.
+var _debug_targets := true # ghost target/next-turn overlay; pause-menu toggle
+const GHOST_COLORS := [
+	Color(1.0, 0.1, 0.1), # blinky red
+	Color(1.0, 0.7, 0.9), # pinky pink
+	Color(0.1, 1.0, 1.0), # inky cyan
+	Color(1.0, 0.7, 0.3), # clyde orange
+]
 
-var _sim: Reference
+var _sim: Object
 var _pause: CanvasLayer
 var _wall_segs: Array = []
 var _dots := {} # "x,y" -> true for dot cells (energizers in _pills)
@@ -68,7 +78,7 @@ onready var _ghosts := [$Maze/Blinky, $Maze/Pinky, $Maze/Inky, $Maze/Clyde]
 
 # Subclasses return the sim object (GDNative PacmanSim or the
 # GDScript pacman_engine_sim) — the rest of the scene is identical.
-func _make_sim() -> Reference:
+func _make_sim() -> Object:
 	return null
 
 
@@ -77,6 +87,9 @@ func _ready() -> void:
 	_pause = PAUSE_MENU.instance()
 	_pause.title_scene = "res://scenes/raspberry_pi_startup.tscn"
 	_pause.controls_text = "d-pad/arrows steer - eat all dots"
+	_pause.toggle_name = "ghost debug"
+	_pause.toggle_on = _debug_targets
+	_pause.connect("toggle_changed", self, "_on_debug_toggled")
 	add_child(_pause)
 	_score.add_font_override("font", load("res://assets/fonts/score-red.fnt"))
 	_banner.add_font_override("font", load("res://assets/fonts/score-blue.fnt"))
@@ -194,10 +207,8 @@ func _sync() -> void:
 		var st: int = _sim.ghost_state(i)
 		if st == G_EYES or st == G_ENTERING:
 			spr.modulate = EYES_COLOR
-		elif _sim.mode() == M_FRIGHT:
-			# flash near the end of frightened time
-			var flash: bool = _sim.fright_timer() < 120 and _frame % 16 < 8
-			spr.modulate = Color.white if flash else FRIGHT_COLOR
+		elif _sim.ghost_frightened(i) == 1:
+			spr.modulate = Color.white if _sim.fright_flash() == 1 else FRIGHT_COLOR
 		else:
 			spr.modulate = Color.white
 		# waddle: alternate the a/b frames
@@ -270,6 +281,24 @@ func _draw() -> void:
 	draw_line(
 		Vector2(13 * TILE, 12 * TILE + 4), Vector2(15 * TILE, 12 * TILE + 4),
 		DOOR_COLOR, 2.0)
+	if _debug_targets and _sim != null:
+		for i in 4:
+			var from := Vector2(_sim.ghost_x(i), _sim.ghost_y(i))
+			# committed next turn (rust sim only): tick in the next_dir
+			# direction, drawn when it differs from the current heading
+			if _sim.has_method("ghost_next_dir"):
+				var nd: int = _sim.ghost_next_dir(i)
+				if nd != _sim.ghost_dir(i):
+					var tip: Vector2 = from + DIR_DXDY[nd] * 7.0
+					draw_line(from, tip, GHOST_COLORS[i], 2.0)
+					draw_circle(tip, 1.5, Color.white)
+			var tx: int = _sim.ghost_target_x(i)
+			var ty: int = _sim.ghost_target_y(i)
+			if tx < 0:
+				continue # in house / frightened - no target
+			var target := Vector2(tx, ty)
+			draw_line(from, target, GHOST_COLORS[i], 1.0)
+			draw_circle(target, 3.0, GHOST_COLORS[i])
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 func _play_events(events: int) -> void:
@@ -307,6 +336,10 @@ func _add_touch_controls() -> void:
 
 func _on_game_area_changed(area: Rect2) -> void:
 	position = area.position
+	update()
+
+func _on_debug_toggled(on: bool) -> void:
+	_debug_targets = on
 	update()
 
 func _fit_window() -> void:

@@ -28,7 +28,7 @@ onready var _score_l: Label = $Scores/Left
 onready var _score_r: Label = $Scores/Right
 onready var _banner: Label = $Banner
 
-var _sim: Reference
+var _sim: Object
 var _pause: CanvasLayer
 var _ai := true
 var _last_score := [0, 0]

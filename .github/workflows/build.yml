@@ -121,20 +121,31 @@ jobs:
         run: ./scripts/fetch-frt.sh
 
       # Every .gdnlib entry is a pack dependency — exports fail if any
-      # referenced lib is missing. Build all three platform variants:
-      # host .so (X11.64), windows dll (Windows.64), arm64 .so
-      # (FRT/arm64 for the Pi preset).
+      # referenced lib is missing. Build every platform variant: host
+      # .so (X11.64), windows dll (Windows.64), linux arm64 .so
+      # (FRT/arm64 for the Pi preset), and the two Android bionic .so
+      # files (arm64-v8a + armeabi-v7a from the preset).
       - name: Install cross toolchains
         run: |
           sudo apt-get update && sudo apt-get install -y \
             gcc-mingw-w64-x86-64 gcc-aarch64-linux-gnu
-          rustup target add x86_64-pc-windows-gnu aarch64-unknown-linux-gnu
+          rustup target add x86_64-pc-windows-gnu aarch64-unknown-linux-gnu \
+            aarch64-linux-android armv7-linux-androideabi
 
+      # Android sims link through the NDK's clang wrappers (bionic, not
+      # gnu). The runner's SDK has several NDK versions - take the newest.
       - name: Build GDNative libraries (all targets)
         env:
           CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER: x86_64-w64-mingw32-gcc
           CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
-        run: bash scripts/build-sims.sh x86_64-pc-windows-gnu aarch64-unknown-linux-gnu
+        run: |
+          set -euo pipefail
+          ndkbin="$(dirname "$(find "$ANDROID_SDK_ROOT/ndk" -name 'aarch64-linux-android21-clang' | sort -V | tail -1)")"
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$ndkbin/aarch64-linux-android21-clang"
+          export CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_LINKER="$ndkbin/armv7a-linux-androideabi21-clang"
+          bash scripts/build-sims.sh \
+            x86_64-pc-windows-gnu aarch64-unknown-linux-gnu \
+            aarch64-linux-android armv7-linux-androideabi
 
       # Runs the editor once: generates a complete editor_settings-3.tres and
       # imports assets (.import/ isn't committed) before the exports. The 3.x

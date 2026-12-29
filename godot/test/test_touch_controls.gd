@@ -22,19 +22,23 @@ func after_each() -> void:
 		"jump", "dash", "fire", "swap_character", "select", "start", "quit"]:
 		Input.action_release(action)
 
+func _all_buttons(n: Node, out: Array) -> Array:
+	for c in n.get_children():
+		if c is TouchScreenButton:
+			out.append(c)
+		_all_buttons(c, out)
+	return out
+
 func _find_button(inst: Node, action: String) -> TouchScreenButton:
-	for b in inst.get_children():
-		if b is TouchScreenButton and b.action == action:
+	for b in _all_buttons(inst, []):
+		if b.action == action:
 			return b
 	return null
 
 func test_component_builds_all_buttons():
 	var inst = add_child_autofree(_controls())
 	yield(get_tree(), "idle_frame")
-	var buttons := 0
-	for c in inst.get_children():
-		if c is TouchScreenButton:
-			buttons += 1
+	var buttons := _all_buttons(inst, []).size()
 	assert_eq(buttons, 10, "all buttons built")
 	assert_eq(inst.game_area.size, Vector2(240, 160), "game area reported")
 
