@@ -12,14 +12,9 @@ script = ExtResource( 1 )
 
 [node name="Player" parent="." instance=ExtResource( 2 )]
 position = Vector2( 40, 100 )
-character = "hero"
 
 [node name="Enemy" parent="." instance=ExtResource( 3 )]
 position = Vector2( 150, 120 )
-character = "skeleton"
-hp = 2
-patrol_min = 120.0
-patrol_max = 200.0
 
 [node name="Floor" type="StaticBody2D" parent="."]
 
