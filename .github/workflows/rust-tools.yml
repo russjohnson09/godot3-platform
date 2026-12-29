@@ -1,0 +1,53 @@
+name: Rust tools
+
+# rust/tools builds the binaries behind scripts/*.sh pointers.
+# Windows first, Linux second (docs/development/conventions.md).
+# rust/pi-tools is aarch64-only - not built here.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - rust/tools/**
+      - .github/workflows/rust-tools.yml
+  pull_request:
+    paths:
+      - rust/tools/**
+      - .github/workflows/rust-tools.yml
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: rust/tools (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      # cargo is preinstalled on both runner images; ~3s clean build.
+      - name: Cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            rust/tools/target
+          key: cargo-tools-${{ runner.os }}-${{ hashFiles('rust/tools/Cargo.lock') }}
+          restore-keys: cargo-tools-${{ runner.os }}-
+
+      - name: Build (debug)
+        run: cargo build --locked --manifest-path rust/tools/Cargo.toml
+
+      - name: Build (release)
+        run: cargo build --locked --release --manifest-path rust/tools/Cargo.toml

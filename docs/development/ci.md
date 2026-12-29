@@ -1,6 +1,9 @@
 # CI (GitHub Actions)
 
 `.github/workflows/build.yml` runs on every push, PR, and manual dispatch.
+`.github/workflows/rust-tools.yml` builds `rust/tools` on PRs and pushes
+to `main` that touch it (windows-latest + ubuntu-latest, debug + release);
+`rust/pi-tools` is aarch64-only and not built in CI yet.
 
 ## Jobs
 
