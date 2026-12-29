@@ -122,7 +122,7 @@ signature *exactly* — wasm is unforgiving where native ABI is lax.
 
 Local server: `python -m http.server <port>` inside
 `godot/builds/web/`, load `index.html`, pick "technically pacman".
-Expected boot sequence: `index.side.wasm` + `index.pck` +
-`libpacman_sim_web.so` all fetched once; the side module
-instantiates at init; `dlopen`/`dlsym` at scene load hit the
-already-resolved DSO.
+Confirmed working end-to-end: `index.side.wasm` + `index.pck` +
+`libpacman_sim_web.so` fetch once each, the side module instantiates
+at init, `dlopen`/`dlsym` at scene load hit the resolved DSO, and
+the game plays. Deploy = copy `builds/web/` to any static host.
