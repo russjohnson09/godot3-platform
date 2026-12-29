@@ -36,6 +36,21 @@ offset = Vector2( 0, -90 )
 position = Vector2( 640, 140 )
 offset = Vector2( 60, -60 )
 
+[node name="PlatformHF" parent="." instance=ExtResource( 4 )]
+position = Vector2( 60, 80 )
+offset = Vector2( 240, 0 )
+speed = 100.0
+
+[node name="PlatformVF" parent="." instance=ExtResource( 4 )]
+position = Vector2( 490, 60 )
+offset = Vector2( 0, 90 )
+speed = 80.0
+
+[node name="PlatformDF" parent="." instance=ExtResource( 4 )]
+position = Vector2( 140, 140 )
+offset = Vector2( 200, -100 )
+speed = 90.0
+
 [node name="Floor" type="StaticBody2D" parent="."]
 
 [node name="CollisionShape" type="CollisionShape2D" parent="Floor"]
