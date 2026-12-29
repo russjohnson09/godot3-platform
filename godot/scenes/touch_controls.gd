@@ -20,28 +20,13 @@ const MARGIN_MIN := 40.0  # px of side margin needed for margin placement
 const DESKTOP_WINDOW_SIZE := Vector2(1440, 480)
 const IDLE_ALPHA := 0.55  # translucent like the RetroArch overlay
 
-# RetroArch "neo-retropad" layout (gamepads/neo-retropad/neo-retropad.cfg):
-# `u` is one face-button diameter. Cluster rows: node name, cluster
-# ("L"/"R"), center offset in u, sprite size in u (scales the texture's
-# long axis). D-pad arms are pentagons pointing inward - 1.75u pieces
-# ~1.1u out, so the points nearly meet with thin gaps; face buttons are
-# 1u circles in a wide diamond. Nodes themselves live in the .tscn.
-const SPEC := [
-	["DpadUp",    "L", Vector2( 0,    -1.05), 1.75],
-	["DpadLeft",  "L", Vector2(-1.10,  0),    1.75],
-	["DpadRight", "L", Vector2( 1.10,  0),    1.75],
-	["DpadDown",  "L", Vector2( 0,     1.05), 1.75],
-	["BtnX",      "R", Vector2( 0,    -1.24), 1.0],
-	["BtnY",      "R", Vector2(-1.35,  0),    1.0],
-	["BtnA",      "R", Vector2( 1.35,  0),    1.0],
-	["BtnB",      "R", Vector2( 0,     1.24), 1.0],
-]
-# select (grey rect) and start (grey triangle) anchor to normalized
-# positions within the usable rect: [node name, side, size_u, (fx,fy)].
-const PILLS := [
-	["BtnSelect", "L", 1.25, Vector2(0.0333, 0.8184)],
-	["BtnStart",  "R", 1.25, Vector2(0.9667, 0.8184)],
-]
+# RetroArch "neo-retropad" layout. Each side's buttons are children of a
+# Node2D pad in the .tscn (PadLeft: d-pad + select, PadRight: X/Y/A/B +
+# start), so their relative spacing is edited in the scene, not here.
+# The script only sets each pad's position (cluster center below) and
+# scale (_unit / SCENE_U, so the whole cluster grows with the screen).
+# SCENE_U is the `u` (face-button diameter) the scene was authored at.
+const SCENE_U := 12.7
 # Cluster centers as fractions of the usable (safe-area) rect.
 const CLUSTER_L := Vector2(0.0946, 0.5564)
 const CLUSTER_R := Vector2(0.9054, 0.5564)
@@ -73,15 +58,16 @@ static func fit_desktop_window() -> void:
 	OS.center_window()
 
 onready var _panels := [$PanelLeft, $PanelRight]
+onready var _pads := [$PadLeft, $PadRight]
 
 func _ready() -> void:
-	for row in SPEC + PILLS:
-		var b: TouchScreenButton = get_node(row[0])
-		b.visibility_mode = visibility_mode
-		b.self_modulate = Color(1, 1, 1, IDLE_ALPHA)
-		b.connect("pressed", self, "_on_button_pressed", [b])
-		b.connect("released", self, "_on_button_released", [b])
-		_buttons.append(b)
+	for pad in _pads:
+		for b in pad.get_children():
+			b.visibility_mode = visibility_mode
+			b.self_modulate = Color(1, 1, 1, IDLE_ALPHA)
+			b.connect("pressed", self, "_on_button_pressed", [b])
+			b.connect("released", self, "_on_button_released", [b])
+			_buttons.append(b)
 	_layout()
 	get_viewport().connect("size_changed", self, "_layout")
 
@@ -150,28 +136,11 @@ func _layout() -> void:
 			right_c = Vector2(xmin + (xmax - xmin) * 0.82, ymax - _unit)
 			_set_panel(0, Rect2())
 			_set_panel(1, Rect2())
-	for i in _buttons.size():
-		var row: Array = (SPEC + PILLS)[i]
-		_place(_buttons[i], left_c, right_c, row,
-			Rect2(xmin, ymin, xmax - xmin, ymax - ymin))
-
-# Cluster rows: [name, "L"/"R", offset_u, size_u]; pill rows:
-# [name, "L"/"R", size_u, normalized_pos]. row[2] being a Vector2
-# distinguishes them.
-func _place(b: TouchScreenButton, left_c: Vector2, right_c: Vector2,
-		row: Array, usable: Rect2) -> void:
-	var is_cluster: bool = row[2] is Vector2
-	var size_u: float = row[3] if is_cluster else row[2]
-	var tex_size := b.normal.get_size()
-	b.scale = Vector2.ONE * (_unit * size_u / max(tex_size.x, tex_size.y))
-	var half := tex_size * 0.5 * b.scale
-	if is_cluster:  # offset in u from the cluster center
-		var center := left_c if row[1] == "L" else right_c
-		b.position = center + row[2] * _unit
-	else:  # normalized position inside the usable rect
-		b.position = usable.position + row[3] * usable.size
-	# keep the whole button inside the usable canvas rect
-	b.position.x = clamp(b.position.x,
-		usable.position.x + half.x, usable.end.x - half.x)
-	b.position.y = clamp(b.position.y,
-		usable.position.y + half.y, usable.end.y - half.y)
+	# Place each pad at its cluster center; child buttons keep their
+	# scene-authored offsets, so in-editor spacing is preserved. Pad
+	# scale sizes the whole cluster for the current screen.
+	var pad_scale := Vector2.ONE * (_unit / SCENE_U)
+	_pads[0].position = left_c
+	_pads[0].scale = pad_scale
+	_pads[1].position = right_c
+	_pads[1].scale = pad_scale

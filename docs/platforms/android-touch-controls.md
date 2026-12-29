@@ -83,12 +83,16 @@ Sprites are the **neo-retropad set from libretro common-overlays**
 Registered in `docs/assets/manifest.md`; credit in `godot/CREDITS.txt`.
 They are grey-filled shapes with light outlines, drawn translucent
 (self_modulate alpha 0.55) so the touch area reads over the black
-margins. Layout follows `neo-retropad.cfg` normalized positions: D-pad
+margins. Layout follows `neo-retropad.cfg` normalized positions: each
+side's buttons sit under a `Node2D` pad in the .tscn (`PadLeft` = d-pad
++ select, `PadRight` = X/Y/A/B + start), so per-button spacing is edited
+in the scene; the script only positions each pad (~0.095/0.905 x 0.556
+of the safe-area rect) and scales it to the current `u`. D-pad
 pentagons point inward and nearly meet (thin gaps), X/Y/A/B form a wide
-diamond, select/start anchor at ~(0.033,0.818) / (0.967,0.818) of the
-safe-area rect. The 240x160 game area centers inside the safe area
-(`OS.get_window_safe_area`), not the full window - on notched phones
-the game shifts away from the cutout like RetroArch.
+diamond, select/start hang below the pads. The 240x160 game area
+centers inside the safe area (`OS.get_window_safe_area`), not the full
+window - on notched phones the game shifts away from the cutout like
+RetroArch.
 
 ## Test scene
 

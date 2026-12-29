@@ -32,90 +32,96 @@ margin_bottom = 160.0
 mouse_filter = 2
 color = Color( 0, 0, 0, 1 )
 
-[node name="DpadUp" type="TouchScreenButton" parent="."]
+[node name="PadLeft" type="Node2D" parent="."]
+position = Vector2( 33.6, 89 )
+
+[node name="DpadUp" type="TouchScreenButton" parent="PadLeft"]
 self_modulate = Color( 1, 1, 1, 0.55 )
-position = Vector2( 33.6, 75.7 )
+position = Vector2( 0, -13.3 )
 scale = Vector2( 0.1406, 0.1406 )
 normal = ExtResource( 2 )
 pressed = ExtResource( 2 )
 passby_press = true
 action = "move_up"
 
-[node name="DpadLeft" type="TouchScreenButton" parent="."]
+[node name="DpadLeft" type="TouchScreenButton" parent="PadLeft"]
 self_modulate = Color( 1, 1, 1, 0.55 )
-position = Vector2( 19.6, 89 )
+position = Vector2( -14, 0 )
 scale = Vector2( 0.1406, 0.1406 )
 normal = ExtResource( 3 )
 pressed = ExtResource( 3 )
 passby_press = true
 action = "move_left"
 
-[node name="DpadRight" type="TouchScreenButton" parent="."]
+[node name="DpadRight" type="TouchScreenButton" parent="PadLeft"]
 self_modulate = Color( 1, 1, 1, 0.55 )
-position = Vector2( 47.7, 89 )
+position = Vector2( 10.4, 0 )
 scale = Vector2( 0.1406, 0.1406 )
 normal = ExtResource( 4 )
 pressed = ExtResource( 4 )
 passby_press = true
 action = "move_right"
 
-[node name="DpadDown" type="TouchScreenButton" parent="."]
+[node name="DpadDown" type="TouchScreenButton" parent="PadLeft"]
 self_modulate = Color( 1, 1, 1, 0.55 )
-position = Vector2( 33.6, 102.3 )
+position = Vector2( 0.4, 10 )
 scale = Vector2( 0.1406, 0.1406 )
 normal = ExtResource( 5 )
 pressed = ExtResource( 5 )
 passby_press = true
 action = "move_down"
 
-[node name="BtnX" type="TouchScreenButton" parent="."]
+[node name="BtnSelect" type="TouchScreenButton" parent="PadLeft"]
 self_modulate = Color( 1, 1, 1, 0.55 )
-position = Vector2( 322, 73.2 )
-scale = Vector2( 0.0992, 0.0992 )
-normal = ExtResource( 6 )
-pressed = ExtResource( 6 )
-passby_press = true
-action = "dash"
-
-[node name="BtnY" type="TouchScreenButton" parent="."]
-self_modulate = Color( 1, 1, 1, 0.55 )
-position = Vector2( 304.8, 89 )
-scale = Vector2( 0.0992, 0.0992 )
-normal = ExtResource( 7 )
-pressed = ExtResource( 7 )
-passby_press = true
-action = "fire"
-
-[node name="BtnA" type="TouchScreenButton" parent="."]
-self_modulate = Color( 1, 1, 1, 0.55 )
-position = Vector2( 339.1, 89 )
-scale = Vector2( 0.0992, 0.0992 )
-normal = ExtResource( 8 )
-pressed = ExtResource( 8 )
-passby_press = true
-action = "swap_character"
-
-[node name="BtnB" type="TouchScreenButton" parent="."]
-self_modulate = Color( 1, 1, 1, 0.55 )
-position = Vector2( 322, 104.7 )
-scale = Vector2( 0.0992, 0.0992 )
-normal = ExtResource( 9 )
-pressed = ExtResource( 9 )
-passby_press = true
-action = "jump"
-
-[node name="BtnSelect" type="TouchScreenButton" parent="."]
-self_modulate = Color( 1, 1, 1, 0.55 )
-position = Vector2( 11.8, 131 )
+position = Vector2( 0.399994, 47 )
 scale = Vector2( 0.1418, 0.1418 )
 normal = ExtResource( 10 )
 pressed = ExtResource( 10 )
 passby_press = true
 action = "select"
 
-[node name="BtnStart" type="TouchScreenButton" parent="."]
+[node name="PadRight" type="Node2D" parent="."]
+position = Vector2( 92, 89 )
+
+[node name="BtnX" type="TouchScreenButton" parent="PadRight"]
 self_modulate = Color( 1, 1, 1, 0.55 )
-position = Vector2( 343.8, 131 )
+position = Vector2( 0, -15.8 )
+scale = Vector2( 0.140625, 0.140625 )
+normal = ExtResource( 6 )
+pressed = ExtResource( 6 )
+passby_press = true
+action = "dash"
+
+[node name="BtnY" type="TouchScreenButton" parent="PadRight"]
+self_modulate = Color( 1, 1, 1, 0.55 )
+position = Vector2( -17.2, 0 )
+scale = Vector2( 0.15, 0.15 )
+normal = ExtResource( 7 )
+pressed = ExtResource( 7 )
+passby_press = true
+action = "fire"
+
+[node name="BtnA" type="TouchScreenButton" parent="PadRight"]
+self_modulate = Color( 1, 1, 1, 0.55 )
+position = Vector2( 17.1, 0 )
+scale = Vector2( 0.132031, 0.132031 )
+normal = ExtResource( 8 )
+pressed = ExtResource( 8 )
+passby_press = true
+action = "swap_character"
+
+[node name="BtnB" type="TouchScreenButton" parent="PadRight"]
+self_modulate = Color( 1, 1, 1, 0.55 )
+position = Vector2( 0, 15.7 )
+scale = Vector2( 0.140625, 0.140625 )
+normal = ExtResource( 9 )
+pressed = ExtResource( 9 )
+passby_press = true
+action = "jump"
+
+[node name="BtnStart" type="TouchScreenButton" parent="PadRight"]
+self_modulate = Color( 1, 1, 1, 0.55 )
+position = Vector2( 1, 45 )
 scale = Vector2( 0.1418, 0.1418 )
 normal = ExtResource( 11 )
 pressed = ExtResource( 11 )
