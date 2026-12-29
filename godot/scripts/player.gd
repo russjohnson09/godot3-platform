@@ -5,12 +5,10 @@ extends KinematicBody2D
 signal sfx(name)
 
 const FRAMES_BUILDER: Script = preload("res://scripts/player_frames.gd")
-const SHOT_SCRIPT: Script = preload("res://scripts/player_shot.gd")
 const SFX := {
 	"jump": preload("res://audio/sfx/jump.wav"),
 	"land": preload("res://audio/sfx/land.wav"),
 	"dash": preload("res://audio/sfx/dash.wav"),
-	"shoot": preload("res://audio/sfx/shoot.wav"),
 	"attack": preload("res://audio/sfx/gothicvania/attack.wav"),
 }
 
@@ -22,7 +20,7 @@ const DASH_TIME := 0.18
 const ATTACK_TIME := 0.3
 const JUMP_BUFFER := 0.12
 
-export var character := "hunter"  # FRAMES_BUILDER.DEFAULT
+export var character := "hero"  # FRAMES_BUILDER.DEFAULT
 
 var velocity := Vector2.ZERO
 var facing := 1
@@ -38,6 +36,7 @@ var _swing_hits := {}
 var _last_event_key := ""
 
 onready var _sprite: AnimatedSprite = $Sprite
+onready var _col: CollisionShape2D = $CollisionShape
 
 func _ready() -> void:
 	_sprite.connect("frame_changed", self, "_on_frame_changed")
@@ -50,11 +49,18 @@ func _apply_character() -> void:
 	_anim_offs = FRAMES_BUILDER.anim_offs(character)
 	_anim_events = FRAMES_BUILDER.anim_events(character)
 	_anim_boxes = FRAMES_BUILDER.anim_boxes(character)
+	_fit_body_shape()
 
-func _swap_character() -> void:
-	var ids := FRAMES_BUILDER.playable_ids()
-	character = ids[(ids.find(character) + 1) % ids.size()]
-	_apply_character()
+func _fit_body_shape() -> void:
+	# Body-vs-geometry shape from the char-level hurt default so it
+	# matches the sprite (same as enemy.gd); refits the scene's
+	# CollisionShape node.
+	var meta: Dictionary = FRAMES_BUILDER.char_meta(character)
+	if meta.has("hurt") and meta.hurt.has("default"):
+		var v: Array = meta.hurt["default"]
+		var r := Rect2(v[0], v[1], v[2] - v[0], v[3] - v[1])
+		_col.position = r.position + r.size / 2
+		(_col.shape as RectangleShape2D).extents = r.size / 2
 
 func _physics_process(delta: float) -> void:
 	_tick_timers(delta)
@@ -79,8 +85,6 @@ func _update_velocity(delta: float) -> void:
 	if Input.is_action_just_pressed("dash") and _dash_timer <= 0:
 		_dash_timer = DASH_TIME
 		_play_sfx("dash")
-	if Input.is_action_just_pressed("swap_character"):
-		_swap_character()
 	if Input.is_action_just_pressed("fire") and _attack_timer <= 0:
 		_attack()
 	if _dash_timer > 0:
@@ -99,15 +103,6 @@ func _attack() -> void:
 	_swing_hits.clear()
 
 # Frame events (dispatched by _dispatch_frame_event).
-func fire_projectile() -> void:
-	_play_sfx("shoot")
-	var meta: Dictionary = FRAMES_BUILDER.char_meta(character)
-	var shot: Node2D = SHOT_SCRIPT.new()
-	shot.dir = facing
-	var off: Vector2 = meta.get("shot_offset", Vector2.ZERO)
-	shot.position = position + Vector2(off.x * facing, off.y)
-	get_parent().add_child(shot)
-
 func melee_contact() -> void:
 	_play_sfx("attack")
 
@@ -166,6 +161,27 @@ func _on_frame_changed() -> void:
 	_apply_frame_offset()
 	_dispatch_frame_event()
 	_apply_hit_box()
+	update()
+
+# Debug overlay: with Visible Collision Shapes on, the engine draws
+# the body shape - add the authored hit/hurt data rects so the actual
+# combat geometry is visible (hit = active frames only).
+func _draw() -> void:
+	if not get_tree().debug_collisions_hint:
+		return
+	var kinds: Dictionary = _anim_boxes.get(_sprite.animation, {})
+	_draw_box(kinds.get("hit", {}), Color(1, 0.3, 0.3, 0.5))
+	_draw_box(kinds.get("hurt", {}), Color(0.3, 0.6, 1, 0.5))
+
+func _draw_box(boxes: Dictionary, color: Color) -> void:
+	if boxes.empty():
+		return
+	var r: Rect2 = boxes.get(_sprite.frame, boxes.get("default", Rect2()))
+	if r.size == Vector2.ZERO:
+		return
+	if facing < 0:
+		r = Rect2(-r.end.x, r.position.y, r.size.x, r.size.y)
+	draw_rect(r, color, false)
 
 func _apply_frame_offset() -> void:
 	var anim_offs: Dictionary = _anim_offs.get(_sprite.animation, {})

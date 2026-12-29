@@ -82,5 +82,5 @@ transform itself.
 
 ## See also
 
-- `architecture/animation.md` - anchoring measurements (hunter vs
-  hero offsets) and the anim/gameplay split
+- `architecture/animation.md` - anchoring measurements (hero
+  offsets) and the anim/gameplay split

@@ -8,7 +8,7 @@ extends Node2D
 const TOUCH_CONTROLS := preload("res://scenes/touch_controls.tscn")
 const TOUCH_CONTROLS_GD := preload("res://scenes/touch_controls.gd")
 const ACTIONS := ["move_left", "move_right", "move_up", "move_down",
-	"jump", "dash", "fire", "swap_character", "select", "start"]
+	"jump", "dash", "fire", "select", "start"]
 
 var _controls: CanvasLayer
 

@@ -24,7 +24,7 @@ arrays inline) so it stays diff-readable.
 
 ```json
 {
-  "order": ["hunter", "hero", "skeleton", ...],
+  "order": ["hero", "skeleton", ...],
   "characters": {
     "<id>": {
       "cell": [62, 54],
@@ -45,7 +45,7 @@ Character-level keys:
 |---|---|---|
 | `cell` | yes | `[w, h]` - uniform frame size for all strips of this character |
 | `sprite_y` | yes | sprite Y offset (feet-origin); convention: `-cell_h / 2` |
-| `playable` | no | `true` = included in the player's V-swap cycle (hunter, hero) |
+| `playable` | no | `true` = a player-controlled character (hero) |
 | `shot_offset` | ranged only | muzzle position relative to origin, `[x, y]` |
 | `attack_time` | no | seconds the attack lock holds (default `ATTACK_TIME` in player.gd) |
 | `hit` / `hurt` | no | char-level box defaults, `{frame|"default": [x1,y1,x2,y2]}` |
@@ -86,7 +86,6 @@ override layer) if one reappears.
 
 | id | role | anims |
 |---|---|---|
-| `hunter` | player (ranged) | idle, stand, run, jump, fall, dash, crouch, crouch-shoot, attack, hurt |
 | `hero` | player (melee) | idle, run, jump, fall, dash, crouch, attack, hurt |
 | `skeleton`, `skeleton-clothed` | enemy | walk, rise |
 | `ghost`, `ghost-cemetery`, `ghost-halo` | enemy | float |

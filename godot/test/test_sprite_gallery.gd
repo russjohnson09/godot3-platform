@@ -15,7 +15,7 @@ func _count_sprites(node: Node) -> int:
 func test_scene_lays_out_all_assets():
 	var inst = add_child_autofree(load(SCENE).instance())
 	yield(get_tree(), "idle_frame")
-	assert_gt(_count_sprites(inst), 50, "all strips + images placed")
+	assert_gt(_count_sprites(inst), 40, "all strips + images placed")
 
 func test_zoom_in_out_and_reset():
 	var inst = add_child_autofree(load(SCENE).instance())

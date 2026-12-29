@@ -1,12 +1,11 @@
 # Loads character anim data from assets/characters/characters.json and
 # builds SpriteFrames from uniform-cell strips.
-# hunter: ansimuz "GothicVania Swamp" (public domain)
 # hero: ansimuz "GothicVania Cemetery" (CC-BY-3.0)
 # See docs/assets/manifest.md. Adding a character is a JSON row, no code.
 
 const CHARACTERS_PATH := "res://assets/characters/characters.json"
 const ASSET_BASE := "res://assets/characters/"
-const DEFAULT := "hunter"
+const DEFAULT := "hero"
 
 # Per-frame axis data, {anim: {frame_idx: Vector2}} - MUGEN-style:
 # the point in the cell (px from top-left) that lands on the sprite
@@ -142,7 +141,7 @@ static func anim_boxes(character := DEFAULT, path := CHARACTERS_PATH) -> Diction
 	return out
 
 static func _box_key(fi):
-	return "default" if fi == "default" else int(fi)
+	return fi if fi == "default" else int(fi)
 
 static func _rect2(v: Array) -> Rect2:
 	return Rect2(v[0], v[1], v[2] - v[0], v[3] - v[1])
@@ -155,13 +154,3 @@ static func cell_size(character := DEFAULT) -> Vector2:
 
 static func character_ids() -> Array:
 	return _data().order
-
-# Characters the player swap (V) may cycle through - enemies live in
-# the same table but are AI-driven.
-static func playable_ids() -> Array:
-	var data := _data()
-	var out := []
-	for cid in data.order:
-		if data.characters[cid].get("playable", false):
-			out.append(cid)
-	return out

@@ -21,7 +21,7 @@ things our in-house editors authored, plus frame sequencing:
 - `modules` are one strip cell each (we never compose multi-part
   frames; `fmodules` always has one entry)
 - `frames` carry our hit/hurt boxes (`collision_rects`) and named
-  points (`control_points` - the hunter's muzzle)
+  points (`control_points` - e.g. a muzzle point)
 - `animations` carry fps, looping, and per-step events
 - `collision_types` / `point_types` / `event_types` are freeform
   name tables - "hit", "hurt", "muzzle", "fire_projectile",
@@ -50,7 +50,7 @@ ever export through MSE's console exporters.
   `local/mse/` (gitignored).
 - Project file: `godot/assets/characters/characters.mse.json` -
   **tracked**, lives next to the strips it references (image
-  `file_path`s are relative like `hunter/idle.png`). Seeded from
+  `file_path`s are relative like `hero/idle.png`). Seeded from
   `characters.json` + `anim_offsets.json` by
   `scripts/gen-mse-project.sh` (one-off bootstrap; the file is
   edited in MSE from then on, never regenerated).

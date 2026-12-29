@@ -43,7 +43,7 @@ TouchControls (scenes/touch_controls.tscn - instanced anywhere;
    +- LeftCluster   - D-pad cross in the left margin, ~55% height
    |   +- TouchScreenButton -> move_up/left/right/down
    +- RightCluster  - X/Y/A/B circle diamond in the right margin
-   |   +- TouchScreenButton -> dash (X), fire (Y), swap_character (A), jump (B)
+   |   +- TouchScreenButton -> dash (X), fire (Y), jump (B)
    +- select (small rect, bottom-left corner)
    +- start (triangle, bottom-right corner)
 ```

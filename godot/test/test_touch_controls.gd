@@ -19,7 +19,7 @@ func _touch(b: TouchScreenButton, pos: Vector2, pressed: bool) -> void:
 
 func after_each() -> void:
 	for action in ["move_left", "move_right", "move_up", "move_down",
-		"jump", "dash", "fire", "swap_character", "select", "start", "quit"]:
+		"jump", "dash", "fire", "select", "start", "quit"]:
 		Input.action_release(action)
 
 func _all_buttons(n: Node, out: Array) -> Array:
@@ -39,7 +39,7 @@ func test_component_builds_all_buttons():
 	var inst = add_child_autofree(_controls())
 	yield(get_tree(), "idle_frame")
 	var buttons := _all_buttons(inst, []).size()
-	assert_eq(buttons, 10, "all buttons built")
+	assert_eq(buttons, 9, "all buttons built")
 	assert_eq(inst.game_area.size, Vector2(240, 160), "game area reported")
 
 func test_controls_survive_pause():

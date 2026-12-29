@@ -29,14 +29,14 @@ a standalone test scene has no quit key):
 | 1 | `graphics_test.tscn` | N scripted sprites bouncing | Up/Down = +/-50 |
 | 2 | `physics_test.tscn` | N `RigidBody2D` balls in a walled box | Up/Down = +/-10 |
 | 3 | `audio_test.tscn` | WAV voices, overlap, positional pan | A = beep, S = x10, L = loop |
-| 4 | `character_test.tscn` | Player anim/SFX example (`scenes/player.tscn`) | arrows/A,D move, Z/Space jump, X fire/attack, C/Shift dash, V swap character |
+| 4 | `character_test.tscn` | Player anim/SFX example (`scenes/player.tscn`) | arrows/A,D move, Z/Space jump, X attack, C/Shift dash |
 | 5 | `anim_viewer.tscn` | Player animation viewer (1x + 2x preview) | <-/-> cycle anim, Space replay, F flip, S sfx |
 | 6 | `credits.tscn` | CREDITS.txt slow vertical scroll | - |
 | 7 | `sprite_gallery.tscn` | All asset strips/images on one pannable canvas | arrows pan, ,/. zoom, R reset |
 | 8 | ~~`anim_editor.tscn`~~ | **Removed** - axis/event authoring lives in Modular Sprite Editor (`characters.mse.json` -> `mse-to-characters.sh`) | - |
 | 9 | ~~`hitbox_editor.tscn`~~ | **Removed** - box/event authoring lives in Modular Sprite Editor | - |
 | 0 | `bitmap_font_test.tscn` | BitmapFont (.fnt) preview: gradient score-red/score-blue | arrows/dpad cycle font, q/sel quit |
-| M | `melee_arena.tscn` | Hero vs a killable enemy placed in the scene - no spawn script; attack `hit` rects vs enemy `hurt` rects (one hit per swing, integer HP). Enemies are `enemy.tscn` instances with `character`/`hp`/`patrol_*` exports | arrows/A,D move, Z/Space jump, X attack, C/Shift dash, V swap |
+| M | `melee_arena.tscn` | Hero vs a killable enemy placed in the scene - no spawn script; attack `hit` rects vs enemy `hurt` rects (one hit per swing, integer HP). Enemies are `enemy.tscn` instances with `character`/`hp`/`patrol_*` exports | arrows/A,D move, Z/Space jump, X attack, C/Shift dash |
 
 HUD shows live fps + worst fps per 0.5 s window.
 

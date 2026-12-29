@@ -8,12 +8,11 @@ extends Node2D
 const FRAMES_BUILDER: Script = preload("res://scripts/player_frames.gd")
 # SpriteFrames returns animation names sorted; pin the presentation order.
 const ANIM_ORDER := ["idle", "stand", "run", "jump", "fall", "dash", "crouch",
-	"crouch-shoot", "attack", "hurt"]
+	"attack", "hurt"]
 const ANIM_SFX := {
 	"jump": preload("res://audio/sfx/jump.wav"),
 	"dash": preload("res://audio/sfx/dash.wav"),
-	"attack": preload("res://audio/sfx/shoot.wav"),
-	"crouch-shoot": preload("res://audio/sfx/shoot.wav"),
+	"attack": preload("res://audio/sfx/gothicvania/attack.wav"),
 	"hurt": preload("res://audio/sfx/hit.wav"),
 }
 const BIG_SCALE := 2.0

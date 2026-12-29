@@ -28,8 +28,8 @@ Damage, i-frames, commit windows live in gameplay timers.
 3. **Frame-keyed events** (only accepted exception). Effects that must
    fire on a frame live in `characters.json` as data
    (`"events": {frame: "method"}`), dispatched on
-   `AnimatedSprite.frame_changed` - hunter `fire_projectile` on the
-   muzzle frame, hero `melee_contact` on the strike frame.
+   `AnimatedSprite.frame_changed` - hero `melee_contact` on the
+   strike frame (swing SFX timed to the contact frame).
    Authored in MSE (`aframes[].events`), regenerated into
    `characters.json` by `mse-to-characters.sh`; names resolve via
    `has_method` at dispatch time.
@@ -60,8 +60,6 @@ convention puts it), and bottom-anchored feet are what let one
 origin (sprite cell center). Feet are bottom-anchored inside each
 cell. Per-frame content offsets measured against cell center:
 
-- hunter: 0..+8px across anims - pose intent (rifle forward, lunges);
-  acceptable.
 - hero: ~-12px mean bias in the source canvas - fixed by re-stitching
   with a constant per-anim X shift (`local/recenter-hero.py`). Strips
   now measure ~0 mean; remaining spread is pose intent (attack
