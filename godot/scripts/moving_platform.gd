@@ -22,6 +22,7 @@ var _wait_timer := 0.0
 func _ready() -> void:
 	_a = position
 	_b = _a + offset
+	_wait_timer = wait  # idle at the start point before the first launch
 
 func _physics_process(delta: float) -> void:
 	if _wait_timer > 0.0:

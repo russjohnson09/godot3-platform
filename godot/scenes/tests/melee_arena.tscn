@@ -51,6 +51,12 @@ position = Vector2( 140, 140 )
 offset = Vector2( 200, -100 )
 speed = 90.0
 
+[node name="PlatformX" parent="." instance=ExtResource( 4 )]
+position = Vector2( 80, 60 )
+offset = Vector2( 560, 0 )
+speed = 400.0
+wait = 1.0
+
 [node name="Floor" type="StaticBody2D" parent="."]
 
 [node name="CollisionShape" type="CollisionShape2D" parent="Floor"]

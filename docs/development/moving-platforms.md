@@ -49,7 +49,9 @@ travel velocity (0 while waiting at an end).
 
 - World collision layer, mask 0 - the scripted path collides with
   nothing; platforms may cross each other and level geometry.
-- `wait` pauses at each end; `speed` is px/s along the full span.
+- `wait` pauses at each end; the platform also idles at its start
+  point for `wait` before the first launch - a hop-on window for
+  fast platforms. `speed` is px/s along the full span.
 - `test/test_moving_platform.gd` covers the carry mechanics.
 
 ## Sources

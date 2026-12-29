@@ -50,6 +50,18 @@ func test_player_rides_platform_up():
 		yield(get_tree(), "physics_frame")
 	assert_lt(_player.position.y, start - 30.0, "lifted by the platform")
 
+func test_player_rides_very_fast_platform():
+	# 400 px/s (4x run speed): the wait lets the rider land first,
+	# then the platform launches - floor velocity must carry at speed.
+	_setup(Vector2(300, 0), 400.0, 0.6)
+	_player.position = Vector2(0, -33)  # feet on the platform top
+	yield(_settle(), "completed")
+	assert_true(_player.is_on_floor(), "standing on the platform")
+	var start: float = _player.position.x
+	for _i in 30:
+		yield(get_tree(), "physics_frame")
+	assert_gt(_player.position.x, start + 150.0, "carried at 400 px/s")
+
 func test_platform_returns_to_start():
 	_setup(Vector2(30, 0), 60.0, 0.0)
 	var max_x := 0.0
