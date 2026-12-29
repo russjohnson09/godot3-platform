@@ -11,5 +11,5 @@
 - [x] CREDITS file - `godot/CREDITS.txt` ships with builds; first CC-BY asset (GothicVania Cemetery pack) landed. See docs/assets/licensing.md.
 - [ ] Pi performance baseline - once a playable scene exists, measure fps + RAM on the Pi 3B against the target in docs/quality/goals.md (60 fps @ 240x160, <512 MB).
 - [ ] Pong game using Godot physics - paddles move up/down and also rotate slightly to angle returns and "flick" the ball (rotation imparts direction/extra energy on contact). Candidate playable scene for the Pi perf baseline above.
-- [ ] Platformer level 1 (Mega Man Zero-like) - original character (OC) with own graphics, sound, and gameplay. Level 1 introduces all major mechanics (run/dash, jump, wall mechanics, attack). Dialogue uses a corner mugshot portrait like Mega Man ZX Advent. Second candidate playable scene for the Pi perf baseline.
+- [ ] Platformer - hero is the single playable character (hunter dropped); outstanding work tracked in `docs/platformer/todo.md`.
 - [ ] Character animations and sound effects - sprite animations for the OC (idle, run, dash, jump, wall mechanics, attack) plus WAV SFX wired to actions. See docs/design/art-direction.md and docs/design/audio.md.
