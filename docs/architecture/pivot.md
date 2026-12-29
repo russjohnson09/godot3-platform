@@ -51,10 +51,10 @@ transform itself.
   Anim entries carry optional `axes` `{frame: Vector2}`; runtime
   converts axis -> `sprite.offset` (`cell_center - axis`), applied
   on `frame_changed` and mirrored by facing on `flip_h` (same as
-  MUGEN's facing-relative element offsets). Table defaults live in
-  `characters.json`; `assets/characters/anim_offsets.json`
-  overrides them. Tune in `anim_editor.tscn` (test-lab 8): ,/. anim,
-  space frame, arrows nudge, W saves. Offsets are the layer between
+  MUGEN's facing-relative element offsets). Defaults + per-frame
+  axes live in `characters.mse.json` (authored in MSE) and are
+  regenerated into `characters.json` by `mse-to-characters.sh`.
+  Offsets are the layer between
   stitch-time recentering (fixes whole-anim bias) and art edits
   (fixes bad poses) - keep them small; a large offset usually means
   the strip or the art needs rework instead.

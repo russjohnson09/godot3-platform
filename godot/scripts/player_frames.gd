@@ -12,8 +12,10 @@ const DEFAULT := "hunter"
 # the point in the cell (px from top-left) that lands on the sprite
 # origin. Default axis is feet-bottom-center (cell_w/2, cell_h), the
 # same convention MUGEN uses for standing frames.
-# Table "axes" are defaults; anim_offsets.json (written by the
-# anim_editor test scene) overrides them.
+# Table "axes" are authoritative (generated into characters.json
+# from characters.mse.json by mse-to-characters.sh). An optional
+# anim_offsets.json (written by the legacy anim_editor test scene,
+# slated for removal) overrides them if present.
 const OFFSETS_PATH := "res://assets/characters/anim_offsets.json"
 
 static func _data() -> Dictionary:

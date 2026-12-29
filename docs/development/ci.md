@@ -3,7 +3,9 @@
 `.github/workflows/build.yml` runs on every push, PR, and manual dispatch.
 `.github/workflows/rust-tools.yml` builds `rust/tools` on PRs and pushes
 to `main` that touch it (windows-latest + ubuntu-latest, debug + release);
-`rust/pi-tools` is aarch64-only and not built in CI yet.
+`rust/pi-tools` is aarch64-only and not built in CI yet. Its `regen` job
+also reruns `mse-to-characters.sh` and fails if the checked-in
+`characters.json` is stale (MSE project edited, script not run).
 
 ## Jobs
 

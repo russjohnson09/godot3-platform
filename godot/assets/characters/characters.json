@@ -11,73 +11,49 @@
           "strip": "hunter/idle.png",
           "frames": [0, 1, 2, 3, 4, 5],
           "fps": 6,
-          "loop": true,
-          "hurt": {
-            "default": [-10, -48, 10, 0]
-          }
+          "loop": true
         },
         "stand": {
           "strip": "hunter/stand.png",
           "frames": [0],
           "fps": 1,
-          "loop": false,
-          "hurt": {
-            "default": [-10, -48, 10, 0]
-          }
+          "loop": false
         },
         "run": {
           "strip": "hunter/run.png",
           "frames": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
           "fps": 14,
-          "loop": true,
-          "hurt": {
-            "default": [-10, -48, 10, 0]
-          }
+          "loop": true
         },
         "jump": {
           "strip": "hunter/jump.png",
           "frames": [0, 1],
           "fps": 8,
-          "loop": false,
-          "hurt": {
-            "default": [-10, -48, 10, 0]
-          }
+          "loop": false
         },
         "fall": {
           "strip": "hunter/fall.png",
           "frames": [0, 1],
           "fps": 6,
-          "loop": true,
-          "hurt": {
-            "default": [-10, -48, 10, 0]
-          }
+          "loop": true
         },
         "dash": {
           "strip": "hunter/crouch.png",
           "frames": [1, 2],
           "fps": 8,
-          "loop": true,
-          "hurt": {
-            "default": [-10, -48, 10, 0]
-          }
+          "loop": true
         },
         "crouch": {
           "strip": "hunter/crouch.png",
           "frames": [0, 1, 2],
           "fps": 6,
-          "loop": true,
-          "hurt": {
-            "default": [-10, -48, 10, 0]
-          }
+          "loop": true
         },
         "crouch-shoot": {
           "strip": "hunter/crouch-shoot.png",
           "frames": [0, 1, 2],
           "fps": 8,
-          "loop": false,
-          "hurt": {
-            "default": [-10, -48, 10, 0]
-          }
+          "loop": false
         },
         "attack": {
           "strip": "hunter/shoot.png",
@@ -89,19 +65,13 @@
           },
           "hit": {
             "0": [111, -21, 112, -20]
-          },
-          "hurt": {
-            "default": [-10, -48, 10, 0]
           }
         },
         "hurt": {
           "strip": "hunter/hurt.png",
           "frames": [0, 1],
           "fps": 8,
-          "loop": false,
-          "hurt": {
-            "default": [-10, -48, 10, 0]
-          }
+          "loop": false
         }
       },
       "hurt": {
@@ -114,17 +84,17 @@
       "sprite_y": -29.5,
       "melee": true,
       "attack_time": 0.45,
-      "hurt": {
-        "default": [-12, -55, 12, 0]
-      },
       "anims": {
         "idle": {
           "strip": "hero/idle.png",
           "frames": [0, 1, 2, 3],
           "fps": 6,
           "loop": true,
-          "hurt": {
-            "default": [-12, -55, 12, 0]
+          "axes": {
+            "0": [63, 59],
+            "1": [63, 59],
+            "2": [63, 59],
+            "3": [63, 59]
           }
         },
         "run": {
@@ -132,26 +102,28 @@
           "frames": [0, 1, 2, 3, 4, 5],
           "fps": 10,
           "loop": true,
-          "hurt": {
-            "default": [-12, -55, 12, 0]
+          "axes": {
+            "0": [67, 59],
+            "1": [69, 59],
+            "2": [69, 59],
+            "3": [68, 59],
+            "4": [69, 59],
+            "5": [67, 59]
           }
         },
         "jump": {
           "strip": "hero/jump.png",
           "frames": [0, 1],
           "fps": 8,
-          "loop": false,
-          "hurt": {
-            "default": [-12, -55, 12, 0]
-          }
+          "loop": false
         },
         "fall": {
           "strip": "hero/jump.png",
           "frames": [2, 3],
           "fps": 4,
           "loop": true,
-          "hurt": {
-            "default": [-12, -55, 12, 0]
+          "axes": {
+            "0": [53, 59]
           }
         },
         "dash": {
@@ -159,8 +131,8 @@
           "frames": [0],
           "fps": 8,
           "loop": true,
-          "hurt": {
-            "default": [-12, -55, 12, 0]
+          "axes": {
+            "0": [65, 59]
           }
         },
         "crouch": {
@@ -168,8 +140,8 @@
           "frames": [0],
           "fps": 6,
           "loop": true,
-          "hurt": {
-            "default": [-12, -55, 12, 0]
+          "axes": {
+            "0": [65, 59]
           }
         },
         "attack": {
@@ -178,18 +150,19 @@
           "fps": 12,
           "loop": false,
           "axes": {
-            "0": [40, 59]
+            "0": [37, 59],
+            "1": [37, 59],
+            "2": [37, 59],
+            "3": [37, 59],
+            "4": [37, 59]
           },
           "events": {
             "2": "melee_contact"
           },
           "hit": {
+            "0": [-1, -37, 1, -33],
             "2": [5, -50, 45, -20],
-            "3": [5, -50, 45, -20],
-            "0": [-1, -37, 1, -33]
-          },
-          "hurt": {
-            "default": [-12, -55, 12, 0]
+            "3": [5, -50, 45, -20]
           }
         },
         "hurt": {
@@ -197,10 +170,13 @@
           "frames": [0],
           "fps": 8,
           "loop": false,
-          "hurt": {
-            "default": [-12, -55, 12, 0]
+          "axes": {
+            "0": [51, 59]
           }
         }
+      },
+      "hurt": {
+        "default": [-12, -55, 12, 0]
       }
     },
     "skeleton": {

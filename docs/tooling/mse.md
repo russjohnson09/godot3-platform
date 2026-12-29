@@ -54,13 +54,15 @@ ever export through MSE's console exporters.
   `characters.json` + `anim_offsets.json` by
   `scripts/gen-mse-project.sh` (one-off bootstrap; the file is
   edited in MSE from then on, never regenerated).
-- Ownership flip: the MSE project file becomes the source of truth
-  for axes, hit/hurt boxes, and frame events. `characters.json`
-  shrinks to gameplay constants (or becomes generated output) - the
-  events-in-`characters.json` rule in `architecture/animation.md`
-  is superseded once migration lands.
+- Ownership flip landed: the MSE project file IS the source of
+  truth for axes, hit/hurt boxes, frame events, strips, fps/loop.
+  `characters.json` is generated output - `scripts/mse-to-characters.sh`
+  rewrites only the art fields and passes gameplay constants
+  through untouched, so it stays the single file the runtime reads.
+  CI regenerates + diffs to catch stale `characters.json`.
 - Not ported (no MSE home): `playable`, `sprite_y`, `melee`,
-  `attack_time`, `cell`, `order` - stay in `characters.json`.
+  `attack_time`, `cell`, `order` - stay in `characters.json` and
+  survive regeneration by pass-through.
 - No CLI on the editor exe: argv[0] = project path to open; no
   `--version` and no exe version metadata (version lives in
   `app.py:APP_VERSION`, About box only). `scripts/mse-version.sh`
@@ -94,12 +96,16 @@ ever export through MSE's console exporters.
 | `hit`/`hurt` rects | `frames[].collision_rects` + `collision_types` |
 | `events` {frame: method} | `aframes[].events` -> `event_types` by name + numeric `value` |
 | anim table (fps, loop, order) | `animations[]`: `fps`, `playback_type`, `aframes`, `loop_start`, `next_animation_id` |
-| (new capability) | `control_points` - named points per frame (muzzle position) |
+| `shot_offset` | `control_points` (role `muzzle`) - named per-frame point; first muzzle point found becomes the char-level `[x, y]` |
+| (new capability) | `control_points` - named points per frame (e.g. `spin_center` for alternate rotation hinges) |
 
-Integration mechanism (offline converter vs runtime reader) is
-undecided - evaluate after the format spike. Note: the "other
-engines" export (Aseprite-JSON sheet, Godot 4 `.tres`) drops
-hitboxes/events; the native project JSON is the real output.
+Integration: offline converter (`mse_to_characters.rs`), not a
+runtime reader - the merge/normalize runs once at build time, the
+runtime keeps reading `characters.json` unchanged, and the
+`format_version` check can fire at conversion rather than at
+spawn. Note: the "other engines" export (Aseprite-JSON sheet,
+Godot 4 `.tres`) drops hitboxes/events; the native project JSON is
+the real output.
 
 ## See also
 

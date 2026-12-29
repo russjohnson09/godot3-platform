@@ -9,10 +9,12 @@ on:
     branches: [main]
     paths:
       - rust/tools/**
+      - godot/assets/characters/characters*.json
       - .github/workflows/rust-tools.yml
   pull_request:
     paths:
       - rust/tools/**
+      - godot/assets/characters/characters*.json
       - .github/workflows/rust-tools.yml
   workflow_dispatch:
 
@@ -51,3 +53,18 @@ jobs:
 
       - name: Build (release)
         run: cargo build --locked --release --manifest-path rust/tools/Cargo.toml
+
+  # characters.json is generated from characters.mse.json - fail if
+  # the checked-in file is stale (edited in MSE, script not run).
+  regen:
+    name: characters.json is regenerated
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Regenerate
+        run: ./scripts/mse-to-characters.sh
+
+      - name: characters.json is up to date
+        run: git diff --exit-code godot/assets/characters/characters.json

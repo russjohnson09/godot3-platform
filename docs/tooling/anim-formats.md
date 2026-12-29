@@ -2,7 +2,7 @@
 
 Survey: how other ecosystems model per-frame sprite data
 (axis/pivot/offset) and what open-source tooling exists, so
-`anim_offsets.json` + `anim_editor.tscn` track established
+`characters.mse.json` (Modular Sprite Editor) tracks established
 conventions instead of inventing new ones.
 
 ## Format models
@@ -27,7 +27,7 @@ CelAnchor `pivot`; our per-frame scope maps to `.air` elements.
 - `.def`/`.cns`/`.cmd`/`.st` - character params, state logic, AI
 - `.snd` - audio
 
-Ours: strips + `anim_offsets.json` fill the `.sff` role,
+Ours: strips + `characters.mse.json` fill the `.sff` role,
 `characters.json` + `axes` fills the `.air` role (per-element
 data: `events` = timed side effects, `axes` = element offsets,
 `hit`/`hurt` boxes = Clsn1/Clsn2), gameplay scripts are the
@@ -40,9 +40,9 @@ durations, Clsn box geometry) while `.cns` states *poll* the anim -
 `trigger = AnimElem = N` fires effects when a frame arrives. Ours
 inverts it: the anim data pushes `events: {frame: "method"}`.
 Same ownership rule either way - structure in data files, semantics
-in code; that is why `events` live in `characters.json` (human-
-authored, resolves to script methods) and never in
-`anim_offsets.json` (tool-written by the anim editor).
+in code; that is why `events` live in `characters.mse.json`
+(authored in MSE, resolves to script methods by name) and are
+regenerated into `characters.json` by `mse-to-characters.sh`.
 
 The split is generic sprite infrastructure, not character-specific:
 MUGEN uses `.sff`/`.air` for stages (animated background layers -

@@ -23,7 +23,8 @@ Damage, i-frames, commit windows live in gameplay timers.
    Revisit if future art arrives as non-uniform sheets.
    Per-frame `axes` ({frame: Vector2}, MUGEN-style axis points)
    fine-tune registration in context - see `architecture/pivot.md`;
-   edited via `anim_editor.tscn`, overrides in `anim_offsets.json`.
+   authored in Modular Sprite Editor, regenerated into
+   `characters.json` by `mse-to-characters.sh`.
 3. **Frame-keyed events** (only accepted exception). Effects that must
    fire on a frame live in `characters.json` as data
    (`"events": {frame: "method"}`), dispatched on
@@ -36,9 +37,10 @@ Damage, i-frames, commit windows live in gameplay timers.
    Per-frame `hit`/`hurt` boxes (MUGEN Clsn1/Clsn2) live in the
    same file as geometry - char-level `{"default": rect}` plus
    per-anim/per-frame rects, `anim_boxes()` resolves the merge.
-   Ownership boundary: **events are gameplay constants** - they stay
-   in `characters.json`, never in `anim_offsets.json` (art data,
-   editor-writable). Next tier if per-frame hitboxes get complex:
+   Ownership boundary: **events are art data** - authored in MSE
+   (`aframes[].events` by type name), regenerated into
+   `characters.json` alongside the boxes and axes. Next tier if
+   per-frame hitboxes get complex:
    `AnimationPlayer` call-method tracks.
 
 ## Anchoring / pivot
