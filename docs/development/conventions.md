@@ -45,3 +45,10 @@
   the entity's own scene; a host scene places instances and tweaks
   their exports. Runtime exceptions are narrow: transient effects
   (per-shot SFX players), and tests instancing scenes as fixtures.
+- Per-instance tweaks to nodes *inside* an instanced scene use the
+  editor's **Editable Children** override (right-click the instance)
+  - the host `.tscn` stores `[node ... parent="Instance" index=N]`
+  overrides + `[editable path="Instance"]`, so the base scene stays
+  clean (e.g. `melee_arena.tscn` sets `limit_bottom` on the Player's
+  Camera). Caveat: overrides resolve by child index - reordering
+  children in the base scene can break them.
