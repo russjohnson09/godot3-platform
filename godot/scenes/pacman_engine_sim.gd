@@ -24,6 +24,7 @@ const FRUIT_TTL := 570 # ~9.5s
 const READY_FRAMES := 150
 const DYING_FRAMES := 150
 const CLEAR_FRAMES := 150
+const EAT_PAUSE_FRAMES := 55 # ghost-eaten freeze, measured on hardware
 const TUNNEL_COST := 2.0 # tile-equivalents through the wrap edge
 const TUNNEL_MOUTHS := [Vector2(0, 14), Vector2(27, 14)]
 
@@ -48,6 +49,7 @@ var _fruit_active := false
 var _fruit_ttl := 0
 var _phase := Shared.P_READY
 var _phase_timer := 0
+var _eat_pause := 0
 var _frame := 0
 var _extra_given := false
 
@@ -246,6 +248,7 @@ func _deal_positions() -> void:
 	_pac.dir = Shared.DIR_LEFT
 	_pac.wish = Shared.DIR_LEFT
 	_pac.freeze = 0
+	_eat_pause = 0
 	_dots_eaten_life = 0
 	var g := Shared
 	_ghosts = [
@@ -322,6 +325,11 @@ func step(input: int) -> int:
 
 
 func _play() -> int:
+	# Ghost-eaten freeze (~55 frames on hardware): everything halts but
+	# the collision check so chain-eats during the pause still land.
+	if _eat_pause > 0:
+		_eat_pause -= 1
+		return _collide()
 	var ev := 0
 	_tick_modes()
 	ev |= _move_pac()
@@ -711,6 +719,7 @@ func _collide() -> int:
 			g.frightened = false
 			_score += 200 << int(min(_ghost_chain, 3))
 			_ghost_chain += 1
+			_eat_pause = EAT_PAUSE_FRAMES
 			ev |= Shared.EV_GHOST_EATEN | _check_extra_life()
 		else:
 			_lives -= 1

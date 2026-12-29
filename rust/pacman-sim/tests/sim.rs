@@ -889,3 +889,43 @@ fn regenerated_ghost_is_lethal_mid_fright() {
     );
     assert_eq!(s.phase, P_DYING);
 }
+
+#[test]
+fn ghost_eat_freezes_all_actors() {
+    let mut s = Sim::new();
+    while s.phase == P_READY {
+        s.step(0);
+    }
+    // Stand on the (26,23) energizer so fright starts on the eat frame.
+    s.pac_x = 26 * 8 + 4;
+    s.pac_y = 23 * 8 + 4;
+    let mut ev = 0;
+    for _ in 0..10 {
+        ev |= s.step(0);
+    }
+    assert!(ev & EV_ENERGIZER != 0);
+    assert!(s.fright_timer > 0);
+    // Drop a frightened ghost on pac: eaten, pause starts.
+    s.ghosts[0].x = s.pac_x;
+    s.ghosts[0].y = s.pac_y;
+    s.ghosts[0].state = G_ACTIVE;
+    let ev = s.step(0);
+    assert!(ev & EV_GHOST_EATEN != 0);
+    let fright_at_eat = s.fright_timer;
+    let pac_at_eat = (s.pac_x, s.pac_y);
+    let gx = s.ghosts[1].x;
+    let gy = s.ghosts[1].y;
+    // For the pause window nothing moves and the fright timer holds.
+    for _ in 0..50 {
+        s.step(0);
+    }
+    assert_eq!((s.pac_x, s.pac_y), pac_at_eat);
+    assert_eq!(s.fright_timer, fright_at_eat);
+    assert_eq!(s.ghosts[1].x, gx);
+    assert_eq!(s.ghosts[1].y, gy);
+    // After the pause, actors move again and fright resumes counting.
+    for _ in 0..60 {
+        s.step(0);
+    }
+    assert!(s.fright_timer < fright_at_eat);
+}

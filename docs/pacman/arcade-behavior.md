@@ -108,6 +108,12 @@ table came from where. Numbers here are the authority for
   ghost caught *bodied* by a later energizer is frightened normally and
   can be eaten again for the chain.
 - The fright timer expiring clears the flag on everyone still alive.
+- Each ghost eat freezes **all actors ~55 frames** while the score
+  sprite displays (measured on hardware via MAME; restarts if another
+  ghost is eaten during the pause). The mode/fright timers pause too,
+  so every eat extends the wall-clock fright window: L1 fright is
+  360 active frames ≈ 6s, but measured 415–418 wall frames with one
+  eat.
 
 ## The safe spot ("hiding place")
 

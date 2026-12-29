@@ -212,6 +212,9 @@ const FRUIT_TTL: i32 = 600; // 10s (ROM fruit_reset_timer = 10.0s)
 const READY_FRAMES: i32 = 150;
 const DYING_FRAMES: i32 = 150;
 const CLEAR_FRAMES: i32 = 150;
+// All actors freeze while the ghost-eaten score displays; restarts
+// per eat. Measured on hardware (MAME): ~55 frames per eat.
+const EAT_PAUSE_FRAMES: i32 = 55;
 // Idle-since-last-dot force-release: 4s for L1-4, 3s for L5+
 // (ROM release_timer_frames = 240,240,180 frames at 60.61 fps).
 const IDLE_RELEASE_L1: i32 = 240;
@@ -322,6 +325,9 @@ pub struct Sim {
     fruit_ttl: i32,
     pub phase: i64,
     phase_timer: i32,
+    /// Ghost-eaten score display: freezes every actor and the
+    /// mode/fright timers (measured ~55 frames per eat on hardware).
+    eat_pause: i32,
     frame: u32,
     extra_given: bool,
     /// Deterministic PRNG for frightened decisions; reseeded each
@@ -353,6 +359,7 @@ impl Sim {
             cells: [0; (COLS * ROWS) as usize],
             pac_x: 0,
             pac_y: 0,
+            eat_pause: 0,
             pac_dir: Dir::Left,
             wish_dir: Dir::Left,
             freeze: 0,
@@ -470,6 +477,7 @@ impl Sim {
     fn deal_positions(&mut self) {
         self.pac_x = DOOR_X;
         self.pac_y = 23 * TILE_I + 4;
+        self.eat_pause = 0;
         self.pac_dir = Dir::Left;
         self.wish_dir = Dir::Left;
         self.freeze = 0;
@@ -632,6 +640,13 @@ impl Sim {
     }
 
     fn play(&mut self) -> i64 {
+        // Ghost-eaten freeze: everything halts but the collision check,
+        // so a frightened ghost sharing pac's tile is still eaten (and
+        // restarts the pause).
+        if self.eat_pause > 0 {
+            self.eat_pause -= 1;
+            return self.collide();
+        }
         let mut ev = 0i64;
         self.tick_modes();
         ev |= self.move_pac();
@@ -1217,6 +1232,7 @@ impl Sim {
                 let chain = self.ghost_chain.min(3);
                 self.score += 200 << chain;
                 self.ghost_chain += 1;
+                self.eat_pause = EAT_PAUSE_FRAMES;
                 ev |= EV_GHOST_EATEN | self.check_extra_life();
             } else {
                 self.lives -= 1;

@@ -47,6 +47,10 @@ once "Cruise Elroy" kicks in (speed boost when few pellets remain).
 - Fright is per-ghost: an energizer flags every bodied ghost; an eaten
   ghost's eyes return home and it regenerates NORMAL and lethal, even
   mid-fright — the same ghost can't be eaten twice on one energizer.
+- Eating a ghost freezes ALL actors ~55 frames while the score
+  displays; the fright/mode timers pause too, so each eat extends the
+  wall-clock fright window (verified on hardware: L1 fright = 360
+  active frames + 55 per eat; measured 415–418 with one eat).
 - Ghost house exit rules: Pinky leaves immediately; Inky and Clyde
   exit on per-level pellet counters (plus the global counter used
   after a death).

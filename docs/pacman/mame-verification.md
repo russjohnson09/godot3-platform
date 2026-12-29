@@ -92,6 +92,21 @@ compounds any small drift and fright turns are PRNG-driven (the ROM
 sequence is not replicated). Deaths realign briefly then diverge;
 segments after the first death are less meaningful.
 
+## Confirmed on hardware via palette/position tracing
+
+- **Per-ghost fright**: during one energizer's fright, an eaten
+  ghost's eyes return and it re-emerges in its **normal palette**
+  while the other ghosts are still flashing blue/white — the arcade
+  tracks fright per ghost, matching our `Ghost.frightened` flag.
+- **Ghost-eat freeze**: all actors freeze **~55 frames** per eat while
+  the score sprite displays; a second eat during the pause restarts
+  it. The fright timer pauses during the freeze — measured L1 fright
+  wall duration ≈ 418 frames = 360 active + one ~55-frame eat pause.
+  Implemented as `EAT_PAUSE_FRAMES`.
+- **Flash period**: the end-of-fright white flash alternates palettes
+  17↔18 about every ~14 frames — consistent with the ROM's
+  14-tick half-period.
+
 ## Known limits
 
 - Steering inputs only land if latched until the next frame —
