@@ -85,12 +85,24 @@ mame.exe pacman -rompath <repo>/local -autoboot_script pac_replay.lua \
 cargo run --release --example replay -- mame_trace.csv   # in rust/pacman-sim
 ```
 
-First results (L1 route, ~4000 frames): pac mean error **2–13 px**
-per death-free segment — same inputs produce near-identical
-trajectories. Ghosts diverge more (33–124 px mean): chase targeting
-compounds any small drift and fright turns are PRNG-driven (the ROM
-sequence is not replicated). Deaths realign briefly then diverge;
-segments after the first death are less meaningful.
+Results (L1 route, ~4000 frames): pac mean error **1–13 px** per
+death-free segment — same inputs produce near-identical trajectories.
+Ghosts diverge more on long horizons (chase targeting compounds small
+drift and fright turns are PRNG-driven — the ROM sequence is not
+replicated). Deaths realign briefly then diverge; segments after the
+first death are less meaningful.
+
+## Movement granularity (the big fix)
+
+The first replay exposed a systematic pattern: MAME actors move in
+**1 px steps** nearly every frame — never 2 px on one axis — while
+our sim moved 2 px on ~50% of frames. The ROM pattern table is
+consumed at **two ticks per frame, 1 px per set bit** (so the pattern
+density IS px/frame: L1 pac `0x55555555` → 1.0 px/f = 80% of
+75.75 px/s, matching both the documented speed and the trace).
+Diagonal cornering steps appear as (−1,−1) deltas — reproduced
+exactly by the new model. After the fix: seg0 pac mean error **1 px**
+(max 4 px) and ghost means dropped from ~33–124 px to 5–21 px.
 
 ## Confirmed on hardware via palette/position tracing
 
@@ -106,6 +118,15 @@ segments after the first death are less meaningful.
 - **Flash period**: the end-of-fright white flash alternates palettes
   17↔18 about every ~14 frames — consistent with the ROM's
   14-tick half-period.
+- **Ghost move rates**: chase ghosts move 1 px on ~94% of frames
+  (pattern `0xaa2a5555` = 15/32 × 2 ticks = 0.94 px/f ✓); frightened
+  ghosts ~43–66% (pattern-derived 0.625 px/f plus eyes/pen time in
+  the sample).
+- **Fright pauses the mode timer**: first scatter→chase flip observed
+  at f839 ≈ 424-frame scatter started at f0, paused f149–567 during
+  fright, flipped ~f842 — matches to within measurement slop.
+- **Cornering offsets**: hardware turns observed at −3..+2 px from
+  lane center; our ±3/4 px window covers the observed range.
 
 ## Known limits
 

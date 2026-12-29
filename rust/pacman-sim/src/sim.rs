@@ -160,7 +160,7 @@ fn elroy_dots(level: i32) -> [i32; 2] {
 }
 
 // ROM move-pattern groups: rotating 32-bit masks consumed MSB-first,
-// one bit per frame; a set bit = one 2px move. Columns:
+// two ticks per frame; a set bit = one 1px move. Columns:
 // [pac, pac_fright, elroy2, elroy1, ghost, ghost_fright, tunnel].
 // Groups 0-2 are used by attract/other modes; gameplay uses 3-6.
 const MOVE_GROUPS: [[u32; 7]; 7] = [
@@ -204,7 +204,7 @@ const FRUIT_KIND: [i32; 13] = [0, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 6];
 const FRUIT_POINTS: [i32; 13] =
     [100, 300, 500, 500, 700, 700, 1000, 1000, 2000, 2000, 3000, 3000, 5000];
 
-const STEP: i32 = 2; // px moved per set pattern bit (positions stay even)
+const STEP: i32 = 1; // px moved per set pattern bit (2 bits per frame)
 const DOOR_X: i32 = 112; // lane between cols 13/14
 const YARD_Y: i32 = 11 * TILE_I + 4; // corridor lane in front of the door
 const HOUSE_Y: i32 = 14 * TILE_I + 4; // interior bob line
@@ -758,22 +758,24 @@ impl Sim {
         }
         let mut ev = 0i64;
         let idx = if self.mode == M_FRIGHT { PAT_PAC_FRIGHT } else { PAT_PAC };
-        if pat_advance(&mut self.pac_pat[idx]) {
-            if self.corner.is_none() {
-                self.try_corner();
+        for _ in 0..2 {
+            if pat_advance(&mut self.pac_pat[idx]) {
+                if self.corner.is_none() {
+                    self.try_corner();
+                }
+                ev |= self.pac_move_step();
             }
-            ev |= self.pac_move_step();
         }
         self.wrap_pac();
         ev
     }
 
-    /// One pattern-bit move: diagonal while cornering, else a 2px
+    /// One pattern-bit move: diagonal while cornering, else a 1px
     /// step in the facing direction (blocked by wall tiles).
     fn pac_move_step(&mut self) -> i64 {
         if let Some(wd) = self.corner {
             let (wx, wy) = wd.dxdy();
-            // Per move: 2px in the new direction + 2px along the old
+            // Per move: 1px in the new direction + 1px along the old
             // axis toward the new lane's centerline.
             if wx != 0 {
                 let c = lane_center(self.pac_y);
@@ -1033,6 +1035,7 @@ impl Sim {
     fn travel_eyes(&mut self, i: usize) {
         // Eyes move 2px every frame (faster than any pattern).
         self.ghost_move_bit(i);
+        self.ghost_move_bit(i);
         let g = self.ghosts[i];
         let (tx, ty) = (tile_of(g.x), tile_of(g.y));
         if ty == 11 && (tx == 13 || tx == 14) {
@@ -1062,12 +1065,14 @@ impl Sim {
         } else {
             0
         };
-        if pat_advance(&mut self.ghosts[i].pat[idx]) {
-            self.ghost_move_bit(i);
+        for _ in 0..2 {
+            if pat_advance(&mut self.ghosts[i].pat[idx]) {
+                self.ghost_move_bit(i);
+            }
         }
     }
 
-    /// One 2px move plus the tile-entry decision machinery.
+    /// One 1px move plus the tile-entry decision machinery.
     fn ghost_move_bit(&mut self, i: usize) {
         let g = self.ghosts[i];
         let (dx, dy) = g.dir.dxdy();

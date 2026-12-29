@@ -71,15 +71,19 @@ once "Cruise Elroy" kicks in (speed boost when few pellets remain).
 
 The sim was rewritten around the arcade's own movement mechanism —
 the rotating 32-bit move-pattern table from the ROM disassembly
-(see `docs/pacman/arcade-behavior.md` → Sources): one pattern bit per
-frame, set bit = one 2 px step, positions always integer pixels. This
-replaces both the f32 positions and the abstract speed table — the
-patterns *are* the speed table (L1 pac `0x55555555` = 16 ones = 80%).
+(see `docs/pacman/arcade-behavior.md` → Sources): two ticks per
+frame, one bit per tick, set bit = one 1 px step, positions always
+integer pixels. This replaces both the f32 positions and the abstract
+speed table — the patterns *are* the speed table (L1 pac
+`0x55555555` = 16 ones = 1 px/frame = 80% of 75.75 px/s). The 1 px
+granularity was measured on hardware via the MAME trace — real actors
+never move 2 px on a single axis outside eyes/scripted states, and
+diagonal cornering steps appear as (−1,−1) deltas.
 
 Fixed against the audit (each maps to an `arcade-behavior.md` rule):
 
 - [x] **Move patterns / fixed-point**: ROM `MOVE_GROUPS` table
-  verbatim; integer px, one bit per frame.
+  verbatim; integer px, two ticks per frame, 1 px per set bit.
 - [x] **Tie-break order**: up > left > down > right.
 - [x] **Frightened ignores red zones**: `NO_UP_TILES` exempted while
   frightened and for eyes; tile set corrected to (12,11),(15,11),
@@ -122,8 +126,9 @@ Remaining deltas (accepted, minor):
   slow vs hardware. Fixing means a fractional-rate stepper; the
   pattern mechanism itself is already per-frame exact.
 - [ ] **Cornering window constants**: the arcade's 3 px pre / 4 px
-  post asymmetric windows are approximated; diagonal shortcut exists
-  but may be a frame or two different.
+  post asymmetric windows are approximated. Hardware turns observed
+  at −3..+2 px from lane center — inside our window, but the exact
+  boundaries are unconfirmed.
 - [ ] **Frightened PRNG**: uses a seeded xorshift, not the ROM's
   actual memory-scramble routine — deterministic but different
   sequence.
