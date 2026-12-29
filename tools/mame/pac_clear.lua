@@ -156,10 +156,13 @@ emu.register_frame_done(function()
         local pacx, pacy = px(5), py(5)
         local ptx, pty = math.floor(pacx / 8), math.floor(pacy / 8)
         -- Count real dots from VRAM; no bookkeeping to go stale.
-        dots_left = 0
+        local now_dots = 0
         for y = 0, 30 do for x = 0, 27 do
-            if isdot(x, y) and vdot(x, y) then dots_left = dots_left + 1 end
+            if isdot(x, y) and vdot(x, y) then now_dots = now_dots + 1 end
         end end
+        -- Progress = the board actually losing dots.
+        if now_dots < dots_left then last_progress = f end
+        dots_left = now_dots
         -- Death: pac sprite vanished or teleported back to spawn while
         -- we were steering to a goal -> mark that goal as failed so
         -- BFS tries other dots first and retries it later.
@@ -176,7 +179,7 @@ emu.register_frame_done(function()
             print("death near goal at f" .. f)
         end
         last_pac_alive = pac_alive
-        if pac_alive then last_progress = f end
+        if pac_alive and last_progress == nil then last_progress = f end
         -- True level from hardware RAM.
         if live and hwlevel ~= level_n then
             level_n = hwlevel
@@ -192,15 +195,17 @@ emu.register_frame_done(function()
         for g = 1, 4 do
             local pal = mem:read_u8(0x4c20 + g * 2 + 1)
             if pal ~= 17 and pal ~= 18 and pal ~= 9 then
-                lethal[#lethal + 1] = {px(g), py(g)}
+                lethal[#lethal + 1] = {g, px(g), py(g)}
             end
         end
         -- threat map: one multi-source BFS seeds every lethal ghost's
         -- tile; threat[y*32+x] = maze distance to the nearest one.
+        -- (Seeding ghosts' forward tiles was tried — made pac too
+        -- fearful, regressed to 191 dots left vs 84 baseline.)
         local threat = {}
         local q, head = {}, 1
         for _, gp in ipairs(lethal) do
-            local k = math.floor(gp[2] / 8) * 32 + math.floor(gp[1] / 8)
+            local k = math.floor(gp[3] / 8) * 32 + math.floor(gp[2] / 8)
             if threat[k] == nil then threat[k] = 0; q[#q + 1] = k end
         end
         while head <= #q do
@@ -222,12 +227,22 @@ emu.register_frame_done(function()
             if dir == nil then return nil end
             local nx_, ny_ = ptx + DX[dir], pty + DY[dir]
             if (threat[ny_ * 32 + nx_] or 99) >= SAFE then return dir end
+            -- prefer exits with onward runway: score own threat plus
+            -- the best threat one step further (dead-end pockets lose)
             local best, bestd = nil, -1
             for d = 1, 4 do
                 local ex, ey = ptx + DX[d], pty + DY[d]
                 if walk(ex, ey) then
                     local dd = threat[ey * 32 + ex] or 99
-                    if dd > bestd then best, bestd = d, dd end
+                    local dd2 = 0
+                    for e = 1, 4 do
+                        local fx, fy = ex + DX[e], ey + DY[e]
+                        if walk(fx, fy) and not (fx == ptx and fy == pty) then
+                            dd2 = math.max(dd2, threat[fy * 32 + fx] or 99)
+                        end
+                    end
+                    local sc = dd + dd2 * 0.5
+                    if sc > bestd then best, bestd = d, sc end
                 end
             end
             return best
@@ -304,6 +319,16 @@ emu.register_frame_done(function()
                 -- fully boxed in: drop the blocked mask and re-plan
                 if dir == nil then
                     dir, goal = bfs_dir(ptx, pty, isgoal)
+                end
+                -- tactical energizer: a close ghost makes the nearest
+                -- uneaten energizer the best goal -- it flips the
+                -- threat and pac outruns frightened ghosts.
+                if (threat[pty * 32 + ptx] or 99) <= 4 then
+                    local edir = bfs_dir(ptx, pty, function(x, y)
+                        return mem:read_u8(0x4000 + (x + 2) * 32 + (y + 1)) == 0x14
+                            and not (x == ptx and y == pty)
+                    end)
+                    if edir then dir = edir end
                 end
                 if goal then last_goal = goal end
                 dir = evade(dir)

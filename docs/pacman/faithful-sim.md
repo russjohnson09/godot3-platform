@@ -126,6 +126,21 @@ Fixed against the audit (each maps to an `arcade-behavior.md` rule):
   (`regenerated_ghost_is_lethal_mid_fright`). Exposed to the view as
   `ghost_frightened(i)` so it renders in its own color while others
   are still blue.
+- [x] **Death-cycle timing**: hardware-measured 126 f kill→moving
+  (death anim ~90 f, positions re-dealt ~10 f in, ~36 f post-deal
+  READY); level-entry READY ~118 f (`LEVEL_READY_FRAMES = 120`).
+- [x] **Same-frame energizer kill**: a live ghost already on pac's
+  tile when the energizer is eaten kills pac — the fright flag is
+  deferred past the collision check (`pending_fright`), matching
+  the ROM ordering (ghosts flash blue during the death anim).
+- [x] **L1 mode schedule frame-exact**: all six wave transitions +
+  permanent-chase entry verified ±3 f on hardware; wave-7 scatter
+  for L2+ is 1 frame, not 1 second (schedule tables now in frames).
+- [x] **Idle-release tiers**: 4 s L1 / 3 s L2–5 / 2 s L6+ per the
+  ROM's release_timer (was split 5/5); shared `dot_idle` clock, not
+  per-ghost house time.
+- [x] **Tunnel zone boundary**: slowdown applies only to cols 0–5
+  and 23–27 (per-column speed measured on hardware); `tx > 22`.
 
 Remaining deltas (accepted, minor):
 
@@ -135,7 +150,18 @@ Remaining deltas (accepted, minor):
 - [ ] **Cornering window constants**: the arcade's 3 px pre / 4 px
   post asymmetric windows are approximated. Hardware turns observed
   at −3..+2 px from lane center — inside our window, but the exact
-  boundaries are unconfirmed.
+  boundaries are unconfirmed. Whether pac's 1 f dot-eat pause
+  applies mid-cornering-step is also unverified.
+- [ ] **Fruit-eat freeze**: hardware appears to freeze all actors
+  and display the fruit's point value (~1–2 s) like the ghost-eat
+  pause; `EV_FRUIT_EATEN` currently freezes nothing. Disassembly
+  search inconclusive — needs a MAME measurement (have the clear
+  driver eat a fruit, count frozen frames).
+- [ ] **Level-clear sequence timing**: `CLEAR_FRAMES = 150` is a
+  guess — the maze-flash count/duration between last-dot and
+  re-deal has never been isolated on hardware (the trace showed
+  sprites parked ~several seconds; 0x4e02 stays 0, so it's inside
+  live play and hard to boundary-tag without a dedicated probe).
 - [x] **Frightened PRNG**: resolved — the ROM's actual routine
   (0x2A23, `n=(n*5+1)&0x1FFF` → `ROM[n]&3`) extracted from
   `pacman.6e`/`6f` into `fright_seq::FRIGHT_SEQ`; consumption order
@@ -147,7 +173,6 @@ Remaining deltas (accepted, minor):
 - Level-256 kill screen (u8 level counter wrap → corrupted right
   half, 114+9 dots, unwinnable). Would need a level-u8 counter and a
   corrupted-maze mode.
-- READY!/death-phase exact timings vs arcade.
 - Attract mode, hard-DIP variant, coin-up UI.
 
 ## Architecture
