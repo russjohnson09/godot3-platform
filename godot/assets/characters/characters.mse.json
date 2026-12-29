@@ -1,8 +1,8 @@
 {
   "format_version": 9,
   "name": "Platform characters",
-  "console": "snes",
-  "console_setup": "snes_16_32",
+  "console": "megadrive",
+  "console_setup": "md_h40",
   "images": [
     {
       "id": "img_hunter_idle",

@@ -65,8 +65,8 @@ def main():
     proj = {
         "format_version": 9,
         "name": "Platform characters",
-        "console": "snes",            # thematic fit; console exports unused
-        "console_setup": "snes_16_32",
+        "console": "megadrive",       # best-tested default; console exports unused
+        "console_setup": "md_h40",
         "images": [], "palettes": [
             {"id": "pal_1", "name": "Palette 1", "colours": None, "cycles": []}],
         "palette_swaps": [],

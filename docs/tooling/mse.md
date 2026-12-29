@@ -25,6 +25,19 @@ step events - with a documented JSON project format
   is superseded once migration lands.
 - Not ported (no MSE home): `playable`, `sprite_y`, `melee`,
   `attack_time`, `cell`, `order` - stay in `characters.json`.
+- No CLI on the editor exe: argv[0] = project path to open; no
+  `--version` and no exe version metadata (version lives in
+  `app.py:APP_VERSION`, About box only). Hidden flag:
+  `--smoke-test PROJECT.json LOG` drives every tab and exits 0/1 -
+  useful as a project validator (`tools/gui_smoke.py` upstream).
+  The console exporters (`export_megadrive`, `export_snes`) are the
+  real build-script CLIs, irrelevant to us.
+- `characters.mse.json` smoke test: 41 ok / 4 expected failures,
+  all artifacts of our project shape, not corruption - full sheet
+  coverage ("free space"), 1-part frames ("hardware sprites",
+  "parts again"), and groups on everything ("groups away").
+  `console` is `megadrive`/`md_h40` because the test suite and
+  exporters are tuned for it; it affects nothing we use.
 - Format churn risk: single-author project, format version bumps
   are frequent. Importers must hard-check `format_version`.
 
