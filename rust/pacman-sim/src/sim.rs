@@ -346,6 +346,9 @@ pub struct Sim {
     /// Advances once per frightened ghost tile-entry; reset each
     /// level and each life like the arcade's 0x4DC9 counter.
     fright_i: u16,
+    /// Energizer eaten this frame: fright takes effect after the
+    /// collision check (a live ghost on the tile still kills).
+    pending_fright: bool,
 }
 
 fn cell_index(x: i32, y: i32) -> usize {
@@ -410,6 +413,7 @@ impl Sim {
             frame: 0,
             extra_given: false,
             fright_i: 0,
+            pending_fright: false,
         };
         sim.deal_level();
         sim
@@ -497,6 +501,7 @@ impl Sim {
         self.corner = None;
         self.dot_idle = 0;
         self.fright_i = 0;
+        self.pending_fright = false;
         // Schedule resets to wave 1 on every life lost.
         self.mode_idx = 0;
         self.mode = M_SCATTER;
@@ -667,6 +672,10 @@ impl Sim {
         self.tick_house();
         self.move_ghosts();
         ev |= self.collide();
+        if self.pending_fright {
+            self.pending_fright = false;
+            self.enter_fright();
+        }
         if self.dots_left == 0 {
             self.phase = P_LEVEL_CLEAR;
             self.phase_timer = CLEAR_FRAMES;
@@ -869,7 +878,11 @@ impl Sim {
             }
             b'o' => {
                 self.cells[idx] = b' ';
-                self.enter_fright();
+                // Fright applies AFTER this frame's collision check:
+                // on hardware a live ghost sharing the energizer tile
+                // still kills pac that frame (the fright then shows
+                // during the death animation).
+                self.pending_fright = true;
                 EV_ENERGIZER | self.eat_common(50, 3)
             }
             _ => {

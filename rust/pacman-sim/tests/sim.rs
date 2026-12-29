@@ -1034,3 +1034,31 @@ fn fright_uses_rom_direction_stream() {
         s.ghosts[0].dir = d;
     }
 }
+
+#[test]
+fn energizer_frame_ghost_still_kills() {
+    // Hardware-verified: a live ghost sharing the energizer tile on
+    // the eat frame kills pac; the fright still triggers (ghosts go
+    // blue during the death animation).
+    let mut s = Sim::new();
+    into_play(&mut s);
+    park_ghosts(&mut s);
+    // Energizer at (1,23): park pac next to it, ghost ON the tile.
+    park_pac(&mut s, 2, 23);
+    s.pac_dir = Dir::Left;
+    s.ghosts[0].x = 1 * 8 + 4;
+    s.ghosts[0].y = 23 * 8 + 4;
+    s.ghosts[0].dir = Dir::Left; // col 0 is a wall -> stays pinned
+    s.ghosts[0].next_dir = Dir::Left;
+    let mut ev = 0;
+    for _ in 0..32 {
+        ev |= s.step(LEFT);
+        if ev & EV_DEATH != 0 || s.phase == P_DYING {
+            break;
+        }
+    }
+    assert!(ev & EV_DEATH != 0, "live ghost on energizer tile must kill");
+    assert!(s.fright_timer > 0 || s.ghosts[1].frightened
+        || s.ghosts[2].frightened || s.ghosts[3].frightened,
+        "fright should still trigger during the death animation");
+}

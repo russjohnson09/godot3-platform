@@ -52,12 +52,16 @@ local function walk(x, y) local c = cell(x, y); return c ~= '#' and c ~= '-' end
 local function isdot(x, y) local c = cell(x, y); return c == '.' or c == 'o' end
 
 local visited = {}
+local failed = {}   -- tile -> frame of a death while heading there
 local total_dots = 0
 for y = 0, 30 do
     visited[y] = {}
     for x = 0, 27 do if isdot(x, y) then total_dots = total_dots + 1 end end
 end
 local dots_left = total_dots
+local level_n = 1
+local last_goal = nil
+local last_pac_alive = false
 
 -- BFS from (sx,sy) to nearest tile satisfying pred; returns first-step
 -- direction index or nil. blocked(x,y) excludes tiles from the path.
@@ -75,7 +79,9 @@ local function bfs_dir(sx, sy, pred, blocked)
             while prev[node] ~= sx + sy * 32 do node = prev[node] end
             local px_, py_ = node % 32, math.floor(node / 32)
             for d = 1, 4 do
-                if px_ == sx + DX[d] and py_ == sy + DY[d] then return d end
+                if px_ == sx + DX[d] and py_ == sy + DY[d] then
+                    return d, cur
+                end
             end
             return nil
         end
@@ -97,7 +103,7 @@ local out = io.open("mame_clear.csv", "w")
 local frames = 0
 local f0 = nil
 local spawn_frames = 0
-local cap = 32000
+local cap = 60000
 -- Park in the safe spot FIRST: the documented break-in window (~84s,
 -- when the 4th scatter ends and permanent chase begins) only exists
 -- early. 5400 frames ≈ 89s covers the transition, then clear the maze.
@@ -143,10 +149,29 @@ emu.register_frame_done(function()
         local f = frames - f0
         local pacx, pacy = px(5), py(5)
         local ptx, pty = math.floor(pacx / 8), math.floor(pacy / 8)
+        -- Level clear: board refilled -> restart dot tracking.
+        if dots_left == 0 then
+            dots_left = total_dots
+            visited = {}
+            for y = 0, 30 do visited[y] = {} end
+            failed = {}
+            level_n = level_n + 1
+            print("level " .. level_n .. " at f" .. f)
+        end
+        -- Death: pac sprite vanished or teleported back to spawn while
+        -- we were steering to a goal -> mark that goal as failed so
+        -- BFS tries other dots first and retries it later.
+        local pac_alive = pacx > 0 and pacx < 230 and pacy < 240
+        if last_pac_alive and not pac_alive and last_goal then
+            failed[last_goal] = f
+            print("death near goal at f" .. f)
+        end
+        last_pac_alive = pac_alive
         if ptx >= 0 and ptx <= 27 and pty >= 0 and pty <= 30
             and isdot(ptx, pty) and not visited[pty][ptx] then
             visited[pty][ptx] = true
             dots_left = dots_left - 1
+            last_progress = f
         end
 
         local inp = 0
@@ -205,18 +230,37 @@ emu.register_frame_done(function()
                 dir_i = 2 -- hold Up
             end
         else
-            local dir = bfs_dir(ptx, pty, function(x, y)
+            -- Adaptive patience: SAFE shrinks while no progress is
+            -- made, so pac eventually pushes into contested dots.
+            local safe = SAFE - math.floor((f - (last_progress or 0)) / 900)
+            if safe < 2 then safe = 2 end
+            if safe > SAFE then safe = SAFE end
+            -- targets: unvisited dots; recently-failed goals excluded
+            -- while alternatives remain (they retry when cool again)
+            local function isgoal(x, y)
                 return isdot(x, y) and not visited[y][x]
+            end
+            local function warm(x, y)
+                local t = failed[y * 32 + x]
+                return not t or f - t > 4000
+            end
+            local dir, goal = bfs_dir(ptx, pty, function(x, y)
+                return isgoal(x, y) and warm(x, y)
             end, function(x, y)
-                return (threat[y * 32 + x] or 99) < SAFE
+                return (threat[y * 32 + x] or 99) < safe
                     and not (x == ptx and y == pty)
             end)
-            -- fully boxed in: drop the blocked mask and re-plan
             if dir == nil then
-                dir = bfs_dir(ptx, pty, function(x, y)
-                    return isdot(x, y) and not visited[y][x]
+                dir, goal = bfs_dir(ptx, pty, isgoal, function(x, y)
+                    return (threat[y * 32 + x] or 99) < safe
+                        and not (x == ptx and y == pty)
                 end)
             end
+            -- fully boxed in: drop the blocked mask and re-plan
+            if dir == nil then
+                dir, goal = bfs_dir(ptx, pty, isgoal)
+            end
+            if goal then last_goal = goal end
             dir_i = evade(dir)
         end
         clear_dirs()

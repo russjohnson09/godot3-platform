@@ -50,6 +50,9 @@ var _fruit_ttl := 0
 var _phase := Shared.P_READY
 var _phase_timer := 0
 var _eat_pause := 0
+# Energizer eaten this frame: fright takes effect after the collision
+# check — on hardware a live ghost on the tile still kills that frame.
+var _pending_fright := false
 var _frame := 0
 var _extra_given := false
 
@@ -249,6 +252,7 @@ func _deal_positions() -> void:
 	_pac.wish = Shared.DIR_LEFT
 	_pac.freeze = 0
 	_eat_pause = 0
+	_pending_fright = false
 	_dots_eaten_life = 0
 	var g := Shared
 	_ghosts = [
@@ -336,6 +340,9 @@ func _play() -> int:
 	ev |= _tick_fruit()
 	_move_ghosts()
 	ev |= _collide()
+	if _pending_fright:
+		_pending_fright = false
+		_enter_fright()
 	if _dots_left == 0:
 		_phase = Shared.P_LEVEL_CLEAR
 		_phase_timer = CLEAR_FRAMES
@@ -448,7 +455,7 @@ func _eat_here() -> int:
 			return Shared.EV_DOT | _eat_common(10, 1)
 		Shared.T_ENERGIZER:
 			_cells[idx] = Shared.T_EMPTY
-			_enter_fright()
+			_pending_fright = true
 			return Shared.EV_ENERGIZER | _eat_common(50, 3)
 		_:
 			if _fruit_active \

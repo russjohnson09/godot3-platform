@@ -151,6 +151,15 @@ exactly by the new model. After the fix: seg0 pac mean error **1 px**
 - **Safe spot**: pac parked at the (15,20) alley cap survived the
   full 5400-frame window including the permanent-chase transition
   (~f5045) — the documented break-in didn't occur.
+- **Energizer + kill same frame**: pac landing on the (1,23)
+  energizer while a live ghost shared the tile **died** — the fright
+  still triggered (the other ghosts flashed blue during the death
+  animation). So `enter_fright` must run AFTER the frame's collision
+  check (`pending_fright`), not at eat time.
+- **Stage clear on hardware**: the BFS+cooldown driver cleared level 1
+  (~f7800) after a failed-goal cooldown was added — naive
+  nearest-dot steering game-overs on the last contested dots
+  ((15,3)/(15,4) top corridor).
 
 ## Known limits
 

@@ -103,6 +103,10 @@ table came from where. Numbers here are the authority for
 
 - Fright is tracked **per ghost**, not globally: an energizer sets the
   flag on every *bodied* ghost (active, in the house, or leaving).
+- The flag applies **after** the frame's kill check: a live ghost
+  sharing the energizer tile on the eat frame still kills pac — the
+  fright then shows during his death animation (verified on
+  hardware). Our sim defers `enter_fright` via `pending_fright`.
 - Eating a ghost leaves only its **eyes**, which speed home
   (2 px/frame), slide down into the pen, and the ghost **regenerates in
   its normal, lethal state** — it can re-emerge and kill pac even while
