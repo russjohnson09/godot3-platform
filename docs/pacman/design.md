@@ -39,3 +39,12 @@ navigation logic lives.
   property, so all art is open-license approximations (see
   `docs/assets/manifest.md`). The maze layout itself is recreated as
   data, not copied art.
+- Sprites (`godot/assets/pacman/`, Blitzblaster "Pacman Tiles", CC0):
+  `pac.png`, `ghost1-4.png` + `ghost*b.png` alt-anim frames,
+  `block1-3.png` wall pieces, `dot.png` / `dotitem.png` pellets,
+  `cherry.png` / `banana.png` fruit. All 64x64, scaled down to tile
+  size at draw time. Frightened ghosts are a runtime `modulate` tint
+  (no dedicated sprite in the pack).
+- Audio: `wakka.wav` + `pacman-bgm.ogg` (remaxim, CC BY-SA 3.0 —
+  credited in `CREDITS.txt`); death/fruit/ghost-eaten/extra-life/
+  start/frightened are generated square-wave WAVs.

@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/pacman-bgm.ogg-56c362680ea739ad2391914b53b17050.oggstr"
+
+[deps]
+
+source_file="res://audio/music/pacman-bgm.ogg"
+dest_files=[ "res://.import/pacman-bgm.ogg-56c362680ea739ad2391914b53b17050.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0
