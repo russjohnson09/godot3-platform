@@ -1,0 +1,8373 @@
+{
+  "format_version": 9,
+  "name": "Platform characters",
+  "console": "snes",
+  "console_setup": "snes_16_32",
+  "images": [
+    {
+      "id": "img_hunter_idle",
+      "file_path": "hunter/idle.png",
+      "width": 372,
+      "height": 54,
+      "transparent_color": null,
+      "palette_id": "pal_1"
+    },
+    {
+      "id": "img_hunter_stand",
+      "file_path": "hunter/stand.png",
+      "width": 62,
+      "height": 54,
+      "transparent_color": null,
+      "palette_id": "pal_1"
+    },
+    {
+      "id": "img_hunter_run",
+      "file_path": "hunter/run.png",
+      "width": 868,
+      "height": 54,
+      "transparent_color": null,
+      "palette_id": "pal_1"
+    },
+    {
+      "id": "img_hunter_jump",
+      "file_path": "hunter/jump.png",
+      "width": 124,
+      "height": 54,
+      "transparent_color": null,
+      "palette_id": "pal_1"
+    },
+    {
+      "id": "img_hunter_fall",
+      "file_path": "hunter/fall.png",
+      "width": 124,
+      "height": 54,
+      "transparent_color": null,
+      "palette_id": "pal_1"
+    },
+    {
+      "id": "img_hunter_crouch",
+      "file_path": "hunter/crouch.png",
+      "width": 186,
+      "height": 54,
+      "transparent_color": null,
+      "palette_id": "pal_1"
+    },
+    {
+      "id": "img_hunter_crouch_shoot",
+      "file_path": "hunter/crouch-shoot.png",
+      "width": 186,
+      "height": 54,
+      "transparent_color": null,
+      "palette_id": "pal_1"
+    },
+    {
+      "id": "img_hunter_shoot",
+      "file_path": "hunter/shoot.png",
+      "width": 186,
+      "height": 54,
+      "transparent_color": null,
+      "palette_id": "pal_1"
+    },
+    {
+      "id": "img_hunter_hurt",
+      "file_path": "hunter/hurt.png",
+      "width": 124,
+      "height": 54,
+      "transparent_color": null,
+      "palette_id": "pal_1"
+    },
+    {
+      "id": "img_hero_idle",
+      "file_path": "hero/idle.png",
+      "width": 400,
+      "height": 59,
+      "transparent_color": null,
+      "palette_id": "pal_1"
+    },
+    {
+      "id": "img_hero_run",
+      "file_path": "hero/run.png",
+      "width": 600,
+      "height": 59,
+      "transparent_color": null,
+      "palette_id": "pal_1"
+    },
+    {
+      "id": "img_hero_jump",
+      "file_path": "hero/jump.png",
+      "width": 400,
+      "height": 59,
+      "transparent_color": null,
+      "palette_id": "pal_1"
+    },
+    {
+      "id": "img_hero_crouch",
+      "file_path": "hero/crouch.png",
+      "width": 100,
+      "height": 59,
+      "transparent_color": null,
+      "palette_id": "pal_1"
+    },
+    {
+      "id": "img_hero_attack",
+      "file_path": "hero/attack.png",
+      "width": 500,
+      "height": 59,
+      "transparent_color": null,
+      "palette_id": "pal_1"
+    },
+    {
+      "id": "img_hero_hurt",
+      "file_path": "hero/hurt.png",
+      "width": 100,
+      "height": 59,
+      "transparent_color": null,
+      "palette_id": "pal_1"
+    },
+    {
+      "id": "img_enemies_skeleton",
+      "file_path": "enemies/skeleton.png",
+      "width": 352,
+      "height": 52,
+      "transparent_color": null,
+      "palette_id": "pal_1"
+    },
+    {
+      "id": "img_enemies_skeleton_rise",
+      "file_path": "enemies/skeleton-rise.png",
+      "width": 264,
+      "height": 52,
+      "transparent_color": null,
+      "palette_id": "pal_1"
+    },
+    {
+      "id": "img_enemies_skeleton_clothed",
+      "file_path": "enemies/skeleton-clothed.png",
+      "width": 352,
+      "height": 52,
+      "transparent_color": null,
+      "palette_id": "pal_1"
+    },
+    {
+      "id": "img_enemies_skeleton_rise_clothed",
+      "file_path": "enemies/skeleton-rise-clothed.png",
+      "width": 264,
+      "height": 52,
+      "transparent_color": null,
+      "palette_id": "pal_1"
+    },
+    {
+      "id": "img_enemies_ghost",
+      "file_path": "enemies/ghost.png",
+      "width": 124,
+      "height": 44,
+      "transparent_color": null,
+      "palette_id": "pal_1"
+    },
+    {
+      "id": "img_enemies_ghost_cemetery",
+      "file_path": "enemies/ghost-cemetery.png",
+      "width": 148,
+      "height": 65,
+      "transparent_color": null,
+      "palette_id": "pal_1"
+    },
+    {
+      "id": "img_enemies_ghost_halo",
+      "file_path": "enemies/ghost-halo.png",
+      "width": 148,
+      "height": 65,
+      "transparent_color": null,
+      "palette_id": "pal_1"
+    },
+    {
+      "id": "img_enemies_hell_gato",
+      "file_path": "enemies/hell-gato.png",
+      "width": 384,
+      "height": 53,
+      "transparent_color": null,
+      "palette_id": "pal_1"
+    },
+    {
+      "id": "img_enemies_spider",
+      "file_path": "enemies/spider.png",
+      "width": 128,
+      "height": 21,
+      "transparent_color": null,
+      "palette_id": "pal_1"
+    },
+    {
+      "id": "img_enemies_thing",
+      "file_path": "enemies/thing.png",
+      "width": 132,
+      "height": 45,
+      "transparent_color": null,
+      "palette_id": "pal_1"
+    }
+  ],
+  "palettes": [
+    {
+      "id": "pal_1",
+      "name": "Palette 1",
+      "colours": null,
+      "cycles": []
+    }
+  ],
+  "palette_swaps": [],
+  "modules": [
+    {
+      "id": "mod_hunter_idle_00",
+      "name": "hunter/idle.png 0",
+      "image_id": "img_hunter_idle",
+      "rect": [
+        0,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_idle_01",
+      "name": "hunter/idle.png 1",
+      "image_id": "img_hunter_idle",
+      "rect": [
+        62,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_idle_02",
+      "name": "hunter/idle.png 2",
+      "image_id": "img_hunter_idle",
+      "rect": [
+        124,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_idle_03",
+      "name": "hunter/idle.png 3",
+      "image_id": "img_hunter_idle",
+      "rect": [
+        186,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_idle_04",
+      "name": "hunter/idle.png 4",
+      "image_id": "img_hunter_idle",
+      "rect": [
+        248,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_idle_05",
+      "name": "hunter/idle.png 5",
+      "image_id": "img_hunter_idle",
+      "rect": [
+        310,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_stand_00",
+      "name": "hunter/stand.png 0",
+      "image_id": "img_hunter_stand",
+      "rect": [
+        0,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_run_00",
+      "name": "hunter/run.png 0",
+      "image_id": "img_hunter_run",
+      "rect": [
+        0,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_run_01",
+      "name": "hunter/run.png 1",
+      "image_id": "img_hunter_run",
+      "rect": [
+        62,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_run_02",
+      "name": "hunter/run.png 2",
+      "image_id": "img_hunter_run",
+      "rect": [
+        124,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_run_03",
+      "name": "hunter/run.png 3",
+      "image_id": "img_hunter_run",
+      "rect": [
+        186,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_run_04",
+      "name": "hunter/run.png 4",
+      "image_id": "img_hunter_run",
+      "rect": [
+        248,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_run_05",
+      "name": "hunter/run.png 5",
+      "image_id": "img_hunter_run",
+      "rect": [
+        310,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_run_06",
+      "name": "hunter/run.png 6",
+      "image_id": "img_hunter_run",
+      "rect": [
+        372,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_run_07",
+      "name": "hunter/run.png 7",
+      "image_id": "img_hunter_run",
+      "rect": [
+        434,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_run_08",
+      "name": "hunter/run.png 8",
+      "image_id": "img_hunter_run",
+      "rect": [
+        496,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_run_09",
+      "name": "hunter/run.png 9",
+      "image_id": "img_hunter_run",
+      "rect": [
+        558,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_run_10",
+      "name": "hunter/run.png 10",
+      "image_id": "img_hunter_run",
+      "rect": [
+        620,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_run_11",
+      "name": "hunter/run.png 11",
+      "image_id": "img_hunter_run",
+      "rect": [
+        682,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_run_12",
+      "name": "hunter/run.png 12",
+      "image_id": "img_hunter_run",
+      "rect": [
+        744,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_run_13",
+      "name": "hunter/run.png 13",
+      "image_id": "img_hunter_run",
+      "rect": [
+        806,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_jump_00",
+      "name": "hunter/jump.png 0",
+      "image_id": "img_hunter_jump",
+      "rect": [
+        0,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_jump_01",
+      "name": "hunter/jump.png 1",
+      "image_id": "img_hunter_jump",
+      "rect": [
+        62,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_fall_00",
+      "name": "hunter/fall.png 0",
+      "image_id": "img_hunter_fall",
+      "rect": [
+        0,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_fall_01",
+      "name": "hunter/fall.png 1",
+      "image_id": "img_hunter_fall",
+      "rect": [
+        62,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_crouch_00",
+      "name": "hunter/crouch.png 0",
+      "image_id": "img_hunter_crouch",
+      "rect": [
+        0,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_crouch_01",
+      "name": "hunter/crouch.png 1",
+      "image_id": "img_hunter_crouch",
+      "rect": [
+        62,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_crouch_02",
+      "name": "hunter/crouch.png 2",
+      "image_id": "img_hunter_crouch",
+      "rect": [
+        124,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_crouch_shoot_00",
+      "name": "hunter/crouch-shoot.png 0",
+      "image_id": "img_hunter_crouch_shoot",
+      "rect": [
+        0,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_crouch_shoot_01",
+      "name": "hunter/crouch-shoot.png 1",
+      "image_id": "img_hunter_crouch_shoot",
+      "rect": [
+        62,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_crouch_shoot_02",
+      "name": "hunter/crouch-shoot.png 2",
+      "image_id": "img_hunter_crouch_shoot",
+      "rect": [
+        124,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_shoot_00",
+      "name": "hunter/shoot.png 0",
+      "image_id": "img_hunter_shoot",
+      "rect": [
+        0,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_shoot_01",
+      "name": "hunter/shoot.png 1",
+      "image_id": "img_hunter_shoot",
+      "rect": [
+        62,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_shoot_02",
+      "name": "hunter/shoot.png 2",
+      "image_id": "img_hunter_shoot",
+      "rect": [
+        124,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_hurt_00",
+      "name": "hunter/hurt.png 0",
+      "image_id": "img_hunter_hurt",
+      "rect": [
+        0,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hunter_hurt_01",
+      "name": "hunter/hurt.png 1",
+      "image_id": "img_hunter_hurt",
+      "rect": [
+        62,
+        0,
+        62,
+        54
+      ],
+      "pivot": [
+        31.0,
+        54
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_idle_00",
+      "name": "hero/idle.png 0",
+      "image_id": "img_hero_idle",
+      "rect": [
+        0,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50.0,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_idle_01",
+      "name": "hero/idle.png 1",
+      "image_id": "img_hero_idle",
+      "rect": [
+        100,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50.0,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_idle_02",
+      "name": "hero/idle.png 2",
+      "image_id": "img_hero_idle",
+      "rect": [
+        200,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50.0,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_idle_03",
+      "name": "hero/idle.png 3",
+      "image_id": "img_hero_idle",
+      "rect": [
+        300,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50.0,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_run_00",
+      "name": "hero/run.png 0",
+      "image_id": "img_hero_run",
+      "rect": [
+        0,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50.0,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_run_01",
+      "name": "hero/run.png 1",
+      "image_id": "img_hero_run",
+      "rect": [
+        100,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50.0,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_run_02",
+      "name": "hero/run.png 2",
+      "image_id": "img_hero_run",
+      "rect": [
+        200,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50.0,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_run_03",
+      "name": "hero/run.png 3",
+      "image_id": "img_hero_run",
+      "rect": [
+        300,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50.0,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_run_04",
+      "name": "hero/run.png 4",
+      "image_id": "img_hero_run",
+      "rect": [
+        400,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50.0,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_run_05",
+      "name": "hero/run.png 5",
+      "image_id": "img_hero_run",
+      "rect": [
+        500,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50.0,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_jump_00",
+      "name": "hero/jump.png 0",
+      "image_id": "img_hero_jump",
+      "rect": [
+        0,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50.0,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_jump_01",
+      "name": "hero/jump.png 1",
+      "image_id": "img_hero_jump",
+      "rect": [
+        100,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50.0,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_jump_02",
+      "name": "hero/jump.png 2",
+      "image_id": "img_hero_jump",
+      "rect": [
+        200,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50.0,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_jump_03",
+      "name": "hero/jump.png 3",
+      "image_id": "img_hero_jump",
+      "rect": [
+        300,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50.0,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_crouch_00",
+      "name": "hero/crouch.png 0",
+      "image_id": "img_hero_crouch",
+      "rect": [
+        0,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50.0,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_attack_00",
+      "name": "hero/attack.png 0",
+      "image_id": "img_hero_attack",
+      "rect": [
+        0,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50.0,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_attack_01",
+      "name": "hero/attack.png 1",
+      "image_id": "img_hero_attack",
+      "rect": [
+        100,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50.0,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_attack_02",
+      "name": "hero/attack.png 2",
+      "image_id": "img_hero_attack",
+      "rect": [
+        200,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50.0,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_attack_03",
+      "name": "hero/attack.png 3",
+      "image_id": "img_hero_attack",
+      "rect": [
+        300,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50.0,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_attack_04",
+      "name": "hero/attack.png 4",
+      "image_id": "img_hero_attack",
+      "rect": [
+        400,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50.0,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_hurt_00",
+      "name": "hero/hurt.png 0",
+      "image_id": "img_hero_hurt",
+      "rect": [
+        0,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50.0,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_00",
+      "name": "enemies/skeleton.png 0",
+      "image_id": "img_enemies_skeleton",
+      "rect": [
+        0,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22.0,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_01",
+      "name": "enemies/skeleton.png 1",
+      "image_id": "img_enemies_skeleton",
+      "rect": [
+        44,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22.0,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_02",
+      "name": "enemies/skeleton.png 2",
+      "image_id": "img_enemies_skeleton",
+      "rect": [
+        88,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22.0,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_03",
+      "name": "enemies/skeleton.png 3",
+      "image_id": "img_enemies_skeleton",
+      "rect": [
+        132,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22.0,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_04",
+      "name": "enemies/skeleton.png 4",
+      "image_id": "img_enemies_skeleton",
+      "rect": [
+        176,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22.0,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_05",
+      "name": "enemies/skeleton.png 5",
+      "image_id": "img_enemies_skeleton",
+      "rect": [
+        220,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22.0,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_06",
+      "name": "enemies/skeleton.png 6",
+      "image_id": "img_enemies_skeleton",
+      "rect": [
+        264,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22.0,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_07",
+      "name": "enemies/skeleton.png 7",
+      "image_id": "img_enemies_skeleton",
+      "rect": [
+        308,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22.0,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_rise_00",
+      "name": "enemies/skeleton-rise.png 0",
+      "image_id": "img_enemies_skeleton_rise",
+      "rect": [
+        0,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22.0,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_rise_01",
+      "name": "enemies/skeleton-rise.png 1",
+      "image_id": "img_enemies_skeleton_rise",
+      "rect": [
+        44,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22.0,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_rise_02",
+      "name": "enemies/skeleton-rise.png 2",
+      "image_id": "img_enemies_skeleton_rise",
+      "rect": [
+        88,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22.0,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_rise_03",
+      "name": "enemies/skeleton-rise.png 3",
+      "image_id": "img_enemies_skeleton_rise",
+      "rect": [
+        132,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22.0,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_rise_04",
+      "name": "enemies/skeleton-rise.png 4",
+      "image_id": "img_enemies_skeleton_rise",
+      "rect": [
+        176,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22.0,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_rise_05",
+      "name": "enemies/skeleton-rise.png 5",
+      "image_id": "img_enemies_skeleton_rise",
+      "rect": [
+        220,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22.0,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_clothed_00",
+      "name": "enemies/skeleton-clothed.png 0",
+      "image_id": "img_enemies_skeleton_clothed",
+      "rect": [
+        0,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22.0,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_clothed_01",
+      "name": "enemies/skeleton-clothed.png 1",
+      "image_id": "img_enemies_skeleton_clothed",
+      "rect": [
+        44,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22.0,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_clothed_02",
+      "name": "enemies/skeleton-clothed.png 2",
+      "image_id": "img_enemies_skeleton_clothed",
+      "rect": [
+        88,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22.0,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_clothed_03",
+      "name": "enemies/skeleton-clothed.png 3",
+      "image_id": "img_enemies_skeleton_clothed",
+      "rect": [
+        132,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22.0,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_clothed_04",
+      "name": "enemies/skeleton-clothed.png 4",
+      "image_id": "img_enemies_skeleton_clothed",
+      "rect": [
+        176,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22.0,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_clothed_05",
+      "name": "enemies/skeleton-clothed.png 5",
+      "image_id": "img_enemies_skeleton_clothed",
+      "rect": [
+        220,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22.0,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_clothed_06",
+      "name": "enemies/skeleton-clothed.png 6",
+      "image_id": "img_enemies_skeleton_clothed",
+      "rect": [
+        264,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22.0,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_clothed_07",
+      "name": "enemies/skeleton-clothed.png 7",
+      "image_id": "img_enemies_skeleton_clothed",
+      "rect": [
+        308,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22.0,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_rise_clothed_00",
+      "name": "enemies/skeleton-rise-clothed.png 0",
+      "image_id": "img_enemies_skeleton_rise_clothed",
+      "rect": [
+        0,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22.0,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_rise_clothed_01",
+      "name": "enemies/skeleton-rise-clothed.png 1",
+      "image_id": "img_enemies_skeleton_rise_clothed",
+      "rect": [
+        44,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22.0,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_rise_clothed_02",
+      "name": "enemies/skeleton-rise-clothed.png 2",
+      "image_id": "img_enemies_skeleton_rise_clothed",
+      "rect": [
+        88,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22.0,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_rise_clothed_03",
+      "name": "enemies/skeleton-rise-clothed.png 3",
+      "image_id": "img_enemies_skeleton_rise_clothed",
+      "rect": [
+        132,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22.0,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_rise_clothed_04",
+      "name": "enemies/skeleton-rise-clothed.png 4",
+      "image_id": "img_enemies_skeleton_rise_clothed",
+      "rect": [
+        176,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22.0,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_rise_clothed_05",
+      "name": "enemies/skeleton-rise-clothed.png 5",
+      "image_id": "img_enemies_skeleton_rise_clothed",
+      "rect": [
+        220,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22.0,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_ghost_00",
+      "name": "enemies/ghost.png 0",
+      "image_id": "img_enemies_ghost",
+      "rect": [
+        0,
+        0,
+        31,
+        44
+      ],
+      "pivot": [
+        15.5,
+        44
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_ghost_01",
+      "name": "enemies/ghost.png 1",
+      "image_id": "img_enemies_ghost",
+      "rect": [
+        31,
+        0,
+        31,
+        44
+      ],
+      "pivot": [
+        15.5,
+        44
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_ghost_02",
+      "name": "enemies/ghost.png 2",
+      "image_id": "img_enemies_ghost",
+      "rect": [
+        62,
+        0,
+        31,
+        44
+      ],
+      "pivot": [
+        15.5,
+        44
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_ghost_03",
+      "name": "enemies/ghost.png 3",
+      "image_id": "img_enemies_ghost",
+      "rect": [
+        93,
+        0,
+        31,
+        44
+      ],
+      "pivot": [
+        15.5,
+        44
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_ghost_cemetery_00",
+      "name": "enemies/ghost-cemetery.png 0",
+      "image_id": "img_enemies_ghost_cemetery",
+      "rect": [
+        0,
+        0,
+        37,
+        65
+      ],
+      "pivot": [
+        18.5,
+        65
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_ghost_cemetery_01",
+      "name": "enemies/ghost-cemetery.png 1",
+      "image_id": "img_enemies_ghost_cemetery",
+      "rect": [
+        37,
+        0,
+        37,
+        65
+      ],
+      "pivot": [
+        18.5,
+        65
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_ghost_cemetery_02",
+      "name": "enemies/ghost-cemetery.png 2",
+      "image_id": "img_enemies_ghost_cemetery",
+      "rect": [
+        74,
+        0,
+        37,
+        65
+      ],
+      "pivot": [
+        18.5,
+        65
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_ghost_cemetery_03",
+      "name": "enemies/ghost-cemetery.png 3",
+      "image_id": "img_enemies_ghost_cemetery",
+      "rect": [
+        111,
+        0,
+        37,
+        65
+      ],
+      "pivot": [
+        18.5,
+        65
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_ghost_halo_00",
+      "name": "enemies/ghost-halo.png 0",
+      "image_id": "img_enemies_ghost_halo",
+      "rect": [
+        0,
+        0,
+        37,
+        65
+      ],
+      "pivot": [
+        18.5,
+        65
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_ghost_halo_01",
+      "name": "enemies/ghost-halo.png 1",
+      "image_id": "img_enemies_ghost_halo",
+      "rect": [
+        37,
+        0,
+        37,
+        65
+      ],
+      "pivot": [
+        18.5,
+        65
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_ghost_halo_02",
+      "name": "enemies/ghost-halo.png 2",
+      "image_id": "img_enemies_ghost_halo",
+      "rect": [
+        74,
+        0,
+        37,
+        65
+      ],
+      "pivot": [
+        18.5,
+        65
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_ghost_halo_03",
+      "name": "enemies/ghost-halo.png 3",
+      "image_id": "img_enemies_ghost_halo",
+      "rect": [
+        111,
+        0,
+        37,
+        65
+      ],
+      "pivot": [
+        18.5,
+        65
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_hell_gato_00",
+      "name": "enemies/hell-gato.png 0",
+      "image_id": "img_enemies_hell_gato",
+      "rect": [
+        0,
+        0,
+        96,
+        53
+      ],
+      "pivot": [
+        48.0,
+        53
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_hell_gato_01",
+      "name": "enemies/hell-gato.png 1",
+      "image_id": "img_enemies_hell_gato",
+      "rect": [
+        96,
+        0,
+        96,
+        53
+      ],
+      "pivot": [
+        48.0,
+        53
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_hell_gato_02",
+      "name": "enemies/hell-gato.png 2",
+      "image_id": "img_enemies_hell_gato",
+      "rect": [
+        192,
+        0,
+        96,
+        53
+      ],
+      "pivot": [
+        48.0,
+        53
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_hell_gato_03",
+      "name": "enemies/hell-gato.png 3",
+      "image_id": "img_enemies_hell_gato",
+      "rect": [
+        288,
+        0,
+        96,
+        53
+      ],
+      "pivot": [
+        48.0,
+        53
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_spider_00",
+      "name": "enemies/spider.png 0",
+      "image_id": "img_enemies_spider",
+      "rect": [
+        0,
+        0,
+        32,
+        21
+      ],
+      "pivot": [
+        16.0,
+        21
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_spider_01",
+      "name": "enemies/spider.png 1",
+      "image_id": "img_enemies_spider",
+      "rect": [
+        32,
+        0,
+        32,
+        21
+      ],
+      "pivot": [
+        16.0,
+        21
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_spider_02",
+      "name": "enemies/spider.png 2",
+      "image_id": "img_enemies_spider",
+      "rect": [
+        64,
+        0,
+        32,
+        21
+      ],
+      "pivot": [
+        16.0,
+        21
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_spider_03",
+      "name": "enemies/spider.png 3",
+      "image_id": "img_enemies_spider",
+      "rect": [
+        96,
+        0,
+        32,
+        21
+      ],
+      "pivot": [
+        16.0,
+        21
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_thing_00",
+      "name": "enemies/thing.png 0",
+      "image_id": "img_enemies_thing",
+      "rect": [
+        0,
+        0,
+        33,
+        45
+      ],
+      "pivot": [
+        16.5,
+        45
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_thing_01",
+      "name": "enemies/thing.png 1",
+      "image_id": "img_enemies_thing",
+      "rect": [
+        33,
+        0,
+        33,
+        45
+      ],
+      "pivot": [
+        16.5,
+        45
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_thing_02",
+      "name": "enemies/thing.png 2",
+      "image_id": "img_enemies_thing",
+      "rect": [
+        66,
+        0,
+        33,
+        45
+      ],
+      "pivot": [
+        16.5,
+        45
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_thing_03",
+      "name": "enemies/thing.png 3",
+      "image_id": "img_enemies_thing",
+      "rect": [
+        99,
+        0,
+        33,
+        45
+      ],
+      "pivot": [
+        16.5,
+        45
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    }
+  ],
+  "frames": [
+    {
+      "id": "frm_hunter_idle_00",
+      "name": "hunter.idle.1",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_idle_00",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_idle_00",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_idle_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_idle_01",
+      "name": "hunter.idle.2",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_idle_01",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_idle_01",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_idle_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_idle_02",
+      "name": "hunter.idle.3",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_idle_02",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_idle_02",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_idle_02_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_idle_03",
+      "name": "hunter.idle.4",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_idle_03",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_idle_03",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_idle_03_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_idle_04",
+      "name": "hunter.idle.5",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_idle_04",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_idle_04",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_idle_04_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_idle_05",
+      "name": "hunter.idle.6",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_idle_05",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_idle_05",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_idle_05_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_stand_00",
+      "name": "hunter.stand.1",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_stand_00",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_stand_00",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_stand_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_run_00",
+      "name": "hunter.run.1",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_run_00",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_run_00",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_run_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_run_01",
+      "name": "hunter.run.2",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_run_01",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_run_01",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_run_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_run_02",
+      "name": "hunter.run.3",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_run_02",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_run_02",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_run_02_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_run_03",
+      "name": "hunter.run.4",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_run_03",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_run_03",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_run_03_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_run_04",
+      "name": "hunter.run.5",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_run_04",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_run_04",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_run_04_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_run_05",
+      "name": "hunter.run.6",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_run_05",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_run_05",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_run_05_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_run_06",
+      "name": "hunter.run.7",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_run_06",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_run_06",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_run_06_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_run_07",
+      "name": "hunter.run.8",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_run_07",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_run_07",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_run_07_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_run_08",
+      "name": "hunter.run.9",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_run_08",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_run_08",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_run_08_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_run_09",
+      "name": "hunter.run.10",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_run_09",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_run_09",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_run_09_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_run_10",
+      "name": "hunter.run.11",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_run_10",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_run_10",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_run_10_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_run_11",
+      "name": "hunter.run.12",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_run_11",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_run_11",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_run_11_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_run_12",
+      "name": "hunter.run.13",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_run_12",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_run_12",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_run_12_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_run_13",
+      "name": "hunter.run.14",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_run_13",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_run_13",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_run_13_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_jump_00",
+      "name": "hunter.jump.1",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_jump_00",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_jump_00",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_jump_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_jump_01",
+      "name": "hunter.jump.2",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_jump_01",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_jump_01",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_jump_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_fall_00",
+      "name": "hunter.fall.1",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_fall_00",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_fall_00",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_fall_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_fall_01",
+      "name": "hunter.fall.2",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_fall_01",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_fall_01",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_fall_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_dash_00",
+      "name": "hunter.dash.1",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_dash_00",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_crouch_01",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_dash_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_dash_01",
+      "name": "hunter.dash.2",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_dash_01",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_crouch_02",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_dash_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_crouch_00",
+      "name": "hunter.crouch.1",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_crouch_00",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_crouch_00",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_crouch_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_crouch_01",
+      "name": "hunter.crouch.2",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_crouch_01",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_crouch_01",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_crouch_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_crouch_02",
+      "name": "hunter.crouch.3",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_crouch_02",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_crouch_02",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_crouch_02_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_crouch_shoot_00",
+      "name": "hunter.crouch-shoot.1",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_crouch_shoot_00",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_crouch_shoot_00",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_crouch_shoot_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [
+        {
+          "id": "pt_hunter_crouch_shoot_00_muzzle",
+          "type_id": "ptype_muzzle",
+          "x": 24,
+          "y": -30,
+          "role": "muzzle"
+        }
+      ],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_crouch_shoot_01",
+      "name": "hunter.crouch-shoot.2",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_crouch_shoot_01",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_crouch_shoot_01",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_crouch_shoot_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [
+        {
+          "id": "pt_hunter_crouch_shoot_01_muzzle",
+          "type_id": "ptype_muzzle",
+          "x": 24,
+          "y": -30,
+          "role": "muzzle"
+        }
+      ],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_crouch_shoot_02",
+      "name": "hunter.crouch-shoot.3",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_crouch_shoot_02",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_crouch_shoot_02",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_crouch_shoot_02_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [
+        {
+          "id": "pt_hunter_crouch_shoot_02_muzzle",
+          "type_id": "ptype_muzzle",
+          "x": 24,
+          "y": -30,
+          "role": "muzzle"
+        }
+      ],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_attack_00",
+      "name": "hunter.attack.1",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_attack_00",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_shoot_00",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_attack_00_hit",
+          "type_id": "ctype_hit",
+          "rect": [
+            111,
+            -21,
+            1,
+            1
+          ],
+          "role": ""
+        },
+        {
+          "id": "crect_hunter_attack_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [
+        {
+          "id": "pt_hunter_attack_00_muzzle",
+          "type_id": "ptype_muzzle",
+          "x": 24,
+          "y": -30,
+          "role": "muzzle"
+        }
+      ],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_attack_01",
+      "name": "hunter.attack.2",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_attack_01",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_shoot_01",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_attack_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [
+        {
+          "id": "pt_hunter_attack_01_muzzle",
+          "type_id": "ptype_muzzle",
+          "x": 24,
+          "y": -30,
+          "role": "muzzle"
+        }
+      ],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_attack_02",
+      "name": "hunter.attack.3",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_attack_02",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_shoot_02",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_attack_02_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [
+        {
+          "id": "pt_hunter_attack_02_muzzle",
+          "type_id": "ptype_muzzle",
+          "x": 24,
+          "y": -30,
+          "role": "muzzle"
+        }
+      ],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_hurt_00",
+      "name": "hunter.hurt.1",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_hurt_00",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_hurt_00",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_hurt_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hunter_hurt_01",
+      "name": "hunter.hurt.2",
+      "fmodules": [
+        {
+          "id": "fmod_hunter_hurt_01",
+          "ref_type": "module",
+          "ref_id": "mod_hunter_hurt_01",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hunter_hurt_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -48,
+            20,
+            48
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hunter",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hero_idle_00",
+      "name": "hero.idle.1",
+      "fmodules": [
+        {
+          "id": "fmod_hero_idle_00",
+          "ref_type": "module",
+          "ref_id": "mod_hero_idle_00",
+          "position": [
+            -13.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_idle_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hero",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hero_idle_01",
+      "name": "hero.idle.2",
+      "fmodules": [
+        {
+          "id": "fmod_hero_idle_01",
+          "ref_type": "module",
+          "ref_id": "mod_hero_idle_01",
+          "position": [
+            -13.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_idle_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hero",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hero_idle_02",
+      "name": "hero.idle.3",
+      "fmodules": [
+        {
+          "id": "fmod_hero_idle_02",
+          "ref_type": "module",
+          "ref_id": "mod_hero_idle_02",
+          "position": [
+            -13.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_idle_02_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hero",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hero_idle_03",
+      "name": "hero.idle.4",
+      "fmodules": [
+        {
+          "id": "fmod_hero_idle_03",
+          "ref_type": "module",
+          "ref_id": "mod_hero_idle_03",
+          "position": [
+            -13.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_idle_03_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hero",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hero_run_00",
+      "name": "hero.run.1",
+      "fmodules": [
+        {
+          "id": "fmod_hero_run_00",
+          "ref_type": "module",
+          "ref_id": "mod_hero_run_00",
+          "position": [
+            -17.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_run_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hero",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hero_run_01",
+      "name": "hero.run.2",
+      "fmodules": [
+        {
+          "id": "fmod_hero_run_01",
+          "ref_type": "module",
+          "ref_id": "mod_hero_run_01",
+          "position": [
+            -19.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_run_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hero",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hero_run_02",
+      "name": "hero.run.3",
+      "fmodules": [
+        {
+          "id": "fmod_hero_run_02",
+          "ref_type": "module",
+          "ref_id": "mod_hero_run_02",
+          "position": [
+            -19.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_run_02_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hero",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hero_run_03",
+      "name": "hero.run.4",
+      "fmodules": [
+        {
+          "id": "fmod_hero_run_03",
+          "ref_type": "module",
+          "ref_id": "mod_hero_run_03",
+          "position": [
+            -18.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_run_03_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hero",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hero_run_04",
+      "name": "hero.run.5",
+      "fmodules": [
+        {
+          "id": "fmod_hero_run_04",
+          "ref_type": "module",
+          "ref_id": "mod_hero_run_04",
+          "position": [
+            -19.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_run_04_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hero",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hero_run_05",
+      "name": "hero.run.6",
+      "fmodules": [
+        {
+          "id": "fmod_hero_run_05",
+          "ref_type": "module",
+          "ref_id": "mod_hero_run_05",
+          "position": [
+            -17.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_run_05_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hero",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hero_jump_00",
+      "name": "hero.jump.1",
+      "fmodules": [
+        {
+          "id": "fmod_hero_jump_00",
+          "ref_type": "module",
+          "ref_id": "mod_hero_jump_00",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_jump_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hero",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hero_jump_01",
+      "name": "hero.jump.2",
+      "fmodules": [
+        {
+          "id": "fmod_hero_jump_01",
+          "ref_type": "module",
+          "ref_id": "mod_hero_jump_01",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_jump_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hero",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hero_fall_00",
+      "name": "hero.fall.1",
+      "fmodules": [
+        {
+          "id": "fmod_hero_fall_00",
+          "ref_type": "module",
+          "ref_id": "mod_hero_jump_02",
+          "position": [
+            -3.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_fall_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hero",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hero_fall_01",
+      "name": "hero.fall.2",
+      "fmodules": [
+        {
+          "id": "fmod_hero_fall_01",
+          "ref_type": "module",
+          "ref_id": "mod_hero_jump_03",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_fall_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hero",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hero_dash_00",
+      "name": "hero.dash.1",
+      "fmodules": [
+        {
+          "id": "fmod_hero_dash_00",
+          "ref_type": "module",
+          "ref_id": "mod_hero_crouch_00",
+          "position": [
+            -15.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_dash_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hero",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hero_crouch_00",
+      "name": "hero.crouch.1",
+      "fmodules": [
+        {
+          "id": "fmod_hero_crouch_00",
+          "ref_type": "module",
+          "ref_id": "mod_hero_crouch_00",
+          "position": [
+            -15.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_crouch_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hero",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hero_attack_00",
+      "name": "hero.attack.1",
+      "fmodules": [
+        {
+          "id": "fmod_hero_attack_00",
+          "ref_type": "module",
+          "ref_id": "mod_hero_attack_00",
+          "position": [
+            13.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_attack_00_hit",
+          "type_id": "ctype_hit",
+          "rect": [
+            -1,
+            -37,
+            2,
+            4
+          ],
+          "role": ""
+        },
+        {
+          "id": "crect_hero_attack_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hero",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hero_attack_01",
+      "name": "hero.attack.2",
+      "fmodules": [
+        {
+          "id": "fmod_hero_attack_01",
+          "ref_type": "module",
+          "ref_id": "mod_hero_attack_01",
+          "position": [
+            13.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_attack_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hero",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hero_attack_02",
+      "name": "hero.attack.3",
+      "fmodules": [
+        {
+          "id": "fmod_hero_attack_02",
+          "ref_type": "module",
+          "ref_id": "mod_hero_attack_02",
+          "position": [
+            13.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_attack_02_hit",
+          "type_id": "ctype_hit",
+          "rect": [
+            5,
+            -50,
+            40,
+            30
+          ],
+          "role": ""
+        },
+        {
+          "id": "crect_hero_attack_02_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hero",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hero_attack_03",
+      "name": "hero.attack.4",
+      "fmodules": [
+        {
+          "id": "fmod_hero_attack_03",
+          "ref_type": "module",
+          "ref_id": "mod_hero_attack_03",
+          "position": [
+            13.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_attack_03_hit",
+          "type_id": "ctype_hit",
+          "rect": [
+            5,
+            -50,
+            40,
+            30
+          ],
+          "role": ""
+        },
+        {
+          "id": "crect_hero_attack_03_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hero",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hero_attack_04",
+      "name": "hero.attack.5",
+      "fmodules": [
+        {
+          "id": "fmod_hero_attack_04",
+          "ref_type": "module",
+          "ref_id": "mod_hero_attack_04",
+          "position": [
+            13.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_attack_04_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hero",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hero_hurt_00",
+      "name": "hero.hurt.1",
+      "fmodules": [
+        {
+          "id": "fmod_hero_hurt_00",
+          "ref_type": "module",
+          "ref_id": "mod_hero_hurt_00",
+          "position": [
+            -1.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_hurt_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hero",
+      "store_whole": false
+    },
+    {
+      "id": "frm_skeleton_walk_00",
+      "name": "skeleton.walk.1",
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_walk_00",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_00",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_walk_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "skeleton",
+      "store_whole": false
+    },
+    {
+      "id": "frm_skeleton_walk_01",
+      "name": "skeleton.walk.2",
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_walk_01",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_01",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_walk_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "skeleton",
+      "store_whole": false
+    },
+    {
+      "id": "frm_skeleton_walk_02",
+      "name": "skeleton.walk.3",
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_walk_02",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_02",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_walk_02_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "skeleton",
+      "store_whole": false
+    },
+    {
+      "id": "frm_skeleton_walk_03",
+      "name": "skeleton.walk.4",
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_walk_03",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_03",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_walk_03_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "skeleton",
+      "store_whole": false
+    },
+    {
+      "id": "frm_skeleton_walk_04",
+      "name": "skeleton.walk.5",
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_walk_04",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_04",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_walk_04_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "skeleton",
+      "store_whole": false
+    },
+    {
+      "id": "frm_skeleton_walk_05",
+      "name": "skeleton.walk.6",
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_walk_05",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_05",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_walk_05_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "skeleton",
+      "store_whole": false
+    },
+    {
+      "id": "frm_skeleton_walk_06",
+      "name": "skeleton.walk.7",
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_walk_06",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_06",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_walk_06_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "skeleton",
+      "store_whole": false
+    },
+    {
+      "id": "frm_skeleton_walk_07",
+      "name": "skeleton.walk.8",
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_walk_07",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_07",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_walk_07_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "skeleton",
+      "store_whole": false
+    },
+    {
+      "id": "frm_skeleton_rise_00",
+      "name": "skeleton.rise.1",
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_rise_00",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_rise_00",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_rise_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "skeleton",
+      "store_whole": false
+    },
+    {
+      "id": "frm_skeleton_rise_01",
+      "name": "skeleton.rise.2",
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_rise_01",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_rise_01",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_rise_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "skeleton",
+      "store_whole": false
+    },
+    {
+      "id": "frm_skeleton_rise_02",
+      "name": "skeleton.rise.3",
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_rise_02",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_rise_02",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_rise_02_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "skeleton",
+      "store_whole": false
+    },
+    {
+      "id": "frm_skeleton_rise_03",
+      "name": "skeleton.rise.4",
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_rise_03",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_rise_03",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_rise_03_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "skeleton",
+      "store_whole": false
+    },
+    {
+      "id": "frm_skeleton_rise_04",
+      "name": "skeleton.rise.5",
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_rise_04",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_rise_04",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_rise_04_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "skeleton",
+      "store_whole": false
+    },
+    {
+      "id": "frm_skeleton_rise_05",
+      "name": "skeleton.rise.6",
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_rise_05",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_rise_05",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_rise_05_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "skeleton",
+      "store_whole": false
+    },
+    {
+      "id": "frm_skeleton_clothed_walk_00",
+      "name": "skeleton-clothed.walk.1",
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_clothed_walk_00",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_clothed_00",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_clothed_walk_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "skeleton-clothed",
+      "store_whole": false
+    },
+    {
+      "id": "frm_skeleton_clothed_walk_01",
+      "name": "skeleton-clothed.walk.2",
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_clothed_walk_01",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_clothed_01",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_clothed_walk_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "skeleton-clothed",
+      "store_whole": false
+    },
+    {
+      "id": "frm_skeleton_clothed_walk_02",
+      "name": "skeleton-clothed.walk.3",
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_clothed_walk_02",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_clothed_02",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_clothed_walk_02_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "skeleton-clothed",
+      "store_whole": false
+    },
+    {
+      "id": "frm_skeleton_clothed_walk_03",
+      "name": "skeleton-clothed.walk.4",
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_clothed_walk_03",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_clothed_03",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_clothed_walk_03_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "skeleton-clothed",
+      "store_whole": false
+    },
+    {
+      "id": "frm_skeleton_clothed_walk_04",
+      "name": "skeleton-clothed.walk.5",
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_clothed_walk_04",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_clothed_04",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_clothed_walk_04_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "skeleton-clothed",
+      "store_whole": false
+    },
+    {
+      "id": "frm_skeleton_clothed_walk_05",
+      "name": "skeleton-clothed.walk.6",
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_clothed_walk_05",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_clothed_05",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_clothed_walk_05_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "skeleton-clothed",
+      "store_whole": false
+    },
+    {
+      "id": "frm_skeleton_clothed_walk_06",
+      "name": "skeleton-clothed.walk.7",
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_clothed_walk_06",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_clothed_06",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_clothed_walk_06_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "skeleton-clothed",
+      "store_whole": false
+    },
+    {
+      "id": "frm_skeleton_clothed_walk_07",
+      "name": "skeleton-clothed.walk.8",
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_clothed_walk_07",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_clothed_07",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_clothed_walk_07_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "skeleton-clothed",
+      "store_whole": false
+    },
+    {
+      "id": "frm_skeleton_clothed_rise_00",
+      "name": "skeleton-clothed.rise.1",
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_clothed_rise_00",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_rise_clothed_00",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_clothed_rise_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "skeleton-clothed",
+      "store_whole": false
+    },
+    {
+      "id": "frm_skeleton_clothed_rise_01",
+      "name": "skeleton-clothed.rise.2",
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_clothed_rise_01",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_rise_clothed_01",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_clothed_rise_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "skeleton-clothed",
+      "store_whole": false
+    },
+    {
+      "id": "frm_skeleton_clothed_rise_02",
+      "name": "skeleton-clothed.rise.3",
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_clothed_rise_02",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_rise_clothed_02",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_clothed_rise_02_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "skeleton-clothed",
+      "store_whole": false
+    },
+    {
+      "id": "frm_skeleton_clothed_rise_03",
+      "name": "skeleton-clothed.rise.4",
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_clothed_rise_03",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_rise_clothed_03",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_clothed_rise_03_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "skeleton-clothed",
+      "store_whole": false
+    },
+    {
+      "id": "frm_skeleton_clothed_rise_04",
+      "name": "skeleton-clothed.rise.5",
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_clothed_rise_04",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_rise_clothed_04",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_clothed_rise_04_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "skeleton-clothed",
+      "store_whole": false
+    },
+    {
+      "id": "frm_skeleton_clothed_rise_05",
+      "name": "skeleton-clothed.rise.6",
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_clothed_rise_05",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_rise_clothed_05",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_clothed_rise_05_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "skeleton-clothed",
+      "store_whole": false
+    },
+    {
+      "id": "frm_ghost_float_00",
+      "name": "ghost.float.1",
+      "fmodules": [
+        {
+          "id": "fmod_ghost_float_00",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_ghost_00",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_ghost_float_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -8,
+            -40,
+            16,
+            40
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "ghost",
+      "store_whole": false
+    },
+    {
+      "id": "frm_ghost_float_01",
+      "name": "ghost.float.2",
+      "fmodules": [
+        {
+          "id": "fmod_ghost_float_01",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_ghost_01",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_ghost_float_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -8,
+            -40,
+            16,
+            40
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "ghost",
+      "store_whole": false
+    },
+    {
+      "id": "frm_ghost_float_02",
+      "name": "ghost.float.3",
+      "fmodules": [
+        {
+          "id": "fmod_ghost_float_02",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_ghost_02",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_ghost_float_02_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -8,
+            -40,
+            16,
+            40
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "ghost",
+      "store_whole": false
+    },
+    {
+      "id": "frm_ghost_float_03",
+      "name": "ghost.float.4",
+      "fmodules": [
+        {
+          "id": "fmod_ghost_float_03",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_ghost_03",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_ghost_float_03_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -8,
+            -40,
+            16,
+            40
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "ghost",
+      "store_whole": false
+    },
+    {
+      "id": "frm_ghost_cemetery_float_00",
+      "name": "ghost-cemetery.float.1",
+      "fmodules": [
+        {
+          "id": "fmod_ghost_cemetery_float_00",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_ghost_cemetery_00",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_ghost_cemetery_float_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -9,
+            -58,
+            18,
+            58
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "ghost-cemetery",
+      "store_whole": false
+    },
+    {
+      "id": "frm_ghost_cemetery_float_01",
+      "name": "ghost-cemetery.float.2",
+      "fmodules": [
+        {
+          "id": "fmod_ghost_cemetery_float_01",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_ghost_cemetery_01",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_ghost_cemetery_float_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -9,
+            -58,
+            18,
+            58
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "ghost-cemetery",
+      "store_whole": false
+    },
+    {
+      "id": "frm_ghost_cemetery_float_02",
+      "name": "ghost-cemetery.float.3",
+      "fmodules": [
+        {
+          "id": "fmod_ghost_cemetery_float_02",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_ghost_cemetery_02",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_ghost_cemetery_float_02_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -9,
+            -58,
+            18,
+            58
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "ghost-cemetery",
+      "store_whole": false
+    },
+    {
+      "id": "frm_ghost_cemetery_float_03",
+      "name": "ghost-cemetery.float.4",
+      "fmodules": [
+        {
+          "id": "fmod_ghost_cemetery_float_03",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_ghost_cemetery_03",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_ghost_cemetery_float_03_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -9,
+            -58,
+            18,
+            58
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "ghost-cemetery",
+      "store_whole": false
+    },
+    {
+      "id": "frm_ghost_halo_float_00",
+      "name": "ghost-halo.float.1",
+      "fmodules": [
+        {
+          "id": "fmod_ghost_halo_float_00",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_ghost_halo_00",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_ghost_halo_float_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -9,
+            -58,
+            18,
+            58
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "ghost-halo",
+      "store_whole": false
+    },
+    {
+      "id": "frm_ghost_halo_float_01",
+      "name": "ghost-halo.float.2",
+      "fmodules": [
+        {
+          "id": "fmod_ghost_halo_float_01",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_ghost_halo_01",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_ghost_halo_float_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -9,
+            -58,
+            18,
+            58
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "ghost-halo",
+      "store_whole": false
+    },
+    {
+      "id": "frm_ghost_halo_float_02",
+      "name": "ghost-halo.float.3",
+      "fmodules": [
+        {
+          "id": "fmod_ghost_halo_float_02",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_ghost_halo_02",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_ghost_halo_float_02_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -9,
+            -58,
+            18,
+            58
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "ghost-halo",
+      "store_whole": false
+    },
+    {
+      "id": "frm_ghost_halo_float_03",
+      "name": "ghost-halo.float.4",
+      "fmodules": [
+        {
+          "id": "fmod_ghost_halo_float_03",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_ghost_halo_03",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_ghost_halo_float_03_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -9,
+            -58,
+            18,
+            58
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "ghost-halo",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hell_gato_walk_00",
+      "name": "hell-gato.walk.1",
+      "fmodules": [
+        {
+          "id": "fmod_hell_gato_walk_00",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_hell_gato_00",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hell_gato_walk_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -28,
+            -40,
+            56,
+            40
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hell-gato",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hell_gato_walk_01",
+      "name": "hell-gato.walk.2",
+      "fmodules": [
+        {
+          "id": "fmod_hell_gato_walk_01",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_hell_gato_01",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hell_gato_walk_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -28,
+            -40,
+            56,
+            40
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hell-gato",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hell_gato_walk_02",
+      "name": "hell-gato.walk.3",
+      "fmodules": [
+        {
+          "id": "fmod_hell_gato_walk_02",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_hell_gato_02",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hell_gato_walk_02_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -28,
+            -40,
+            56,
+            40
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hell-gato",
+      "store_whole": false
+    },
+    {
+      "id": "frm_hell_gato_walk_03",
+      "name": "hell-gato.walk.4",
+      "fmodules": [
+        {
+          "id": "fmod_hell_gato_walk_03",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_hell_gato_03",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hell_gato_walk_03_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -28,
+            -40,
+            56,
+            40
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "hell-gato",
+      "store_whole": false
+    },
+    {
+      "id": "frm_spider_walk_00",
+      "name": "spider.walk.1",
+      "fmodules": [
+        {
+          "id": "fmod_spider_walk_00",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_spider_00",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_spider_walk_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -18,
+            24,
+            18
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "spider",
+      "store_whole": false
+    },
+    {
+      "id": "frm_spider_walk_01",
+      "name": "spider.walk.2",
+      "fmodules": [
+        {
+          "id": "fmod_spider_walk_01",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_spider_01",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_spider_walk_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -18,
+            24,
+            18
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "spider",
+      "store_whole": false
+    },
+    {
+      "id": "frm_spider_walk_02",
+      "name": "spider.walk.3",
+      "fmodules": [
+        {
+          "id": "fmod_spider_walk_02",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_spider_02",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_spider_walk_02_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -18,
+            24,
+            18
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "spider",
+      "store_whole": false
+    },
+    {
+      "id": "frm_spider_walk_03",
+      "name": "spider.walk.4",
+      "fmodules": [
+        {
+          "id": "fmod_spider_walk_03",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_spider_03",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_spider_walk_03_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -18,
+            24,
+            18
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "spider",
+      "store_whole": false
+    },
+    {
+      "id": "frm_thing_walk_00",
+      "name": "thing.walk.1",
+      "fmodules": [
+        {
+          "id": "fmod_thing_walk_00",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_thing_00",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_thing_walk_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -42,
+            20,
+            42
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "thing",
+      "store_whole": false
+    },
+    {
+      "id": "frm_thing_walk_01",
+      "name": "thing.walk.2",
+      "fmodules": [
+        {
+          "id": "fmod_thing_walk_01",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_thing_01",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_thing_walk_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -42,
+            20,
+            42
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "thing",
+      "store_whole": false
+    },
+    {
+      "id": "frm_thing_walk_02",
+      "name": "thing.walk.3",
+      "fmodules": [
+        {
+          "id": "fmod_thing_walk_02",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_thing_02",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_thing_walk_02_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -42,
+            20,
+            42
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "thing",
+      "store_whole": false
+    },
+    {
+      "id": "frm_thing_walk_03",
+      "name": "thing.walk.4",
+      "fmodules": [
+        {
+          "id": "fmod_thing_walk_03",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_thing_03",
+          "position": [
+            0.0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_thing_walk_03_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -42,
+            20,
+            42
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": [],
+      "group": "thing",
+      "store_whole": false
+    }
+  ],
+  "animations": [
+    {
+      "id": "anim_hunter_idle",
+      "name": "hunter.idle",
+      "group": "hunter",
+      "playback_type": "loop",
+      "loop_count": 0,
+      "fps": 6,
+      "loop_start": 0,
+      "next_animation_id": null,
+      "aframes": [
+        {
+          "frame_id": "frm_hunter_idle_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hunter_idle_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hunter_idle_02",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hunter_idle_03",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hunter_idle_04",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hunter_idle_05",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "anim_hunter_stand",
+      "name": "hunter.stand",
+      "group": "hunter",
+      "playback_type": "forward",
+      "loop_count": 0,
+      "fps": 1,
+      "loop_start": 0,
+      "next_animation_id": null,
+      "aframes": [
+        {
+          "frame_id": "frm_hunter_stand_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "anim_hunter_run",
+      "name": "hunter.run",
+      "group": "hunter",
+      "playback_type": "loop",
+      "loop_count": 0,
+      "fps": 14,
+      "loop_start": 0,
+      "next_animation_id": null,
+      "aframes": [
+        {
+          "frame_id": "frm_hunter_run_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hunter_run_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hunter_run_02",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hunter_run_03",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hunter_run_04",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hunter_run_05",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hunter_run_06",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hunter_run_07",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hunter_run_08",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hunter_run_09",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hunter_run_10",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hunter_run_11",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hunter_run_12",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hunter_run_13",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "anim_hunter_jump",
+      "name": "hunter.jump",
+      "group": "hunter",
+      "playback_type": "forward",
+      "loop_count": 0,
+      "fps": 8,
+      "loop_start": 0,
+      "next_animation_id": null,
+      "aframes": [
+        {
+          "frame_id": "frm_hunter_jump_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hunter_jump_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "anim_hunter_fall",
+      "name": "hunter.fall",
+      "group": "hunter",
+      "playback_type": "loop",
+      "loop_count": 0,
+      "fps": 6,
+      "loop_start": 0,
+      "next_animation_id": null,
+      "aframes": [
+        {
+          "frame_id": "frm_hunter_fall_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hunter_fall_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "anim_hunter_dash",
+      "name": "hunter.dash",
+      "group": "hunter",
+      "playback_type": "loop",
+      "loop_count": 0,
+      "fps": 8,
+      "loop_start": 0,
+      "next_animation_id": null,
+      "aframes": [
+        {
+          "frame_id": "frm_hunter_dash_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hunter_dash_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "anim_hunter_crouch",
+      "name": "hunter.crouch",
+      "group": "hunter",
+      "playback_type": "loop",
+      "loop_count": 0,
+      "fps": 6,
+      "loop_start": 0,
+      "next_animation_id": null,
+      "aframes": [
+        {
+          "frame_id": "frm_hunter_crouch_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hunter_crouch_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hunter_crouch_02",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "anim_hunter_crouch_shoot",
+      "name": "hunter.crouch-shoot",
+      "group": "hunter",
+      "playback_type": "forward",
+      "loop_count": 0,
+      "fps": 8,
+      "loop_start": 0,
+      "next_animation_id": null,
+      "aframes": [
+        {
+          "frame_id": "frm_hunter_crouch_shoot_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hunter_crouch_shoot_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hunter_crouch_shoot_02",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "anim_hunter_attack",
+      "name": "hunter.attack",
+      "group": "hunter",
+      "playback_type": "forward",
+      "loop_count": 0,
+      "fps": 12,
+      "loop_start": 0,
+      "next_animation_id": null,
+      "aframes": [
+        {
+          "frame_id": "frm_hunter_attack_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hunter_attack_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": [
+            {
+              "type_id": "evt_fire_projectile",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "frame_id": "frm_hunter_attack_02",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "anim_hunter_hurt",
+      "name": "hunter.hurt",
+      "group": "hunter",
+      "playback_type": "forward",
+      "loop_count": 0,
+      "fps": 8,
+      "loop_start": 0,
+      "next_animation_id": null,
+      "aframes": [
+        {
+          "frame_id": "frm_hunter_hurt_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hunter_hurt_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "anim_hero_idle",
+      "name": "hero.idle",
+      "group": "hero",
+      "playback_type": "loop",
+      "loop_count": 0,
+      "fps": 6,
+      "loop_start": 0,
+      "next_animation_id": null,
+      "aframes": [
+        {
+          "frame_id": "frm_hero_idle_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_idle_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_idle_02",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_idle_03",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "anim_hero_run",
+      "name": "hero.run",
+      "group": "hero",
+      "playback_type": "loop",
+      "loop_count": 0,
+      "fps": 10,
+      "loop_start": 0,
+      "next_animation_id": null,
+      "aframes": [
+        {
+          "frame_id": "frm_hero_run_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_run_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_run_02",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_run_03",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_run_04",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_run_05",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "anim_hero_jump",
+      "name": "hero.jump",
+      "group": "hero",
+      "playback_type": "forward",
+      "loop_count": 0,
+      "fps": 8,
+      "loop_start": 0,
+      "next_animation_id": null,
+      "aframes": [
+        {
+          "frame_id": "frm_hero_jump_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_jump_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "anim_hero_fall",
+      "name": "hero.fall",
+      "group": "hero",
+      "playback_type": "loop",
+      "loop_count": 0,
+      "fps": 4,
+      "loop_start": 0,
+      "next_animation_id": null,
+      "aframes": [
+        {
+          "frame_id": "frm_hero_fall_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_fall_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "anim_hero_dash",
+      "name": "hero.dash",
+      "group": "hero",
+      "playback_type": "loop",
+      "loop_count": 0,
+      "fps": 8,
+      "loop_start": 0,
+      "next_animation_id": null,
+      "aframes": [
+        {
+          "frame_id": "frm_hero_dash_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "anim_hero_crouch",
+      "name": "hero.crouch",
+      "group": "hero",
+      "playback_type": "loop",
+      "loop_count": 0,
+      "fps": 6,
+      "loop_start": 0,
+      "next_animation_id": null,
+      "aframes": [
+        {
+          "frame_id": "frm_hero_crouch_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "anim_hero_attack",
+      "name": "hero.attack",
+      "group": "hero",
+      "playback_type": "forward",
+      "loop_count": 0,
+      "fps": 12,
+      "loop_start": 0,
+      "next_animation_id": null,
+      "aframes": [
+        {
+          "frame_id": "frm_hero_attack_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_attack_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_attack_02",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": [
+            {
+              "type_id": "evt_melee_contact",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "frame_id": "frm_hero_attack_03",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_attack_04",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "anim_hero_hurt",
+      "name": "hero.hurt",
+      "group": "hero",
+      "playback_type": "forward",
+      "loop_count": 0,
+      "fps": 8,
+      "loop_start": 0,
+      "next_animation_id": null,
+      "aframes": [
+        {
+          "frame_id": "frm_hero_hurt_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "anim_skeleton_walk",
+      "name": "skeleton.walk",
+      "group": "skeleton",
+      "playback_type": "loop",
+      "loop_count": 0,
+      "fps": 8,
+      "loop_start": 0,
+      "next_animation_id": null,
+      "aframes": [
+        {
+          "frame_id": "frm_skeleton_walk_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_walk_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_walk_02",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_walk_03",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_walk_04",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_walk_05",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_walk_06",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_walk_07",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "anim_skeleton_rise",
+      "name": "skeleton.rise",
+      "group": "skeleton",
+      "playback_type": "forward",
+      "loop_count": 0,
+      "fps": 8,
+      "loop_start": 0,
+      "next_animation_id": null,
+      "aframes": [
+        {
+          "frame_id": "frm_skeleton_rise_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_rise_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_rise_02",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_rise_03",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_rise_04",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_rise_05",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "anim_skeleton_clothed_walk",
+      "name": "skeleton-clothed.walk",
+      "group": "skeleton-clothed",
+      "playback_type": "loop",
+      "loop_count": 0,
+      "fps": 8,
+      "loop_start": 0,
+      "next_animation_id": null,
+      "aframes": [
+        {
+          "frame_id": "frm_skeleton_clothed_walk_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_clothed_walk_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_clothed_walk_02",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_clothed_walk_03",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_clothed_walk_04",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_clothed_walk_05",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_clothed_walk_06",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_clothed_walk_07",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "anim_skeleton_clothed_rise",
+      "name": "skeleton-clothed.rise",
+      "group": "skeleton-clothed",
+      "playback_type": "forward",
+      "loop_count": 0,
+      "fps": 8,
+      "loop_start": 0,
+      "next_animation_id": null,
+      "aframes": [
+        {
+          "frame_id": "frm_skeleton_clothed_rise_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_clothed_rise_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_clothed_rise_02",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_clothed_rise_03",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_clothed_rise_04",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_clothed_rise_05",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "anim_ghost_float",
+      "name": "ghost.float",
+      "group": "ghost",
+      "playback_type": "loop",
+      "loop_count": 0,
+      "fps": 6,
+      "loop_start": 0,
+      "next_animation_id": null,
+      "aframes": [
+        {
+          "frame_id": "frm_ghost_float_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_ghost_float_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_ghost_float_02",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_ghost_float_03",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "anim_ghost_cemetery_float",
+      "name": "ghost-cemetery.float",
+      "group": "ghost-cemetery",
+      "playback_type": "loop",
+      "loop_count": 0,
+      "fps": 6,
+      "loop_start": 0,
+      "next_animation_id": null,
+      "aframes": [
+        {
+          "frame_id": "frm_ghost_cemetery_float_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_ghost_cemetery_float_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_ghost_cemetery_float_02",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_ghost_cemetery_float_03",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "anim_ghost_halo_float",
+      "name": "ghost-halo.float",
+      "group": "ghost-halo",
+      "playback_type": "loop",
+      "loop_count": 0,
+      "fps": 6,
+      "loop_start": 0,
+      "next_animation_id": null,
+      "aframes": [
+        {
+          "frame_id": "frm_ghost_halo_float_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_ghost_halo_float_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_ghost_halo_float_02",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_ghost_halo_float_03",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "anim_hell_gato_walk",
+      "name": "hell-gato.walk",
+      "group": "hell-gato",
+      "playback_type": "loop",
+      "loop_count": 0,
+      "fps": 8,
+      "loop_start": 0,
+      "next_animation_id": null,
+      "aframes": [
+        {
+          "frame_id": "frm_hell_gato_walk_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hell_gato_walk_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hell_gato_walk_02",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hell_gato_walk_03",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "anim_spider_walk",
+      "name": "spider.walk",
+      "group": "spider",
+      "playback_type": "loop",
+      "loop_count": 0,
+      "fps": 8,
+      "loop_start": 0,
+      "next_animation_id": null,
+      "aframes": [
+        {
+          "frame_id": "frm_spider_walk_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_spider_walk_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_spider_walk_02",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_spider_walk_03",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "anim_thing_walk",
+      "name": "thing.walk",
+      "group": "thing",
+      "playback_type": "loop",
+      "loop_count": 0,
+      "fps": 6,
+      "loop_start": 0,
+      "next_animation_id": null,
+      "aframes": [
+        {
+          "frame_id": "frm_thing_walk_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_thing_walk_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_thing_walk_02",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_thing_walk_03",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ]
+    }
+  ],
+  "timeline_scenes": [],
+  "mappings": [],
+  "collision_types": [
+    {
+      "id": "ctype_hit",
+      "name": "Hit",
+      "color": [
+        255,
+        40,
+        40
+      ]
+    },
+    {
+      "id": "ctype_hurt",
+      "name": "Hurt",
+      "color": [
+        70,
+        130,
+        255
+      ]
+    }
+  ],
+  "point_types": [
+    {
+      "id": "ptype_muzzle",
+      "name": "Muzzle",
+      "color": [
+        255,
+        220,
+        60
+      ]
+    }
+  ],
+  "event_types": [
+    {
+      "id": "evt_fire_projectile",
+      "name": "fire_projectile",
+      "color": [
+        255,
+        140,
+        40
+      ]
+    },
+    {
+      "id": "evt_melee_contact",
+      "name": "melee_contact",
+      "color": [
+        255,
+        80,
+        80
+      ]
+    }
+  ]
+}

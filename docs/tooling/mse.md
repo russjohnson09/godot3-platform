@@ -10,11 +10,19 @@ step events - with a documented JSON project format
 
 - Install: `ModularSpriteEditor-windows.zip` release asset ->
   `local/mse/` (gitignored). Examples pack alongside.
+- Project file: `godot/assets/characters/characters.mse.json` -
+  **tracked**, lives next to the strips it references (image
+  `file_path`s are relative like `hunter/idle.png`). Seeded from
+  `characters.json` + `anim_offsets.json` by
+  `scripts/gen-mse-project.py` (one-off bootstrap; the file is
+  edited in MSE from then on, never regenerated).
 - Ownership flip: the MSE project file becomes the source of truth
   for axes, hit/hurt boxes, and frame events. `characters.json`
   shrinks to gameplay constants (or becomes generated output) - the
   events-in-`characters.json` rule in `architecture/animation.md`
   is superseded once migration lands.
+- Not ported (no MSE home): `playable`, `sprite_y`, `melee`,
+  `attack_time`, `cell`, `order` - stay in `characters.json`.
 - Format churn risk: single-author project, format version bumps
   are frequent. Importers must hard-check `format_version`.
 
