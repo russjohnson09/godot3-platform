@@ -142,8 +142,9 @@ func _update_velocity(delta: float) -> void:
 		# Dash end doesn't stand you up under a low ceiling - the
 		# slide continues in the last input direction until the
 		# standing body fits again. Half a second off the floor
-		# breaks the crouch and gravity takes over.
-		if _air_time >= SLIDE_AIR_TIME or (_dash_timer <= 0 and _can_stand()):
+		# breaks the crouch and gravity takes over. The headroom
+		# check guards every stand-up, including the air timeout.
+		if (_air_time >= SLIDE_AIR_TIME or _dash_timer <= 0) and _can_stand():
 			_sliding = false
 			_set_body(_stand_rect)
 		return

@@ -42,7 +42,8 @@ will move as the game gets played; nothing below is a contract.
   fits - the game never stands you into a ceiling.
 - Air limit: being off the floor for more than a beat (~half a
   second) breaks the crouch - stand and fall. Sliding off a ledge
-  glides flat for up to that limit.
+  glides flat for up to that limit. The headroom check guards every
+  stand-up, timeout included - no standing into a ceiling, ever.
 - Jump presses during a slide are eaten - no pop-jump on stand.
 
 ## Attack

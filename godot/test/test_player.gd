@@ -209,6 +209,25 @@ func test_airborne_slide_forces_stand_after_half_second():
 	assert_false(_player._sliding, "air time broke the crouch")
 	assert_eq(_player.get_state(), "fall")
 
+func test_airborne_timeout_does_not_stand_into_ceiling():
+	# Gliding under a ceiling past a ledge: the air timeout fires while
+	# blocked - the headroom check must still prevent standing up.
+	_slab(Vector2(-180, -39), Vector2(70, 4))  # ceiling over the floor edge and the void
+	_player.dash_time = 5.0
+	yield(_settle(), "completed")
+	Input.action_press("dash")  # held dash slides left, under, then off the ledge
+	var saw_timeout_blocked := false
+	for _i in 90:
+		yield(get_tree(), "physics_frame")
+		if not _player.is_on_floor() and _player._air_time > 0.5:
+			saw_timeout_blocked = true
+			assert_true(_player._sliding,
+				"air timeout fired while blocked - still sliding, no stand-up")
+			break
+	Input.action_release("dash")
+	assert_true(saw_timeout_blocked,
+		"slide was airborne past the timeout while under the ceiling")
+
 func test_attack_stops_movement():
 	# A swing roots the hero - run input is ignored while it plays out.
 	yield(_settle(), "completed")
