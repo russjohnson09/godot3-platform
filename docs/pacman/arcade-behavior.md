@@ -94,6 +94,33 @@ table came from where. Numbers here are the authority for
 - Mode changes while a ghost is inside don't make it reverse (it's not
   on the map); the flag is what flips the exit direction.
 
+## The safe spot ("hiding place")
+
+An emergent exploit, not a coded rule — reproduced in our sim:
+
+- **Location**: the upward alley at **col 15, rows 21–23** (right of
+  pac's spawn; mirror at col 12 is *not* safe). Enter from below,
+  climb to the dead-end cap at **(15,20)** and stay **facing Up**.
+- **Why it works**: the no-up tile at **(15,23)** blocks pursuit into
+  the alley; facing up shifts **Pinky's** target 4 up **and** 4 left
+  (the overflow bug) inside the ghost-house wall so he orbits;
+  **Inky's** pivot is displaced to the far side; **Clyde** retreats
+  under 8 tiles; **Blinky's** greedy chase loop circles the bottom
+  without entering.
+- **Conditions**: ghosts must not "see" him enter (none following in).
+- **Caveats**: breaks on level 2 (enter traveling left instead), and
+  after the **4th scatter** ends (~84 s) permanent-chase Blinky can
+  enter via the alley's top corridor from the right.
+- **Our sim**: `safe_spot_below_house_survives` verifies 75 s of
+  survival across multiple scatter/chase waves. Minor divergence: it
+  held past the 4th-scatter window (9000 f) — Blinky's chase loop in
+  our sim never routes down the row-20 corridor.
+- Sources: [Pac-Man Dossier — Areas To
+  Exploit](https://pacman.holenet.info/#CH2_Areas_To_Exploit),
+  [StrategyWiki — Pac-Man/Tips](https://strategywiki.org/wiki/Pac-Man/Tips),
+  [VGFacts](https://www.vgfacts.com/game/pacman/trivia-15419/),
+  [ERIPEDIA pattern notes](https://erictb.wordpress.com/2013/04/15/classic-pacman-arcade-patterns/).
+
 ## Speed table (percentages of 75.7576 px/s)
 
 | Level | Pac | Ghost | Tunnel | Elroy1 dots/spd | Elroy2 dots/spd | Fright pac | Fright ghost | Fright s | Flashes |

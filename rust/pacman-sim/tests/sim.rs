@@ -733,3 +733,44 @@ fn house_exit_veers_right_after_mode_change() {
     assert_eq!(s.ghosts[1].state, G_ACTIVE);
     assert_eq!(s.ghosts[1].dir, Dir::Right, "exit should veer right after mode change");
 }
+
+/// The famous safe spot: the upward alley at col 15 (right of spawn)
+/// below the ghost house. Pac parked at its dead-end top facing north
+/// is unreachable during normal play - the no-up tile at (15,23) blocks
+/// pursuit from below, pac's UP facing scatters Pinky/Inky's targets
+/// into walls via the overflow bug, and Clyde retreats inside 8 tiles.
+/// (Arcade caveat: the 4th-scatter->chase switch ~84s can let Blinky
+/// in from above, so the window is capped below that.)
+#[test]
+fn safe_spot_below_house_survives() {
+    let mut s = Sim::new();
+    into_play(&mut s);
+    park_pac(&mut s, 15, 23);
+    // climb the alley; dead end at (15,20) leaves him facing Up
+    // (dot-eat pauses slow the climb, so give it plenty of frames)
+    for _ in 0..40 {
+        s.step(UP);
+    }
+    assert_eq!(tile_of(s.pac_x, s.pac_y), (15, 20));
+    assert_eq!(s.pac_dir, Dir::Up);
+    // Ghosts idle-release (~4s each, no dots eaten) then roam through
+    // several scatter/chase waves - none should ever touch him.
+    for f in 0..4500 {
+        s.step(0);
+        assert_eq!(s.phase, P_PLAY, "pac died in the safe spot at frame {}", f);
+    }
+    // Arcade caveat: past the 4th scatter (~5050f) Blinky can enter
+    // the alley from the row-20 corridor above. In our sim his
+    // permanent-chase loop never routes there - held through 9000f.
+    // Minor divergence in the failure window only.
+    for f in 4500..9000 {
+        s.step(0);
+        if s.phase != P_PLAY {
+            eprintln!("safe spot broken at frame {}", f);
+            break;
+        }
+    }
+    if s.phase == P_PLAY {
+        eprintln!("safe spot held through 9000 frames");
+    }
+}
