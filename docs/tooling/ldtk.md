@@ -27,7 +27,12 @@ emits a `.tscn`, matching the generated-artifact pattern used for
   (`../assets/environment/saset/earth_fog.png`).
 - Output: `godot/scenes/level_1.tscn` - generated, committed; rerun
   the script after editing in LDtk. CI regenerates + diffs it
-  (`development/ci.md`), so a stale `.tscn` fails the build.
+  (`development/ci.md`), so a stale `.tscn` fails the build. Do not
+  hand-edit the `.tscn` in the editor - a save rewrites it
+  (drops default-valued props, renumbers resources) and trips the
+  check. For dressing LDtk can't express (parallax, HUD), wrap the
+  generated scene in a hand-owned host `.tscn` and tweak the
+  instance there.
 - Pinned format: JSON schema **1.5.3** (LDtk's format churns; the
   converter reads `levels[].layerInstances`, `intGridCsv`,
   `gridTiles`, `entityInstances` - bump-check on upgrade).
