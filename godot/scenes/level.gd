@@ -15,6 +15,12 @@ var _pause: CanvasLayer = null
 
 func _ready() -> void:
 	Session.current_level = level_id
+	# Music must sit on the bgm bus - set in code too, since an
+	# editor re-save can strip the tscn property if the editor's
+	# AudioServer had not loaded the bus layout yet.
+	var music := get_node_or_null("Music")
+	if music != null:
+		music.bus = "bgm"
 	_pause = PAUSE_MENU.instance()
 	_pause.exit_scene = exit_scene
 	_pause.debug_levels = debug_levels

@@ -188,6 +188,12 @@ func test_door_labels_target_name() -> void:
 	var ow: Node2D = add_child_autofree(load(OVERWORLD_SCENE).instance())
 	assert_eq(ow.get_node("Door_1/Label").text, "LEVEL 1")
 
+func test_overworld_wrapper_music_on_bgm_bus() -> void:
+	var w: Node2D = add_child_autofree(load("res://scenes/overworld.tscn").instance())
+	# level.gd enforces the bus in code - an editor re-save stripping
+	# the tscn prop must not silently move music off the bgm bus.
+	assert_eq(w.get_node("Music").bus, "bgm")
+
 func test_wrapper_has_pause_and_music() -> void:
 	var w: Node2D = add_child_autofree(load(WRAPPER_SCENE).instance())
 	var music: AudioStreamPlayer = w.get_node("Music")
