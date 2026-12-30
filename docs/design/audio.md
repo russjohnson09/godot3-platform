@@ -3,7 +3,10 @@
 Simple WAV sound effects. Music is OGG (compressed, looped via the
 `.ogg.import` `loop` flag) in `godot/audio/music/` - intro plays
 `ghost-town.ogg` via an `AudioStreamPlayer`
-(non-positional, autoplay in the scene file).
+(non-positional, autoplay in the scene file). LDtk stages do the
+same: each hand-owned wrapper scene (`scenes/level_*.tscn`,
+`overworld.tscn`) carries its own `Music` AudioStreamPlayer - the
+generated scene stays silent, the track choice is per-stage.
 
 ## Rules
 

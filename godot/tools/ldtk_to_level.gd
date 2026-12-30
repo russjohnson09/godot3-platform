@@ -158,13 +158,14 @@ func _tile_data(tm: TileMap) -> String:
 func _compose(level: Dictionary, tile_data: String) -> String:
 	var ents := _entities(level)
 	var lines := [
-		"[gd_scene load_steps=7 format=2]", "",
+		"[gd_scene load_steps=8 format=2]", "",
 		"[ext_resource path=\"res://assets/environment/saset/saset.tres\" type=\"TileSet\" id=1]",
 		"[ext_resource path=\"res://scenes/player.tscn\" type=\"PackedScene\" id=2]",
 		"[ext_resource path=\"res://scenes/moving_platform.tscn\" type=\"PackedScene\" id=3]",
 		"[ext_resource path=\"res://scripts/spawn_manager.gd\" type=\"Script\" id=4]",
 		"[ext_resource path=\"res://scripts/spawn_marker.gd\" type=\"Script\" id=5]",
-		"[ext_resource path=\"res://scenes/checkpoint.tscn\" type=\"PackedScene\" id=6]", "",
+		"[ext_resource path=\"res://scenes/checkpoint.tscn\" type=\"PackedScene\" id=6]",
+		"[ext_resource path=\"res://scenes/door.tscn\" type=\"PackedScene\" id=7]", "",
 		"[node name=\"%s\" type=\"Node2D\"]" % _pascal(level["identifier"]), "",
 		"[node name=\"Ground\" type=\"TileMap\" parent=\".\"]",
 		"tile_set = ExtResource( 1 )",
@@ -174,12 +175,12 @@ func _compose(level: Dictionary, tile_data: String) -> String:
 		"[node name=\"Spawns\" type=\"Node2D\" parent=\".\"]",
 		"script = ExtResource( 4 )"]
 	lines += ents["markers"] + ents["player"] + ents["checkpoints"] \
-		+ ents["platforms"]
+		+ ents["doors"] + ents["platforms"]
 	return "\n".join(lines) + "\n"
 
 func _entities(level: Dictionary) -> Dictionary:
 	var out := {"markers": [], "player": [], "checkpoints": [],
-		"platforms": []}
+		"doors": [], "platforms": []}
 	var counts := {}
 	for e in _layer(level, "Entities").get("entityInstances", []):
 		var name: String = e["__identifier"]
@@ -191,6 +192,8 @@ func _entities(level: Dictionary) -> Dictionary:
 				out["player"] += _player_node(pos, level)
 			"Checkpoint":
 				out["checkpoints"] += _checkpoint_node(node_name, pos)
+			"Door":
+				out["doors"] += _door_node(node_name, pos, e)
 			"MovingPlatform":
 				out["platforms"] += _platform_node(node_name, pos, e)
 			_:
@@ -232,6 +235,14 @@ func _checkpoint_node(node_name: String, pos: Vector2) -> Array:
 	return ["",
 		"[node name=\"%s\" parent=\".\" instance=ExtResource( 6 )]" % node_name,
 		"position = Vector2( %s, %s )" % [pos.x, pos.y]]
+
+func _door_node(node_name: String, pos: Vector2, e: Dictionary) -> Array:
+	var f := _fields(e)
+	return ["",
+		"[node name=\"%s\" parent=\".\" instance=ExtResource( 7 )]" % node_name,
+		"position = Vector2( %s, %s )" % [pos.x, pos.y],
+		"id = \"%s\"" % f.get("id", ""),
+		"to = \"%s\"" % f.get("to", "")]
 
 func _platform_node(node_name: String, pos: Vector2, e: Dictionary) -> Array:
 	var f := _fields(e)

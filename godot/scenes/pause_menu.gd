@@ -7,9 +7,10 @@ extends CanvasLayer
 signal toggle_changed(on)
 
 const TITLE_SCENE := "res://scenes/game_start.tscn"
-const NAMES := ["resume", "title screen", "quit"]
+const NAMES := ["resume", "title screen", "exit stage", "quit"]
 
 var title_scene := TITLE_SCENE # where "title screen" leads
+var exit_scene := "" # non-empty adds an "exit stage" row
 var controls_text := "" # per-game instructions; shown while paused
 var toggle_name := "" # extra on/off row after "resume" when non-empty
 var toggle_on := false
@@ -20,8 +21,10 @@ var _frames := 0
 onready var _options := [
 	$Center/Panel/VBox/Options/Resume,
 	$Center/Panel/VBox/Options/TitleScreen,
+	$Center/Panel/VBox/Options/ExitStage,
 	$Center/Panel/VBox/Options/Quit,
 ]
+onready var _exit: Label = $Center/Panel/VBox/Options/ExitStage
 onready var _toggle: Label = $Center/Panel/VBox/Options/Debug
 
 func _ready() -> void:
@@ -70,6 +73,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _nav() -> Array:
 	var nav := _options.duplicate()
+	if exit_scene == "":
+		nav.erase(_exit)
 	if toggle_name != "":
 		nav.insert(1, _toggle)
 	return nav
@@ -83,6 +88,7 @@ func _refresh() -> void:
 	controls.text = controls_text
 	controls.visible = controls_text != ""
 	_toggle.visible = toggle_name != ""
+	_exit.visible = exit_scene != ""
 	var nav := _nav()
 	for i in nav.size():
 		var name: String = NAMES[_options.find(nav[i])]
@@ -104,4 +110,7 @@ func _activate(index: int) -> void:
 			close()
 			get_tree().change_scene(title_scene)
 		2:
+			close()
+			get_tree().change_scene(exit_scene)
+		3:
 			get_tree().quit()

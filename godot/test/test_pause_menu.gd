@@ -50,6 +50,16 @@ func test_menu_move_and_activate_resume():
 	assert_false(get_tree().paused)
 	assert_false(menu.visible)
 
+func test_exit_stage_row_gated_by_exit_scene():
+	var menu: CanvasLayer = add_child_autofree(load(MENU_SCENE).instance())
+	menu.open()
+	assert_false(menu._exit.visible)
+	assert_false(menu._nav().has(menu._exit))
+	menu.exit_scene = "res://scenes/overworld.tscn"
+	menu.open()
+	assert_true(menu._exit.visible)
+	assert_true(menu._nav().has(menu._exit))
+
 func test_menu_pause_mode_survives_pause():
 	var menu: CanvasLayer = add_child_autofree(load(MENU_SCENE).instance())
 	menu.open()

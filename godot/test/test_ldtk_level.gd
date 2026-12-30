@@ -9,6 +9,7 @@ extends "res://addons/gut/test.gd"
 
 const LEVEL_SCENE := "res://scenes/ldtk_generated/_level_1.tscn"
 const LEVEL2_SCENE := "res://scenes/ldtk_generated/_level_2.tscn"
+const OVERWORLD_SCENE := "res://scenes/ldtk_generated/_overworld.tscn"
 const WRAPPER_SCENE := "res://scenes/level_1.tscn"
 
 var _scene: Node2D = null
@@ -119,3 +120,40 @@ func test_checkpoint_touched_then_fall_respawns_there() -> void:
 	yield(_settle(10), "completed")
 	assert_almost_eq(p.position.x, cp.position.x, 1.0)
 	assert_almost_eq(p.position.y, cp.position.y, 1.0)
+
+func test_overworld_doors_target_levels() -> void:
+	_scene.free()
+	var ow: Node2D = add_child_autofree(load(OVERWORLD_SCENE).instance())
+	assert_eq(ow.get_node("Door_1").id, "level_1")
+	assert_eq(ow.get_node("Door_1").to, "level_1")
+	assert_eq(ow.get_node("Door_2").to, "level_2")
+
+func test_level_exit_returns_to_its_overworld_door() -> void:
+	assert_eq(_scene.get_node("Door_1").id, "exit")
+	assert_eq(_scene.get_node("Door_1").to, "overworld/level_1")
+
+func test_door_labels_target_name() -> void:
+	_scene.free()
+	var ow: Node2D = add_child_autofree(load(OVERWORLD_SCENE).instance())
+	assert_eq(ow.get_node("Door_1/Label").text, "LEVEL 1")
+
+func test_wrapper_has_pause_and_music() -> void:
+	var w: Node2D = add_child_autofree(load(WRAPPER_SCENE).instance())
+	var music: AudioStreamPlayer = w.get_node("Music")
+	assert_not_null(music.stream)
+	assert_true(music.stream is AudioStreamOGGVorbis)
+	assert_true(music.autoplay)
+	yield(get_tree(), "idle_frame")
+	var pause: CanvasLayer = w.get_node("PauseMenu")
+	assert_not_null(pause)
+	assert_eq(pause.exit_scene, "res://scenes/overworld.tscn")
+
+func test_arrive_door_spawns_player_at_it() -> void:
+	_scene.free()
+	Session.arrive_door = "level_2"
+	var ow: Node2D = add_child_autofree(load(OVERWORLD_SCENE).instance())
+	var p: KinematicBody2D = ow.get_node("Player")
+	var d: Node2D = ow.get_node("Door_2")
+	assert_almost_eq(p.position.x, d.position.x, 0.5)
+	assert_almost_eq(p.position.y, d.position.y, 0.5)
+	Session.arrive_door = ""

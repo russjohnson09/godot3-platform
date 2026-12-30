@@ -15,6 +15,7 @@ Small, single-topic files grouped by category. Update this index when adding or 
 | `design/art-direction.md` | Target visual fidelity (SNES 16-bit pixel art) |
 | `design/audio.md` | WAV SFX rules and playback nodes |
 | `design/combat.md` | Health/damage model (integer-only values) |
+| `design/levels.md` | Overworld-as-level, door travel, exits, arrive-at-door state |
 | `design/movement.md` | Player movement decisions so far - run/jump/backdash-slide/attack feel, engine-independent |
 | `design/spawning.md` | MMX scroll-respawn: spawn points gate enemy instances by camera window |
 | `carbon_footprint/README.md` | Devin CLI CO2e estimate from measured token usage (+ methodology, results) |

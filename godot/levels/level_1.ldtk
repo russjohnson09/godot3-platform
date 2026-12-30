@@ -731,6 +731,129 @@
     "pivotY": 1.0,
     "showName": true,
     "fieldDefs": []
+   },
+   {
+    "identifier": "Door",
+    "uid": 14,
+    "tags": [],
+    "doc": null,
+    "exportToToc": false,
+    "allowOutOfBounds": true,
+    "limitScope": "InLevel",
+    "limitBehavior": "MoveLastOne",
+    "renderMode": "Rectangle",
+    "tileRenderMode": "FitInside",
+    "tileRect": null,
+    "uiTileRect": null,
+    "nineSliceBorders": [],
+    "maxCount": 0,
+    "limitBehavior__unused": null,
+    "tileId": null,
+    "tilesetId": null,
+    "tileOpacity": 1.0,
+    "fillOpacity": 0.12,
+    "lineOpacity": 0.0,
+    "hollow": false,
+    "color": "#B0578D",
+    "width": 40,
+    "height": 48,
+    "resizableX": false,
+    "resizableY": false,
+    "keepAspectRatio": false,
+    "tileOpacity__unused": null,
+    "minWidth": null,
+    "maxWidth": null,
+    "minHeight": null,
+    "maxHeight": null,
+    "pivotX": 0.5,
+    "pivotY": 1.0,
+    "showName": true,
+    "fieldDefs": [
+     {
+      "uid": 120,
+      "identifier": "id",
+      "doc": null,
+      "__type": "String",
+      "type": "F_String",
+      "isArray": false,
+      "canBeNull": false,
+      "arrayMinLength": null,
+      "arrayMaxLength": null,
+      "editorDisplayMode": "NameAndValue",
+      "editorDisplayScale": 1.0,
+      "editorDisplayPos": "Above",
+      "editorLinkStyle": "StraightArrow",
+      "editorDisplayColor": null,
+      "editorAlwaysShow": false,
+      "editorShowInWorld": true,
+      "editorCutLongValues": true,
+      "editorTextSuffix": null,
+      "editorTextPrefix": null,
+      "useForSmartColor": false,
+      "min": null,
+      "max": null,
+      "regex": null,
+      "acceptFileTypes": null,
+      "defaultOverride": {
+       "id": "V_String",
+       "params": [
+        ""
+       ]
+      },
+      "textLanguageMode": null,
+      "symmetricalRef": false,
+      "autoChainRef": true,
+      "allowOutOfLevelRef": false,
+      "allowedRefs": "OnlySame",
+      "allowedRefsEntityUid": null,
+      "allowedRefTags": [],
+      "tilesetUid": null,
+      "searchable": false,
+      "exportToToc": false
+     },
+     {
+      "uid": 121,
+      "identifier": "to",
+      "doc": null,
+      "__type": "String",
+      "type": "F_String",
+      "isArray": false,
+      "canBeNull": false,
+      "arrayMinLength": null,
+      "arrayMaxLength": null,
+      "editorDisplayMode": "NameAndValue",
+      "editorDisplayScale": 1.0,
+      "editorDisplayPos": "Above",
+      "editorLinkStyle": "StraightArrow",
+      "editorDisplayColor": null,
+      "editorAlwaysShow": false,
+      "editorShowInWorld": true,
+      "editorCutLongValues": true,
+      "editorTextSuffix": null,
+      "editorTextPrefix": null,
+      "useForSmartColor": false,
+      "min": null,
+      "max": null,
+      "regex": null,
+      "acceptFileTypes": null,
+      "defaultOverride": {
+       "id": "V_String",
+       "params": [
+        ""
+       ]
+      },
+      "textLanguageMode": null,
+      "symmetricalRef": false,
+      "autoChainRef": true,
+      "allowOutOfLevelRef": false,
+      "allowedRefs": "OnlySame",
+      "allowedRefsEntityUid": null,
+      "allowedRefTags": [],
+      "tilesetUid": null,
+      "searchable": false,
+      "exportToToc": false
+     }
+    ]
    }
   ],
   "tilesets": [
@@ -2144,6 +2267,62 @@
            "id": "V_Float",
            "params": [
             0.5
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "__identifier": "Door",
+       "__grid": [
+        188,
+        13
+       ],
+       "__pivot": [
+        0.5,
+        1.0
+       ],
+       "__tags": [],
+       "__tile": null,
+       "__smartColor": "#B0578D",
+       "__worldX": null,
+       "__worldY": null,
+       "defUid": 14,
+       "iid": "abeb6b75-4673-4c07-8bdc-9cdeea5ccadf",
+       "px": [
+        3016,
+        208
+       ],
+       "width": 40,
+       "height": 48,
+       "fieldInstances": [
+        {
+         "__identifier": "id",
+         "__type": "String",
+         "__value": "exit",
+         "__tile": null,
+         "defUid": 120,
+         "realEditorValues": [
+          {
+           "id": "V_String",
+           "params": [
+            "exit"
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "to",
+         "__type": "String",
+         "__value": "overworld/level_1",
+         "__tile": null,
+         "defUid": 121,
+         "realEditorValues": [
+          {
+           "id": "V_String",
+           "params": [
+            "overworld/level_1"
            ]
           }
          ]

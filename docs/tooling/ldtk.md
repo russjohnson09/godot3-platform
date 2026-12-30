@@ -52,7 +52,7 @@ emits a `.tscn`, matching the generated-artifact pattern used for
 |---|---|
 | IntGrid `Solid` (value 1) | `Ground` TileMap cells - art resolved through the SASET blob-47 mask/depth tables (`gothic-side-scroller-tileset.json`), same rules as `gen_saset_tileset.gd` |
 | Tiles `Decor` | same TileMap at explicit `autotile_coord` (fringe/stamps - decorative, no bound shapes) |
-| Entities | `Enemy` -> `SpawnMarker` under `Spawns` (`spawn_manager.gd`); `PlayerStart` -> player instance + camera limits; `Checkpoint` -> `checkpoint.tscn` lamp (respawn point); `MovingPlatform` -> `moving_platform.tscn` |
+| Entities | `Enemy` -> `SpawnMarker` under `Spawns` (`spawn_manager.gd`); `PlayerStart` -> player instance + camera limits; `Checkpoint` -> `checkpoint.tscn` lamp (respawn point); `Door` -> `door.tscn` (scene travel, `design/levels.md`); `MovingPlatform` -> `moving_platform.tscn` |
 
 Terrain is painted as **solid/not-solid only** - LDtk autotile rules
 are unused; the converter owns mask resolution so art logic lives in
@@ -68,6 +68,7 @@ are cell coords - converter multiplies by grid size.
 | `hp`, `speed`, `patrol_min`, `patrol_max`, `facing` | same-named exports |
 | `respawn` (bool) | `spawn_marker.gd` `respawn` |
 | `MovingPlatform.offset/speed/wait` | `moving_platform.tscn` exports |
+| `Door.id`, `Door.to` (strings) | `door.gd` exports - `to` is `"scene"` or `"scene/door_id"` |
 
 Generated scenes also pin the player camera to the level bounds
 (`limit_*` from `pxWid`/`pxHei`) - required for pit-death respawn

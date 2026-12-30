@@ -51,6 +51,10 @@ align = 1
 text = "title screen"
 align = 1
 
+[node name="ExitStage" type="Label" parent="Center/Panel/VBox/Options"]
+visible = false
+align = 1
+
 [node name="Quit" type="Label" parent="Center/Panel/VBox/Options"]
 text = "quit"
 align = 1

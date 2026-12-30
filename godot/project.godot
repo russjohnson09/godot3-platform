@@ -34,6 +34,7 @@ run/main_scene="res://scenes/raspberry_pi_startup.tscn"
 
 Pi="*res://autoload/pi.gd"
 WinSnap="*res://autoload/window_snap.gd"
+Session="*res://autoload/session.gd"
 
 [display]
 
