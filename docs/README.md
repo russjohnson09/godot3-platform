@@ -15,6 +15,7 @@ Small, single-topic files grouped by category. Update this index when adding or 
 | `design/audio.md` | WAV SFX rules and playback nodes |
 | `design/combat.md` | Health/damage model (integer-only values) |
 | `data/characters-json.md` | characters.json / anim_offsets.json schema, coordinates, registry |
+| `development/artifacts.md` | Artifact chain: design -> source -> builds; reproducibility rule |
 | `development/builds.md` | Export/verify commands per platform |
 | `development/ci.md` | GitHub Actions workflow (tests + exports) |
 | `development/toolchain.md` | Pinned Godot/FRT/GUT versions and coupling rules |
