@@ -8,6 +8,7 @@ extends "res://addons/gut/test.gd"
 # generated scene).
 
 const LEVEL_SCENE := "res://scenes/ldtk_generated/_level_1.tscn"
+const LEVEL2_SCENE := "res://scenes/ldtk_generated/_level_2.tscn"
 const WRAPPER_SCENE := "res://scenes/level_1.tscn"
 
 var _scene: Node2D = null
@@ -83,3 +84,38 @@ func test_player_lands_on_converted_floor() -> void:
 	yield(_settle(60), "completed")
 	assert_true(p.is_on_floor())
 	assert_between(p.position.y, 206.0, 210.0)  # feet on row-13 top
+
+func test_player_camera_limited_to_level() -> void:
+	var cam: Camera2D = _scene.get_node("Player/Camera")
+	assert_eq(cam.limit_right, 3072)
+	assert_eq(cam.limit_bottom, 320)
+
+func test_level2_emits_checkpoints() -> void:
+	_scene.free()  # both levels sit at world origin - isolate level 2
+	var s2: Node2D = add_child_autofree(load(LEVEL2_SCENE).instance())
+	assert_eq(s2.get_node("Checkpoint_1").position, Vector2(376, 272))
+	assert_eq(s2.get_node("Checkpoint_2").position, Vector2(1528, 272))
+	assert_eq(s2.get_node("Checkpoint_3").position, Vector2(2440, 224))
+	assert_eq(s2.get_node("Player/Camera").limit_bottom, 384)
+
+func test_fall_below_view_respawns_at_start() -> void:
+	var p: KinematicBody2D = _scene.get_node("Player")
+	yield(_settle(30), "completed")
+	p.position = Vector2(300, 2000)  # deep below the level
+	p.velocity.y = 200
+	yield(_settle(10), "completed")
+	assert_true(p.position.y < 400)
+
+func test_checkpoint_touched_then_fall_respawns_there() -> void:
+	_scene.free()  # both levels sit at world origin - isolate level 2
+	var s2: Node2D = add_child_autofree(load(LEVEL2_SCENE).instance())
+	var p: KinematicBody2D = s2.get_node("Player")
+	var cp: Node2D = s2.get_node("Checkpoint_1")
+	yield(_settle(5), "completed")
+	cp._on_body_entered(p)
+	assert_eq(cp.get_node("Lamp").animation, "lighting")
+	p.position = Vector2(cp.position.x, 2000)
+	p.velocity.y = 200
+	yield(_settle(10), "completed")
+	assert_almost_eq(p.position.x, cp.position.x, 1.0)
+	assert_almost_eq(p.position.y, cp.position.y, 1.0)

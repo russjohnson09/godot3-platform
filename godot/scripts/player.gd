@@ -19,6 +19,7 @@ const JUMP_BUFFER := 0.12
 const JUMP_CUT := 0.5
 const COYOTE_TIME := 0.1
 const SLIDE_AIR_TIME := 0.5
+const FALL_MARGIN := 16.0
 
 export var character := "hero"  # FRAMES_BUILDER.DEFAULT
 export var run_speed := 100.0
@@ -46,6 +47,7 @@ var _air_carry := Vector2.ZERO
 var _floor_vel := Vector2.ZERO
 var _stand_rect := Rect2(-8, -44, 8, 0)
 var _crouch_rect := Rect2()
+var _respawn_point := Vector2.ZERO
 
 onready var _sprite: AnimatedSprite = $Sprite
 onready var _col: CollisionShape2D = $CollisionShape
@@ -54,6 +56,10 @@ func _ready() -> void:
 	_sprite.connect("frame_changed", self, "_on_frame_changed")
 	_apply_character()
 	_sprite.play("idle")
+	_respawn_point = global_position
+
+func set_respawn(point: Vector2) -> void:
+	_respawn_point = point
 
 func _apply_character() -> void:
 	_sprite.frames = FRAMES_BUILDER.build(character)
@@ -111,6 +117,23 @@ func _physics_process(delta: float) -> void:
 	_check_landed()
 	_update_facing()
 	_update_animation()
+	_check_fell()
+
+func _check_fell() -> void:
+	# Pit death: feet drop fully below the camera window -> respawn
+	# at the last checkpoint touched (docs/design/spawning.md).
+	# Only with an active 2D camera - its limits are what let the
+	# player leave the window at all.
+	var xf := get_viewport().get_canvas_transform()
+	if xf == Transform2D() or velocity.y <= 0:
+		return
+	var view: Rect2 = xf.affine_inverse().xform(
+		Rect2(Vector2.ZERO, get_viewport().get_visible_rect().size))
+	if global_position.y > view.end.y + FALL_MARGIN:
+		global_position = _respawn_point
+		velocity = Vector2.ZERO
+		_air_carry = Vector2.ZERO
+		_floor_vel = Vector2.ZERO
 
 func get_state() -> String:
 	return String(_sprite.animation)

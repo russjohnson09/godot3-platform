@@ -16,6 +16,19 @@ window; everything else is dormant data.
 - The window is the camera view grown by a margin (~3 cells), so
   spawns activate just before they could be seen.
 
+## Pit death and checkpoints
+
+- Leaving the camera window is death for the player too - falling
+  past the view bottom respawns at the last point touched.
+- This only works because generated levels pin the camera to the
+  level bounds (`limit_bottom`): a fully-following camera would
+  keep the player on screen forever. `ldtk_to_level.gd` emits the
+  limits from the level's `pxWid`/`pxHei`.
+- Checkpoints are `checkpoint.tscn` lamps instanced from the LDtk
+  `Checkpoint` entity: first touch lights the lamp (off ->
+  lighting -> burning) and sets the player's respawn point. The
+  respawn point defaults to the `PlayerStart` position.
+
 ## Why
 
 - Stylistic: the world genuinely only exists near the camera, like

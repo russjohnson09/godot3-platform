@@ -158,12 +158,13 @@ func _tile_data(tm: TileMap) -> String:
 func _compose(level: Dictionary, tile_data: String) -> String:
 	var ents := _entities(level)
 	var lines := [
-		"[gd_scene load_steps=6 format=2]", "",
+		"[gd_scene load_steps=7 format=2]", "",
 		"[ext_resource path=\"res://assets/environment/saset/saset.tres\" type=\"TileSet\" id=1]",
 		"[ext_resource path=\"res://scenes/player.tscn\" type=\"PackedScene\" id=2]",
 		"[ext_resource path=\"res://scenes/moving_platform.tscn\" type=\"PackedScene\" id=3]",
 		"[ext_resource path=\"res://scripts/spawn_manager.gd\" type=\"Script\" id=4]",
-		"[ext_resource path=\"res://scripts/spawn_marker.gd\" type=\"Script\" id=5]", "",
+		"[ext_resource path=\"res://scripts/spawn_marker.gd\" type=\"Script\" id=5]",
+		"[ext_resource path=\"res://scenes/checkpoint.tscn\" type=\"PackedScene\" id=6]", "",
 		"[node name=\"%s\" type=\"Node2D\"]" % _pascal(level["identifier"]), "",
 		"[node name=\"Ground\" type=\"TileMap\" parent=\".\"]",
 		"tile_set = ExtResource( 1 )",
@@ -172,11 +173,13 @@ func _compose(level: Dictionary, tile_data: String) -> String:
 		"tile_data = PoolIntArray( %s )" % tile_data, "",
 		"[node name=\"Spawns\" type=\"Node2D\" parent=\".\"]",
 		"script = ExtResource( 4 )"]
-	lines += ents["markers"] + ents["player"] + ents["platforms"]
+	lines += ents["markers"] + ents["player"] + ents["checkpoints"] \
+		+ ents["platforms"]
 	return "\n".join(lines) + "\n"
 
 func _entities(level: Dictionary) -> Dictionary:
-	var out := {"markers": [], "player": [], "platforms": []}
+	var out := {"markers": [], "player": [], "checkpoints": [],
+		"platforms": []}
 	var counts := {}
 	for e in _layer(level, "Entities").get("entityInstances", []):
 		var name: String = e["__identifier"]
@@ -185,7 +188,9 @@ func _entities(level: Dictionary) -> Dictionary:
 		var pos := Vector2(e["px"][0], e["px"][1])
 		match name:
 			"PlayerStart":
-				out["player"] += _player_node(pos)
+				out["player"] += _player_node(pos, level)
+			"Checkpoint":
+				out["checkpoints"] += _checkpoint_node(node_name, pos)
 			"MovingPlatform":
 				out["platforms"] += _platform_node(node_name, pos, e)
 			_:
@@ -211,8 +216,21 @@ func _marker_node(node_name: String, pos: Vector2, e: Dictionary) -> Array:
 		"facing = %d" % f.get("facing", -1),
 		"respawn = %s" % str(f.get("respawn", true)).to_lower()]
 
-func _player_node(pos: Vector2) -> Array:
+func _player_node(pos: Vector2, level: Dictionary) -> Array:
+	# Camera limits pin the view to the level bounds - without
+	# limit_bottom the camera follows the player into pits and the
+	# off-screen fall death (player.gd _check_fell) can never fire.
 	return ["", "[node name=\"Player\" parent=\".\" instance=ExtResource( 2 )]",
+		"position = Vector2( %s, %s )" % [pos.x, pos.y], "",
+		"[node name=\"Camera\" parent=\"Player\" index=\"2\"]",
+		"limit_left = 0",
+		"limit_top = 0",
+		"limit_right = %d" % level["pxWid"],
+		"limit_bottom = %d" % level["pxHei"]]
+
+func _checkpoint_node(node_name: String, pos: Vector2) -> Array:
+	return ["",
+		"[node name=\"%s\" parent=\".\" instance=ExtResource( 6 )]" % node_name,
 		"position = Vector2( %s, %s )" % [pos.x, pos.y]]
 
 func _platform_node(node_name: String, pos: Vector2, e: Dictionary) -> Array:

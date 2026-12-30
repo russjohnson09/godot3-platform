@@ -42,5 +42,6 @@ Small, single-topic files grouped by category. Update this index when adding or 
 | `testing/test-lab.md` | Graphics/physics/audio capability scenes |
 | `tooling/anim-formats.md` | Sprite anim data formats + open-source editor survey |
 | `tooling/ldtk.md` | LDtk map editor decision: layer convention + .ldtk -> .tscn converter |
+| `tooling/ldtk-features.md` | What LDtk does/doesn't provide toward the final game |
 | `tooling/mse.md` | Modular Sprite Editor: external art-data editor decision + field mapping |
 | `TODO.md` | Outstanding tasks |
