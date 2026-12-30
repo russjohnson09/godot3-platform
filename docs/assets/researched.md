@@ -40,3 +40,14 @@ things were picked or passed on.
   .tsx objectgroups or pack JSON boxes; packs with literal engine
   collision are rare. The durable requirement is a tileable grid
   where fill=solid / top=surface is implied by design.
+
+## Doors / indicators (evaluated 2026 for overworld gating)
+
+- **Overworld gate: Sevarihk Animated Stone Gate** - picked. 160px
+  frames, closed+open doorway frames, flat panel for gem overlays,
+  Nordic style fits the graveyard art. CC-BY 4.0 - credited in
+  `godot/CREDITS.txt`. Passed: SpiderDave 16x32 door sheet (too
+  small), Nordic tileset (orthogonal top-down, wrong perspective).
+- **Gem sockets: software_atelier 32px jewels** - picked (via the
+  CC0 Gem Icons collection). Green/blue/red read cleanly at ~18px
+  on the gate face; dim by modulate for uncleared.
