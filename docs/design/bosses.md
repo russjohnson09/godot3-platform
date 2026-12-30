@@ -4,6 +4,22 @@ MMX model: every stage ends in a big boss fight inside a sealed
 arena. Two halves: the boss itself, and the lock that keeps the
 player in the room.
 
+## The level serves the boss
+
+Bosses are the payoff - the rest of the stage exists to set them
+up. The platforming teaches mechanics in safe doses; the music
+and pacing imprint the character on the player; the boss is the
+exam that tests what the level taught. Design backwards from the
+fight:
+
+- The stage's dominant mechanic (dash gaps, wall work, moving
+  platforms) should reappear inside the boss's attack pattern.
+- The music ramps to the fight - the stage track does the
+  familiarizing, the boss needs its own identity (a dedicated
+  track or at least a stinger on arena seal).
+- The arena locks the lesson in - no retreat, use what the level
+  gave you.
+
 ## Bosses
 
 - A boss is a big `Enemy` - same `enemy.gd` mechanics (hurt rect,
