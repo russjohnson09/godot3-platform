@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/phrase_mission_failed.ogg-de82bf7ed8d392a8da2bf3f7309c9680.oggstr"
+
+[deps]
+
+source_file="res://audio/sfx/voice/phrase_mission_failed.ogg"
+dest_files=[ "res://.import/phrase_mission_failed.ogg-de82bf7ed8d392a8da2bf3f7309c9680.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

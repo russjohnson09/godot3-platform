@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/breathing.ogg-ea27745c308d872a8595e53e4b9558b3.oggstr"
+
+[deps]
+
+source_file="res://audio/sfx/voice/trooper/breathing.ogg"
+dest_files=[ "res://.import/breathing.ogg-ea27745c308d872a8595e53e4b9558b3.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

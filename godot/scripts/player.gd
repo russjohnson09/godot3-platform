@@ -10,6 +10,7 @@ const SFX := {
 	"land": preload("res://audio/sfx/land.wav"),
 	"dash": preload("res://audio/sfx/dash.wav"),
 	"attack": preload("res://audio/sfx/gothicvania/attack.wav"),
+	"death": preload("res://audio/sfx/voice/scream_1.wav"),
 }
 
 const GRAVITY := 1100.0
@@ -135,6 +136,7 @@ func _check_fell() -> void:
 	var view: Rect2 = xf.affine_inverse().xform(
 		Rect2(Vector2.ZERO, get_viewport().get_visible_rect().size))
 	if global_position.y > view.end.y + FALL_MARGIN:
+		_play_sfx("death")
 		global_position = _respawn_point
 		velocity = Vector2.ZERO
 		_air_carry = Vector2.ZERO

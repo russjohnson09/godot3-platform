@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/phrase_go.ogg-a65ebf025e3ca84e08a7c0003877e4bd.oggstr"
+
+[deps]
+
+source_file="res://audio/sfx/voice/phrase_go.ogg"
+dest_files=[ "res://.import/phrase_go.ogg-a65ebf025e3ca84e08a7c0003877e4bd.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

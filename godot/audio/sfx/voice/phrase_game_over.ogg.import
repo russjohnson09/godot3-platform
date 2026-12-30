@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/phrase_game_over.ogg-9af5abfee366583cc91370985b8a0566.oggstr"
+
+[deps]
+
+source_file="res://audio/sfx/voice/phrase_game_over.ogg"
+dest_files=[ "res://.import/phrase_game_over.ogg-9af5abfee366583cc91370985b8a0566.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

@@ -102,10 +102,14 @@ func test_level2_emits_checkpoints() -> void:
 func test_fall_below_view_respawns_at_start() -> void:
 	var p: KinematicBody2D = _scene.get_node("Player")
 	yield(_settle(30), "completed")
+	watch_signals(p)
 	p.position = Vector2(300, 2000)  # deep below the level
 	p.velocity.y = 200
 	yield(_settle(10), "completed")
 	assert_true(p.position.y < 400)
+	# death fires, then the teleported player lands -> "land" too;
+	# index 0 checks the first emission.
+	assert_signal_emitted_with_parameters(p, "sfx", ["death"], 0)
 
 func test_checkpoint_touched_then_fall_respawns_there() -> void:
 	_scene.free()  # both levels sit at world origin - isolate level 2

@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/grunt_3_low.ogg-7f7fafb11df45bc3c3409361482cfb79.oggstr"
+
+[deps]
+
+source_file="res://audio/sfx/voice/trooper/grunt_3_low.ogg"
+dest_files=[ "res://.import/grunt_3_low.ogg-7f7fafb11df45bc3c3409361482cfb79.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

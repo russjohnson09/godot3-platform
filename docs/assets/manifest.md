@@ -50,6 +50,10 @@ not later.
 | `godot/audio/sfx/pacman/wakka.wav` | [OpenGameArt Pacman-clone wakka sound](https://opengameart.org/content/pacman-clone-wakka-sound) (stereo→mono 22050Hz via ffmpeg) | remaxim | CC BY-SA 3.0 | **yes** - credit "remaxim" |
 | `godot/audio/music/pacman-bgm.ogg` | [OpenGameArt Pacman-clone Background Music](https://opengameart.org/content/pacman-clone-background-music) | remaxim | CC BY-SA 3.0 | **yes** - credit "remaxim" |
 | `godot/audio/sfx/pacman/{death,extra_life,frightened,fruit,ghost_eaten,start}.wav` | generated in-repo (python wav synth) | Devin | CC0 | no |
+| `godot/audio/sfx/voice/phrase_*.ogg` | [OpenGameArt Voiceover Pack (40+ lines)](https://opengameart.org/content/voiceover-pack-40-lines) (male voice subset) | Kenney | CC0 | no |
+| `godot/audio/sfx/voice/{scream,yell,grunt}_*.wav` | [OpenGameArt Male Grunt/Yelling sounds](https://opengameart.org/content/male-gruntyelling-sounds) (vocalist-1 + grunt subset, renamed) | HaelDB | CC0 | no |
+| `godot/audio/sfx/voice/trooper/*.ogg` | [OpenGameArt Sci-Fi Trooper Voice Pack (54 lines)](https://opengameart.org/content/sci-fi-trooper-voice-pack-54-lines) (snake_case renames) | Angus Macnaughton | CC-BY 4.0 | **yes** - credit "Angus Macnaughton" |
+| `godot/audio/sfx/voice/type{1,2,3}/*.wav` | [OpenGameArt Female RPG Voice Starter Pack](https://opengameart.org/content/female-rpg-voice-starter-pack) (three voices: cutesy/medium/tomboy) | cicifyre | CC0 | no |
 
 ## Reference-only (never shipped)
 

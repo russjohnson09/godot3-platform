@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/we_have_been_defeated.ogg-2e73e99765c1188bc02400512c3116ad.oggstr"
+
+[deps]
+
+source_file="res://audio/sfx/voice/trooper/we_have_been_defeated.ogg"
+dest_files=[ "res://.import/we_have_been_defeated.ogg-2e73e99765c1188bc02400512c3116ad.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

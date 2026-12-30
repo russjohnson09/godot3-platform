@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/phrase_you_lose.ogg-d01e45e963a5571ca7527b3b78cee734.oggstr"
+
+[deps]
+
+source_file="res://audio/sfx/voice/phrase_you_lose.ogg"
+dest_files=[ "res://.import/phrase_you_lose.ogg-d01e45e963a5571ca7527b3b78cee734.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

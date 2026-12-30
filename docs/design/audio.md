@@ -13,7 +13,15 @@ generated scene stays silent, the track choice is per-stage.
 - Keep clips short - WAV is uncompressed, memory cost scales with length
 - Long clips: enable **IMA-ADPCM** in the WAV import options (~4x smaller in RAM, trivial CPU cost)
 - Music: OGG, `godot/audio/music/`, `AudioStreamPlayer` (not 2D - BGM is non-positional)
+- Voice: `godot/audio/sfx/voice/` - `phrase_*` (OGG, Kenney),
+  `trooper/` (OGG, processed sci-fi voice incl. literal yes/no),
+  `type1-3/` (WAV, three female RPG voices), `scream_*/yell_*/grunt_*`
+  (WAV); played via `_play_sfx` name keys (e.g. pit death = "death")
 - Files live in `godot/audio/` when they arrive
+- Packs arrive with wildly different gains - normalize new WAVs to
+  -1dB peak (`ffmpeg -af volume`) and check balance with
+  `./scripts/audio-levels.sh` (peak/RMS table, flags quiet/hot files,
+  exit 1 when flagged; `--min-peak-db`/`--max-peak-db` tune the bands)
 
 ## Playback nodes (Godot 3)
 

@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/yes_my_lord.ogg-5aba2df606170cd4de4caabb20802642.oggstr"
+
+[deps]
+
+source_file="res://audio/sfx/voice/trooper/yes_my_lord.ogg"
+dest_files=[ "res://.import/yes_my_lord.ogg-5aba2df606170cd4de4caabb20802642.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

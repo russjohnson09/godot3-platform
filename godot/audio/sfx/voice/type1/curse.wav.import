@@ -1,0 +1,23 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/curse.wav-8f92c63b4869e4e4a7ddd33db7386e36.sample"
+
+[deps]
+
+source_file="res://audio/sfx/voice/type1/curse.wav"
+dest_files=[ "res://.import/curse.wav-8f92c63b4869e4e4a7ddd33db7386e36.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

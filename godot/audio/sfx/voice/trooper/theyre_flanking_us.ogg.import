@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/theyre_flanking_us.ogg-62d5d3b1abce86c3a35627b1a0112ce9.oggstr"
+
+[deps]
+
+source_file="res://audio/sfx/voice/trooper/theyre_flanking_us.ogg"
+dest_files=[ "res://.import/theyre_flanking_us.ogg-62d5d3b1abce86c3a35627b1a0112ce9.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

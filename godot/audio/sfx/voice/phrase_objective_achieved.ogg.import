@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/phrase_objective_achieved.ogg-58dc617414d1297e55edb16d7ffc4918.oggstr"
+
+[deps]
+
+source_file="res://audio/sfx/voice/phrase_objective_achieved.ogg"
+dest_files=[ "res://.import/phrase_objective_achieved.ogg-58dc617414d1297e55edb16d7ffc4918.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0
