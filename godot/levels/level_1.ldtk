@@ -1,0 +1,11657 @@
+{
+ "__header__": {
+  "fileType": "LDtk Project JSON",
+  "app": "LDtk",
+  "doc": "https://ldtk.io/json",
+  "schema": "https://ldtk.io/files/JSON_SCHEMA.json",
+  "appAuthor": "Sebastien 'deepnight' Benard",
+  "appVersion": "1.5.3",
+  "url": "https://ldtk.io"
+ },
+ "iid": "644b898a-9168-495f-9f17-aa626e710df3",
+ "jsonVersion": "1.5.3",
+ "appBuildId": 485496,
+ "nextUid": 200,
+ "identifierStyle": "Capitalize",
+ "worldLayout": "Free",
+ "worldGridWidth": 3072,
+ "worldGridHeight": 320,
+ "defaultLevelWidth": 3072,
+ "defaultLevelHeight": 320,
+ "defaultGridSize": 16,
+ "defaultEntityWidth": 16,
+ "defaultEntityHeight": 16,
+ "defaultPivotX": 0.5,
+ "defaultPivotY": 1.0,
+ "bgColor": "#3E1429",
+ "defaultLevelBgColor": "#3E1429",
+ "exportPng": null,
+ "exportLevelBg": true,
+ "exportTiled": false,
+ "simplifiedExport": false,
+ "imageExportMode": "None",
+ "pngFilePattern": null,
+ "levelNamePattern": null,
+ "backupLimit": 10,
+ "backupOnSave": false,
+ "backupRelPath": null,
+ "customCommands": [],
+ "flags": [],
+ "minifyJson": false,
+ "externalLevels": false,
+ "dummyWorldIid": "7140d21b-df64-4ff4-b07c-8af517c02ff8",
+ "tutorialDesc": null,
+ "toc": [],
+ "worlds": [],
+ "defs": {
+  "layers": [
+   {
+    "__type": "Entities",
+    "identifier": "Entities",
+    "type": "Entities",
+    "uid": 7,
+    "doc": null,
+    "uiColor": "#0099DB",
+    "gridSize": 16,
+    "guideGridWid": 0,
+    "guideGridHei": 0,
+    "displayOpacity": 1.0,
+    "inactiveOpacity": 1.0,
+    "hideInList": false,
+    "hideFieldsWhenInactive": true,
+    "canSelectWhenInactive": true,
+    "renderInWorldView": true,
+    "pxOffsetX": 0,
+    "pxOffsetY": 0,
+    "parallaxFactorX": 0.0,
+    "parallaxFactorY": 0.0,
+    "parallaxScaling": true,
+    "requiredTags": [],
+    "excludedTags": [],
+    "autoTilesKilledByOtherLayerUid": null,
+    "uiFilterTags": [],
+    "useAsyncRender": false,
+    "autoSourceLayerDefUid": null,
+    "tilesetDefUid": null,
+    "tilePivotX": 0.0,
+    "tilePivotY": 0.0,
+    "biomeFieldUid": null,
+    "intGridValues": [],
+    "intGridValuesGroups": [],
+    "autoRuleGroups": [],
+    "autoTilesetDefUid": null
+   },
+   {
+    "__type": "Tiles",
+    "identifier": "Decor",
+    "type": "Tiles",
+    "uid": 8,
+    "doc": null,
+    "uiColor": "#EFAF7D",
+    "gridSize": 16,
+    "guideGridWid": 0,
+    "guideGridHei": 0,
+    "displayOpacity": 1.0,
+    "inactiveOpacity": 1.0,
+    "hideInList": false,
+    "hideFieldsWhenInactive": true,
+    "canSelectWhenInactive": true,
+    "renderInWorldView": true,
+    "pxOffsetX": 0,
+    "pxOffsetY": 0,
+    "parallaxFactorX": 0.0,
+    "parallaxFactorY": 0.0,
+    "parallaxScaling": true,
+    "requiredTags": [],
+    "excludedTags": [],
+    "autoTilesKilledByOtherLayerUid": null,
+    "uiFilterTags": [],
+    "useAsyncRender": false,
+    "autoSourceLayerDefUid": null,
+    "tilesetDefUid": 20,
+    "tilePivotX": 0.0,
+    "tilePivotY": 0.0,
+    "biomeFieldUid": null,
+    "intGridValues": [],
+    "intGridValuesGroups": [],
+    "autoRuleGroups": [],
+    "autoTilesetDefUid": null
+   },
+   {
+    "__type": "IntGrid",
+    "identifier": "Solid",
+    "type": "IntGrid",
+    "uid": 9,
+    "doc": null,
+    "uiColor": "#E4A672",
+    "gridSize": 16,
+    "guideGridWid": 0,
+    "guideGridHei": 0,
+    "displayOpacity": 1.0,
+    "inactiveOpacity": 1.0,
+    "hideInList": false,
+    "hideFieldsWhenInactive": true,
+    "canSelectWhenInactive": true,
+    "renderInWorldView": true,
+    "pxOffsetX": 0,
+    "pxOffsetY": 0,
+    "parallaxFactorX": 0.0,
+    "parallaxFactorY": 0.0,
+    "parallaxScaling": true,
+    "requiredTags": [],
+    "excludedTags": [],
+    "autoTilesKilledByOtherLayerUid": null,
+    "uiFilterTags": [],
+    "useAsyncRender": false,
+    "autoSourceLayerDefUid": null,
+    "tilesetDefUid": null,
+    "tilePivotX": 0.0,
+    "tilePivotY": 0.0,
+    "biomeFieldUid": null,
+    "intGridValues": [
+     {
+      "value": 1,
+      "identifier": "solid",
+      "color": "#73809A",
+      "tile": null,
+      "groupUid": 0
+     }
+    ],
+    "intGridValuesGroups": [],
+    "autoRuleGroups": [],
+    "autoTilesetDefUid": null
+   }
+  ],
+  "entities": [
+   {
+    "identifier": "Enemy",
+    "uid": 10,
+    "tags": [],
+    "doc": null,
+    "exportToToc": false,
+    "allowOutOfBounds": true,
+    "limitScope": "InLevel",
+    "limitBehavior": "MoveLastOne",
+    "renderMode": "Rectangle",
+    "tileRenderMode": "FitInside",
+    "tileRect": null,
+    "uiTileRect": null,
+    "nineSliceBorders": [],
+    "maxCount": 0,
+    "limitBehavior__unused": null,
+    "tileId": null,
+    "tilesetId": null,
+    "tileOpacity": 1.0,
+    "fillOpacity": 0.12,
+    "lineOpacity": 0.0,
+    "hollow": false,
+    "color": "#93A7C4",
+    "width": 16,
+    "height": 24,
+    "resizableX": false,
+    "resizableY": false,
+    "keepAspectRatio": false,
+    "tileOpacity__unused": null,
+    "minWidth": null,
+    "maxWidth": null,
+    "minHeight": null,
+    "maxHeight": null,
+    "pivotX": 0.5,
+    "pivotY": 1.0,
+    "showName": true,
+    "fieldDefs": [
+     {
+      "uid": 101,
+      "identifier": "character",
+      "doc": null,
+      "__type": "LocalEnum.CharacterId",
+      "type": "F_Enum(30)",
+      "isArray": false,
+      "canBeNull": false,
+      "arrayMinLength": null,
+      "arrayMaxLength": null,
+      "editorDisplayMode": "NameAndValue",
+      "editorDisplayScale": 1.0,
+      "editorDisplayPos": "Above",
+      "editorLinkStyle": "StraightArrow",
+      "editorDisplayColor": null,
+      "editorAlwaysShow": false,
+      "editorShowInWorld": true,
+      "editorCutLongValues": true,
+      "editorTextSuffix": null,
+      "editorTextPrefix": null,
+      "useForSmartColor": false,
+      "min": null,
+      "max": null,
+      "regex": null,
+      "acceptFileTypes": null,
+      "defaultOverride": {
+       "id": "V_String",
+       "params": [
+        "skeleton"
+       ]
+      },
+      "textLanguageMode": null,
+      "symmetricalRef": false,
+      "autoChainRef": true,
+      "allowOutOfLevelRef": false,
+      "allowedRefs": "OnlySame",
+      "allowedRefsEntityUid": null,
+      "allowedRefTags": [],
+      "tilesetUid": null,
+      "searchable": false,
+      "exportToToc": false
+     },
+     {
+      "uid": 102,
+      "identifier": "hp",
+      "doc": null,
+      "__type": "Int",
+      "type": "F_Int",
+      "isArray": false,
+      "canBeNull": false,
+      "arrayMinLength": null,
+      "arrayMaxLength": null,
+      "editorDisplayMode": "NameAndValue",
+      "editorDisplayScale": 1.0,
+      "editorDisplayPos": "Above",
+      "editorLinkStyle": "StraightArrow",
+      "editorDisplayColor": null,
+      "editorAlwaysShow": false,
+      "editorShowInWorld": true,
+      "editorCutLongValues": true,
+      "editorTextSuffix": null,
+      "editorTextPrefix": null,
+      "useForSmartColor": false,
+      "min": null,
+      "max": null,
+      "regex": null,
+      "acceptFileTypes": null,
+      "defaultOverride": {
+       "id": "V_Int",
+       "params": [
+        1
+       ]
+      },
+      "textLanguageMode": null,
+      "symmetricalRef": false,
+      "autoChainRef": true,
+      "allowOutOfLevelRef": false,
+      "allowedRefs": "OnlySame",
+      "allowedRefsEntityUid": null,
+      "allowedRefTags": [],
+      "tilesetUid": null,
+      "searchable": false,
+      "exportToToc": false
+     },
+     {
+      "uid": 103,
+      "identifier": "speed",
+      "doc": null,
+      "__type": "Float",
+      "type": "F_Float",
+      "isArray": false,
+      "canBeNull": false,
+      "arrayMinLength": null,
+      "arrayMaxLength": null,
+      "editorDisplayMode": "NameAndValue",
+      "editorDisplayScale": 1.0,
+      "editorDisplayPos": "Above",
+      "editorLinkStyle": "StraightArrow",
+      "editorDisplayColor": null,
+      "editorAlwaysShow": false,
+      "editorShowInWorld": true,
+      "editorCutLongValues": true,
+      "editorTextSuffix": null,
+      "editorTextPrefix": null,
+      "useForSmartColor": false,
+      "min": null,
+      "max": null,
+      "regex": null,
+      "acceptFileTypes": null,
+      "defaultOverride": {
+       "id": "V_Float",
+       "params": [
+        0
+       ]
+      },
+      "textLanguageMode": null,
+      "symmetricalRef": false,
+      "autoChainRef": true,
+      "allowOutOfLevelRef": false,
+      "allowedRefs": "OnlySame",
+      "allowedRefsEntityUid": null,
+      "allowedRefTags": [],
+      "tilesetUid": null,
+      "searchable": false,
+      "exportToToc": false
+     },
+     {
+      "uid": 104,
+      "identifier": "patrol_min",
+      "doc": null,
+      "__type": "Int",
+      "type": "F_Int",
+      "isArray": false,
+      "canBeNull": false,
+      "arrayMinLength": null,
+      "arrayMaxLength": null,
+      "editorDisplayMode": "NameAndValue",
+      "editorDisplayScale": 1.0,
+      "editorDisplayPos": "Above",
+      "editorLinkStyle": "StraightArrow",
+      "editorDisplayColor": null,
+      "editorAlwaysShow": false,
+      "editorShowInWorld": true,
+      "editorCutLongValues": true,
+      "editorTextSuffix": null,
+      "editorTextPrefix": null,
+      "useForSmartColor": false,
+      "min": null,
+      "max": null,
+      "regex": null,
+      "acceptFileTypes": null,
+      "defaultOverride": {
+       "id": "V_Int",
+       "params": [
+        0
+       ]
+      },
+      "textLanguageMode": null,
+      "symmetricalRef": false,
+      "autoChainRef": true,
+      "allowOutOfLevelRef": false,
+      "allowedRefs": "OnlySame",
+      "allowedRefsEntityUid": null,
+      "allowedRefTags": [],
+      "tilesetUid": null,
+      "searchable": false,
+      "exportToToc": false
+     },
+     {
+      "uid": 105,
+      "identifier": "patrol_max",
+      "doc": null,
+      "__type": "Int",
+      "type": "F_Int",
+      "isArray": false,
+      "canBeNull": false,
+      "arrayMinLength": null,
+      "arrayMaxLength": null,
+      "editorDisplayMode": "NameAndValue",
+      "editorDisplayScale": 1.0,
+      "editorDisplayPos": "Above",
+      "editorLinkStyle": "StraightArrow",
+      "editorDisplayColor": null,
+      "editorAlwaysShow": false,
+      "editorShowInWorld": true,
+      "editorCutLongValues": true,
+      "editorTextSuffix": null,
+      "editorTextPrefix": null,
+      "useForSmartColor": false,
+      "min": null,
+      "max": null,
+      "regex": null,
+      "acceptFileTypes": null,
+      "defaultOverride": {
+       "id": "V_Int",
+       "params": [
+        0
+       ]
+      },
+      "textLanguageMode": null,
+      "symmetricalRef": false,
+      "autoChainRef": true,
+      "allowOutOfLevelRef": false,
+      "allowedRefs": "OnlySame",
+      "allowedRefsEntityUid": null,
+      "allowedRefTags": [],
+      "tilesetUid": null,
+      "searchable": false,
+      "exportToToc": false
+     },
+     {
+      "uid": 106,
+      "identifier": "facing",
+      "doc": null,
+      "__type": "Int",
+      "type": "F_Int",
+      "isArray": false,
+      "canBeNull": false,
+      "arrayMinLength": null,
+      "arrayMaxLength": null,
+      "editorDisplayMode": "NameAndValue",
+      "editorDisplayScale": 1.0,
+      "editorDisplayPos": "Above",
+      "editorLinkStyle": "StraightArrow",
+      "editorDisplayColor": null,
+      "editorAlwaysShow": false,
+      "editorShowInWorld": true,
+      "editorCutLongValues": true,
+      "editorTextSuffix": null,
+      "editorTextPrefix": null,
+      "useForSmartColor": false,
+      "min": null,
+      "max": null,
+      "regex": null,
+      "acceptFileTypes": null,
+      "defaultOverride": {
+       "id": "V_Int",
+       "params": [
+        -1
+       ]
+      },
+      "textLanguageMode": null,
+      "symmetricalRef": false,
+      "autoChainRef": true,
+      "allowOutOfLevelRef": false,
+      "allowedRefs": "OnlySame",
+      "allowedRefsEntityUid": null,
+      "allowedRefTags": [],
+      "tilesetUid": null,
+      "searchable": false,
+      "exportToToc": false
+     },
+     {
+      "uid": 107,
+      "identifier": "respawn",
+      "doc": null,
+      "__type": "Bool",
+      "type": "F_Bool",
+      "isArray": false,
+      "canBeNull": false,
+      "arrayMinLength": null,
+      "arrayMaxLength": null,
+      "editorDisplayMode": "NameAndValue",
+      "editorDisplayScale": 1.0,
+      "editorDisplayPos": "Above",
+      "editorLinkStyle": "StraightArrow",
+      "editorDisplayColor": null,
+      "editorAlwaysShow": false,
+      "editorShowInWorld": true,
+      "editorCutLongValues": true,
+      "editorTextSuffix": null,
+      "editorTextPrefix": null,
+      "useForSmartColor": false,
+      "min": null,
+      "max": null,
+      "regex": null,
+      "acceptFileTypes": null,
+      "defaultOverride": {
+       "id": "V_Bool",
+       "params": [
+        true
+       ]
+      },
+      "textLanguageMode": null,
+      "symmetricalRef": false,
+      "autoChainRef": true,
+      "allowOutOfLevelRef": false,
+      "allowedRefs": "OnlySame",
+      "allowedRefsEntityUid": null,
+      "allowedRefTags": [],
+      "tilesetUid": null,
+      "searchable": false,
+      "exportToToc": false
+     }
+    ]
+   },
+   {
+    "identifier": "MovingPlatform",
+    "uid": 11,
+    "tags": [],
+    "doc": null,
+    "exportToToc": false,
+    "allowOutOfBounds": true,
+    "limitScope": "InLevel",
+    "limitBehavior": "MoveLastOne",
+    "renderMode": "Rectangle",
+    "tileRenderMode": "FitInside",
+    "tileRect": null,
+    "uiTileRect": null,
+    "nineSliceBorders": [],
+    "maxCount": 0,
+    "limitBehavior__unused": null,
+    "tileId": null,
+    "tilesetId": null,
+    "tileOpacity": 1.0,
+    "fillOpacity": 0.12,
+    "lineOpacity": 0.0,
+    "hollow": false,
+    "color": "#FBE983",
+    "width": 32,
+    "height": 8,
+    "resizableX": false,
+    "resizableY": false,
+    "keepAspectRatio": false,
+    "tileOpacity__unused": null,
+    "minWidth": null,
+    "maxWidth": null,
+    "minHeight": null,
+    "maxHeight": null,
+    "pivotX": 0.5,
+    "pivotY": 1.0,
+    "showName": true,
+    "fieldDefs": [
+     {
+      "uid": 110,
+      "identifier": "offset",
+      "doc": null,
+      "__type": "Point",
+      "type": "F_Point",
+      "isArray": false,
+      "canBeNull": false,
+      "arrayMinLength": null,
+      "arrayMaxLength": null,
+      "editorDisplayMode": "NameAndValue",
+      "editorDisplayScale": 1.0,
+      "editorDisplayPos": "Above",
+      "editorLinkStyle": "StraightArrow",
+      "editorDisplayColor": null,
+      "editorAlwaysShow": false,
+      "editorShowInWorld": true,
+      "editorCutLongValues": true,
+      "editorTextSuffix": null,
+      "editorTextPrefix": null,
+      "useForSmartColor": false,
+      "min": null,
+      "max": null,
+      "regex": null,
+      "acceptFileTypes": null,
+      "defaultOverride": null,
+      "textLanguageMode": null,
+      "symmetricalRef": false,
+      "autoChainRef": true,
+      "allowOutOfLevelRef": false,
+      "allowedRefs": "OnlySame",
+      "allowedRefsEntityUid": null,
+      "allowedRefTags": [],
+      "tilesetUid": null,
+      "searchable": false,
+      "exportToToc": false
+     },
+     {
+      "uid": 111,
+      "identifier": "speed",
+      "doc": null,
+      "__type": "Float",
+      "type": "F_Float",
+      "isArray": false,
+      "canBeNull": false,
+      "arrayMinLength": null,
+      "arrayMaxLength": null,
+      "editorDisplayMode": "NameAndValue",
+      "editorDisplayScale": 1.0,
+      "editorDisplayPos": "Above",
+      "editorLinkStyle": "StraightArrow",
+      "editorDisplayColor": null,
+      "editorAlwaysShow": false,
+      "editorShowInWorld": true,
+      "editorCutLongValues": true,
+      "editorTextSuffix": null,
+      "editorTextPrefix": null,
+      "useForSmartColor": false,
+      "min": null,
+      "max": null,
+      "regex": null,
+      "acceptFileTypes": null,
+      "defaultOverride": {
+       "id": "V_Float",
+       "params": [
+        30
+       ]
+      },
+      "textLanguageMode": null,
+      "symmetricalRef": false,
+      "autoChainRef": true,
+      "allowOutOfLevelRef": false,
+      "allowedRefs": "OnlySame",
+      "allowedRefsEntityUid": null,
+      "allowedRefTags": [],
+      "tilesetUid": null,
+      "searchable": false,
+      "exportToToc": false
+     },
+     {
+      "uid": 112,
+      "identifier": "wait",
+      "doc": null,
+      "__type": "Float",
+      "type": "F_Float",
+      "isArray": false,
+      "canBeNull": false,
+      "arrayMinLength": null,
+      "arrayMaxLength": null,
+      "editorDisplayMode": "NameAndValue",
+      "editorDisplayScale": 1.0,
+      "editorDisplayPos": "Above",
+      "editorLinkStyle": "StraightArrow",
+      "editorDisplayColor": null,
+      "editorAlwaysShow": false,
+      "editorShowInWorld": true,
+      "editorCutLongValues": true,
+      "editorTextSuffix": null,
+      "editorTextPrefix": null,
+      "useForSmartColor": false,
+      "min": null,
+      "max": null,
+      "regex": null,
+      "acceptFileTypes": null,
+      "defaultOverride": {
+       "id": "V_Float",
+       "params": [
+        0.5
+       ]
+      },
+      "textLanguageMode": null,
+      "symmetricalRef": false,
+      "autoChainRef": true,
+      "allowOutOfLevelRef": false,
+      "allowedRefs": "OnlySame",
+      "allowedRefsEntityUid": null,
+      "allowedRefTags": [],
+      "tilesetUid": null,
+      "searchable": false,
+      "exportToToc": false
+     }
+    ]
+   },
+   {
+    "identifier": "PlayerStart",
+    "uid": 12,
+    "tags": [],
+    "doc": null,
+    "exportToToc": false,
+    "allowOutOfBounds": true,
+    "limitScope": "InLevel",
+    "limitBehavior": "MoveLastOne",
+    "renderMode": "Rectangle",
+    "tileRenderMode": "FitInside",
+    "tileRect": null,
+    "uiTileRect": null,
+    "nineSliceBorders": [],
+    "maxCount": 0,
+    "limitBehavior__unused": null,
+    "tileId": null,
+    "tilesetId": null,
+    "tileOpacity": 1.0,
+    "fillOpacity": 0.12,
+    "lineOpacity": 0.0,
+    "hollow": false,
+    "color": "#8CC76F",
+    "width": 16,
+    "height": 24,
+    "resizableX": false,
+    "resizableY": false,
+    "keepAspectRatio": false,
+    "tileOpacity__unused": null,
+    "minWidth": null,
+    "maxWidth": null,
+    "minHeight": null,
+    "maxHeight": null,
+    "pivotX": 0.5,
+    "pivotY": 1.0,
+    "showName": true,
+    "fieldDefs": []
+   }
+  ],
+  "tilesets": [
+   {
+    "__cWid": 12,
+    "__cHei": 14,
+    "identifier": "saset_earth_fog",
+    "uid": 20,
+    "relPath": "../assets/environment/saset/earth_fog.png",
+    "embedAtlas": null,
+    "pxWid": 192,
+    "pxHei": 224,
+    "tileGridSize": 16,
+    "spacing": 0,
+    "padding": 0,
+    "tags": [],
+    "tagsSourceEnumUid": null,
+    "enumTags": [],
+    "customData": [],
+    "savedSelections": [],
+    "cachedPixelData": null
+   }
+  ],
+  "enums": [
+   {
+    "identifier": "CharacterId",
+    "uid": 30,
+    "externalRelPath": null,
+    "externalFileChecksum": null,
+    "iconTilesetUid": null,
+    "tags": [],
+    "values": [
+     {
+      "id": "skeleton",
+      "tileRect": null,
+      "color": 10061943
+     },
+     {
+      "id": "skeleton-clothed",
+      "tileRect": null,
+      "color": 10111943
+     },
+     {
+      "id": "ghost",
+      "tileRect": null,
+      "color": 10161943
+     },
+     {
+      "id": "ghost-cemetery",
+      "tileRect": null,
+      "color": 10211943
+     },
+     {
+      "id": "ghost-halo",
+      "tileRect": null,
+      "color": 10261943
+     },
+     {
+      "id": "hell-gato",
+      "tileRect": null,
+      "color": 10311943
+     },
+     {
+      "id": "spider",
+      "tileRect": null,
+      "color": 10361943
+     },
+     {
+      "id": "thing",
+      "tileRect": null,
+      "color": 10411943
+     }
+    ]
+   }
+  ],
+  "externalEnums": [],
+  "levelFields": []
+ },
+ "levels": [
+  {
+   "identifier": "Level_0",
+   "iid": "63b76ccf-0565-4692-a638-776eefbcf458",
+   "uid": 0,
+   "worldX": 0,
+   "worldY": 0,
+   "worldDepth": 0,
+   "pxWid": 3072,
+   "pxHei": 320,
+   "__bgColor": "#3E1429",
+   "__bgPos": null,
+   "__neighbours": [],
+   "__smartColor": "#918741",
+   "useAutoIdentifier": true,
+   "bgColor": null,
+   "bgPos": null,
+   "bgPivotX": 0.5,
+   "bgPivotY": 0.5,
+   "bgRelPath": null,
+   "externalRelPath": null,
+   "fieldInstances": [],
+   "layerInstances": [
+    {
+     "__identifier": "Entities",
+     "__type": "Entities",
+     "__cWid": 192,
+     "__cHei": 20,
+     "__gridSize": 16,
+     "__opacity": 1.0,
+     "__pxTotalOffsetX": 0,
+     "__pxTotalOffsetY": 0,
+     "__tilesetDefUid": null,
+     "__tilesetRelPath": null,
+     "iid": "3c29d081-20d7-4ddf-95c2-61d95f4e535d",
+     "levelId": 0,
+     "layerDefUid": 7,
+     "overrideTilesetUid": null,
+     "pxOffsetX": 0,
+     "pxOffsetY": 0,
+     "visible": true,
+     "optionalRules": [],
+     "seed": 1,
+     "gridTiles": [],
+     "autoLayerTiles": [],
+     "entityInstances": [
+      {
+       "__identifier": "PlayerStart",
+       "__grid": [
+        3,
+        13
+       ],
+       "__pivot": [
+        0.5,
+        1.0
+       ],
+       "__tags": [],
+       "__tile": null,
+       "__smartColor": "#93A7C4",
+       "__worldX": null,
+       "__worldY": null,
+       "defUid": 12,
+       "iid": "e7f3329a-ea31-4b65-ac49-945efc54de9f",
+       "px": [
+        56,
+        208
+       ],
+       "width": 16,
+       "height": 16,
+       "fieldInstances": []
+      },
+      {
+       "__identifier": "Enemy",
+       "__grid": [
+        20,
+        13
+       ],
+       "__pivot": [
+        0.5,
+        1.0
+       ],
+       "__tags": [],
+       "__tile": null,
+       "__smartColor": "#93A7C4",
+       "__worldX": null,
+       "__worldY": null,
+       "defUid": 10,
+       "iid": "a3d3f925-5b10-4466-a45f-517f64c91473",
+       "px": [
+        328,
+        208
+       ],
+       "width": 16,
+       "height": 24,
+       "fieldInstances": [
+        {
+         "__identifier": "character",
+         "__type": "LocalEnum.CharacterId",
+         "__value": "skeleton",
+         "__tile": null,
+         "defUid": 101,
+         "realEditorValues": [
+          {
+           "id": "V_String",
+           "params": [
+            "skeleton"
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "hp",
+         "__type": "Int",
+         "__value": 1,
+         "__tile": null,
+         "defUid": 102,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            1
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "speed",
+         "__type": "Float",
+         "__value": 0.0,
+         "__tile": null,
+         "defUid": 103,
+         "realEditorValues": [
+          {
+           "id": "V_Float",
+           "params": [
+            0.0
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "patrol_min",
+         "__type": "Int",
+         "__value": 240,
+         "__tile": null,
+         "defUid": 104,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            240
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "patrol_max",
+         "__type": "Int",
+         "__value": 440,
+         "__tile": null,
+         "defUid": 105,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            440
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "facing",
+         "__type": "Int",
+         "__value": -1,
+         "__tile": null,
+         "defUid": 106,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            -1
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "respawn",
+         "__type": "Bool",
+         "__value": true,
+         "__tile": null,
+         "defUid": 107,
+         "realEditorValues": [
+          {
+           "id": "V_Bool",
+           "params": [
+            true
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "__identifier": "Enemy",
+       "__grid": [
+        45,
+        13
+       ],
+       "__pivot": [
+        0.5,
+        1.0
+       ],
+       "__tags": [],
+       "__tile": null,
+       "__smartColor": "#93A7C4",
+       "__worldX": null,
+       "__worldY": null,
+       "defUid": 10,
+       "iid": "1e7f8acc-d8a4-4439-af9e-3bb51257a868",
+       "px": [
+        728,
+        208
+       ],
+       "width": 16,
+       "height": 24,
+       "fieldInstances": [
+        {
+         "__identifier": "character",
+         "__type": "LocalEnum.CharacterId",
+         "__value": "skeleton",
+         "__tile": null,
+         "defUid": 101,
+         "realEditorValues": [
+          {
+           "id": "V_String",
+           "params": [
+            "skeleton"
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "hp",
+         "__type": "Int",
+         "__value": 1,
+         "__tile": null,
+         "defUid": 102,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            1
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "speed",
+         "__type": "Float",
+         "__value": 0.0,
+         "__tile": null,
+         "defUid": 103,
+         "realEditorValues": [
+          {
+           "id": "V_Float",
+           "params": [
+            0.0
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "patrol_min",
+         "__type": "Int",
+         "__value": 680,
+         "__tile": null,
+         "defUid": 104,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            680
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "patrol_max",
+         "__type": "Int",
+         "__value": 780,
+         "__tile": null,
+         "defUid": 105,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            780
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "facing",
+         "__type": "Int",
+         "__value": -1,
+         "__tile": null,
+         "defUid": 106,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            -1
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "respawn",
+         "__type": "Bool",
+         "__value": true,
+         "__tile": null,
+         "defUid": 107,
+         "realEditorValues": [
+          {
+           "id": "V_Bool",
+           "params": [
+            true
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "__identifier": "Enemy",
+       "__grid": [
+        52,
+        13
+       ],
+       "__pivot": [
+        0.5,
+        1.0
+       ],
+       "__tags": [],
+       "__tile": null,
+       "__smartColor": "#93A7C4",
+       "__worldX": null,
+       "__worldY": null,
+       "defUid": 10,
+       "iid": "19bcdbda-8d83-4cd0-bc90-6129e1d23470",
+       "px": [
+        840,
+        208
+       ],
+       "width": 16,
+       "height": 24,
+       "fieldInstances": [
+        {
+         "__identifier": "character",
+         "__type": "LocalEnum.CharacterId",
+         "__value": "spider",
+         "__tile": null,
+         "defUid": 101,
+         "realEditorValues": [
+          {
+           "id": "V_String",
+           "params": [
+            "spider"
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "hp",
+         "__type": "Int",
+         "__value": 1,
+         "__tile": null,
+         "defUid": 102,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            1
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "speed",
+         "__type": "Float",
+         "__value": 0.0,
+         "__tile": null,
+         "defUid": 103,
+         "realEditorValues": [
+          {
+           "id": "V_Float",
+           "params": [
+            0.0
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "patrol_min",
+         "__type": "Int",
+         "__value": 800,
+         "__tile": null,
+         "defUid": 104,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            800
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "patrol_max",
+         "__type": "Int",
+         "__value": 860,
+         "__tile": null,
+         "defUid": 105,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            860
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "facing",
+         "__type": "Int",
+         "__value": -1,
+         "__tile": null,
+         "defUid": 106,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            -1
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "respawn",
+         "__type": "Bool",
+         "__value": true,
+         "__tile": null,
+         "defUid": 107,
+         "realEditorValues": [
+          {
+           "id": "V_Bool",
+           "params": [
+            true
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "__identifier": "Enemy",
+       "__grid": [
+        70,
+        11
+       ],
+       "__pivot": [
+        0.5,
+        1.0
+       ],
+       "__tags": [],
+       "__tile": null,
+       "__smartColor": "#93A7C4",
+       "__worldX": null,
+       "__worldY": null,
+       "defUid": 10,
+       "iid": "6139e95b-8490-478b-b29c-1bc5f26265b3",
+       "px": [
+        1128,
+        176
+       ],
+       "width": 16,
+       "height": 24,
+       "fieldInstances": [
+        {
+         "__identifier": "character",
+         "__type": "LocalEnum.CharacterId",
+         "__value": "skeleton-clothed",
+         "__tile": null,
+         "defUid": 101,
+         "realEditorValues": [
+          {
+           "id": "V_String",
+           "params": [
+            "skeleton-clothed"
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "hp",
+         "__type": "Int",
+         "__value": 1,
+         "__tile": null,
+         "defUid": 102,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            1
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "speed",
+         "__type": "Float",
+         "__value": 0.0,
+         "__tile": null,
+         "defUid": 103,
+         "realEditorValues": [
+          {
+           "id": "V_Float",
+           "params": [
+            0.0
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "patrol_min",
+         "__type": "Int",
+         "__value": 1050,
+         "__tile": null,
+         "defUid": 104,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            1050
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "patrol_max",
+         "__type": "Int",
+         "__value": 1230,
+         "__tile": null,
+         "defUid": 105,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            1230
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "facing",
+         "__type": "Int",
+         "__value": -1,
+         "__tile": null,
+         "defUid": 106,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            -1
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "respawn",
+         "__type": "Bool",
+         "__value": true,
+         "__tile": null,
+         "defUid": 107,
+         "realEditorValues": [
+          {
+           "id": "V_Bool",
+           "params": [
+            true
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "__identifier": "Enemy",
+       "__grid": [
+        104,
+        13
+       ],
+       "__pivot": [
+        0.5,
+        1.0
+       ],
+       "__tags": [],
+       "__tile": null,
+       "__smartColor": "#93A7C4",
+       "__worldX": null,
+       "__worldY": null,
+       "defUid": 10,
+       "iid": "0fc003b8-2ac8-470d-a643-f57a293d2eba",
+       "px": [
+        1672,
+        208
+       ],
+       "width": 16,
+       "height": 24,
+       "fieldInstances": [
+        {
+         "__identifier": "character",
+         "__type": "LocalEnum.CharacterId",
+         "__value": "hell-gato",
+         "__tile": null,
+         "defUid": 101,
+         "realEditorValues": [
+          {
+           "id": "V_String",
+           "params": [
+            "hell-gato"
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "hp",
+         "__type": "Int",
+         "__value": 1,
+         "__tile": null,
+         "defUid": 102,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            1
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "speed",
+         "__type": "Float",
+         "__value": 0.0,
+         "__tile": null,
+         "defUid": 103,
+         "realEditorValues": [
+          {
+           "id": "V_Float",
+           "params": [
+            0.0
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "patrol_min",
+         "__type": "Int",
+         "__value": 1600,
+         "__tile": null,
+         "defUid": 104,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            1600
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "patrol_max",
+         "__type": "Int",
+         "__value": 1720,
+         "__tile": null,
+         "defUid": 105,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            1720
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "facing",
+         "__type": "Int",
+         "__value": -1,
+         "__tile": null,
+         "defUid": 106,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            -1
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "respawn",
+         "__type": "Bool",
+         "__value": false,
+         "__tile": null,
+         "defUid": 107,
+         "realEditorValues": [
+          {
+           "id": "V_Bool",
+           "params": [
+            false
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "__identifier": "Enemy",
+       "__grid": [
+        118,
+        13
+       ],
+       "__pivot": [
+        0.5,
+        1.0
+       ],
+       "__tags": [],
+       "__tile": null,
+       "__smartColor": "#93A7C4",
+       "__worldX": null,
+       "__worldY": null,
+       "defUid": 10,
+       "iid": "05f33f17-9ecd-47ba-a780-c0dc9afeb7ec",
+       "px": [
+        1896,
+        208
+       ],
+       "width": 16,
+       "height": 24,
+       "fieldInstances": [
+        {
+         "__identifier": "character",
+         "__type": "LocalEnum.CharacterId",
+         "__value": "spider",
+         "__tile": null,
+         "defUid": 101,
+         "realEditorValues": [
+          {
+           "id": "V_String",
+           "params": [
+            "spider"
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "hp",
+         "__type": "Int",
+         "__value": 1,
+         "__tile": null,
+         "defUid": 102,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            1
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "speed",
+         "__type": "Float",
+         "__value": 0.0,
+         "__tile": null,
+         "defUid": 103,
+         "realEditorValues": [
+          {
+           "id": "V_Float",
+           "params": [
+            0.0
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "patrol_min",
+         "__type": "Int",
+         "__value": 1820,
+         "__tile": null,
+         "defUid": 104,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            1820
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "patrol_max",
+         "__type": "Int",
+         "__value": 1980,
+         "__tile": null,
+         "defUid": 105,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            1980
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "facing",
+         "__type": "Int",
+         "__value": -1,
+         "__tile": null,
+         "defUid": 106,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            -1
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "respawn",
+         "__type": "Bool",
+         "__value": true,
+         "__tile": null,
+         "defUid": 107,
+         "realEditorValues": [
+          {
+           "id": "V_Bool",
+           "params": [
+            true
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "__identifier": "Enemy",
+       "__grid": [
+        150,
+        10
+       ],
+       "__pivot": [
+        0.5,
+        1.0
+       ],
+       "__tags": [],
+       "__tile": null,
+       "__smartColor": "#93A7C4",
+       "__worldX": null,
+       "__worldY": null,
+       "defUid": 10,
+       "iid": "473328dc-a06d-4517-9c03-31ea638afe56",
+       "px": [
+        2408,
+        160
+       ],
+       "width": 16,
+       "height": 24,
+       "fieldInstances": [
+        {
+         "__identifier": "character",
+         "__type": "LocalEnum.CharacterId",
+         "__value": "ghost-halo",
+         "__tile": null,
+         "defUid": 101,
+         "realEditorValues": [
+          {
+           "id": "V_String",
+           "params": [
+            "ghost-halo"
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "hp",
+         "__type": "Int",
+         "__value": 1,
+         "__tile": null,
+         "defUid": 102,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            1
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "speed",
+         "__type": "Float",
+         "__value": 0.0,
+         "__tile": null,
+         "defUid": 103,
+         "realEditorValues": [
+          {
+           "id": "V_Float",
+           "params": [
+            0.0
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "patrol_min",
+         "__type": "Int",
+         "__value": 2330,
+         "__tile": null,
+         "defUid": 104,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            2330
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "patrol_max",
+         "__type": "Int",
+         "__value": 2520,
+         "__tile": null,
+         "defUid": 105,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            2520
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "facing",
+         "__type": "Int",
+         "__value": -1,
+         "__tile": null,
+         "defUid": 106,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            -1
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "respawn",
+         "__type": "Bool",
+         "__value": true,
+         "__tile": null,
+         "defUid": 107,
+         "realEditorValues": [
+          {
+           "id": "V_Bool",
+           "params": [
+            true
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "__identifier": "Enemy",
+       "__grid": [
+        180,
+        13
+       ],
+       "__pivot": [
+        0.5,
+        1.0
+       ],
+       "__tags": [],
+       "__tile": null,
+       "__smartColor": "#93A7C4",
+       "__worldX": null,
+       "__worldY": null,
+       "defUid": 10,
+       "iid": "8fcbc975-e913-4013-8c4f-4b13537f2068",
+       "px": [
+        2888,
+        208
+       ],
+       "width": 16,
+       "height": 24,
+       "fieldInstances": [
+        {
+         "__identifier": "character",
+         "__type": "LocalEnum.CharacterId",
+         "__value": "thing",
+         "__tile": null,
+         "defUid": 101,
+         "realEditorValues": [
+          {
+           "id": "V_String",
+           "params": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "hp",
+         "__type": "Int",
+         "__value": 1,
+         "__tile": null,
+         "defUid": 102,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            1
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "speed",
+         "__type": "Float",
+         "__value": 0.0,
+         "__tile": null,
+         "defUid": 103,
+         "realEditorValues": [
+          {
+           "id": "V_Float",
+           "params": [
+            0.0
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "patrol_min",
+         "__type": "Int",
+         "__value": 2800,
+         "__tile": null,
+         "defUid": 104,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            2800
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "patrol_max",
+         "__type": "Int",
+         "__value": 2980,
+         "__tile": null,
+         "defUid": 105,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            2980
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "facing",
+         "__type": "Int",
+         "__value": -1,
+         "__tile": null,
+         "defUid": 106,
+         "realEditorValues": [
+          {
+           "id": "V_Int",
+           "params": [
+            -1
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "respawn",
+         "__type": "Bool",
+         "__value": true,
+         "__tile": null,
+         "defUid": 107,
+         "realEditorValues": [
+          {
+           "id": "V_Bool",
+           "params": [
+            true
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "__identifier": "MovingPlatform",
+       "__grid": [
+        34,
+        12
+       ],
+       "__pivot": [
+        0.5,
+        1.0
+       ],
+       "__tags": [],
+       "__tile": null,
+       "__smartColor": "#93A7C4",
+       "__worldX": null,
+       "__worldY": null,
+       "defUid": 11,
+       "iid": "2f5b6874-f70f-4542-840b-aebc0d5634f8",
+       "px": [
+        552,
+        192
+       ],
+       "width": 32,
+       "height": 8,
+       "fieldInstances": [
+        {
+         "__identifier": "offset",
+         "__type": "Point",
+         "__value": {
+          "cx": 3,
+          "cy": 0
+         },
+         "__tile": null,
+         "defUid": 110,
+         "realEditorValues": [
+          {
+           "id": "V_String",
+           "params": [
+            "3,0"
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "speed",
+         "__type": "Float",
+         "__value": 40.0,
+         "__tile": null,
+         "defUid": 111,
+         "realEditorValues": [
+          {
+           "id": "V_Float",
+           "params": [
+            40.0
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "wait",
+         "__type": "Float",
+         "__value": 0.5,
+         "__tile": null,
+         "defUid": 112,
+         "realEditorValues": [
+          {
+           "id": "V_Float",
+           "params": [
+            0.5
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "__identifier": "MovingPlatform",
+       "__grid": [
+        93,
+        12
+       ],
+       "__pivot": [
+        0.5,
+        1.0
+       ],
+       "__tags": [],
+       "__tile": null,
+       "__smartColor": "#93A7C4",
+       "__worldX": null,
+       "__worldY": null,
+       "defUid": 11,
+       "iid": "3978c695-5753-489f-a76a-01effeecbc49",
+       "px": [
+        1496,
+        192
+       ],
+       "width": 32,
+       "height": 8,
+       "fieldInstances": [
+        {
+         "__identifier": "offset",
+         "__type": "Point",
+         "__value": {
+          "cx": 0,
+          "cy": -3
+         },
+         "__tile": null,
+         "defUid": 110,
+         "realEditorValues": [
+          {
+           "id": "V_String",
+           "params": [
+            "0,-3"
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "speed",
+         "__type": "Float",
+         "__value": 30.0,
+         "__tile": null,
+         "defUid": 111,
+         "realEditorValues": [
+          {
+           "id": "V_Float",
+           "params": [
+            30.0
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "wait",
+         "__type": "Float",
+         "__value": 0.8,
+         "__tile": null,
+         "defUid": 112,
+         "realEditorValues": [
+          {
+           "id": "V_Float",
+           "params": [
+            0.8
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "__identifier": "MovingPlatform",
+       "__grid": [
+        162,
+        11
+       ],
+       "__pivot": [
+        0.5,
+        1.0
+       ],
+       "__tags": [],
+       "__tile": null,
+       "__smartColor": "#93A7C4",
+       "__worldX": null,
+       "__worldY": null,
+       "defUid": 11,
+       "iid": "e96e9aef-dabf-4edd-972d-5f928309ae0b",
+       "px": [
+        2600,
+        176
+       ],
+       "width": 32,
+       "height": 8,
+       "fieldInstances": [
+        {
+         "__identifier": "offset",
+         "__type": "Point",
+         "__value": {
+          "cx": 3,
+          "cy": 0
+         },
+         "__tile": null,
+         "defUid": 110,
+         "realEditorValues": [
+          {
+           "id": "V_String",
+           "params": [
+            "3,0"
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "speed",
+         "__type": "Float",
+         "__value": 40.0,
+         "__tile": null,
+         "defUid": 111,
+         "realEditorValues": [
+          {
+           "id": "V_Float",
+           "params": [
+            40.0
+           ]
+          }
+         ]
+        },
+        {
+         "__identifier": "wait",
+         "__type": "Float",
+         "__value": 0.5,
+         "__tile": null,
+         "defUid": 112,
+         "realEditorValues": [
+          {
+           "id": "V_Float",
+           "params": [
+            0.5
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "intGridCsv": [],
+     "intGrid": null
+    },
+    {
+     "__identifier": "Decor",
+     "__type": "Tiles",
+     "__cWid": 192,
+     "__cHei": 20,
+     "__gridSize": 16,
+     "__opacity": 1.0,
+     "__pxTotalOffsetX": 0,
+     "__pxTotalOffsetY": 0,
+     "__tilesetDefUid": 20,
+     "__tilesetRelPath": "../assets/environment/saset/earth_fog.png",
+     "iid": "51b2fa6a-cd0e-4afa-b4d5-8aa135ae7935",
+     "levelId": 0,
+     "layerDefUid": 8,
+     "overrideTilesetUid": null,
+     "pxOffsetX": 0,
+     "pxOffsetY": 0,
+     "visible": true,
+     "optionalRules": [],
+     "seed": 1,
+     "gridTiles": [
+      {
+       "px": [
+        80,
+        192
+       ],
+       "src": [
+        16,
+        208
+       ],
+       "t": 157,
+       "f": 0,
+       "a": 1.0,
+       "d": [
+        2309
+       ]
+      },
+      {
+       "px": [
+        224,
+        192
+       ],
+       "src": [
+        16,
+        208
+       ],
+       "t": 157,
+       "f": 0,
+       "a": 1.0,
+       "d": [
+        2318
+       ]
+      },
+      {
+       "px": [
+        416,
+        192
+       ],
+       "src": [
+        16,
+        208
+       ],
+       "t": 157,
+       "f": 0,
+       "a": 1.0,
+       "d": [
+        2330
+       ]
+      },
+      {
+       "px": [
+        656,
+        192
+       ],
+       "src": [
+        16,
+        208
+       ],
+       "t": 157,
+       "f": 0,
+       "a": 1.0,
+       "d": [
+        2345
+       ]
+      },
+      {
+       "px": [
+        832,
+        192
+       ],
+       "src": [
+        16,
+        208
+       ],
+       "t": 157,
+       "f": 0,
+       "a": 1.0,
+       "d": [
+        2356
+       ]
+      },
+      {
+       "px": [
+        1344,
+        192
+       ],
+       "src": [
+        16,
+        208
+       ],
+       "t": 157,
+       "f": 0,
+       "a": 1.0,
+       "d": [
+        2388
+       ]
+      },
+      {
+       "px": [
+        1616,
+        192
+       ],
+       "src": [
+        16,
+        208
+       ],
+       "t": 157,
+       "f": 0,
+       "a": 1.0,
+       "d": [
+        2405
+       ]
+      },
+      {
+       "px": [
+        1888,
+        192
+       ],
+       "src": [
+        16,
+        208
+       ],
+       "t": 157,
+       "f": 0,
+       "a": 1.0,
+       "d": [
+        2422
+       ]
+      },
+      {
+       "px": [
+        2752,
+        192
+       ],
+       "src": [
+        16,
+        208
+       ],
+       "t": 157,
+       "f": 0,
+       "a": 1.0,
+       "d": [
+        2476
+       ]
+      },
+      {
+       "px": [
+        2976,
+        192
+       ],
+       "src": [
+        16,
+        208
+       ],
+       "t": 157,
+       "f": 0,
+       "a": 1.0,
+       "d": [
+        2490
+       ]
+      },
+      {
+       "px": [
+        976,
+        160
+       ],
+       "src": [
+        0,
+        208
+       ],
+       "t": 156,
+       "f": 0,
+       "a": 1.0,
+       "d": [
+        1981
+       ]
+      },
+      {
+       "px": [
+        1120,
+        160
+       ],
+       "src": [
+        0,
+        208
+       ],
+       "t": 156,
+       "f": 0,
+       "a": 1.0,
+       "d": [
+        1990
+       ]
+      },
+      {
+       "px": [
+        2256,
+        144
+       ],
+       "src": [
+        0,
+        208
+       ],
+       "t": 156,
+       "f": 0,
+       "a": 1.0,
+       "d": [
+        1869
+       ]
+      },
+      {
+       "px": [
+        2432,
+        144
+       ],
+       "src": [
+        0,
+        208
+       ],
+       "t": 156,
+       "f": 0,
+       "a": 1.0,
+       "d": [
+        1880
+       ]
+      },
+      {
+       "px": [
+        384,
+        192
+       ],
+       "src": [
+        160,
+        144
+       ],
+       "t": 118,
+       "f": 0,
+       "a": 1.0,
+       "d": [
+        2328
+       ]
+      },
+      {
+       "px": [
+        400,
+        192
+       ],
+       "src": [
+        176,
+        144
+       ],
+       "t": 119,
+       "f": 0,
+       "a": 1.0,
+       "d": [
+        2329
+       ]
+      },
+      {
+       "px": [
+        720,
+        176
+       ],
+       "src": [
+        32,
+        144
+       ],
+       "t": 110,
+       "f": 0,
+       "a": 1.0,
+       "d": [
+        2157
+       ]
+      },
+      {
+       "px": [
+        720,
+        192
+       ],
+       "src": [
+        32,
+        160
+       ],
+       "t": 122,
+       "f": 0,
+       "a": 1.0,
+       "d": [
+        2349
+       ]
+      }
+     ],
+     "autoLayerTiles": [],
+     "entityInstances": [],
+     "intGridCsv": [],
+     "intGrid": null
+    },
+    {
+     "__identifier": "Solid",
+     "__type": "IntGrid",
+     "__cWid": 192,
+     "__cHei": 20,
+     "__gridSize": 16,
+     "__opacity": 1.0,
+     "__pxTotalOffsetX": 0,
+     "__pxTotalOffsetY": 0,
+     "__tilesetDefUid": null,
+     "__tilesetRelPath": null,
+     "iid": "08719395-2f3b-43a1-a5f4-a5eb57ddc9a6",
+     "levelId": 0,
+     "layerDefUid": 9,
+     "overrideTilesetUid": null,
+     "pxOffsetX": 0,
+     "pxOffsetY": 0,
+     "visible": true,
+     "optionalRules": [],
+     "seed": 1,
+     "gridTiles": [],
+     "autoLayerTiles": [],
+     "entityInstances": [],
+     "intGridCsv": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "intGrid": [
+      {
+       "coordId": 1410,
+       "v": 1
+      },
+      {
+       "coordId": 1411,
+       "v": 1
+      },
+      {
+       "coordId": 1412,
+       "v": 1
+      },
+      {
+       "coordId": 1413,
+       "v": 1
+      },
+      {
+       "coordId": 1414,
+       "v": 1
+      },
+      {
+       "coordId": 1415,
+       "v": 1
+      },
+      {
+       "coordId": 1602,
+       "v": 1
+      },
+      {
+       "coordId": 1603,
+       "v": 1
+      },
+      {
+       "coordId": 1604,
+       "v": 1
+      },
+      {
+       "coordId": 1605,
+       "v": 1
+      },
+      {
+       "coordId": 1606,
+       "v": 1
+      },
+      {
+       "coordId": 1607,
+       "v": 1
+      },
+      {
+       "coordId": 1712,
+       "v": 1
+      },
+      {
+       "coordId": 1713,
+       "v": 1
+      },
+      {
+       "coordId": 1714,
+       "v": 1
+      },
+      {
+       "coordId": 1715,
+       "v": 1
+      },
+      {
+       "coordId": 1904,
+       "v": 1
+      },
+      {
+       "coordId": 1905,
+       "v": 1
+      },
+      {
+       "coordId": 1906,
+       "v": 1
+      },
+      {
+       "coordId": 1907,
+       "v": 1
+      },
+      {
+       "coordId": 2055,
+       "v": 1
+      },
+      {
+       "coordId": 2056,
+       "v": 1
+      },
+      {
+       "coordId": 2057,
+       "v": 1
+      },
+      {
+       "coordId": 2058,
+       "v": 1
+      },
+      {
+       "coordId": 2059,
+       "v": 1
+      },
+      {
+       "coordId": 2060,
+       "v": 1
+      },
+      {
+       "coordId": 2061,
+       "v": 1
+      },
+      {
+       "coordId": 2062,
+       "v": 1
+      },
+      {
+       "coordId": 2063,
+       "v": 1
+      },
+      {
+       "coordId": 2064,
+       "v": 1
+      },
+      {
+       "coordId": 2065,
+       "v": 1
+      },
+      {
+       "coordId": 2066,
+       "v": 1
+      },
+      {
+       "coordId": 2067,
+       "v": 1
+      },
+      {
+       "coordId": 2068,
+       "v": 1
+      },
+      {
+       "coordId": 2069,
+       "v": 1
+      },
+      {
+       "coordId": 2070,
+       "v": 1
+      },
+      {
+       "coordId": 2071,
+       "v": 1
+      },
+      {
+       "coordId": 2072,
+       "v": 1
+      },
+      {
+       "coordId": 2073,
+       "v": 1
+      },
+      {
+       "coordId": 2074,
+       "v": 1
+      },
+      {
+       "coordId": 2075,
+       "v": 1
+      },
+      {
+       "coordId": 2076,
+       "v": 1
+      },
+      {
+       "coordId": 2077,
+       "v": 1
+      },
+      {
+       "coordId": 2078,
+       "v": 1
+      },
+      {
+       "coordId": 2079,
+       "v": 1
+      },
+      {
+       "coordId": 2170,
+       "v": 1
+      },
+      {
+       "coordId": 2171,
+       "v": 1
+      },
+      {
+       "coordId": 2172,
+       "v": 1
+      },
+      {
+       "coordId": 2173,
+       "v": 1
+      },
+      {
+       "coordId": 2174,
+       "v": 1
+      },
+      {
+       "coordId": 2175,
+       "v": 1
+      },
+      {
+       "coordId": 2176,
+       "v": 1
+      },
+      {
+       "coordId": 2177,
+       "v": 1
+      },
+      {
+       "coordId": 2178,
+       "v": 1
+      },
+      {
+       "coordId": 2179,
+       "v": 1
+      },
+      {
+       "coordId": 2180,
+       "v": 1
+      },
+      {
+       "coordId": 2181,
+       "v": 1
+      },
+      {
+       "coordId": 2182,
+       "v": 1
+      },
+      {
+       "coordId": 2183,
+       "v": 1
+      },
+      {
+       "coordId": 2184,
+       "v": 1
+      },
+      {
+       "coordId": 2185,
+       "v": 1
+      },
+      {
+       "coordId": 2186,
+       "v": 1
+      },
+      {
+       "coordId": 2187,
+       "v": 1
+      },
+      {
+       "coordId": 2188,
+       "v": 1
+      },
+      {
+       "coordId": 2189,
+       "v": 1
+      },
+      {
+       "coordId": 2243,
+       "v": 1
+      },
+      {
+       "coordId": 2244,
+       "v": 1
+      },
+      {
+       "coordId": 2245,
+       "v": 1
+      },
+      {
+       "coordId": 2246,
+       "v": 1
+      },
+      {
+       "coordId": 2247,
+       "v": 1
+      },
+      {
+       "coordId": 2248,
+       "v": 1
+      },
+      {
+       "coordId": 2249,
+       "v": 1
+      },
+      {
+       "coordId": 2250,
+       "v": 1
+      },
+      {
+       "coordId": 2251,
+       "v": 1
+      },
+      {
+       "coordId": 2252,
+       "v": 1
+      },
+      {
+       "coordId": 2253,
+       "v": 1
+      },
+      {
+       "coordId": 2254,
+       "v": 1
+      },
+      {
+       "coordId": 2255,
+       "v": 1
+      },
+      {
+       "coordId": 2256,
+       "v": 1
+      },
+      {
+       "coordId": 2257,
+       "v": 1
+      },
+      {
+       "coordId": 2258,
+       "v": 1
+      },
+      {
+       "coordId": 2259,
+       "v": 1
+      },
+      {
+       "coordId": 2260,
+       "v": 1
+      },
+      {
+       "coordId": 2261,
+       "v": 1
+      },
+      {
+       "coordId": 2262,
+       "v": 1
+      },
+      {
+       "coordId": 2263,
+       "v": 1
+      },
+      {
+       "coordId": 2264,
+       "v": 1
+      },
+      {
+       "coordId": 2265,
+       "v": 1
+      },
+      {
+       "coordId": 2266,
+       "v": 1
+      },
+      {
+       "coordId": 2267,
+       "v": 1
+      },
+      {
+       "coordId": 2268,
+       "v": 1
+      },
+      {
+       "coordId": 2269,
+       "v": 1
+      },
+      {
+       "coordId": 2270,
+       "v": 1
+      },
+      {
+       "coordId": 2271,
+       "v": 1
+      },
+      {
+       "coordId": 2360,
+       "v": 1
+      },
+      {
+       "coordId": 2361,
+       "v": 1
+      },
+      {
+       "coordId": 2362,
+       "v": 1
+      },
+      {
+       "coordId": 2363,
+       "v": 1
+      },
+      {
+       "coordId": 2364,
+       "v": 1
+      },
+      {
+       "coordId": 2365,
+       "v": 1
+      },
+      {
+       "coordId": 2366,
+       "v": 1
+      },
+      {
+       "coordId": 2367,
+       "v": 1
+      },
+      {
+       "coordId": 2368,
+       "v": 1
+      },
+      {
+       "coordId": 2369,
+       "v": 1
+      },
+      {
+       "coordId": 2370,
+       "v": 1
+      },
+      {
+       "coordId": 2371,
+       "v": 1
+      },
+      {
+       "coordId": 2372,
+       "v": 1
+      },
+      {
+       "coordId": 2373,
+       "v": 1
+      },
+      {
+       "coordId": 2374,
+       "v": 1
+      },
+      {
+       "coordId": 2375,
+       "v": 1
+      },
+      {
+       "coordId": 2376,
+       "v": 1
+      },
+      {
+       "coordId": 2377,
+       "v": 1
+      },
+      {
+       "coordId": 2378,
+       "v": 1
+      },
+      {
+       "coordId": 2379,
+       "v": 1
+      },
+      {
+       "coordId": 2380,
+       "v": 1
+      },
+      {
+       "coordId": 2381,
+       "v": 1
+      },
+      {
+       "coordId": 2432,
+       "v": 1
+      },
+      {
+       "coordId": 2433,
+       "v": 1
+      },
+      {
+       "coordId": 2434,
+       "v": 1
+      },
+      {
+       "coordId": 2435,
+       "v": 1
+      },
+      {
+       "coordId": 2436,
+       "v": 1
+      },
+      {
+       "coordId": 2437,
+       "v": 1
+      },
+      {
+       "coordId": 2438,
+       "v": 1
+      },
+      {
+       "coordId": 2439,
+       "v": 1
+      },
+      {
+       "coordId": 2440,
+       "v": 1
+      },
+      {
+       "coordId": 2441,
+       "v": 1
+      },
+      {
+       "coordId": 2442,
+       "v": 1
+      },
+      {
+       "coordId": 2443,
+       "v": 1
+      },
+      {
+       "coordId": 2444,
+       "v": 1
+      },
+      {
+       "coordId": 2445,
+       "v": 1
+      },
+      {
+       "coordId": 2446,
+       "v": 1
+      },
+      {
+       "coordId": 2447,
+       "v": 1
+      },
+      {
+       "coordId": 2448,
+       "v": 1
+      },
+      {
+       "coordId": 2449,
+       "v": 1
+      },
+      {
+       "coordId": 2450,
+       "v": 1
+      },
+      {
+       "coordId": 2451,
+       "v": 1
+      },
+      {
+       "coordId": 2452,
+       "v": 1
+      },
+      {
+       "coordId": 2453,
+       "v": 1
+      },
+      {
+       "coordId": 2454,
+       "v": 1
+      },
+      {
+       "coordId": 2455,
+       "v": 1
+      },
+      {
+       "coordId": 2456,
+       "v": 1
+      },
+      {
+       "coordId": 2457,
+       "v": 1
+      },
+      {
+       "coordId": 2458,
+       "v": 1
+      },
+      {
+       "coordId": 2459,
+       "v": 1
+      },
+      {
+       "coordId": 2460,
+       "v": 1
+      },
+      {
+       "coordId": 2461,
+       "v": 1
+      },
+      {
+       "coordId": 2462,
+       "v": 1
+      },
+      {
+       "coordId": 2463,
+       "v": 1
+      },
+      {
+       "coordId": 2496,
+       "v": 1
+      },
+      {
+       "coordId": 2497,
+       "v": 1
+      },
+      {
+       "coordId": 2498,
+       "v": 1
+      },
+      {
+       "coordId": 2499,
+       "v": 1
+      },
+      {
+       "coordId": 2500,
+       "v": 1
+      },
+      {
+       "coordId": 2501,
+       "v": 1
+      },
+      {
+       "coordId": 2502,
+       "v": 1
+      },
+      {
+       "coordId": 2503,
+       "v": 1
+      },
+      {
+       "coordId": 2504,
+       "v": 1
+      },
+      {
+       "coordId": 2505,
+       "v": 1
+      },
+      {
+       "coordId": 2506,
+       "v": 1
+      },
+      {
+       "coordId": 2507,
+       "v": 1
+      },
+      {
+       "coordId": 2508,
+       "v": 1
+      },
+      {
+       "coordId": 2509,
+       "v": 1
+      },
+      {
+       "coordId": 2510,
+       "v": 1
+      },
+      {
+       "coordId": 2511,
+       "v": 1
+      },
+      {
+       "coordId": 2512,
+       "v": 1
+      },
+      {
+       "coordId": 2513,
+       "v": 1
+      },
+      {
+       "coordId": 2514,
+       "v": 1
+      },
+      {
+       "coordId": 2515,
+       "v": 1
+      },
+      {
+       "coordId": 2516,
+       "v": 1
+      },
+      {
+       "coordId": 2517,
+       "v": 1
+      },
+      {
+       "coordId": 2518,
+       "v": 1
+      },
+      {
+       "coordId": 2519,
+       "v": 1
+      },
+      {
+       "coordId": 2520,
+       "v": 1
+      },
+      {
+       "coordId": 2521,
+       "v": 1
+      },
+      {
+       "coordId": 2522,
+       "v": 1
+      },
+      {
+       "coordId": 2523,
+       "v": 1
+      },
+      {
+       "coordId": 2524,
+       "v": 1
+      },
+      {
+       "coordId": 2525,
+       "v": 1
+      },
+      {
+       "coordId": 2534,
+       "v": 1
+      },
+      {
+       "coordId": 2535,
+       "v": 1
+      },
+      {
+       "coordId": 2536,
+       "v": 1
+      },
+      {
+       "coordId": 2537,
+       "v": 1
+      },
+      {
+       "coordId": 2538,
+       "v": 1
+      },
+      {
+       "coordId": 2539,
+       "v": 1
+      },
+      {
+       "coordId": 2540,
+       "v": 1
+      },
+      {
+       "coordId": 2541,
+       "v": 1
+      },
+      {
+       "coordId": 2542,
+       "v": 1
+      },
+      {
+       "coordId": 2543,
+       "v": 1
+      },
+      {
+       "coordId": 2544,
+       "v": 1
+      },
+      {
+       "coordId": 2545,
+       "v": 1
+      },
+      {
+       "coordId": 2546,
+       "v": 1
+      },
+      {
+       "coordId": 2547,
+       "v": 1
+      },
+      {
+       "coordId": 2548,
+       "v": 1
+      },
+      {
+       "coordId": 2549,
+       "v": 1
+      },
+      {
+       "coordId": 2550,
+       "v": 1
+      },
+      {
+       "coordId": 2551,
+       "v": 1
+      },
+      {
+       "coordId": 2552,
+       "v": 1
+      },
+      {
+       "coordId": 2553,
+       "v": 1
+      },
+      {
+       "coordId": 2554,
+       "v": 1
+      },
+      {
+       "coordId": 2555,
+       "v": 1
+      },
+      {
+       "coordId": 2556,
+       "v": 1
+      },
+      {
+       "coordId": 2557,
+       "v": 1
+      },
+      {
+       "coordId": 2558,
+       "v": 1
+      },
+      {
+       "coordId": 2559,
+       "v": 1
+      },
+      {
+       "coordId": 2560,
+       "v": 1
+      },
+      {
+       "coordId": 2561,
+       "v": 1
+      },
+      {
+       "coordId": 2562,
+       "v": 1
+      },
+      {
+       "coordId": 2563,
+       "v": 1
+      },
+      {
+       "coordId": 2564,
+       "v": 1
+      },
+      {
+       "coordId": 2565,
+       "v": 1
+      },
+      {
+       "coordId": 2566,
+       "v": 1
+      },
+      {
+       "coordId": 2567,
+       "v": 1
+      },
+      {
+       "coordId": 2568,
+       "v": 1
+      },
+      {
+       "coordId": 2569,
+       "v": 1
+      },
+      {
+       "coordId": 2570,
+       "v": 1
+      },
+      {
+       "coordId": 2571,
+       "v": 1
+      },
+      {
+       "coordId": 2572,
+       "v": 1
+      },
+      {
+       "coordId": 2573,
+       "v": 1
+      },
+      {
+       "coordId": 2574,
+       "v": 1
+      },
+      {
+       "coordId": 2575,
+       "v": 1
+      },
+      {
+       "coordId": 2576,
+       "v": 1
+      },
+      {
+       "coordId": 2577,
+       "v": 1
+      },
+      {
+       "coordId": 2578,
+       "v": 1
+      },
+      {
+       "coordId": 2579,
+       "v": 1
+      },
+      {
+       "coordId": 2580,
+       "v": 1
+      },
+      {
+       "coordId": 2581,
+       "v": 1
+      },
+      {
+       "coordId": 2582,
+       "v": 1
+      },
+      {
+       "coordId": 2583,
+       "v": 1
+      },
+      {
+       "coordId": 2584,
+       "v": 1
+      },
+      {
+       "coordId": 2585,
+       "v": 1
+      },
+      {
+       "coordId": 2594,
+       "v": 1
+      },
+      {
+       "coordId": 2595,
+       "v": 1
+      },
+      {
+       "coordId": 2596,
+       "v": 1
+      },
+      {
+       "coordId": 2597,
+       "v": 1
+      },
+      {
+       "coordId": 2598,
+       "v": 1
+      },
+      {
+       "coordId": 2599,
+       "v": 1
+      },
+      {
+       "coordId": 2600,
+       "v": 1
+      },
+      {
+       "coordId": 2601,
+       "v": 1
+      },
+      {
+       "coordId": 2602,
+       "v": 1
+      },
+      {
+       "coordId": 2603,
+       "v": 1
+      },
+      {
+       "coordId": 2604,
+       "v": 1
+      },
+      {
+       "coordId": 2605,
+       "v": 1
+      },
+      {
+       "coordId": 2606,
+       "v": 1
+      },
+      {
+       "coordId": 2607,
+       "v": 1
+      },
+      {
+       "coordId": 2608,
+       "v": 1
+      },
+      {
+       "coordId": 2609,
+       "v": 1
+      },
+      {
+       "coordId": 2610,
+       "v": 1
+      },
+      {
+       "coordId": 2611,
+       "v": 1
+      },
+      {
+       "coordId": 2612,
+       "v": 1
+      },
+      {
+       "coordId": 2613,
+       "v": 1
+      },
+      {
+       "coordId": 2614,
+       "v": 1
+      },
+      {
+       "coordId": 2615,
+       "v": 1
+      },
+      {
+       "coordId": 2616,
+       "v": 1
+      },
+      {
+       "coordId": 2617,
+       "v": 1
+      },
+      {
+       "coordId": 2618,
+       "v": 1
+      },
+      {
+       "coordId": 2619,
+       "v": 1
+      },
+      {
+       "coordId": 2620,
+       "v": 1
+      },
+      {
+       "coordId": 2621,
+       "v": 1
+      },
+      {
+       "coordId": 2622,
+       "v": 1
+      },
+      {
+       "coordId": 2623,
+       "v": 1
+      },
+      {
+       "coordId": 2624,
+       "v": 1
+      },
+      {
+       "coordId": 2625,
+       "v": 1
+      },
+      {
+       "coordId": 2626,
+       "v": 1
+      },
+      {
+       "coordId": 2627,
+       "v": 1
+      },
+      {
+       "coordId": 2628,
+       "v": 1
+      },
+      {
+       "coordId": 2629,
+       "v": 1
+      },
+      {
+       "coordId": 2630,
+       "v": 1
+      },
+      {
+       "coordId": 2631,
+       "v": 1
+      },
+      {
+       "coordId": 2632,
+       "v": 1
+      },
+      {
+       "coordId": 2633,
+       "v": 1
+      },
+      {
+       "coordId": 2634,
+       "v": 1
+      },
+      {
+       "coordId": 2635,
+       "v": 1
+      },
+      {
+       "coordId": 2636,
+       "v": 1
+      },
+      {
+       "coordId": 2637,
+       "v": 1
+      },
+      {
+       "coordId": 2638,
+       "v": 1
+      },
+      {
+       "coordId": 2639,
+       "v": 1
+      },
+      {
+       "coordId": 2640,
+       "v": 1
+      },
+      {
+       "coordId": 2641,
+       "v": 1
+      },
+      {
+       "coordId": 2642,
+       "v": 1
+      },
+      {
+       "coordId": 2643,
+       "v": 1
+      },
+      {
+       "coordId": 2644,
+       "v": 1
+      },
+      {
+       "coordId": 2645,
+       "v": 1
+      },
+      {
+       "coordId": 2646,
+       "v": 1
+      },
+      {
+       "coordId": 2647,
+       "v": 1
+      },
+      {
+       "coordId": 2648,
+       "v": 1
+      },
+      {
+       "coordId": 2649,
+       "v": 1
+      },
+      {
+       "coordId": 2650,
+       "v": 1
+      },
+      {
+       "coordId": 2651,
+       "v": 1
+      },
+      {
+       "coordId": 2652,
+       "v": 1
+      },
+      {
+       "coordId": 2653,
+       "v": 1
+      },
+      {
+       "coordId": 2654,
+       "v": 1
+      },
+      {
+       "coordId": 2655,
+       "v": 1
+      },
+      {
+       "coordId": 2662,
+       "v": 1
+      },
+      {
+       "coordId": 2663,
+       "v": 1
+      },
+      {
+       "coordId": 2664,
+       "v": 1
+      },
+      {
+       "coordId": 2665,
+       "v": 1
+      },
+      {
+       "coordId": 2666,
+       "v": 1
+      },
+      {
+       "coordId": 2667,
+       "v": 1
+      },
+      {
+       "coordId": 2668,
+       "v": 1
+      },
+      {
+       "coordId": 2669,
+       "v": 1
+      },
+      {
+       "coordId": 2670,
+       "v": 1
+      },
+      {
+       "coordId": 2671,
+       "v": 1
+      },
+      {
+       "coordId": 2672,
+       "v": 1
+      },
+      {
+       "coordId": 2673,
+       "v": 1
+      },
+      {
+       "coordId": 2674,
+       "v": 1
+      },
+      {
+       "coordId": 2675,
+       "v": 1
+      },
+      {
+       "coordId": 2676,
+       "v": 1
+      },
+      {
+       "coordId": 2677,
+       "v": 1
+      },
+      {
+       "coordId": 2678,
+       "v": 1
+      },
+      {
+       "coordId": 2679,
+       "v": 1
+      },
+      {
+       "coordId": 2680,
+       "v": 1
+      },
+      {
+       "coordId": 2681,
+       "v": 1
+      },
+      {
+       "coordId": 2682,
+       "v": 1
+      },
+      {
+       "coordId": 2683,
+       "v": 1
+      },
+      {
+       "coordId": 2684,
+       "v": 1
+      },
+      {
+       "coordId": 2685,
+       "v": 1
+      },
+      {
+       "coordId": 2686,
+       "v": 1
+      },
+      {
+       "coordId": 2687,
+       "v": 1
+      },
+      {
+       "coordId": 2688,
+       "v": 1
+      },
+      {
+       "coordId": 2689,
+       "v": 1
+      },
+      {
+       "coordId": 2690,
+       "v": 1
+      },
+      {
+       "coordId": 2691,
+       "v": 1
+      },
+      {
+       "coordId": 2692,
+       "v": 1
+      },
+      {
+       "coordId": 2693,
+       "v": 1
+      },
+      {
+       "coordId": 2694,
+       "v": 1
+      },
+      {
+       "coordId": 2695,
+       "v": 1
+      },
+      {
+       "coordId": 2696,
+       "v": 1
+      },
+      {
+       "coordId": 2697,
+       "v": 1
+      },
+      {
+       "coordId": 2698,
+       "v": 1
+      },
+      {
+       "coordId": 2699,
+       "v": 1
+      },
+      {
+       "coordId": 2700,
+       "v": 1
+      },
+      {
+       "coordId": 2701,
+       "v": 1
+      },
+      {
+       "coordId": 2702,
+       "v": 1
+      },
+      {
+       "coordId": 2703,
+       "v": 1
+      },
+      {
+       "coordId": 2704,
+       "v": 1
+      },
+      {
+       "coordId": 2705,
+       "v": 1
+      },
+      {
+       "coordId": 2706,
+       "v": 1
+      },
+      {
+       "coordId": 2707,
+       "v": 1
+      },
+      {
+       "coordId": 2708,
+       "v": 1
+      },
+      {
+       "coordId": 2709,
+       "v": 1
+      },
+      {
+       "coordId": 2710,
+       "v": 1
+      },
+      {
+       "coordId": 2711,
+       "v": 1
+      },
+      {
+       "coordId": 2712,
+       "v": 1
+      },
+      {
+       "coordId": 2713,
+       "v": 1
+      },
+      {
+       "coordId": 2714,
+       "v": 1
+      },
+      {
+       "coordId": 2715,
+       "v": 1
+      },
+      {
+       "coordId": 2716,
+       "v": 1
+      },
+      {
+       "coordId": 2717,
+       "v": 1
+      },
+      {
+       "coordId": 2726,
+       "v": 1
+      },
+      {
+       "coordId": 2727,
+       "v": 1
+      },
+      {
+       "coordId": 2728,
+       "v": 1
+      },
+      {
+       "coordId": 2729,
+       "v": 1
+      },
+      {
+       "coordId": 2730,
+       "v": 1
+      },
+      {
+       "coordId": 2731,
+       "v": 1
+      },
+      {
+       "coordId": 2732,
+       "v": 1
+      },
+      {
+       "coordId": 2733,
+       "v": 1
+      },
+      {
+       "coordId": 2734,
+       "v": 1
+      },
+      {
+       "coordId": 2735,
+       "v": 1
+      },
+      {
+       "coordId": 2736,
+       "v": 1
+      },
+      {
+       "coordId": 2737,
+       "v": 1
+      },
+      {
+       "coordId": 2738,
+       "v": 1
+      },
+      {
+       "coordId": 2739,
+       "v": 1
+      },
+      {
+       "coordId": 2740,
+       "v": 1
+      },
+      {
+       "coordId": 2741,
+       "v": 1
+      },
+      {
+       "coordId": 2742,
+       "v": 1
+      },
+      {
+       "coordId": 2743,
+       "v": 1
+      },
+      {
+       "coordId": 2744,
+       "v": 1
+      },
+      {
+       "coordId": 2745,
+       "v": 1
+      },
+      {
+       "coordId": 2746,
+       "v": 1
+      },
+      {
+       "coordId": 2747,
+       "v": 1
+      },
+      {
+       "coordId": 2748,
+       "v": 1
+      },
+      {
+       "coordId": 2749,
+       "v": 1
+      },
+      {
+       "coordId": 2750,
+       "v": 1
+      },
+      {
+       "coordId": 2751,
+       "v": 1
+      },
+      {
+       "coordId": 2752,
+       "v": 1
+      },
+      {
+       "coordId": 2753,
+       "v": 1
+      },
+      {
+       "coordId": 2754,
+       "v": 1
+      },
+      {
+       "coordId": 2755,
+       "v": 1
+      },
+      {
+       "coordId": 2756,
+       "v": 1
+      },
+      {
+       "coordId": 2757,
+       "v": 1
+      },
+      {
+       "coordId": 2758,
+       "v": 1
+      },
+      {
+       "coordId": 2759,
+       "v": 1
+      },
+      {
+       "coordId": 2760,
+       "v": 1
+      },
+      {
+       "coordId": 2761,
+       "v": 1
+      },
+      {
+       "coordId": 2762,
+       "v": 1
+      },
+      {
+       "coordId": 2763,
+       "v": 1
+      },
+      {
+       "coordId": 2764,
+       "v": 1
+      },
+      {
+       "coordId": 2765,
+       "v": 1
+      },
+      {
+       "coordId": 2766,
+       "v": 1
+      },
+      {
+       "coordId": 2767,
+       "v": 1
+      },
+      {
+       "coordId": 2768,
+       "v": 1
+      },
+      {
+       "coordId": 2769,
+       "v": 1
+      },
+      {
+       "coordId": 2770,
+       "v": 1
+      },
+      {
+       "coordId": 2771,
+       "v": 1
+      },
+      {
+       "coordId": 2772,
+       "v": 1
+      },
+      {
+       "coordId": 2773,
+       "v": 1
+      },
+      {
+       "coordId": 2774,
+       "v": 1
+      },
+      {
+       "coordId": 2775,
+       "v": 1
+      },
+      {
+       "coordId": 2776,
+       "v": 1
+      },
+      {
+       "coordId": 2777,
+       "v": 1
+      },
+      {
+       "coordId": 2786,
+       "v": 1
+      },
+      {
+       "coordId": 2787,
+       "v": 1
+      },
+      {
+       "coordId": 2788,
+       "v": 1
+      },
+      {
+       "coordId": 2789,
+       "v": 1
+      },
+      {
+       "coordId": 2790,
+       "v": 1
+      },
+      {
+       "coordId": 2791,
+       "v": 1
+      },
+      {
+       "coordId": 2792,
+       "v": 1
+      },
+      {
+       "coordId": 2793,
+       "v": 1
+      },
+      {
+       "coordId": 2794,
+       "v": 1
+      },
+      {
+       "coordId": 2795,
+       "v": 1
+      },
+      {
+       "coordId": 2796,
+       "v": 1
+      },
+      {
+       "coordId": 2797,
+       "v": 1
+      },
+      {
+       "coordId": 2798,
+       "v": 1
+      },
+      {
+       "coordId": 2799,
+       "v": 1
+      },
+      {
+       "coordId": 2800,
+       "v": 1
+      },
+      {
+       "coordId": 2801,
+       "v": 1
+      },
+      {
+       "coordId": 2802,
+       "v": 1
+      },
+      {
+       "coordId": 2803,
+       "v": 1
+      },
+      {
+       "coordId": 2804,
+       "v": 1
+      },
+      {
+       "coordId": 2805,
+       "v": 1
+      },
+      {
+       "coordId": 2806,
+       "v": 1
+      },
+      {
+       "coordId": 2807,
+       "v": 1
+      },
+      {
+       "coordId": 2808,
+       "v": 1
+      },
+      {
+       "coordId": 2809,
+       "v": 1
+      },
+      {
+       "coordId": 2810,
+       "v": 1
+      },
+      {
+       "coordId": 2811,
+       "v": 1
+      },
+      {
+       "coordId": 2812,
+       "v": 1
+      },
+      {
+       "coordId": 2813,
+       "v": 1
+      },
+      {
+       "coordId": 2814,
+       "v": 1
+      },
+      {
+       "coordId": 2815,
+       "v": 1
+      },
+      {
+       "coordId": 2816,
+       "v": 1
+      },
+      {
+       "coordId": 2817,
+       "v": 1
+      },
+      {
+       "coordId": 2818,
+       "v": 1
+      },
+      {
+       "coordId": 2819,
+       "v": 1
+      },
+      {
+       "coordId": 2820,
+       "v": 1
+      },
+      {
+       "coordId": 2821,
+       "v": 1
+      },
+      {
+       "coordId": 2822,
+       "v": 1
+      },
+      {
+       "coordId": 2823,
+       "v": 1
+      },
+      {
+       "coordId": 2824,
+       "v": 1
+      },
+      {
+       "coordId": 2825,
+       "v": 1
+      },
+      {
+       "coordId": 2826,
+       "v": 1
+      },
+      {
+       "coordId": 2827,
+       "v": 1
+      },
+      {
+       "coordId": 2828,
+       "v": 1
+      },
+      {
+       "coordId": 2829,
+       "v": 1
+      },
+      {
+       "coordId": 2830,
+       "v": 1
+      },
+      {
+       "coordId": 2831,
+       "v": 1
+      },
+      {
+       "coordId": 2832,
+       "v": 1
+      },
+      {
+       "coordId": 2833,
+       "v": 1
+      },
+      {
+       "coordId": 2834,
+       "v": 1
+      },
+      {
+       "coordId": 2835,
+       "v": 1
+      },
+      {
+       "coordId": 2836,
+       "v": 1
+      },
+      {
+       "coordId": 2837,
+       "v": 1
+      },
+      {
+       "coordId": 2838,
+       "v": 1
+      },
+      {
+       "coordId": 2839,
+       "v": 1
+      },
+      {
+       "coordId": 2840,
+       "v": 1
+      },
+      {
+       "coordId": 2841,
+       "v": 1
+      },
+      {
+       "coordId": 2842,
+       "v": 1
+      },
+      {
+       "coordId": 2843,
+       "v": 1
+      },
+      {
+       "coordId": 2844,
+       "v": 1
+      },
+      {
+       "coordId": 2845,
+       "v": 1
+      },
+      {
+       "coordId": 2846,
+       "v": 1
+      },
+      {
+       "coordId": 2847,
+       "v": 1
+      },
+      {
+       "coordId": 2854,
+       "v": 1
+      },
+      {
+       "coordId": 2855,
+       "v": 1
+      },
+      {
+       "coordId": 2856,
+       "v": 1
+      },
+      {
+       "coordId": 2857,
+       "v": 1
+      },
+      {
+       "coordId": 2858,
+       "v": 1
+      },
+      {
+       "coordId": 2859,
+       "v": 1
+      },
+      {
+       "coordId": 2860,
+       "v": 1
+      },
+      {
+       "coordId": 2861,
+       "v": 1
+      },
+      {
+       "coordId": 2862,
+       "v": 1
+      },
+      {
+       "coordId": 2863,
+       "v": 1
+      },
+      {
+       "coordId": 2864,
+       "v": 1
+      },
+      {
+       "coordId": 2865,
+       "v": 1
+      },
+      {
+       "coordId": 2866,
+       "v": 1
+      },
+      {
+       "coordId": 2867,
+       "v": 1
+      },
+      {
+       "coordId": 2868,
+       "v": 1
+      },
+      {
+       "coordId": 2869,
+       "v": 1
+      },
+      {
+       "coordId": 2870,
+       "v": 1
+      },
+      {
+       "coordId": 2871,
+       "v": 1
+      },
+      {
+       "coordId": 2872,
+       "v": 1
+      },
+      {
+       "coordId": 2873,
+       "v": 1
+      },
+      {
+       "coordId": 2874,
+       "v": 1
+      },
+      {
+       "coordId": 2875,
+       "v": 1
+      },
+      {
+       "coordId": 2876,
+       "v": 1
+      },
+      {
+       "coordId": 2877,
+       "v": 1
+      },
+      {
+       "coordId": 2878,
+       "v": 1
+      },
+      {
+       "coordId": 2879,
+       "v": 1
+      },
+      {
+       "coordId": 2880,
+       "v": 1
+      },
+      {
+       "coordId": 2881,
+       "v": 1
+      },
+      {
+       "coordId": 2882,
+       "v": 1
+      },
+      {
+       "coordId": 2883,
+       "v": 1
+      },
+      {
+       "coordId": 2884,
+       "v": 1
+      },
+      {
+       "coordId": 2885,
+       "v": 1
+      },
+      {
+       "coordId": 2886,
+       "v": 1
+      },
+      {
+       "coordId": 2887,
+       "v": 1
+      },
+      {
+       "coordId": 2888,
+       "v": 1
+      },
+      {
+       "coordId": 2889,
+       "v": 1
+      },
+      {
+       "coordId": 2890,
+       "v": 1
+      },
+      {
+       "coordId": 2891,
+       "v": 1
+      },
+      {
+       "coordId": 2892,
+       "v": 1
+      },
+      {
+       "coordId": 2893,
+       "v": 1
+      },
+      {
+       "coordId": 2894,
+       "v": 1
+      },
+      {
+       "coordId": 2895,
+       "v": 1
+      },
+      {
+       "coordId": 2896,
+       "v": 1
+      },
+      {
+       "coordId": 2897,
+       "v": 1
+      },
+      {
+       "coordId": 2898,
+       "v": 1
+      },
+      {
+       "coordId": 2899,
+       "v": 1
+      },
+      {
+       "coordId": 2900,
+       "v": 1
+      },
+      {
+       "coordId": 2901,
+       "v": 1
+      },
+      {
+       "coordId": 2902,
+       "v": 1
+      },
+      {
+       "coordId": 2903,
+       "v": 1
+      },
+      {
+       "coordId": 2904,
+       "v": 1
+      },
+      {
+       "coordId": 2905,
+       "v": 1
+      },
+      {
+       "coordId": 2906,
+       "v": 1
+      },
+      {
+       "coordId": 2907,
+       "v": 1
+      },
+      {
+       "coordId": 2908,
+       "v": 1
+      },
+      {
+       "coordId": 2909,
+       "v": 1
+      },
+      {
+       "coordId": 2918,
+       "v": 1
+      },
+      {
+       "coordId": 2919,
+       "v": 1
+      },
+      {
+       "coordId": 2920,
+       "v": 1
+      },
+      {
+       "coordId": 2921,
+       "v": 1
+      },
+      {
+       "coordId": 2922,
+       "v": 1
+      },
+      {
+       "coordId": 2923,
+       "v": 1
+      },
+      {
+       "coordId": 2924,
+       "v": 1
+      },
+      {
+       "coordId": 2925,
+       "v": 1
+      },
+      {
+       "coordId": 2926,
+       "v": 1
+      },
+      {
+       "coordId": 2927,
+       "v": 1
+      },
+      {
+       "coordId": 2928,
+       "v": 1
+      },
+      {
+       "coordId": 2929,
+       "v": 1
+      },
+      {
+       "coordId": 2930,
+       "v": 1
+      },
+      {
+       "coordId": 2931,
+       "v": 1
+      },
+      {
+       "coordId": 2932,
+       "v": 1
+      },
+      {
+       "coordId": 2933,
+       "v": 1
+      },
+      {
+       "coordId": 2934,
+       "v": 1
+      },
+      {
+       "coordId": 2935,
+       "v": 1
+      },
+      {
+       "coordId": 2936,
+       "v": 1
+      },
+      {
+       "coordId": 2937,
+       "v": 1
+      },
+      {
+       "coordId": 2938,
+       "v": 1
+      },
+      {
+       "coordId": 2939,
+       "v": 1
+      },
+      {
+       "coordId": 2940,
+       "v": 1
+      },
+      {
+       "coordId": 2941,
+       "v": 1
+      },
+      {
+       "coordId": 2942,
+       "v": 1
+      },
+      {
+       "coordId": 2943,
+       "v": 1
+      },
+      {
+       "coordId": 2944,
+       "v": 1
+      },
+      {
+       "coordId": 2945,
+       "v": 1
+      },
+      {
+       "coordId": 2946,
+       "v": 1
+      },
+      {
+       "coordId": 2947,
+       "v": 1
+      },
+      {
+       "coordId": 2948,
+       "v": 1
+      },
+      {
+       "coordId": 2949,
+       "v": 1
+      },
+      {
+       "coordId": 2950,
+       "v": 1
+      },
+      {
+       "coordId": 2951,
+       "v": 1
+      },
+      {
+       "coordId": 2952,
+       "v": 1
+      },
+      {
+       "coordId": 2953,
+       "v": 1
+      },
+      {
+       "coordId": 2954,
+       "v": 1
+      },
+      {
+       "coordId": 2955,
+       "v": 1
+      },
+      {
+       "coordId": 2956,
+       "v": 1
+      },
+      {
+       "coordId": 2957,
+       "v": 1
+      },
+      {
+       "coordId": 2958,
+       "v": 1
+      },
+      {
+       "coordId": 2959,
+       "v": 1
+      },
+      {
+       "coordId": 2960,
+       "v": 1
+      },
+      {
+       "coordId": 2961,
+       "v": 1
+      },
+      {
+       "coordId": 2962,
+       "v": 1
+      },
+      {
+       "coordId": 2963,
+       "v": 1
+      },
+      {
+       "coordId": 2964,
+       "v": 1
+      },
+      {
+       "coordId": 2965,
+       "v": 1
+      },
+      {
+       "coordId": 2966,
+       "v": 1
+      },
+      {
+       "coordId": 2967,
+       "v": 1
+      },
+      {
+       "coordId": 2968,
+       "v": 1
+      },
+      {
+       "coordId": 2969,
+       "v": 1
+      },
+      {
+       "coordId": 2978,
+       "v": 1
+      },
+      {
+       "coordId": 2979,
+       "v": 1
+      },
+      {
+       "coordId": 2980,
+       "v": 1
+      },
+      {
+       "coordId": 2981,
+       "v": 1
+      },
+      {
+       "coordId": 2982,
+       "v": 1
+      },
+      {
+       "coordId": 2983,
+       "v": 1
+      },
+      {
+       "coordId": 2984,
+       "v": 1
+      },
+      {
+       "coordId": 2985,
+       "v": 1
+      },
+      {
+       "coordId": 2986,
+       "v": 1
+      },
+      {
+       "coordId": 2987,
+       "v": 1
+      },
+      {
+       "coordId": 2988,
+       "v": 1
+      },
+      {
+       "coordId": 2989,
+       "v": 1
+      },
+      {
+       "coordId": 2990,
+       "v": 1
+      },
+      {
+       "coordId": 2991,
+       "v": 1
+      },
+      {
+       "coordId": 2992,
+       "v": 1
+      },
+      {
+       "coordId": 2993,
+       "v": 1
+      },
+      {
+       "coordId": 2994,
+       "v": 1
+      },
+      {
+       "coordId": 2995,
+       "v": 1
+      },
+      {
+       "coordId": 2996,
+       "v": 1
+      },
+      {
+       "coordId": 2997,
+       "v": 1
+      },
+      {
+       "coordId": 2998,
+       "v": 1
+      },
+      {
+       "coordId": 2999,
+       "v": 1
+      },
+      {
+       "coordId": 3000,
+       "v": 1
+      },
+      {
+       "coordId": 3001,
+       "v": 1
+      },
+      {
+       "coordId": 3002,
+       "v": 1
+      },
+      {
+       "coordId": 3003,
+       "v": 1
+      },
+      {
+       "coordId": 3004,
+       "v": 1
+      },
+      {
+       "coordId": 3005,
+       "v": 1
+      },
+      {
+       "coordId": 3006,
+       "v": 1
+      },
+      {
+       "coordId": 3007,
+       "v": 1
+      },
+      {
+       "coordId": 3008,
+       "v": 1
+      },
+      {
+       "coordId": 3009,
+       "v": 1
+      },
+      {
+       "coordId": 3010,
+       "v": 1
+      },
+      {
+       "coordId": 3011,
+       "v": 1
+      },
+      {
+       "coordId": 3012,
+       "v": 1
+      },
+      {
+       "coordId": 3013,
+       "v": 1
+      },
+      {
+       "coordId": 3014,
+       "v": 1
+      },
+      {
+       "coordId": 3015,
+       "v": 1
+      },
+      {
+       "coordId": 3016,
+       "v": 1
+      },
+      {
+       "coordId": 3017,
+       "v": 1
+      },
+      {
+       "coordId": 3018,
+       "v": 1
+      },
+      {
+       "coordId": 3019,
+       "v": 1
+      },
+      {
+       "coordId": 3020,
+       "v": 1
+      },
+      {
+       "coordId": 3021,
+       "v": 1
+      },
+      {
+       "coordId": 3022,
+       "v": 1
+      },
+      {
+       "coordId": 3023,
+       "v": 1
+      },
+      {
+       "coordId": 3024,
+       "v": 1
+      },
+      {
+       "coordId": 3025,
+       "v": 1
+      },
+      {
+       "coordId": 3026,
+       "v": 1
+      },
+      {
+       "coordId": 3027,
+       "v": 1
+      },
+      {
+       "coordId": 3028,
+       "v": 1
+      },
+      {
+       "coordId": 3029,
+       "v": 1
+      },
+      {
+       "coordId": 3030,
+       "v": 1
+      },
+      {
+       "coordId": 3031,
+       "v": 1
+      },
+      {
+       "coordId": 3032,
+       "v": 1
+      },
+      {
+       "coordId": 3033,
+       "v": 1
+      },
+      {
+       "coordId": 3034,
+       "v": 1
+      },
+      {
+       "coordId": 3035,
+       "v": 1
+      },
+      {
+       "coordId": 3036,
+       "v": 1
+      },
+      {
+       "coordId": 3037,
+       "v": 1
+      },
+      {
+       "coordId": 3038,
+       "v": 1
+      },
+      {
+       "coordId": 3039,
+       "v": 1
+      },
+      {
+       "coordId": 3046,
+       "v": 1
+      },
+      {
+       "coordId": 3047,
+       "v": 1
+      },
+      {
+       "coordId": 3048,
+       "v": 1
+      },
+      {
+       "coordId": 3049,
+       "v": 1
+      },
+      {
+       "coordId": 3050,
+       "v": 1
+      },
+      {
+       "coordId": 3051,
+       "v": 1
+      },
+      {
+       "coordId": 3052,
+       "v": 1
+      },
+      {
+       "coordId": 3053,
+       "v": 1
+      },
+      {
+       "coordId": 3054,
+       "v": 1
+      },
+      {
+       "coordId": 3055,
+       "v": 1
+      },
+      {
+       "coordId": 3056,
+       "v": 1
+      },
+      {
+       "coordId": 3057,
+       "v": 1
+      },
+      {
+       "coordId": 3058,
+       "v": 1
+      },
+      {
+       "coordId": 3059,
+       "v": 1
+      },
+      {
+       "coordId": 3060,
+       "v": 1
+      },
+      {
+       "coordId": 3061,
+       "v": 1
+      },
+      {
+       "coordId": 3062,
+       "v": 1
+      },
+      {
+       "coordId": 3063,
+       "v": 1
+      },
+      {
+       "coordId": 3064,
+       "v": 1
+      },
+      {
+       "coordId": 3065,
+       "v": 1
+      },
+      {
+       "coordId": 3066,
+       "v": 1
+      },
+      {
+       "coordId": 3067,
+       "v": 1
+      },
+      {
+       "coordId": 3068,
+       "v": 1
+      },
+      {
+       "coordId": 3069,
+       "v": 1
+      },
+      {
+       "coordId": 3070,
+       "v": 1
+      },
+      {
+       "coordId": 3071,
+       "v": 1
+      },
+      {
+       "coordId": 3072,
+       "v": 1
+      },
+      {
+       "coordId": 3073,
+       "v": 1
+      },
+      {
+       "coordId": 3074,
+       "v": 1
+      },
+      {
+       "coordId": 3075,
+       "v": 1
+      },
+      {
+       "coordId": 3076,
+       "v": 1
+      },
+      {
+       "coordId": 3077,
+       "v": 1
+      },
+      {
+       "coordId": 3078,
+       "v": 1
+      },
+      {
+       "coordId": 3079,
+       "v": 1
+      },
+      {
+       "coordId": 3080,
+       "v": 1
+      },
+      {
+       "coordId": 3081,
+       "v": 1
+      },
+      {
+       "coordId": 3082,
+       "v": 1
+      },
+      {
+       "coordId": 3083,
+       "v": 1
+      },
+      {
+       "coordId": 3084,
+       "v": 1
+      },
+      {
+       "coordId": 3085,
+       "v": 1
+      },
+      {
+       "coordId": 3086,
+       "v": 1
+      },
+      {
+       "coordId": 3087,
+       "v": 1
+      },
+      {
+       "coordId": 3088,
+       "v": 1
+      },
+      {
+       "coordId": 3089,
+       "v": 1
+      },
+      {
+       "coordId": 3090,
+       "v": 1
+      },
+      {
+       "coordId": 3091,
+       "v": 1
+      },
+      {
+       "coordId": 3092,
+       "v": 1
+      },
+      {
+       "coordId": 3093,
+       "v": 1
+      },
+      {
+       "coordId": 3094,
+       "v": 1
+      },
+      {
+       "coordId": 3095,
+       "v": 1
+      },
+      {
+       "coordId": 3096,
+       "v": 1
+      },
+      {
+       "coordId": 3097,
+       "v": 1
+      },
+      {
+       "coordId": 3098,
+       "v": 1
+      },
+      {
+       "coordId": 3099,
+       "v": 1
+      },
+      {
+       "coordId": 3100,
+       "v": 1
+      },
+      {
+       "coordId": 3101,
+       "v": 1
+      },
+      {
+       "coordId": 3110,
+       "v": 1
+      },
+      {
+       "coordId": 3111,
+       "v": 1
+      },
+      {
+       "coordId": 3112,
+       "v": 1
+      },
+      {
+       "coordId": 3113,
+       "v": 1
+      },
+      {
+       "coordId": 3114,
+       "v": 1
+      },
+      {
+       "coordId": 3115,
+       "v": 1
+      },
+      {
+       "coordId": 3116,
+       "v": 1
+      },
+      {
+       "coordId": 3117,
+       "v": 1
+      },
+      {
+       "coordId": 3118,
+       "v": 1
+      },
+      {
+       "coordId": 3119,
+       "v": 1
+      },
+      {
+       "coordId": 3120,
+       "v": 1
+      },
+      {
+       "coordId": 3121,
+       "v": 1
+      },
+      {
+       "coordId": 3122,
+       "v": 1
+      },
+      {
+       "coordId": 3123,
+       "v": 1
+      },
+      {
+       "coordId": 3124,
+       "v": 1
+      },
+      {
+       "coordId": 3125,
+       "v": 1
+      },
+      {
+       "coordId": 3126,
+       "v": 1
+      },
+      {
+       "coordId": 3127,
+       "v": 1
+      },
+      {
+       "coordId": 3128,
+       "v": 1
+      },
+      {
+       "coordId": 3129,
+       "v": 1
+      },
+      {
+       "coordId": 3130,
+       "v": 1
+      },
+      {
+       "coordId": 3131,
+       "v": 1
+      },
+      {
+       "coordId": 3132,
+       "v": 1
+      },
+      {
+       "coordId": 3133,
+       "v": 1
+      },
+      {
+       "coordId": 3134,
+       "v": 1
+      },
+      {
+       "coordId": 3135,
+       "v": 1
+      },
+      {
+       "coordId": 3136,
+       "v": 1
+      },
+      {
+       "coordId": 3137,
+       "v": 1
+      },
+      {
+       "coordId": 3138,
+       "v": 1
+      },
+      {
+       "coordId": 3139,
+       "v": 1
+      },
+      {
+       "coordId": 3140,
+       "v": 1
+      },
+      {
+       "coordId": 3141,
+       "v": 1
+      },
+      {
+       "coordId": 3142,
+       "v": 1
+      },
+      {
+       "coordId": 3143,
+       "v": 1
+      },
+      {
+       "coordId": 3144,
+       "v": 1
+      },
+      {
+       "coordId": 3145,
+       "v": 1
+      },
+      {
+       "coordId": 3146,
+       "v": 1
+      },
+      {
+       "coordId": 3147,
+       "v": 1
+      },
+      {
+       "coordId": 3148,
+       "v": 1
+      },
+      {
+       "coordId": 3149,
+       "v": 1
+      },
+      {
+       "coordId": 3150,
+       "v": 1
+      },
+      {
+       "coordId": 3151,
+       "v": 1
+      },
+      {
+       "coordId": 3152,
+       "v": 1
+      },
+      {
+       "coordId": 3153,
+       "v": 1
+      },
+      {
+       "coordId": 3154,
+       "v": 1
+      },
+      {
+       "coordId": 3155,
+       "v": 1
+      },
+      {
+       "coordId": 3156,
+       "v": 1
+      },
+      {
+       "coordId": 3157,
+       "v": 1
+      },
+      {
+       "coordId": 3158,
+       "v": 1
+      },
+      {
+       "coordId": 3159,
+       "v": 1
+      },
+      {
+       "coordId": 3160,
+       "v": 1
+      },
+      {
+       "coordId": 3161,
+       "v": 1
+      },
+      {
+       "coordId": 3170,
+       "v": 1
+      },
+      {
+       "coordId": 3171,
+       "v": 1
+      },
+      {
+       "coordId": 3172,
+       "v": 1
+      },
+      {
+       "coordId": 3173,
+       "v": 1
+      },
+      {
+       "coordId": 3174,
+       "v": 1
+      },
+      {
+       "coordId": 3175,
+       "v": 1
+      },
+      {
+       "coordId": 3176,
+       "v": 1
+      },
+      {
+       "coordId": 3177,
+       "v": 1
+      },
+      {
+       "coordId": 3178,
+       "v": 1
+      },
+      {
+       "coordId": 3179,
+       "v": 1
+      },
+      {
+       "coordId": 3180,
+       "v": 1
+      },
+      {
+       "coordId": 3181,
+       "v": 1
+      },
+      {
+       "coordId": 3182,
+       "v": 1
+      },
+      {
+       "coordId": 3183,
+       "v": 1
+      },
+      {
+       "coordId": 3184,
+       "v": 1
+      },
+      {
+       "coordId": 3185,
+       "v": 1
+      },
+      {
+       "coordId": 3186,
+       "v": 1
+      },
+      {
+       "coordId": 3187,
+       "v": 1
+      },
+      {
+       "coordId": 3188,
+       "v": 1
+      },
+      {
+       "coordId": 3189,
+       "v": 1
+      },
+      {
+       "coordId": 3190,
+       "v": 1
+      },
+      {
+       "coordId": 3191,
+       "v": 1
+      },
+      {
+       "coordId": 3192,
+       "v": 1
+      },
+      {
+       "coordId": 3193,
+       "v": 1
+      },
+      {
+       "coordId": 3194,
+       "v": 1
+      },
+      {
+       "coordId": 3195,
+       "v": 1
+      },
+      {
+       "coordId": 3196,
+       "v": 1
+      },
+      {
+       "coordId": 3197,
+       "v": 1
+      },
+      {
+       "coordId": 3198,
+       "v": 1
+      },
+      {
+       "coordId": 3199,
+       "v": 1
+      },
+      {
+       "coordId": 3200,
+       "v": 1
+      },
+      {
+       "coordId": 3201,
+       "v": 1
+      },
+      {
+       "coordId": 3202,
+       "v": 1
+      },
+      {
+       "coordId": 3203,
+       "v": 1
+      },
+      {
+       "coordId": 3204,
+       "v": 1
+      },
+      {
+       "coordId": 3205,
+       "v": 1
+      },
+      {
+       "coordId": 3206,
+       "v": 1
+      },
+      {
+       "coordId": 3207,
+       "v": 1
+      },
+      {
+       "coordId": 3208,
+       "v": 1
+      },
+      {
+       "coordId": 3209,
+       "v": 1
+      },
+      {
+       "coordId": 3210,
+       "v": 1
+      },
+      {
+       "coordId": 3211,
+       "v": 1
+      },
+      {
+       "coordId": 3212,
+       "v": 1
+      },
+      {
+       "coordId": 3213,
+       "v": 1
+      },
+      {
+       "coordId": 3214,
+       "v": 1
+      },
+      {
+       "coordId": 3215,
+       "v": 1
+      },
+      {
+       "coordId": 3216,
+       "v": 1
+      },
+      {
+       "coordId": 3217,
+       "v": 1
+      },
+      {
+       "coordId": 3218,
+       "v": 1
+      },
+      {
+       "coordId": 3219,
+       "v": 1
+      },
+      {
+       "coordId": 3220,
+       "v": 1
+      },
+      {
+       "coordId": 3221,
+       "v": 1
+      },
+      {
+       "coordId": 3222,
+       "v": 1
+      },
+      {
+       "coordId": 3223,
+       "v": 1
+      },
+      {
+       "coordId": 3224,
+       "v": 1
+      },
+      {
+       "coordId": 3225,
+       "v": 1
+      },
+      {
+       "coordId": 3226,
+       "v": 1
+      },
+      {
+       "coordId": 3227,
+       "v": 1
+      },
+      {
+       "coordId": 3228,
+       "v": 1
+      },
+      {
+       "coordId": 3229,
+       "v": 1
+      },
+      {
+       "coordId": 3230,
+       "v": 1
+      },
+      {
+       "coordId": 3231,
+       "v": 1
+      },
+      {
+       "coordId": 3238,
+       "v": 1
+      },
+      {
+       "coordId": 3239,
+       "v": 1
+      },
+      {
+       "coordId": 3240,
+       "v": 1
+      },
+      {
+       "coordId": 3241,
+       "v": 1
+      },
+      {
+       "coordId": 3242,
+       "v": 1
+      },
+      {
+       "coordId": 3243,
+       "v": 1
+      },
+      {
+       "coordId": 3244,
+       "v": 1
+      },
+      {
+       "coordId": 3245,
+       "v": 1
+      },
+      {
+       "coordId": 3246,
+       "v": 1
+      },
+      {
+       "coordId": 3247,
+       "v": 1
+      },
+      {
+       "coordId": 3248,
+       "v": 1
+      },
+      {
+       "coordId": 3249,
+       "v": 1
+      },
+      {
+       "coordId": 3250,
+       "v": 1
+      },
+      {
+       "coordId": 3251,
+       "v": 1
+      },
+      {
+       "coordId": 3252,
+       "v": 1
+      },
+      {
+       "coordId": 3253,
+       "v": 1
+      },
+      {
+       "coordId": 3254,
+       "v": 1
+      },
+      {
+       "coordId": 3255,
+       "v": 1
+      },
+      {
+       "coordId": 3256,
+       "v": 1
+      },
+      {
+       "coordId": 3257,
+       "v": 1
+      },
+      {
+       "coordId": 3258,
+       "v": 1
+      },
+      {
+       "coordId": 3259,
+       "v": 1
+      },
+      {
+       "coordId": 3260,
+       "v": 1
+      },
+      {
+       "coordId": 3261,
+       "v": 1
+      },
+      {
+       "coordId": 3262,
+       "v": 1
+      },
+      {
+       "coordId": 3263,
+       "v": 1
+      },
+      {
+       "coordId": 3264,
+       "v": 1
+      },
+      {
+       "coordId": 3265,
+       "v": 1
+      },
+      {
+       "coordId": 3266,
+       "v": 1
+      },
+      {
+       "coordId": 3267,
+       "v": 1
+      },
+      {
+       "coordId": 3268,
+       "v": 1
+      },
+      {
+       "coordId": 3269,
+       "v": 1
+      },
+      {
+       "coordId": 3270,
+       "v": 1
+      },
+      {
+       "coordId": 3271,
+       "v": 1
+      },
+      {
+       "coordId": 3272,
+       "v": 1
+      },
+      {
+       "coordId": 3273,
+       "v": 1
+      },
+      {
+       "coordId": 3274,
+       "v": 1
+      },
+      {
+       "coordId": 3275,
+       "v": 1
+      },
+      {
+       "coordId": 3276,
+       "v": 1
+      },
+      {
+       "coordId": 3277,
+       "v": 1
+      },
+      {
+       "coordId": 3278,
+       "v": 1
+      },
+      {
+       "coordId": 3279,
+       "v": 1
+      },
+      {
+       "coordId": 3280,
+       "v": 1
+      },
+      {
+       "coordId": 3281,
+       "v": 1
+      },
+      {
+       "coordId": 3282,
+       "v": 1
+      },
+      {
+       "coordId": 3283,
+       "v": 1
+      },
+      {
+       "coordId": 3284,
+       "v": 1
+      },
+      {
+       "coordId": 3285,
+       "v": 1
+      },
+      {
+       "coordId": 3286,
+       "v": 1
+      },
+      {
+       "coordId": 3287,
+       "v": 1
+      },
+      {
+       "coordId": 3288,
+       "v": 1
+      },
+      {
+       "coordId": 3289,
+       "v": 1
+      },
+      {
+       "coordId": 3290,
+       "v": 1
+      },
+      {
+       "coordId": 3291,
+       "v": 1
+      },
+      {
+       "coordId": 3292,
+       "v": 1
+      },
+      {
+       "coordId": 3293,
+       "v": 1
+      },
+      {
+       "coordId": 3302,
+       "v": 1
+      },
+      {
+       "coordId": 3303,
+       "v": 1
+      },
+      {
+       "coordId": 3304,
+       "v": 1
+      },
+      {
+       "coordId": 3305,
+       "v": 1
+      },
+      {
+       "coordId": 3306,
+       "v": 1
+      },
+      {
+       "coordId": 3307,
+       "v": 1
+      },
+      {
+       "coordId": 3308,
+       "v": 1
+      },
+      {
+       "coordId": 3309,
+       "v": 1
+      },
+      {
+       "coordId": 3310,
+       "v": 1
+      },
+      {
+       "coordId": 3311,
+       "v": 1
+      },
+      {
+       "coordId": 3312,
+       "v": 1
+      },
+      {
+       "coordId": 3313,
+       "v": 1
+      },
+      {
+       "coordId": 3314,
+       "v": 1
+      },
+      {
+       "coordId": 3315,
+       "v": 1
+      },
+      {
+       "coordId": 3316,
+       "v": 1
+      },
+      {
+       "coordId": 3317,
+       "v": 1
+      },
+      {
+       "coordId": 3318,
+       "v": 1
+      },
+      {
+       "coordId": 3319,
+       "v": 1
+      },
+      {
+       "coordId": 3320,
+       "v": 1
+      },
+      {
+       "coordId": 3321,
+       "v": 1
+      },
+      {
+       "coordId": 3322,
+       "v": 1
+      },
+      {
+       "coordId": 3323,
+       "v": 1
+      },
+      {
+       "coordId": 3324,
+       "v": 1
+      },
+      {
+       "coordId": 3325,
+       "v": 1
+      },
+      {
+       "coordId": 3326,
+       "v": 1
+      },
+      {
+       "coordId": 3327,
+       "v": 1
+      },
+      {
+       "coordId": 3328,
+       "v": 1
+      },
+      {
+       "coordId": 3329,
+       "v": 1
+      },
+      {
+       "coordId": 3330,
+       "v": 1
+      },
+      {
+       "coordId": 3331,
+       "v": 1
+      },
+      {
+       "coordId": 3332,
+       "v": 1
+      },
+      {
+       "coordId": 3333,
+       "v": 1
+      },
+      {
+       "coordId": 3334,
+       "v": 1
+      },
+      {
+       "coordId": 3335,
+       "v": 1
+      },
+      {
+       "coordId": 3336,
+       "v": 1
+      },
+      {
+       "coordId": 3337,
+       "v": 1
+      },
+      {
+       "coordId": 3338,
+       "v": 1
+      },
+      {
+       "coordId": 3339,
+       "v": 1
+      },
+      {
+       "coordId": 3340,
+       "v": 1
+      },
+      {
+       "coordId": 3341,
+       "v": 1
+      },
+      {
+       "coordId": 3342,
+       "v": 1
+      },
+      {
+       "coordId": 3343,
+       "v": 1
+      },
+      {
+       "coordId": 3344,
+       "v": 1
+      },
+      {
+       "coordId": 3345,
+       "v": 1
+      },
+      {
+       "coordId": 3346,
+       "v": 1
+      },
+      {
+       "coordId": 3347,
+       "v": 1
+      },
+      {
+       "coordId": 3348,
+       "v": 1
+      },
+      {
+       "coordId": 3349,
+       "v": 1
+      },
+      {
+       "coordId": 3350,
+       "v": 1
+      },
+      {
+       "coordId": 3351,
+       "v": 1
+      },
+      {
+       "coordId": 3352,
+       "v": 1
+      },
+      {
+       "coordId": 3353,
+       "v": 1
+      },
+      {
+       "coordId": 3362,
+       "v": 1
+      },
+      {
+       "coordId": 3363,
+       "v": 1
+      },
+      {
+       "coordId": 3364,
+       "v": 1
+      },
+      {
+       "coordId": 3365,
+       "v": 1
+      },
+      {
+       "coordId": 3366,
+       "v": 1
+      },
+      {
+       "coordId": 3367,
+       "v": 1
+      },
+      {
+       "coordId": 3368,
+       "v": 1
+      },
+      {
+       "coordId": 3369,
+       "v": 1
+      },
+      {
+       "coordId": 3370,
+       "v": 1
+      },
+      {
+       "coordId": 3371,
+       "v": 1
+      },
+      {
+       "coordId": 3372,
+       "v": 1
+      },
+      {
+       "coordId": 3373,
+       "v": 1
+      },
+      {
+       "coordId": 3374,
+       "v": 1
+      },
+      {
+       "coordId": 3375,
+       "v": 1
+      },
+      {
+       "coordId": 3376,
+       "v": 1
+      },
+      {
+       "coordId": 3377,
+       "v": 1
+      },
+      {
+       "coordId": 3378,
+       "v": 1
+      },
+      {
+       "coordId": 3379,
+       "v": 1
+      },
+      {
+       "coordId": 3380,
+       "v": 1
+      },
+      {
+       "coordId": 3381,
+       "v": 1
+      },
+      {
+       "coordId": 3382,
+       "v": 1
+      },
+      {
+       "coordId": 3383,
+       "v": 1
+      },
+      {
+       "coordId": 3384,
+       "v": 1
+      },
+      {
+       "coordId": 3385,
+       "v": 1
+      },
+      {
+       "coordId": 3386,
+       "v": 1
+      },
+      {
+       "coordId": 3387,
+       "v": 1
+      },
+      {
+       "coordId": 3388,
+       "v": 1
+      },
+      {
+       "coordId": 3389,
+       "v": 1
+      },
+      {
+       "coordId": 3390,
+       "v": 1
+      },
+      {
+       "coordId": 3391,
+       "v": 1
+      },
+      {
+       "coordId": 3392,
+       "v": 1
+      },
+      {
+       "coordId": 3393,
+       "v": 1
+      },
+      {
+       "coordId": 3394,
+       "v": 1
+      },
+      {
+       "coordId": 3395,
+       "v": 1
+      },
+      {
+       "coordId": 3396,
+       "v": 1
+      },
+      {
+       "coordId": 3397,
+       "v": 1
+      },
+      {
+       "coordId": 3398,
+       "v": 1
+      },
+      {
+       "coordId": 3399,
+       "v": 1
+      },
+      {
+       "coordId": 3400,
+       "v": 1
+      },
+      {
+       "coordId": 3401,
+       "v": 1
+      },
+      {
+       "coordId": 3402,
+       "v": 1
+      },
+      {
+       "coordId": 3403,
+       "v": 1
+      },
+      {
+       "coordId": 3404,
+       "v": 1
+      },
+      {
+       "coordId": 3405,
+       "v": 1
+      },
+      {
+       "coordId": 3406,
+       "v": 1
+      },
+      {
+       "coordId": 3407,
+       "v": 1
+      },
+      {
+       "coordId": 3408,
+       "v": 1
+      },
+      {
+       "coordId": 3409,
+       "v": 1
+      },
+      {
+       "coordId": 3410,
+       "v": 1
+      },
+      {
+       "coordId": 3411,
+       "v": 1
+      },
+      {
+       "coordId": 3412,
+       "v": 1
+      },
+      {
+       "coordId": 3413,
+       "v": 1
+      },
+      {
+       "coordId": 3414,
+       "v": 1
+      },
+      {
+       "coordId": 3415,
+       "v": 1
+      },
+      {
+       "coordId": 3416,
+       "v": 1
+      },
+      {
+       "coordId": 3417,
+       "v": 1
+      },
+      {
+       "coordId": 3418,
+       "v": 1
+      },
+      {
+       "coordId": 3419,
+       "v": 1
+      },
+      {
+       "coordId": 3420,
+       "v": 1
+      },
+      {
+       "coordId": 3421,
+       "v": 1
+      },
+      {
+       "coordId": 3422,
+       "v": 1
+      },
+      {
+       "coordId": 3423,
+       "v": 1
+      },
+      {
+       "coordId": 3430,
+       "v": 1
+      },
+      {
+       "coordId": 3431,
+       "v": 1
+      },
+      {
+       "coordId": 3432,
+       "v": 1
+      },
+      {
+       "coordId": 3433,
+       "v": 1
+      },
+      {
+       "coordId": 3434,
+       "v": 1
+      },
+      {
+       "coordId": 3435,
+       "v": 1
+      },
+      {
+       "coordId": 3436,
+       "v": 1
+      },
+      {
+       "coordId": 3437,
+       "v": 1
+      },
+      {
+       "coordId": 3438,
+       "v": 1
+      },
+      {
+       "coordId": 3439,
+       "v": 1
+      },
+      {
+       "coordId": 3440,
+       "v": 1
+      },
+      {
+       "coordId": 3441,
+       "v": 1
+      },
+      {
+       "coordId": 3442,
+       "v": 1
+      },
+      {
+       "coordId": 3443,
+       "v": 1
+      },
+      {
+       "coordId": 3444,
+       "v": 1
+      },
+      {
+       "coordId": 3445,
+       "v": 1
+      },
+      {
+       "coordId": 3446,
+       "v": 1
+      },
+      {
+       "coordId": 3447,
+       "v": 1
+      },
+      {
+       "coordId": 3448,
+       "v": 1
+      },
+      {
+       "coordId": 3449,
+       "v": 1
+      },
+      {
+       "coordId": 3450,
+       "v": 1
+      },
+      {
+       "coordId": 3451,
+       "v": 1
+      },
+      {
+       "coordId": 3452,
+       "v": 1
+      },
+      {
+       "coordId": 3453,
+       "v": 1
+      },
+      {
+       "coordId": 3454,
+       "v": 1
+      },
+      {
+       "coordId": 3455,
+       "v": 1
+      },
+      {
+       "coordId": 3456,
+       "v": 1
+      },
+      {
+       "coordId": 3457,
+       "v": 1
+      },
+      {
+       "coordId": 3458,
+       "v": 1
+      },
+      {
+       "coordId": 3459,
+       "v": 1
+      },
+      {
+       "coordId": 3460,
+       "v": 1
+      },
+      {
+       "coordId": 3461,
+       "v": 1
+      },
+      {
+       "coordId": 3462,
+       "v": 1
+      },
+      {
+       "coordId": 3463,
+       "v": 1
+      },
+      {
+       "coordId": 3464,
+       "v": 1
+      },
+      {
+       "coordId": 3465,
+       "v": 1
+      },
+      {
+       "coordId": 3466,
+       "v": 1
+      },
+      {
+       "coordId": 3467,
+       "v": 1
+      },
+      {
+       "coordId": 3468,
+       "v": 1
+      },
+      {
+       "coordId": 3469,
+       "v": 1
+      },
+      {
+       "coordId": 3470,
+       "v": 1
+      },
+      {
+       "coordId": 3471,
+       "v": 1
+      },
+      {
+       "coordId": 3472,
+       "v": 1
+      },
+      {
+       "coordId": 3473,
+       "v": 1
+      },
+      {
+       "coordId": 3474,
+       "v": 1
+      },
+      {
+       "coordId": 3475,
+       "v": 1
+      },
+      {
+       "coordId": 3476,
+       "v": 1
+      },
+      {
+       "coordId": 3477,
+       "v": 1
+      },
+      {
+       "coordId": 3478,
+       "v": 1
+      },
+      {
+       "coordId": 3479,
+       "v": 1
+      },
+      {
+       "coordId": 3480,
+       "v": 1
+      },
+      {
+       "coordId": 3481,
+       "v": 1
+      },
+      {
+       "coordId": 3482,
+       "v": 1
+      },
+      {
+       "coordId": 3483,
+       "v": 1
+      },
+      {
+       "coordId": 3484,
+       "v": 1
+      },
+      {
+       "coordId": 3485,
+       "v": 1
+      },
+      {
+       "coordId": 3494,
+       "v": 1
+      },
+      {
+       "coordId": 3495,
+       "v": 1
+      },
+      {
+       "coordId": 3496,
+       "v": 1
+      },
+      {
+       "coordId": 3497,
+       "v": 1
+      },
+      {
+       "coordId": 3498,
+       "v": 1
+      },
+      {
+       "coordId": 3499,
+       "v": 1
+      },
+      {
+       "coordId": 3500,
+       "v": 1
+      },
+      {
+       "coordId": 3501,
+       "v": 1
+      },
+      {
+       "coordId": 3502,
+       "v": 1
+      },
+      {
+       "coordId": 3503,
+       "v": 1
+      },
+      {
+       "coordId": 3504,
+       "v": 1
+      },
+      {
+       "coordId": 3505,
+       "v": 1
+      },
+      {
+       "coordId": 3506,
+       "v": 1
+      },
+      {
+       "coordId": 3507,
+       "v": 1
+      },
+      {
+       "coordId": 3508,
+       "v": 1
+      },
+      {
+       "coordId": 3509,
+       "v": 1
+      },
+      {
+       "coordId": 3510,
+       "v": 1
+      },
+      {
+       "coordId": 3511,
+       "v": 1
+      },
+      {
+       "coordId": 3512,
+       "v": 1
+      },
+      {
+       "coordId": 3513,
+       "v": 1
+      },
+      {
+       "coordId": 3514,
+       "v": 1
+      },
+      {
+       "coordId": 3515,
+       "v": 1
+      },
+      {
+       "coordId": 3516,
+       "v": 1
+      },
+      {
+       "coordId": 3517,
+       "v": 1
+      },
+      {
+       "coordId": 3518,
+       "v": 1
+      },
+      {
+       "coordId": 3519,
+       "v": 1
+      },
+      {
+       "coordId": 3520,
+       "v": 1
+      },
+      {
+       "coordId": 3521,
+       "v": 1
+      },
+      {
+       "coordId": 3522,
+       "v": 1
+      },
+      {
+       "coordId": 3523,
+       "v": 1
+      },
+      {
+       "coordId": 3524,
+       "v": 1
+      },
+      {
+       "coordId": 3525,
+       "v": 1
+      },
+      {
+       "coordId": 3526,
+       "v": 1
+      },
+      {
+       "coordId": 3527,
+       "v": 1
+      },
+      {
+       "coordId": 3528,
+       "v": 1
+      },
+      {
+       "coordId": 3529,
+       "v": 1
+      },
+      {
+       "coordId": 3530,
+       "v": 1
+      },
+      {
+       "coordId": 3531,
+       "v": 1
+      },
+      {
+       "coordId": 3532,
+       "v": 1
+      },
+      {
+       "coordId": 3533,
+       "v": 1
+      },
+      {
+       "coordId": 3534,
+       "v": 1
+      },
+      {
+       "coordId": 3535,
+       "v": 1
+      },
+      {
+       "coordId": 3536,
+       "v": 1
+      },
+      {
+       "coordId": 3537,
+       "v": 1
+      },
+      {
+       "coordId": 3538,
+       "v": 1
+      },
+      {
+       "coordId": 3539,
+       "v": 1
+      },
+      {
+       "coordId": 3540,
+       "v": 1
+      },
+      {
+       "coordId": 3541,
+       "v": 1
+      },
+      {
+       "coordId": 3542,
+       "v": 1
+      },
+      {
+       "coordId": 3543,
+       "v": 1
+      },
+      {
+       "coordId": 3544,
+       "v": 1
+      },
+      {
+       "coordId": 3545,
+       "v": 1
+      },
+      {
+       "coordId": 3554,
+       "v": 1
+      },
+      {
+       "coordId": 3555,
+       "v": 1
+      },
+      {
+       "coordId": 3556,
+       "v": 1
+      },
+      {
+       "coordId": 3557,
+       "v": 1
+      },
+      {
+       "coordId": 3558,
+       "v": 1
+      },
+      {
+       "coordId": 3559,
+       "v": 1
+      },
+      {
+       "coordId": 3560,
+       "v": 1
+      },
+      {
+       "coordId": 3561,
+       "v": 1
+      },
+      {
+       "coordId": 3562,
+       "v": 1
+      },
+      {
+       "coordId": 3563,
+       "v": 1
+      },
+      {
+       "coordId": 3564,
+       "v": 1
+      },
+      {
+       "coordId": 3565,
+       "v": 1
+      },
+      {
+       "coordId": 3566,
+       "v": 1
+      },
+      {
+       "coordId": 3567,
+       "v": 1
+      },
+      {
+       "coordId": 3568,
+       "v": 1
+      },
+      {
+       "coordId": 3569,
+       "v": 1
+      },
+      {
+       "coordId": 3570,
+       "v": 1
+      },
+      {
+       "coordId": 3571,
+       "v": 1
+      },
+      {
+       "coordId": 3572,
+       "v": 1
+      },
+      {
+       "coordId": 3573,
+       "v": 1
+      },
+      {
+       "coordId": 3574,
+       "v": 1
+      },
+      {
+       "coordId": 3575,
+       "v": 1
+      },
+      {
+       "coordId": 3576,
+       "v": 1
+      },
+      {
+       "coordId": 3577,
+       "v": 1
+      },
+      {
+       "coordId": 3578,
+       "v": 1
+      },
+      {
+       "coordId": 3579,
+       "v": 1
+      },
+      {
+       "coordId": 3580,
+       "v": 1
+      },
+      {
+       "coordId": 3581,
+       "v": 1
+      },
+      {
+       "coordId": 3582,
+       "v": 1
+      },
+      {
+       "coordId": 3583,
+       "v": 1
+      },
+      {
+       "coordId": 3584,
+       "v": 1
+      },
+      {
+       "coordId": 3585,
+       "v": 1
+      },
+      {
+       "coordId": 3586,
+       "v": 1
+      },
+      {
+       "coordId": 3587,
+       "v": 1
+      },
+      {
+       "coordId": 3588,
+       "v": 1
+      },
+      {
+       "coordId": 3589,
+       "v": 1
+      },
+      {
+       "coordId": 3590,
+       "v": 1
+      },
+      {
+       "coordId": 3591,
+       "v": 1
+      },
+      {
+       "coordId": 3592,
+       "v": 1
+      },
+      {
+       "coordId": 3593,
+       "v": 1
+      },
+      {
+       "coordId": 3594,
+       "v": 1
+      },
+      {
+       "coordId": 3595,
+       "v": 1
+      },
+      {
+       "coordId": 3596,
+       "v": 1
+      },
+      {
+       "coordId": 3597,
+       "v": 1
+      },
+      {
+       "coordId": 3598,
+       "v": 1
+      },
+      {
+       "coordId": 3599,
+       "v": 1
+      },
+      {
+       "coordId": 3600,
+       "v": 1
+      },
+      {
+       "coordId": 3601,
+       "v": 1
+      },
+      {
+       "coordId": 3602,
+       "v": 1
+      },
+      {
+       "coordId": 3603,
+       "v": 1
+      },
+      {
+       "coordId": 3604,
+       "v": 1
+      },
+      {
+       "coordId": 3605,
+       "v": 1
+      },
+      {
+       "coordId": 3606,
+       "v": 1
+      },
+      {
+       "coordId": 3607,
+       "v": 1
+      },
+      {
+       "coordId": 3608,
+       "v": 1
+      },
+      {
+       "coordId": 3609,
+       "v": 1
+      },
+      {
+       "coordId": 3610,
+       "v": 1
+      },
+      {
+       "coordId": 3611,
+       "v": 1
+      },
+      {
+       "coordId": 3612,
+       "v": 1
+      },
+      {
+       "coordId": 3613,
+       "v": 1
+      },
+      {
+       "coordId": 3614,
+       "v": 1
+      },
+      {
+       "coordId": 3615,
+       "v": 1
+      },
+      {
+       "coordId": 3622,
+       "v": 1
+      },
+      {
+       "coordId": 3623,
+       "v": 1
+      },
+      {
+       "coordId": 3624,
+       "v": 1
+      },
+      {
+       "coordId": 3625,
+       "v": 1
+      },
+      {
+       "coordId": 3626,
+       "v": 1
+      },
+      {
+       "coordId": 3627,
+       "v": 1
+      },
+      {
+       "coordId": 3628,
+       "v": 1
+      },
+      {
+       "coordId": 3629,
+       "v": 1
+      },
+      {
+       "coordId": 3630,
+       "v": 1
+      },
+      {
+       "coordId": 3631,
+       "v": 1
+      },
+      {
+       "coordId": 3632,
+       "v": 1
+      },
+      {
+       "coordId": 3633,
+       "v": 1
+      },
+      {
+       "coordId": 3634,
+       "v": 1
+      },
+      {
+       "coordId": 3635,
+       "v": 1
+      },
+      {
+       "coordId": 3636,
+       "v": 1
+      },
+      {
+       "coordId": 3637,
+       "v": 1
+      },
+      {
+       "coordId": 3638,
+       "v": 1
+      },
+      {
+       "coordId": 3639,
+       "v": 1
+      },
+      {
+       "coordId": 3640,
+       "v": 1
+      },
+      {
+       "coordId": 3641,
+       "v": 1
+      },
+      {
+       "coordId": 3642,
+       "v": 1
+      },
+      {
+       "coordId": 3643,
+       "v": 1
+      },
+      {
+       "coordId": 3644,
+       "v": 1
+      },
+      {
+       "coordId": 3645,
+       "v": 1
+      },
+      {
+       "coordId": 3646,
+       "v": 1
+      },
+      {
+       "coordId": 3647,
+       "v": 1
+      },
+      {
+       "coordId": 3648,
+       "v": 1
+      },
+      {
+       "coordId": 3649,
+       "v": 1
+      },
+      {
+       "coordId": 3650,
+       "v": 1
+      },
+      {
+       "coordId": 3651,
+       "v": 1
+      },
+      {
+       "coordId": 3652,
+       "v": 1
+      },
+      {
+       "coordId": 3653,
+       "v": 1
+      },
+      {
+       "coordId": 3654,
+       "v": 1
+      },
+      {
+       "coordId": 3655,
+       "v": 1
+      },
+      {
+       "coordId": 3656,
+       "v": 1
+      },
+      {
+       "coordId": 3657,
+       "v": 1
+      },
+      {
+       "coordId": 3658,
+       "v": 1
+      },
+      {
+       "coordId": 3659,
+       "v": 1
+      },
+      {
+       "coordId": 3660,
+       "v": 1
+      },
+      {
+       "coordId": 3661,
+       "v": 1
+      },
+      {
+       "coordId": 3662,
+       "v": 1
+      },
+      {
+       "coordId": 3663,
+       "v": 1
+      },
+      {
+       "coordId": 3664,
+       "v": 1
+      },
+      {
+       "coordId": 3665,
+       "v": 1
+      },
+      {
+       "coordId": 3666,
+       "v": 1
+      },
+      {
+       "coordId": 3667,
+       "v": 1
+      },
+      {
+       "coordId": 3668,
+       "v": 1
+      },
+      {
+       "coordId": 3669,
+       "v": 1
+      },
+      {
+       "coordId": 3670,
+       "v": 1
+      },
+      {
+       "coordId": 3671,
+       "v": 1
+      },
+      {
+       "coordId": 3672,
+       "v": 1
+      },
+      {
+       "coordId": 3673,
+       "v": 1
+      },
+      {
+       "coordId": 3674,
+       "v": 1
+      },
+      {
+       "coordId": 3675,
+       "v": 1
+      },
+      {
+       "coordId": 3676,
+       "v": 1
+      },
+      {
+       "coordId": 3677,
+       "v": 1
+      },
+      {
+       "coordId": 3686,
+       "v": 1
+      },
+      {
+       "coordId": 3687,
+       "v": 1
+      },
+      {
+       "coordId": 3688,
+       "v": 1
+      },
+      {
+       "coordId": 3689,
+       "v": 1
+      },
+      {
+       "coordId": 3690,
+       "v": 1
+      },
+      {
+       "coordId": 3691,
+       "v": 1
+      },
+      {
+       "coordId": 3692,
+       "v": 1
+      },
+      {
+       "coordId": 3693,
+       "v": 1
+      },
+      {
+       "coordId": 3694,
+       "v": 1
+      },
+      {
+       "coordId": 3695,
+       "v": 1
+      },
+      {
+       "coordId": 3696,
+       "v": 1
+      },
+      {
+       "coordId": 3697,
+       "v": 1
+      },
+      {
+       "coordId": 3698,
+       "v": 1
+      },
+      {
+       "coordId": 3699,
+       "v": 1
+      },
+      {
+       "coordId": 3700,
+       "v": 1
+      },
+      {
+       "coordId": 3701,
+       "v": 1
+      },
+      {
+       "coordId": 3702,
+       "v": 1
+      },
+      {
+       "coordId": 3703,
+       "v": 1
+      },
+      {
+       "coordId": 3704,
+       "v": 1
+      },
+      {
+       "coordId": 3705,
+       "v": 1
+      },
+      {
+       "coordId": 3706,
+       "v": 1
+      },
+      {
+       "coordId": 3707,
+       "v": 1
+      },
+      {
+       "coordId": 3708,
+       "v": 1
+      },
+      {
+       "coordId": 3709,
+       "v": 1
+      },
+      {
+       "coordId": 3710,
+       "v": 1
+      },
+      {
+       "coordId": 3711,
+       "v": 1
+      },
+      {
+       "coordId": 3712,
+       "v": 1
+      },
+      {
+       "coordId": 3713,
+       "v": 1
+      },
+      {
+       "coordId": 3714,
+       "v": 1
+      },
+      {
+       "coordId": 3715,
+       "v": 1
+      },
+      {
+       "coordId": 3716,
+       "v": 1
+      },
+      {
+       "coordId": 3717,
+       "v": 1
+      },
+      {
+       "coordId": 3718,
+       "v": 1
+      },
+      {
+       "coordId": 3719,
+       "v": 1
+      },
+      {
+       "coordId": 3720,
+       "v": 1
+      },
+      {
+       "coordId": 3721,
+       "v": 1
+      },
+      {
+       "coordId": 3722,
+       "v": 1
+      },
+      {
+       "coordId": 3723,
+       "v": 1
+      },
+      {
+       "coordId": 3724,
+       "v": 1
+      },
+      {
+       "coordId": 3725,
+       "v": 1
+      },
+      {
+       "coordId": 3726,
+       "v": 1
+      },
+      {
+       "coordId": 3727,
+       "v": 1
+      },
+      {
+       "coordId": 3728,
+       "v": 1
+      },
+      {
+       "coordId": 3729,
+       "v": 1
+      },
+      {
+       "coordId": 3730,
+       "v": 1
+      },
+      {
+       "coordId": 3731,
+       "v": 1
+      },
+      {
+       "coordId": 3732,
+       "v": 1
+      },
+      {
+       "coordId": 3733,
+       "v": 1
+      },
+      {
+       "coordId": 3734,
+       "v": 1
+      },
+      {
+       "coordId": 3735,
+       "v": 1
+      },
+      {
+       "coordId": 3736,
+       "v": 1
+      },
+      {
+       "coordId": 3737,
+       "v": 1
+      },
+      {
+       "coordId": 3746,
+       "v": 1
+      },
+      {
+       "coordId": 3747,
+       "v": 1
+      },
+      {
+       "coordId": 3748,
+       "v": 1
+      },
+      {
+       "coordId": 3749,
+       "v": 1
+      },
+      {
+       "coordId": 3750,
+       "v": 1
+      },
+      {
+       "coordId": 3751,
+       "v": 1
+      },
+      {
+       "coordId": 3752,
+       "v": 1
+      },
+      {
+       "coordId": 3753,
+       "v": 1
+      },
+      {
+       "coordId": 3754,
+       "v": 1
+      },
+      {
+       "coordId": 3755,
+       "v": 1
+      },
+      {
+       "coordId": 3756,
+       "v": 1
+      },
+      {
+       "coordId": 3757,
+       "v": 1
+      },
+      {
+       "coordId": 3758,
+       "v": 1
+      },
+      {
+       "coordId": 3759,
+       "v": 1
+      },
+      {
+       "coordId": 3760,
+       "v": 1
+      },
+      {
+       "coordId": 3761,
+       "v": 1
+      },
+      {
+       "coordId": 3762,
+       "v": 1
+      },
+      {
+       "coordId": 3763,
+       "v": 1
+      },
+      {
+       "coordId": 3764,
+       "v": 1
+      },
+      {
+       "coordId": 3765,
+       "v": 1
+      },
+      {
+       "coordId": 3766,
+       "v": 1
+      },
+      {
+       "coordId": 3767,
+       "v": 1
+      },
+      {
+       "coordId": 3768,
+       "v": 1
+      },
+      {
+       "coordId": 3769,
+       "v": 1
+      },
+      {
+       "coordId": 3770,
+       "v": 1
+      },
+      {
+       "coordId": 3771,
+       "v": 1
+      },
+      {
+       "coordId": 3772,
+       "v": 1
+      },
+      {
+       "coordId": 3773,
+       "v": 1
+      },
+      {
+       "coordId": 3774,
+       "v": 1
+      },
+      {
+       "coordId": 3775,
+       "v": 1
+      },
+      {
+       "coordId": 3776,
+       "v": 1
+      },
+      {
+       "coordId": 3777,
+       "v": 1
+      },
+      {
+       "coordId": 3778,
+       "v": 1
+      },
+      {
+       "coordId": 3779,
+       "v": 1
+      },
+      {
+       "coordId": 3780,
+       "v": 1
+      },
+      {
+       "coordId": 3781,
+       "v": 1
+      },
+      {
+       "coordId": 3782,
+       "v": 1
+      },
+      {
+       "coordId": 3783,
+       "v": 1
+      },
+      {
+       "coordId": 3784,
+       "v": 1
+      },
+      {
+       "coordId": 3785,
+       "v": 1
+      },
+      {
+       "coordId": 3786,
+       "v": 1
+      },
+      {
+       "coordId": 3787,
+       "v": 1
+      },
+      {
+       "coordId": 3788,
+       "v": 1
+      },
+      {
+       "coordId": 3789,
+       "v": 1
+      },
+      {
+       "coordId": 3790,
+       "v": 1
+      },
+      {
+       "coordId": 3791,
+       "v": 1
+      },
+      {
+       "coordId": 3792,
+       "v": 1
+      },
+      {
+       "coordId": 3793,
+       "v": 1
+      },
+      {
+       "coordId": 3794,
+       "v": 1
+      },
+      {
+       "coordId": 3795,
+       "v": 1
+      },
+      {
+       "coordId": 3796,
+       "v": 1
+      },
+      {
+       "coordId": 3797,
+       "v": 1
+      },
+      {
+       "coordId": 3798,
+       "v": 1
+      },
+      {
+       "coordId": 3799,
+       "v": 1
+      },
+      {
+       "coordId": 3800,
+       "v": 1
+      },
+      {
+       "coordId": 3801,
+       "v": 1
+      },
+      {
+       "coordId": 3802,
+       "v": 1
+      },
+      {
+       "coordId": 3803,
+       "v": 1
+      },
+      {
+       "coordId": 3804,
+       "v": 1
+      },
+      {
+       "coordId": 3805,
+       "v": 1
+      },
+      {
+       "coordId": 3806,
+       "v": 1
+      },
+      {
+       "coordId": 3807,
+       "v": 1
+      },
+      {
+       "coordId": 3814,
+       "v": 1
+      },
+      {
+       "coordId": 3815,
+       "v": 1
+      },
+      {
+       "coordId": 3816,
+       "v": 1
+      },
+      {
+       "coordId": 3817,
+       "v": 1
+      },
+      {
+       "coordId": 3818,
+       "v": 1
+      },
+      {
+       "coordId": 3819,
+       "v": 1
+      },
+      {
+       "coordId": 3820,
+       "v": 1
+      },
+      {
+       "coordId": 3821,
+       "v": 1
+      },
+      {
+       "coordId": 3822,
+       "v": 1
+      },
+      {
+       "coordId": 3823,
+       "v": 1
+      },
+      {
+       "coordId": 3824,
+       "v": 1
+      },
+      {
+       "coordId": 3825,
+       "v": 1
+      },
+      {
+       "coordId": 3826,
+       "v": 1
+      },
+      {
+       "coordId": 3827,
+       "v": 1
+      },
+      {
+       "coordId": 3828,
+       "v": 1
+      },
+      {
+       "coordId": 3829,
+       "v": 1
+      },
+      {
+       "coordId": 3830,
+       "v": 1
+      },
+      {
+       "coordId": 3831,
+       "v": 1
+      },
+      {
+       "coordId": 3832,
+       "v": 1
+      },
+      {
+       "coordId": 3833,
+       "v": 1
+      },
+      {
+       "coordId": 3834,
+       "v": 1
+      },
+      {
+       "coordId": 3835,
+       "v": 1
+      },
+      {
+       "coordId": 3836,
+       "v": 1
+      },
+      {
+       "coordId": 3837,
+       "v": 1
+      },
+      {
+       "coordId": 3838,
+       "v": 1
+      },
+      {
+       "coordId": 3839,
+       "v": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -58,8 +58,10 @@ are console-export lint - informative, not actionable, unless we
 ever export through MSE's console exporters.
 
 - Install: `ModularSpriteEditor-windows.zip` release asset -> any
-  machine-local dir (e.g. `D:\Program Files\ModularSpriteEditor\`);
-  the exe accepts a project path as its first arg. Examples pack in
+  machine-local dir (e.g. `D:\Program Files\ModularSpriteEditor\`),
+  then a `~/bin/mse` shim puts it on PATH - see
+  `development/toolchain.md` ("Tool lookup"). The exe accepts a
+  project path as its first arg. Examples pack in
   `local/mse/` (gitignored).
 - Project file: `godot/assets/characters/characters.mse.json` -
   **tracked**, lives next to the strips it references (image
