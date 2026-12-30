@@ -66,13 +66,14 @@ jobs:
           xvfb-run -a timeout -k 10 120 godot -e --no-window || [ $? -eq 124 ]
           [ -n "$(ls -A .import)" ]
 
-      # Generated artifact check: scenes/level_1.tscn must match what
-      # tools/ldtk_to_level.gd emits from levels/level_1.ldtk - catches
-      # maps edited in LDtk without rerunning the converter.
+      # Generated artifact check: scenes/ldtk_generated/ must match what
+      # tools/ldtk_to_level.gd emits from levels/*.ldtk - catches maps
+      # edited in LDtk (or scenes hand-edited) without rerunning the
+      # converter.
       - name: Check generated level is current
         run: |
           xvfb-run -a ./scripts/ldtk-to-level.sh
-          git diff --exit-code -- godot/scenes/level_1.tscn
+          git diff --exit-code -- godot/scenes/ldtk_generated/
 
       - name: Run GUT tests
         run: xvfb-run -a ./scripts/run-tests.sh

@@ -1,11 +1,14 @@
 extends "res://addons/gut/test.gd"
 
-# LDtk pipeline: scenes/level_1.tscn is generated from
-# levels/level_1.ldtk by tools/ldtk_to_level.gd - terrain comes from
-# the Solid IntGrid through the SASET mask tables, entities become
-# SpawnManager markers (docs/design/spawning.md).
+# LDtk pipeline: scenes/ldtk_generated/_level_1.tscn is generated
+# from levels/level_1.ldtk by tools/ldtk_to_level.gd - terrain comes
+# from the Solid IntGrid through the SASET mask tables, entities
+# become SpawnManager markers (docs/design/spawning.md). The
+# hand-editable wrapper is scenes/level_1.tscn (inherits the
+# generated scene).
 
-const LEVEL_SCENE := "res://scenes/level_1.tscn"
+const LEVEL_SCENE := "res://scenes/ldtk_generated/_level_1.tscn"
+const WRAPPER_SCENE := "res://scenes/level_1.tscn"
 
 var _scene: Node2D = null
 
@@ -68,6 +71,12 @@ func test_non_respawning_stays_dead() -> void:
 	_spawns()._on_enemy_died(null, s)
 	_spawns()._sync(Rect2(Vector2(99999, 99999), Vector2(10, 10)))
 	assert_true(s["dead"])
+
+func test_wrapper_scene_inherits_generated() -> void:
+	var w: Node2D = add_child_autofree(load(WRAPPER_SCENE).instance())
+	assert_not_null(w.get_node_or_null("Ground"))
+	assert_not_null(w.get_node_or_null("Spawns"))
+	assert_not_null(w.get_node_or_null("Player"))
 
 func test_player_lands_on_converted_floor() -> void:
 	var p: KinematicBody2D = _scene.get_node("Player")

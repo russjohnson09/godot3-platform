@@ -15,7 +15,7 @@ also reruns `mse-to-characters.sh` and fails if the checked-in
   committed; the 3.x editor ignores `-q` so the step runs under `timeout`
   and accepts exit 124), a generated-artifact check
   (`scripts/ldtk-to-level.sh` + `git diff --exit-code` on
-  `scenes/level_1.tscn` - fails on stale converter output), then
+  `scenes/ldtk_generated/` - fails on stale converter output), then
   `xvfb-run -a ./scripts/run-tests.sh`.
 - **Export all presets** - Godot 3.6.3 editor + official export templates
   (`~/.local/share/godot/templates/3.6.3.stable`), `scripts/fetch-frt.sh`

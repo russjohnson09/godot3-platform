@@ -25,14 +25,15 @@ emits a `.tscn`, matching the generated-artifact pattern used for
 - Project file: `godot/levels/level_1.ldtk` - **tracked**; the
   tileset `relPath` is relative to it
   (`../assets/environment/saset/earth_fog.png`).
-- Output: `godot/scenes/level_1.tscn` - generated, committed; rerun
-  the script after editing in LDtk. CI regenerates + diffs it
-  (`development/ci.md`), so a stale `.tscn` fails the build. Do not
-  hand-edit the `.tscn` in the editor - a save rewrites it
-  (drops default-valued props, renumbers resources) and trips the
-  check. For dressing LDtk can't express (parallax, HUD), wrap the
-  generated scene in a hand-owned host `.tscn` and tweak the
-  instance there.
+- Output: `godot/scenes/ldtk_generated/_level_1.tscn` - generated,
+  committed; rerun the script after editing in LDtk. Generated
+  scenes live under `scenes/ldtk_generated/` with a `_` prefix -
+  do not open them for edits: an editor save rewrites them (drops
+  default-valued props, renumbers resources) and trips the CI
+  staleness check (`development/ci.md`). Each generated scene has
+  a same-named hand-editable wrapper (`scenes/level_1.tscn`, a
+  one-line inherited scene) - parallax, HUD, and per-instance
+  tweaks go there.
 - Pinned format: JSON schema **1.5.3** (LDtk's format churns; the
   converter reads `levels[].layerInstances`, `intGridCsv`,
   `gridTiles`, `entityInstances` - bump-check on upgrade).

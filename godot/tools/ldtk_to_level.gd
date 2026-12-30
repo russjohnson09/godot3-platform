@@ -7,7 +7,9 @@ extends SceneTree
 #   Entities        -> Spawns/SpawnManager markers, PlayerStart ->
 #     player instance, MovingPlatform -> platform instance
 # Run: godot --no-window --path godot -s tools/ldtk_to_level.gd -- \
-#   res://levels/level_1.ldtk Level_1 res://scenes/level_1.tscn
+#   res://levels/level_1.ldtk Level_0 res://scenes/ldtk_generated/_level_1.tscn
+# Output goes under scenes/ldtk_generated/ - the `_` prefix marks
+# generated scenes that must not be edited (docs/tooling/ldtk.md).
 
 const SASET_JSON := "res://assets/environment/saset/gothic-side-scroller-tileset.json"
 const TILE_EARTH := 0
