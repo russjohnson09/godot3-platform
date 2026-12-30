@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Render characters.mse.json to one GIF per animation (collision
-# rects + control points overlaid) into local/mse-gifs/.
+# Render characters.mse.json to one GIF per animation plus one
+# scene.<name>.gif per timeline scene (collision rects + control
+# points overlaid) into local/mse-gifs/.
 #   ./scripts/mse-to-gifs.sh [project.json] [--out DIR] [--scale N]
 set -euo pipefail
 cd "$(dirname "$0")/.."

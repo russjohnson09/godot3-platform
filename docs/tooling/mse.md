@@ -33,7 +33,12 @@ things our in-house editors authored, plus frame sequencing:
   rotation pivot other than the axis - see `architecture/pivot.md`).
   The role string is our contract, same as the type names.
 
-Not used: timeline scenes, mappings, palette swaps/cycles, nested
+Timeline scenes are used for **preview-only choreography**:
+`scene_hero_vs_skeleton` has the hero run in and attack the skeleton
+- a composition test for the anim data (registration, hit reach,
+frame timing) before it is exported to Godot. They are data
+validation, not game data: `characters.json` does not change.
+Not used: mappings, palette swaps/cycles, nested
 frames, flips/rotations, and all console export machinery. The
 `console: megadrive`/`md_h40` fields are inert for us - they exist
 because the format requires them (and the test suite is tuned for
@@ -74,15 +79,20 @@ ever export through MSE's console exporters.
   The console exporters (`export_megadrive`, `export_snes`) are the
   real build-script CLIs, irrelevant to us.
 - Preview: `scripts/mse-to-gifs.sh` renders one GIF per animation
-  (`<char>.<anim>.gif`) into `local/mse-gifs/` - collision rects in
+  (`<char>.<anim>.gif`) and one per timeline scene
+  (`scene.<name>.gif`) into `local/mse-gifs/` - collision rects in
   type colours, control-point crosses, a green cross on the axis
   point (frame origin), event labels in `event_types` colours, and
-  per-step timing. Quick sanity check after editing axes/boxes in
-  MSE.
-- `characters.mse.json` smoke test: 41 ok / 4 expected failures,
+  per-step timing. Scene rendering is a subset of MSE's timeline
+  semantics: linear/step easing, stepped flips/source swaps, object
+  flips, `as_animated` playback (loop/ping_pong/backward/follow-ups).
+  Quick sanity check after editing axes/boxes in MSE.
+- `characters.mse.json` smoke test: 5 expected failures,
   all artifacts of our project shape, not corruption - full sheet
   coverage ("free space"), 1-part frames ("hardware sprites",
-  "parts again"), and groups on everything ("groups away").
+  "parts again", "pictures add tiles"), and groups on everything
+  ("groups away"). The exact set shifts with MSE versions -
+  compare against a run on the unmodified file, not the count.
   `console` is `megadrive`/`md_h40` because the test suite and
   exporters are tuned for it; it affects nothing we use.
 - Format churn risk: single-author project, format version bumps

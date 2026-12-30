@@ -5510,7 +5510,237 @@
       "next_animation_id": null
     }
   ],
-  "timeline_scenes": [],
+  "timeline_scenes": [
+    {
+      "id": "scene_hero_vs_skeleton",
+      "name": "hero_vs_skeleton",
+      "fps": 10,
+      "duration_seconds": 4.0,
+      "duration_frames": 40,
+      "loop": true,
+      "background_color": [
+        32,
+        32,
+        32
+      ],
+      "objects": [
+        {
+          "id": "tlo_skeleton",
+          "name": "Skeleton",
+          "parent_id": null,
+          "source_type": "animation",
+          "source_id": "anim_skeleton_rise",
+          "mapping_id": null,
+          "palette_swap_id": null,
+          "attach_point_role": "",
+          "attach_point_type": null,
+          "draw_order": 0,
+          "playback_offset": 0.0,
+          "playback_speed": 1.0,
+          "playback_mode": "as_animated",
+          "path_mode": "linear",
+          "use_source_root_motion": true,
+          "keyframes": [
+            {
+              "id": "tlk_skel_0",
+              "time": 0.0,
+              "x": 80.0,
+              "y": 0.0,
+              "rotation_degrees": 0.0,
+              "scale_x": 1.0,
+              "scale_y": 1.0,
+              "flip_x": false,
+              "flip_y": false,
+              "visible": true,
+              "opacity": 1.0,
+              "easing": "step",
+              "path_in": null,
+              "path_out": null,
+              "source_type": "animation",
+              "source_id": "anim_skeleton_rise",
+              "source_offset": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "tlk_skel_1",
+              "time": 0.8,
+              "x": 80.0,
+              "y": 0.0,
+              "rotation_degrees": 0.0,
+              "scale_x": 1.0,
+              "scale_y": 1.0,
+              "flip_x": false,
+              "flip_y": false,
+              "visible": true,
+              "opacity": 1.0,
+              "easing": "step",
+              "path_in": null,
+              "path_out": null,
+              "source_type": "animation",
+              "source_id": "anim_skeleton_walk",
+              "source_offset": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "tlk_skel_2",
+              "time": 1.9,
+              "x": 75.0,
+              "y": 0.0,
+              "rotation_degrees": 0.0,
+              "scale_x": 1.0,
+              "scale_y": 1.0,
+              "flip_x": false,
+              "flip_y": false,
+              "visible": true,
+              "opacity": 1.0,
+              "easing": "linear",
+              "path_in": null,
+              "path_out": null,
+              "source_type": null,
+              "source_id": null,
+              "source_offset": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "tlk_skel_3",
+              "time": 2.1,
+              "x": 85.0,
+              "y": 0.0,
+              "rotation_degrees": 0.0,
+              "scale_x": 1.0,
+              "scale_y": 1.0,
+              "flip_x": false,
+              "flip_y": false,
+              "visible": true,
+              "opacity": 1.0,
+              "easing": "step",
+              "path_in": null,
+              "path_out": null,
+              "source_type": null,
+              "source_id": null,
+              "source_offset": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "tlk_skel_4",
+              "time": 3.2,
+              "x": 79.0,
+              "y": 0.0,
+              "rotation_degrees": 0.0,
+              "scale_x": 1.0,
+              "scale_y": 1.0,
+              "flip_x": false,
+              "flip_y": false,
+              "visible": true,
+              "opacity": 1.0,
+              "easing": "linear",
+              "path_in": null,
+              "path_out": null,
+              "source_type": null,
+              "source_id": null,
+              "source_offset": [
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tlo_hero",
+          "name": "Hero",
+          "parent_id": null,
+          "source_type": "animation",
+          "source_id": "anim_hero_run",
+          "mapping_id": null,
+          "palette_swap_id": null,
+          "attach_point_role": "",
+          "attach_point_type": null,
+          "draw_order": 1,
+          "playback_offset": 0.0,
+          "playback_speed": 1.0,
+          "playback_mode": "as_animated",
+          "path_mode": "linear",
+          "use_source_root_motion": true,
+          "keyframes": [
+            {
+              "id": "tlk_hero_0",
+              "time": 0.0,
+              "x": -130.0,
+              "y": 0.0,
+              "rotation_degrees": 0.0,
+              "scale_x": 1.0,
+              "scale_y": 1.0,
+              "flip_x": false,
+              "flip_y": false,
+              "visible": true,
+              "opacity": 1.0,
+              "easing": "step",
+              "path_in": null,
+              "path_out": null,
+              "source_type": "animation",
+              "source_id": "anim_hero_run",
+              "source_offset": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "tlk_hero_1",
+              "time": 1.9,
+              "x": 28.0,
+              "y": 0.0,
+              "rotation_degrees": 0.0,
+              "scale_x": 1.0,
+              "scale_y": 1.0,
+              "flip_x": false,
+              "flip_y": false,
+              "visible": true,
+              "opacity": 1.0,
+              "easing": "linear",
+              "path_in": null,
+              "path_out": null,
+              "source_type": "animation",
+              "source_id": "anim_hero_attack",
+              "source_offset": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "tlk_hero_2",
+              "time": 2.5,
+              "x": 28.0,
+              "y": 0.0,
+              "rotation_degrees": 0.0,
+              "scale_x": 1.0,
+              "scale_y": 1.0,
+              "flip_x": false,
+              "flip_y": false,
+              "visible": true,
+              "opacity": 1.0,
+              "easing": "step",
+              "path_in": null,
+              "path_out": null,
+              "source_type": "animation",
+              "source_id": "anim_hero_idle",
+              "source_offset": [
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
   "mappings": [],
   "collision_types": [
     {

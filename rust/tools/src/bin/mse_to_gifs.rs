@@ -1,5 +1,6 @@
-//! Render a Modular Sprite Editor project to one GIF per animation,
-//! collision rects and control points overlaid. Preview/debug
+//! Render a Modular Sprite Editor project to one GIF per animation
+//! and one `scene.<name>.gif` per timeline scene, collision rects
+//! and control points overlaid. Preview/debug
 //! output - goes to local/mse-gifs/ (gitignored) by default.
 //!
 //! Frame space: origin is the character axis point. A module's
@@ -270,6 +271,352 @@ fn upscale(src: &RgbaImage, scale: u32) -> RgbaImage {
     out
 }
 
+// ---- timeline scene evaluation ----
+//
+// Narrow subset of MSE's timeline semantics, enough for our scenes:
+// linear/step easing (other easings treated as linear), stepped
+// flips/visibility/source swaps, linear paths, animation sources
+// (frame/module sources drawn static). Rotation and scale are
+// reserved in MSE and not rendered there either.
+
+fn find_by_id<'a>(p: &'a Value, list: &str, id: &str) -> Option<&'a Value> {
+    p[list].as_array()?.iter().find(|e| e["id"].as_str() == Some(id))
+}
+
+// Step index for a time inside [0, total): largest i with cum[i] <= t.
+fn step_index(cum: &[f64], t: f64) -> usize {
+    cum.iter().take_while(|&&c| c <= t).count().saturating_sub(1)
+}
+
+// Resolve which aframe index plays at local time lt. mode is the
+// object playback_mode; "as_animated" uses the animation's own
+// playback_type and may hand off to next_animation_id.
+fn anim_step(p: &Value, anim_id: &str, lt: f64, mode: &str, depth: u8) -> Res<usize> {
+    if depth > 8 {
+        return Err("next_animation_id chain too deep".into());
+    }
+    let anim = find_by_id(p, "animations", anim_id)
+        .ok_or_else(|| format!("animation {anim_id} not found"))?;
+    let aframes = anim["aframes"].as_array().cloned().unwrap_or_default();
+    let n = aframes.len();
+    if n == 0 {
+        return Err(format!("animation {anim_id} has no steps"));
+    }
+    let fps = f64v(&anim["fps"]).max(1.0);
+    let mut cum = vec![0.0f64];
+    for af in &aframes {
+        cum.push(cum.last().unwrap() + f64v(&af["duration_frames"]) / fps);
+    }
+    let total = *cum.last().unwrap();
+    let cum = &cum[..n];
+    let lt = lt.max(0.0);
+    let loop_start = (f64v(&anim["loop_start"]) as usize).min(n - 1);
+    let loop_count = f64v(&anim["loop_count"]) as usize;
+    let next = anim["next_animation_id"].as_str();
+
+    // ended: hand off to follow-up (as_animated only) or hold last
+    let ended = |over: f64| -> Res<usize> {
+        if mode == "as_animated" {
+            if let Some(nid) = next {
+                return anim_step(p, nid, over, mode, depth + 1);
+            }
+        }
+        Ok(n - 1)
+    };
+
+    let ptype = if mode == "as_animated" {
+        anim["playback_type"].as_str().unwrap_or("loop")
+    } else {
+        match mode {
+            "once" => "forward",
+            "loop" | "ping_pong" | "backward" => mode,
+            _ => "loop",
+        }
+    };
+    // object overrides never hand off and (except once) repeat forever
+    let override_mode = mode != "as_animated";
+
+    match ptype {
+        "forward" => {
+            if lt < total {
+                Ok(step_index(cum, lt))
+            } else {
+                ended(lt - total)
+            }
+        }
+        "loop" => {
+            let tail = (total - cum[loop_start]).max(f64::EPSILON);
+            let passes = 1 + if lt >= total { ((lt - total) / tail) as usize } else { 0 };
+            if !override_mode && loop_count > 0 && passes >= loop_count {
+                let cycle_end = total + (loop_count - 1) as f64 * tail;
+                return ended(lt - cycle_end.max(total));
+            }
+            let mut t = lt;
+            while t >= total {
+                t = cum[loop_start] + (t - total) % tail;
+            }
+            Ok(step_index(cum, t))
+        }
+        "backward" => {
+            let t = if lt >= total { lt % total } else { lt };
+            Ok(n - 1 - step_index(cum, t))
+        }
+        "ping_pong" => {
+            // forward pass, then a return pass skipping the endpoints
+            let back = (total - (cum[1].min(total)) - (total - cum[n - 1])).max(0.0);
+            let cycle = total + back;
+            let t = lt % cycle;
+            if t < total {
+                Ok(step_index(cum, t))
+            } else {
+                let tb = t - total; // 0..back across cum[1]..cum[n-1]
+                Ok(n - 1 - step_index(&cum[1..], tb) - 1)
+            }
+        }
+        _ => Ok(step_index(cum, lt % total)),
+    }
+}
+
+// Object state at scene time t: interpolated position, stepped
+// flip/visible, and the frame geom of its current source step.
+struct ObjState {
+    x: f64,
+    y: f64,
+    geom: FrameGeom,
+}
+
+fn obj_state(
+    p: &Value,
+    obj: &Value,
+    t: f64,
+    images: &HashMap<String, usize>,
+    img_dims: &[RgbaImage],
+) -> Res<Option<ObjState>> {
+    let keys = obj["keyframes"].as_array().cloned().unwrap_or_default();
+    if keys.is_empty() {
+        return Ok(None);
+    }
+    // latest key <= t for stepped values; next key for interpolation
+    let prev = keys.iter().rev().find(|k| f64v(&k["time"]) <= t);
+    let next = keys.iter().find(|k| f64v(&k["time"]) > t);
+    let base = prev.or_else(|| keys.first()).unwrap();
+    let (mut x, mut y) = (f64v(&base["x"]), f64v(&base["y"]));
+    if let (Some(a), Some(b)) = (prev, next) {
+        if b["easing"].as_str() != Some("step") {
+            let f = ((t - f64v(&a["time"])) / (f64v(&b["time"]) - f64v(&a["time"]))).clamp(0.0, 1.0);
+            x = f64v(&a["x"]) + (f64v(&b["x"]) - f64v(&a["x"])) * f;
+            y = f64v(&a["y"]) + (f64v(&b["y"]) - f64v(&a["y"])) * f;
+        }
+    }
+    if !base["visible"].as_bool().unwrap_or(true) {
+        return Ok(None);
+    }
+    // latest source swap <= t starts its anim at that key
+    let swap = keys
+        .iter()
+        .rev()
+        .find(|k| f64v(&k["time"]) <= t && !k["source_id"].is_null());
+    let (src_type, src_id, t0, src_off) = match swap {
+        Some(k) => (
+            k["source_type"].as_str().unwrap_or("animation").to_string(),
+            k["source_id"].as_str().unwrap_or("").to_string(),
+            f64v(&k["time"]),
+            k["source_offset"].as_array().cloned().unwrap_or_default(),
+        ),
+        None => (
+            obj["source_type"].as_str().unwrap_or("none").to_string(),
+            obj["source_id"].as_str().unwrap_or("").to_string(),
+            0.0,
+            vec![],
+        ),
+    };
+    if src_type == "none" || src_id.is_empty() {
+        return Ok(None);
+    }
+    let speed = f64v(&obj["playback_speed"]).max(0.01);
+    let off0 = if t0 == 0.0 { f64v(&obj["playback_offset"]) } else { 0.0 };
+    let lt = (t - t0) * speed + off0;
+    let so = [
+        f64v(&src_off[0]),
+        f64v(&src_off.get(1).cloned().unwrap_or(Value::Null)),
+    ];
+    let root_motion = obj["use_source_root_motion"].as_bool().unwrap_or(false);
+
+    let mut g = match src_type.as_str() {
+        "animation" => {
+            let anim = find_by_id(p, "animations", &src_id)
+                .ok_or_else(|| format!("animation {src_id} not found"))?;
+            let aframes = anim["aframes"].as_array().cloned().unwrap_or_default();
+            let mode = obj["playback_mode"].as_str().unwrap_or("as_animated");
+            let i = anim_step(p, &src_id, lt, mode, 0)?;
+            let af = &aframes[i.min(aframes.len() - 1)];
+            let mut off = so;
+            if root_motion {
+                let afo = af["offset"].as_array().cloned().unwrap_or_default();
+                off[0] += f64v(&afo[0]);
+                off[1] += f64v(&afo.get(1).cloned().unwrap_or(Value::Null));
+            }
+            geom(p, af["frame_id"].as_str().ok_or("aframe: no frame_id")?, off, images, img_dims)?
+        }
+        "frame" => geom(p, &src_id, so, images, img_dims)?,
+        "module" => {
+            // bare module drawn with its pivot on the object origin
+            let m = find_by_id(p, "modules", &src_id)
+                .ok_or_else(|| format!("module {src_id} not found"))?;
+            let r = m["rect"].as_array().cloned().unwrap_or_default();
+            let pv = m["pivot"].as_array().cloned().unwrap_or_default();
+            let img = images
+                .get(m["image_id"].as_str().unwrap_or(""))
+                .copied()
+                .ok_or_else(|| format!("image {:?} not found", m["image_id"]))?;
+            FrameGeom {
+                parts: vec![Drawn {
+                    img,
+                    rect: [
+                        f64v(&r[0]) as i64,
+                        f64v(&r[1]) as i64,
+                        f64v(&r[2]) as i64,
+                        f64v(&r[3]) as i64,
+                    ],
+                    at: [so[0] - f64v(&pv[0]), so[1] - f64v(&pv[1])],
+                    flip_x: false,
+                    flip_y: false,
+                }],
+                crects: vec![],
+                cpoints: vec![],
+            }
+        }
+        _ => return Ok(None),
+    };
+    // object flip mirrors frame-space geometry about the origin
+    let (fx, fy) = (
+        base["flip_x"].as_bool().unwrap_or(false),
+        base["flip_y"].as_bool().unwrap_or(false),
+    );
+    if fx || fy {
+        for d in &mut g.parts {
+            if fx {
+                d.at[0] = -d.at[0] - d.rect[2] as f64;
+                d.flip_x = !d.flip_x;
+            }
+            if fy {
+                d.at[1] = -d.at[1] - d.rect[3] as f64;
+                d.flip_y = !d.flip_y;
+            }
+        }
+        for (r, _) in &mut g.crects {
+            if fx {
+                r[0] = -r[0] - r[2];
+            }
+            if fy {
+                r[1] = -r[1] - r[3];
+            }
+        }
+        for (pt, _) in &mut g.cpoints {
+            if fx {
+                pt[0] = -pt[0];
+            }
+            if fy {
+                pt[1] = -pt[1];
+            }
+        }
+    }
+    Ok(Some(ObjState { x, y, geom: g }))
+}
+
+fn render_scene(
+    p: &Value,
+    scene: &Value,
+    images: &HashMap<String, usize>,
+    img_dims: &[RgbaImage],
+    out_dir: &Path,
+    scale: u32,
+) -> Res<()> {
+    let fps = f64v(&scene["fps"]).max(1.0);
+    let ticks = (f64v(&scene["duration_frames"]) as usize)
+        .max((f64v(&scene["duration_seconds"]) * fps) as usize)
+        .max(1);
+    let mut objs = scene["objects"].as_array().cloned().unwrap_or_default();
+    objs.sort_by_key(|o| f64v(&o["draw_order"]) as i64);
+
+    // evaluate every tick once; bbox covers the whole scene
+    let mut states: Vec<Vec<Option<ObjState>>> = Vec::new();
+    let mut min = [f64::MAX; 2];
+    let mut max = [f64::MIN; 2];
+    let mut grow = |x: f64, y: f64| {
+        min[0] = min[0].min(x);
+        min[1] = min[1].min(y);
+        max[0] = max[0].max(x);
+        max[1] = max[1].max(y);
+    };
+    for tick in 0..ticks {
+        let t = tick as f64 / fps;
+        let mut row = Vec::new();
+        for obj in &objs {
+            let st = obj_state(p, obj, t, images, img_dims)?;
+            if let Some(s) = &st {
+                grow(s.x - 2.0, s.y - 2.0);
+                grow(s.x + 2.0, s.y + 2.0);
+                for d in &s.geom.parts {
+                    grow(s.x + d.at[0], s.y + d.at[1]);
+                    grow(s.x + d.at[0] + d.rect[2] as f64, s.y + d.at[1] + d.rect[3] as f64);
+                }
+                for (r, _) in &s.geom.crects {
+                    grow(s.x + r[0], s.y + r[1]);
+                    grow(s.x + r[0] + r[2], s.y + r[1] + r[3]);
+                }
+                for (pt, _) in &s.geom.cpoints {
+                    grow(s.x + pt[0] - 1.0, s.y + pt[1] - 1.0);
+                    grow(s.x + pt[0] + 1.0, s.y + pt[1] + 1.0);
+                }
+            }
+            row.push(st);
+        }
+        states.push(row);
+    }
+    if max[0] <= min[0] {
+        return Ok(());
+    }
+    let shift = [-(min[0] as i64) + 1, -(min[1] as i64) + 1];
+    let (w, h) = (
+        (max[0] - min[0]) as u32 + 2,
+        (max[1] - min[1]) as u32 + 2,
+    );
+    let name = scene["name"].as_str().unwrap_or("scene").replace(['/', '\\'], "_");
+    let path = out_dir.join(format!("scene.{name}.gif"));
+    let mut file = fs::File::create(&path).map_err(|e| format!("{path:?}: {e}"))?;
+    let mut enc = Encoder::new(&mut file, (w * scale) as u16, (h * scale) as u16, &[])
+        .map_err(|e| e.to_string())?;
+    enc.set_repeat(Repeat::Infinite).map_err(|e| e.to_string())?;
+
+    for row in &states {
+        let mut canvas = RgbaImage::from_pixel(w, h, Rgba(BG));
+        for st in row.iter().flatten() {
+            let so = [st.x as i64 + shift[0], st.y as i64 + shift[1]];
+            for d in &st.geom.parts {
+                blit(&mut canvas, &img_dims[d.img as usize], d, so);
+            }
+            for (r, c) in &st.geom.crects {
+                outline(
+                    &mut canvas,
+                    [r[0] + st.x + shift[0] as f64, r[1] + st.y + shift[1] as f64, r[2], r[3]],
+                    *c,
+                );
+            }
+            for (pt, c) in &st.geom.cpoints {
+                cross(&mut canvas, [pt[0] + st.x + shift[0] as f64, pt[1] + st.y + shift[1] as f64], *c);
+            }
+            axis(&mut canvas, [so[0] as f64, so[1] as f64], [80, 220, 80]);
+        }
+        let mut buf = upscale(&canvas, scale).into_raw();
+        let mut frame = Frame::from_rgba_speed((w * scale) as u16, (h * scale) as u16, &mut buf, 10);
+        frame.delay = (100.0 / fps).round().max(2.0) as u16;
+        enc.write_frame(&frame).map_err(|e| e.to_string())?;
+    }
+    println!("{}: {} ticks, {w}x{h} x{scale}", path.display(), states.len());
+    Ok(())
+}
+
 // ---- main ----
 
 fn run() -> Res<()> {
@@ -434,6 +781,10 @@ fn run() -> Res<()> {
             enc.write_frame(&frame).map_err(|e| e.to_string())?;
         }
         println!("{}: {} frames, {w}x{h} x{scale}", path.display(), geoms.len());
+    }
+
+    for scene in p["timeline_scenes"].as_array().cloned().unwrap_or_default() {
+        render_scene(&p, &scene, &images, &img_dims, &out_dir, scale)?;
     }
     Ok(())
 }
