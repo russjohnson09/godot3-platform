@@ -1,0 +1,223 @@
+[gd_scene load_steps=21 format=2]
+
+[ext_resource path="res://scenes/tests/poc_level.gd" type="Script" id=1]
+[ext_resource path="res://scenes/player.tscn" type="PackedScene" id=2]
+[ext_resource path="res://scenes/enemy.tscn" type="PackedScene" id=3]
+[ext_resource path="res://scenes/moving_platform.tscn" type="PackedScene" id=4]
+[ext_resource path="res://assets/environment/cemetery/background.png" type="Texture" id=5]
+[ext_resource path="res://assets/environment/cemetery/mountains.png" type="Texture" id=6]
+[ext_resource path="res://assets/environment/cemetery/graveyard.png" type="Texture" id=7]
+[ext_resource path="res://assets/environment/cemetery/tileset.png" type="Texture" id=8]
+[ext_resource path="res://assets/environment/cemetery/sliced-objects/statue.png" type="Texture" id=9]
+[ext_resource path="res://assets/environment/cemetery/sliced-objects/tree-1.png" type="Texture" id=10]
+[ext_resource path="res://assets/environment/cemetery/sliced-objects/stone-2.png" type="Texture" id=11]
+[ext_resource path="res://assets/environment/cemetery/sliced-objects/bush-large.png" type="Texture" id=12]
+[ext_resource path="res://assets/environment/cemetery/sliced-objects/tree-3.png" type="Texture" id=13]
+[ext_resource path="res://assets/environment/cemetery/sliced-objects/stone-4.png" type="Texture" id=14]
+[ext_resource path="res://assets/fonts/dogica_pixel_16.tres" type="Font" id=15]
+[ext_resource path="res://assets/fonts/early_gameboy_16.tres" type="Font" id=16]
+[ext_resource path="res://assets/fonts/anonymous_pro_12.tres" type="Font" id=17]
+
+[sub_resource type="RectangleShape2D" id=1]
+extents = Vector2( 360, 4 )
+
+[sub_resource type="RectangleShape2D" id=2]
+extents = Vector2( 55, 4 )
+
+[sub_resource type="AtlasTexture" id=3]
+flags = 4
+atlas = ExtResource( 8 )
+region = Rect2( 60, 45, 108, 45 )
+
+[node name="PocLevel" type="Node2D"]
+script = ExtResource( 1 )
+
+[node name="Parallax" type="ParallaxBackground" parent="."]
+
+[node name="Sky" type="ParallaxLayer" parent="Parallax"]
+motion_scale = Vector2( 0.1, 1 )
+motion_mirroring = Vector2( 288, 0 )
+
+[node name="Sprite" type="Sprite" parent="Parallax/Sky"]
+position = Vector2( 144, 84 )
+scale = Vector2( 0.75, 0.75 )
+texture = ExtResource( 5 )
+
+[node name="Far" type="ParallaxLayer" parent="Parallax"]
+motion_scale = Vector2( 0.35, 1 )
+motion_mirroring = Vector2( 192, 0 )
+
+[node name="Sprite" type="Sprite" parent="Parallax/Far"]
+position = Vector2( 96, 63 )
+texture = ExtResource( 6 )
+
+[node name="Mid" type="ParallaxLayer" parent="Parallax"]
+motion_scale = Vector2( 0.6, 1 )
+motion_mirroring = Vector2( 384, 0 )
+
+[node name="Sprite" type="Sprite" parent="Parallax/Mid"]
+position = Vector2( 192, 94 )
+texture = ExtResource( 7 )
+
+[node name="DirtFill" type="Polygon2D" parent="."]
+color = Color( 0.1, 0.07, 0.11, 1 )
+polygon = PoolVector2Array( 0, 196, 720, 196, 720, 220, 0, 220 )
+
+[node name="Tile1" type="Sprite" parent="."]
+position = Vector2( 54, 174 )
+texture = SubResource( 3 )
+
+[node name="Tile2" type="Sprite" parent="."]
+position = Vector2( 162, 174 )
+texture = SubResource( 3 )
+
+[node name="Tile3" type="Sprite" parent="."]
+position = Vector2( 270, 174 )
+texture = SubResource( 3 )
+
+[node name="Tile4" type="Sprite" parent="."]
+position = Vector2( 378, 174 )
+texture = SubResource( 3 )
+
+[node name="Tile5" type="Sprite" parent="."]
+position = Vector2( 486, 174 )
+texture = SubResource( 3 )
+
+[node name="Tile6" type="Sprite" parent="."]
+position = Vector2( 594, 174 )
+texture = SubResource( 3 )
+
+[node name="Tile7" type="Sprite" parent="."]
+position = Vector2( 702, 174 )
+texture = SubResource( 3 )
+
+[node name="CeilingVis" type="Sprite" parent="."]
+position = Vector2( 130, 144 )
+texture = SubResource( 3 )
+
+[node name="Statue" type="Sprite" parent="."]
+position = Vector2( 90, 115 )
+texture = ExtResource( 9 )
+
+[node name="Tree1" type="Sprite" parent="."]
+position = Vector2( 250, 94 )
+texture = ExtResource( 10 )
+
+[node name="Stone2" type="Sprite" parent="."]
+position = Vector2( 170, 132 )
+texture = ExtResource( 11 )
+
+[node name="BushLarge" type="Sprite" parent="."]
+position = Vector2( 420, 120 )
+texture = ExtResource( 12 )
+
+[node name="Tree3" type="Sprite" parent="."]
+position = Vector2( 580, 67 )
+texture = ExtResource( 13 )
+
+[node name="Stone4" type="Sprite" parent="."]
+position = Vector2( 340, 133 )
+texture = ExtResource( 14 )
+
+[node name="Player" parent="." instance=ExtResource( 2 )]
+position = Vector2( 60, 120 )
+
+[node name="Camera" parent="Player" index="2"]
+limit_bottom = 200
+
+[node name="Skeleton" parent="." instance=ExtResource( 3 )]
+position = Vector2( 280, 140 )
+patrol_min = 240.0
+patrol_max = 340.0
+
+[node name="SkeletonClothed" parent="." instance=ExtResource( 3 )]
+position = Vector2( 450, 140 )
+character = "skeleton-clothed"
+speed = 15.0
+patrol_min = 410.0
+patrol_max = 530.0
+
+[node name="HellGato" parent="." instance=ExtResource( 3 )]
+position = Vector2( 170, 140 )
+character = "hell-gato"
+speed = 18.0
+patrol_min = 120.0
+patrol_max = 240.0
+
+[node name="GhostHalo" parent="." instance=ExtResource( 3 )]
+position = Vector2( 620, 110 )
+character = "ghost-halo"
+speed = 9.0
+patrol_min = 560.0
+patrol_max = 680.0
+
+[node name="Spider" parent="." instance=ExtResource( 3 )]
+position = Vector2( 540, 140 )
+character = "spider"
+speed = 20.0
+patrol_min = 520.0
+patrol_max = 590.0
+
+[node name="Thing" parent="." instance=ExtResource( 3 )]
+position = Vector2( 380, 140 )
+character = "thing"
+
+[node name="PlatformH" parent="." instance=ExtResource( 4 )]
+position = Vector2( 270, 115 )
+offset = Vector2( 90, 0 )
+speed = 40.0
+
+[node name="PlatformV" parent="." instance=ExtResource( 4 )]
+position = Vector2( 610, 140 )
+offset = Vector2( 0, -60 )
+speed = 50.0
+wait = 0.8
+
+[node name="Floor" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape" type="CollisionShape2D" parent="Floor"]
+position = Vector2( 360, 156 )
+shape = SubResource( 1 )
+
+[node name="Ceiling" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape" type="CollisionShape2D" parent="Ceiling"]
+position = Vector2( 130, 118 )
+shape = SubResource( 2 )
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TitleLabel" type="Label" parent="HUD"]
+margin_left = 6.0
+margin_top = 4.0
+margin_right = 186.0
+margin_bottom = 18.0
+custom_fonts/font = ExtResource( 15 )
+text = "POC // CEMETERY"
+
+[node name="KillsLabel" type="Label" parent="HUD"]
+margin_left = 190.0
+margin_top = 4.0
+margin_right = 238.0
+margin_bottom = 18.0
+custom_fonts/font = ExtResource( 16 )
+custom_colors/font_color = Color( 1, 1, 0.5, 1 )
+text = "KILLS 0"
+align = 2
+
+[node name="ScoreLabel" type="Label" parent="HUD"]
+margin_left = 6.0
+margin_top = 20.0
+margin_right = 126.0
+margin_bottom = 34.0
+text = "SCORE 0000"
+
+[node name="ControlsLabel" type="Label" parent="HUD"]
+margin_left = 6.0
+margin_top = 144.0
+margin_right = 238.0
+margin_bottom = 156.0
+custom_fonts/font = ExtResource( 17 )
+text = "ARROWS MOVE  Z JUMP  X ATTACK  C DASH"
+
+[editable path="Player"]
