@@ -10,6 +10,13 @@
 - Keep commits on the feature branch working (CI green), but don't
   polish them — the squash message is what `main` remembers.
 
+## AI agent rules
+
+- Never commit directly to `main` unless explicitly told to.
+- On `main`? Check out a new branch before committing.
+- Already on a feature branch? Stay on it - do not create another.
+- Commit and push early and often on the feature branch.
+
 ## Rust crates
 
 Three scoped rules, not a blanket ban:
