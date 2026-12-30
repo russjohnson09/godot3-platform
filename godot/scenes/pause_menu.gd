@@ -7,7 +7,8 @@ extends CanvasLayer
 signal toggle_changed(on)
 
 const TITLE_SCENE := "res://scenes/game_start.tscn"
-const NAMES := ["resume", "title screen", "exit stage", "quit"]
+const NAMES := ["resume", "title screen", "exit stage", "sfx vol", "bgm vol", "quit"]
+const VOL_STEP := 0.1 # linear, per left/right press
 
 var title_scene := TITLE_SCENE # where "title screen" leads
 var exit_scene := "" # non-empty adds an "exit stage" row
@@ -22,6 +23,8 @@ onready var _options := [
 	$Center/Panel/VBox/Options/Resume,
 	$Center/Panel/VBox/Options/TitleScreen,
 	$Center/Panel/VBox/Options/ExitStage,
+	$Center/Panel/VBox/Options/SfxVol,
+	$Center/Panel/VBox/Options/BgmVol,
 	$Center/Panel/VBox/Options/Quit,
 ]
 onready var _exit: Label = $Center/Panel/VBox/Options/ExitStage
@@ -70,6 +73,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		close()
 	elif event.is_action_pressed("start"):
 		_activate(_selected)
+	elif event.is_action_pressed("move_left"):
+		_adjust_vol(-VOL_STEP)
+	elif event.is_action_pressed("move_right"):
+		_adjust_vol(VOL_STEP)
 
 func _nav() -> Array:
 	var nav := _options.duplicate()
@@ -92,8 +99,11 @@ func _refresh() -> void:
 	var nav := _nav()
 	for i in nav.size():
 		var name: String = NAMES[_options.find(nav[i])]
+		var bus := _vol_bus(nav[i])
 		if nav[i] == _toggle:
 			name = "%s: %s" % [toggle_name, "on" if toggle_on else "off"]
+		elif bus != "":
+			name = "%s vol: %d%%" % [bus, round(_bus_level(bus) * 100)]
 		nav[i].text = ("> " if i == _selected else "  ") + name
 
 func _activate(index: int) -> void:
@@ -103,6 +113,8 @@ func _activate(index: int) -> void:
 		emit_signal("toggle_changed", toggle_on)
 		_refresh()
 		return
+	if _vol_bus(nav[index]) != "":
+		return # volume rows adjust with left/right, not start
 	match _options.find(nav[index]):
 		0:
 			close()
@@ -112,5 +124,30 @@ func _activate(index: int) -> void:
 		2:
 			close()
 			get_tree().change_scene(exit_scene)
-		3:
+		5:
 			get_tree().quit()
+
+func _vol_bus(node: Label) -> String:
+	if node == $Center/Panel/VBox/Options/SfxVol:
+		return "sfx"
+	if node == $Center/Panel/VBox/Options/BgmVol:
+		return "bgm"
+	return ""
+
+func _bus_level(bus: String) -> float:
+	var i := AudioServer.get_bus_index(bus)
+	if i < 0:
+		return 1.0
+	return clamp(db2linear(AudioServer.get_bus_volume_db(i)), 0.0, 1.0)
+
+func _adjust_vol(delta: float) -> void:
+	var nav := _nav()
+	var bus := _vol_bus(nav[_selected])
+	if bus == "":
+		return
+	var i := AudioServer.get_bus_index(bus)
+	if i < 0:
+		return
+	var v := clamp(_bus_level(bus) + delta, 0.0, 1.0)
+	AudioServer.set_bus_volume_db(i, -80.0 if v <= 0.0 else linear2db(v))
+	_refresh()

@@ -60,6 +60,23 @@ func test_exit_stage_row_gated_by_exit_scene():
 	assert_true(menu._exit.visible)
 	assert_true(menu._nav().has(menu._exit))
 
+func test_volume_rows_adjust_bus_levels():
+	var menu: CanvasLayer = add_child_autofree(load(MENU_SCENE).instance())
+	menu.open()
+	var sfx := AudioServer.get_bus_index("sfx")
+	var bgm := AudioServer.get_bus_index("bgm")
+	assert_ne(sfx, -1, "sfx bus exists")
+	assert_ne(bgm, -1, "bgm bus exists")
+	AudioServer.set_bus_volume_db(sfx, 0.0)
+	menu._unhandled_input(_press("move_down"))
+	menu._unhandled_input(_press("move_down")) # sfx vol row
+	menu._unhandled_input(_press("move_left"))
+	assert_lt(AudioServer.get_bus_volume_db(sfx), 0.0)
+	assert_true(menu.get_node("Center/Panel/VBox/Options/SfxVol").text.find("90%") >= 0)
+	menu._unhandled_input(_press("move_right"))
+	assert_almost_eq(AudioServer.get_bus_volume_db(sfx), 0.0, 0.01)
+	AudioServer.set_bus_volume_db(sfx, 0.0)
+
 func test_menu_pause_mode_survives_pause():
 	var menu: CanvasLayer = add_child_autofree(load(MENU_SCENE).instance())
 	menu.open()

@@ -23,6 +23,27 @@ generated scene stays silent, the track choice is per-stage.
   `./scripts/audio-levels.sh` (peak/RMS table, flags quiet/hot files,
   exit 1 when flagged; `--min-peak-db`/`--max-peak-db` tune the bands)
 
+## Buses and volume
+
+`godot/default_bus_layout.tres` (auto-loaded - the filename is the
+convention Godot picks up; no project setting needed) defines two
+buses feeding Master:
+
+- `sfx` - all effects. Set `bus = "sfx"` on every SFX player
+  (`player.gd` sets it in `_play_sfx`; .tscn nodes set the `bus` prop)
+- `bgm` - music. `bus = "bgm"` on each wrapper scene's `Music` player
+
+Bus volume lives in `AudioServer`, which is engine-global, not
+per-scene - so `set_bus_volume_db` survives `change_scene` and one
+slider in the pause menu covers every scene. It is runtime-only;
+nothing is saved to disk, volumes reset each launch (a settings file
+is the follow-up if persistence is wanted).
+
+Pause menu rows `sfx vol` / `bgm vol`: selected row adjusts with
+`move_left`/`move_right` in 10% linear steps, stored as
+`linear2db(v)` (0% = -80dB mute). `start` on a volume row does
+nothing - adjustment is directional only.
+
 ## Playback nodes (Godot 3)
 
 - `AudioStreamPlayer` - UI/global sounds

@@ -55,6 +55,12 @@ align = 1
 visible = false
 align = 1
 
+[node name="SfxVol" type="Label" parent="Center/Panel/VBox/Options"]
+align = 1
+
+[node name="BgmVol" type="Label" parent="Center/Panel/VBox/Options"]
+align = 1
+
 [node name="Quit" type="Label" parent="Center/Panel/VBox/Options"]
 text = "quit"
 align = 1

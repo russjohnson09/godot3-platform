@@ -8,6 +8,6 @@
 script = ExtResource( 2 )
 exit_scene = "res://scenes/overworld.tscn"
 
-[node name="Music" type="AudioStreamPlayer" parent="."]
+[node name="Music" type="AudioStreamPlayer" bus="bgm" parent="."]
 stream = ExtResource( 3 )
 autoplay = true

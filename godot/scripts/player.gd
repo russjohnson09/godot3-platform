@@ -308,6 +308,7 @@ func _dispatch_frame_event() -> void:
 
 func _play_sfx(sfx_name: String) -> void:
 	var p := AudioStreamPlayer2D.new()
+	p.bus = "sfx"
 	p.stream = SFX[sfx_name]
 	p.connect("finished", p, "queue_free")
 	add_child(p)

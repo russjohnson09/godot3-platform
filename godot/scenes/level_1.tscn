@@ -12,7 +12,7 @@ exit_scene = "res://scenes/overworld.tscn"
 offset = Vector2( 0, -90 )
 limit_top = 150
 
-[node name="Music" type="AudioStreamPlayer" parent="."]
+[node name="Music" type="AudioStreamPlayer" bus="bgm" parent="."]
 stream = ExtResource( 3 )
 autoplay = true
 
