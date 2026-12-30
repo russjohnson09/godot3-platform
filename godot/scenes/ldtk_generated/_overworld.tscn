@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=2]
+[gd_scene load_steps=9 format=2]
 
 [ext_resource path="res://assets/environment/saset/saset.tres" type="TileSet" id=1]
 [ext_resource path="res://scenes/player.tscn" type="PackedScene" id=2]
@@ -7,6 +7,7 @@
 [ext_resource path="res://scripts/spawn_marker.gd" type="Script" id=5]
 [ext_resource path="res://scenes/checkpoint.tscn" type="PackedScene" id=6]
 [ext_resource path="res://scenes/door.tscn" type="PackedScene" id=7]
+[ext_resource path="res://scenes/big_door.tscn" type="PackedScene" id=8]
 
 [node name="Level0" type="Node2D"]
 
@@ -32,8 +33,16 @@ limit_bottom = 320
 position = Vector2( 488, 208 )
 id = "level_1"
 to = "level_1"
+requires = ""
 
 [node name="Door_2" parent="." instance=ExtResource( 7 )]
 position = Vector2( 968, 208 )
 id = "level_2"
 to = "level_2"
+requires = "level_1"
+
+[node name="BigDoor_1" parent="." instance=ExtResource( 8 )]
+position = Vector2( 1448, 208 )
+id = "ow2"
+to = "overworld_2"
+requires = "level_1,level_2"

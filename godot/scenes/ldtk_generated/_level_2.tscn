@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=2]
+[gd_scene load_steps=9 format=2]
 
 [ext_resource path="res://assets/environment/saset/saset.tres" type="TileSet" id=1]
 [ext_resource path="res://scenes/player.tscn" type="PackedScene" id=2]
@@ -7,6 +7,7 @@
 [ext_resource path="res://scripts/spawn_marker.gd" type="Script" id=5]
 [ext_resource path="res://scenes/checkpoint.tscn" type="PackedScene" id=6]
 [ext_resource path="res://scenes/door.tscn" type="PackedScene" id=7]
+[ext_resource path="res://scenes/big_door.tscn" type="PackedScene" id=8]
 
 [node name="Level0" type="Node2D"]
 
@@ -118,6 +119,7 @@ position = Vector2( 2440, 224 )
 position = Vector2( 3016, 272 )
 id = "exit"
 to = "overworld/level_2"
+requires = ""
 
 [node name="MovingPlatform_1" parent="." instance=ExtResource( 3 )]
 position = Vector2( 456, 240 )

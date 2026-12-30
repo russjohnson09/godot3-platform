@@ -21,6 +21,14 @@ Gothic Side-Scroller tileset, free demo (earth terrain, checkpoint lamp)
   Tiles by SASET - https://saset.itch.io/gothic-side-scroller-tileset
   License: royalty-free for games (credit appreciated)
 
+Animated Pixel Art Stone Gate (overworld gate)
+  Sevarihk - https://opengameart.org/content/animated-pixel-art-stone-gate
+  License: CC-BY 4.0 (required)
+
+Sci-Fi Trooper voice pack (yes/no and battle barks)
+  Angus Macnaughton - https://opengameart.org/content/sci-fi-trooper-voice-pack
+  License: CC-BY 4.0 (required)
+
 Touch control overlay (neo-retropad button sprites)
   sergio-br2 - libretro common-overlays (gamepads/neo-retropad),
   based on the PPSSPP standalone overlay

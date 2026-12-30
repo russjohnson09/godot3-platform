@@ -77,6 +77,25 @@ func test_volume_rows_adjust_bus_levels():
 	assert_almost_eq(AudioServer.get_bus_volume_db(sfx), 0.0, 0.01)
 	AudioServer.set_bus_volume_db(sfx, 0.0)
 
+func test_debug_clear_rows_toggle_session():
+	Session.save_path = "user://test_save_pause.cfg"
+	Session.cleared = {}
+	var menu: CanvasLayer = load(MENU_SCENE).instance()
+	menu.debug_levels = PoolStringArray(["level_1"])
+	add_child_autofree(menu)
+	menu.open()
+	var row: Label = menu._clear_rows[0]
+	var idx: int = menu._nav().find(row)
+	assert_gt(idx, -1)
+	assert_true(row.text.find("level_1 clear: off") >= 0)
+	menu._activate(idx)
+	assert_true(Session.is_cleared("level_1"))
+	menu._activate(idx)
+	assert_false(Session.is_cleared("level_1"))
+	var d := Directory.new()
+	d.remove("user://test_save_pause.cfg")
+	Session.save_path = Session.SAVE_PATH
+
 func test_menu_pause_mode_survives_pause():
 	var menu: CanvasLayer = add_child_autofree(load(MENU_SCENE).instance())
 	menu.open()

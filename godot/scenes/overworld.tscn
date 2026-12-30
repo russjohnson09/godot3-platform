@@ -6,7 +6,9 @@
 
 [node name="Overworld" instance=ExtResource( 1 )]
 script = ExtResource( 2 )
+debug_levels = PoolStringArray( "level_1", "level_2" )
 
-[node name="Music" type="AudioStreamPlayer" bus="bgm" parent="." index="5"]
+[node name="Music" type="AudioStreamPlayer" parent="." index="5"]
+bus = "bgm"
 stream = ExtResource( 3 )
 autoplay = true

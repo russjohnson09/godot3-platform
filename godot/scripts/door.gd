@@ -7,18 +7,21 @@ extends Node2D
 
 export var id := ""
 export var to := ""
+export var requires := "" # comma-separated level ids that must be cleared
 
 var _inside := false
+var _target := "" # first segment of `to` - the scene/level id
+var _cleared := false
+var _locked := false
 
 func _ready() -> void:
 	$Area.connect("body_entered", self, "_on_body_entered")
 	$Area.connect("body_exited", self, "_on_body_exited")
 	var parts := to.split("/", false)
-	$Label.text = parts[0].to_upper().replace("_", " ") if parts.size() > 0 else ""
+	_target = parts[0] if parts.size() > 0 else ""
+	$Label.text = _target.to_upper().replace("_", " ")
 	$Label.visible = to != ""
-	# Lamp is the cleared-level indicator: burning = cleared, off = not.
-	if parts.size() > 0 and Session.is_cleared(parts[0]):
-		$Lamp.play("burning")
+	_refresh_state()
 	if id != "" and id == Session.arrive_door:
 		var p := get_parent().get_node_or_null("Player")
 		if p:
@@ -32,9 +35,29 @@ func _on_body_exited(_body: Node) -> void:
 	_inside = false
 
 func _process(_delta: float) -> void:
-	if _inside and to != "" and Input.is_action_just_pressed("move_up"):
+	_refresh_state()
+	if _inside and to != "" and not _locked and Input.is_action_just_pressed("move_up"):
 		var parts := to.split("/", false)
 		if parts[0] == "overworld":
 			Session.mark_cleared(Session.current_level) # exiting a stage
 		Session.arrive_door = parts[1] if parts.size() > 1 else ""
 		get_tree().change_scene("res://scenes/%s.tscn" % parts[0])
+
+func _refresh_state() -> void:
+	# Re-check every frame: lamp = target cleared, dim label = locked.
+	# Debug clear toggles update visuals without a scene reload.
+	var c := Session.is_cleared(_target)
+	var l := false
+	for r in requires.split(",", false):
+		if r.strip_edges() != "" and not Session.is_cleared(r.strip_edges()):
+			l = true
+	if c == _cleared and l == _locked:
+		return
+	_cleared = c
+	_locked = l
+	var anim := "burning" if _cleared else "off"
+	if $Lamp.animation != anim:
+		$Lamp.play(anim)
+	$Label.add_color_override(
+		"font_color", Color(0.45, 0.45, 0.5) if _locked else Color(1, 1, 1)
+	)

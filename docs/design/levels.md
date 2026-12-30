@@ -35,6 +35,26 @@ level (`levels/overworld.ldtk` -> `scenes/overworld.tscn`) with a
   plus `[audio]` bus levels (see `audio.md`). Loaded once at
   startup; every change rewrites the whole file.
 
+## Gating
+
+- A `Door` or `BigDoor` may carry `requires` - comma-separated
+  level ids that must be cleared before travel works. Locked
+  doors show a dimmed label; on the overworld, the door to
+  level_2 requires `level_1`.
+- `BigDoor` (`scenes/big_door.tscn`) is the overworld-to-overworld
+  gate: 160px stone gate (CC-BY 4.0, Sevarihk) with one gem
+  socket per required level - dim while uncleared, lit when that
+  level is cleared. All lit = open doorway + travel.
+- `overworld_2.ldtk` exists as the minimal second overworld
+  (PlayerStart + exit door back to `overworld/ow2`).
+
+## Debug clears
+
+Each wrapper sets `debug_levels` (level_1, level_2); the pause
+menu adds a "level_id clear: on/off" toggle row per id (before
+"quit") that calls `Session.set_cleared` - flip flags in-game for
+testing gating without replaying levels.
+
 ## Why the overworld is just a level
 
 It reuses the whole pipeline - same converter, terrain, spawn
@@ -47,6 +67,6 @@ title overlays) the same way levels do.
 
 - Door travel is `change_scene` - full scene unload/load, no
   transition anim yet.
-- Cleared only persists - no reward/unlock hangs off it yet, and
-  there is no way to reset progress in-game (delete
-  `user://save.cfg`).
+- Clearing unlocks doors via `requires`, but there is no way to
+  reset progress in-game (delete `user://save.cfg`) - debug clear
+  toggles aside.

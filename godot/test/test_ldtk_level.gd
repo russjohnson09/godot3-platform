@@ -136,7 +136,47 @@ func test_level_exit_returns_to_its_overworld_door() -> void:
 	assert_eq(_scene.get_node("Door_1").id, "exit")
 	assert_eq(_scene.get_node("Door_1").to, "overworld/level_1")
 
+func test_level2_door_locked_until_level_1_cleared() -> void:
+	Session.cleared.clear()
+	var ow: Node2D = add_child_autofree(load(OVERWORLD_SCENE).instance())
+	var d: Node2D = ow.get_node("Door_2")
+	assert_eq(d.requires, "level_1")
+	assert_true(d._locked)
+	Session.cleared["level_1"] = true
+	d._process(0.0)
+	assert_false(d._locked)
+	Session.cleared.erase("level_1")
+
+func test_locked_door_does_not_travel() -> void:
+	Session.cleared.clear()
+	var ow: Node2D = add_child_autofree(load(OVERWORLD_SCENE).instance())
+	var d: Node2D = ow.get_node("Door_2")
+	Session.arrive_door = ""
+	d._inside = true
+	Input.action_press("move_up")
+	d._process(0.0)
+	Input.action_release("move_up")
+	assert_eq(Session.arrive_door, "")
+
+func test_big_door_needs_all_levels_cleared() -> void:
+	Session.cleared.clear()
+	var ow: Node2D = add_child_autofree(load(OVERWORLD_SCENE).instance())
+	var d: Node2D = ow.get_node("BigDoor_1")
+	assert_eq(d.requires, "level_1,level_2")
+	assert_eq(d.to, "overworld_2")
+	assert_eq(d.get_node("Gems").get_child_count(), 2)
+	assert_true(d._locked)
+	Session.cleared["level_1"] = true
+	d._process(0.0)
+	assert_true(d._locked) # one gem still dim
+	Session.cleared["level_2"] = true
+	d._process(0.0)
+	assert_false(d._locked)
+	assert_eq(d.get_node("Gate").texture.region, Rect2(0, 0, 160, 160))
+	Session.cleared.clear()
+
 func test_door_lamp_lit_when_target_cleared() -> void:
+	Session.cleared.clear()
 	Session.cleared["level_1"] = true
 	var ow: Node2D = add_child_autofree(load(OVERWORLD_SCENE).instance())
 	assert_eq(ow.get_node("Door_1/Lamp").animation, "burning")
@@ -153,6 +193,7 @@ func test_wrapper_has_pause_and_music() -> void:
 	var music: AudioStreamPlayer = w.get_node("Music")
 	assert_not_null(music.stream)
 	assert_true(music.stream is AudioStreamOGGVorbis)
+	assert_eq(music.bus, "bgm")
 	assert_true(music.autoplay)
 	yield(get_tree(), "idle_frame")
 	var pause: CanvasLayer = w.get_node("PauseMenu")

@@ -6,6 +6,7 @@
 
 [node name="Level1" instance=ExtResource( 1 )]
 script = ExtResource( 2 )
+debug_levels = PoolStringArray( "level_1", "level_2" )
 exit_scene = "res://scenes/overworld.tscn"
 level_id = "level_1"
 
@@ -13,7 +14,8 @@ level_id = "level_1"
 offset = Vector2( 0, -90 )
 limit_top = 150
 
-[node name="Music" type="AudioStreamPlayer" bus="bgm" parent="."]
+[node name="Music" type="AudioStreamPlayer" parent="."]
+bus = "bgm"
 stream = ExtResource( 3 )
 autoplay = true
 

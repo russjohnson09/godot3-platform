@@ -51,7 +51,13 @@ func is_cleared(level_id: String) -> bool:
 	return cleared.has(level_id)
 
 func mark_cleared(level_id: String) -> void:
-	if level_id == "" or cleared.has(level_id):
+	set_cleared(level_id, true)
+
+func set_cleared(level_id: String, on: bool) -> void:
+	if level_id == "":
 		return
-	cleared[level_id] = true
+	if on:
+		cleared[level_id] = true
+	else:
+		cleared.erase(level_id)
 	_save()

@@ -15,7 +15,10 @@ var exit_scene := "" # non-empty adds an "exit stage" row
 var controls_text := "" # per-game instructions; shown while paused
 var toggle_name := "" # extra on/off row after "resume" when non-empty
 var toggle_on := false
+var debug_levels := PoolStringArray() # per-id clear toggles (testing)
 var _selected := 0
+var _clear_rows := [] # Labels, in debug_levels order
+var _clear_ids := {} # Label -> level_id
 var _shot_path := ""
 var _frames := 0
 
@@ -31,6 +34,15 @@ onready var _exit: Label = $Center/Panel/VBox/Options/ExitStage
 onready var _toggle: Label = $Center/Panel/VBox/Options/Debug
 
 func _ready() -> void:
+	for level_id in debug_levels:
+		var row := Label.new()
+		row.name = "Clear_%s" % level_id
+		row.align = Label.ALIGN_CENTER
+		var opts := $Center/Panel/VBox/Options
+		opts.add_child(row)
+		opts.move_child(row, opts.get_node("Quit").get_index())
+		_clear_rows.append(row)
+		_clear_ids[row] = level_id
 	# Standalone run previews the real open() path (paused tree
 	# included); instanced in-game it stays hidden until opened.
 	if get_tree().current_scene != self:
@@ -84,6 +96,10 @@ func _nav() -> Array:
 		nav.erase(_exit)
 	if toggle_name != "":
 		nav.insert(1, _toggle)
+	var quit_i: int = nav.find($Center/Panel/VBox/Options/Quit)
+	for row in _clear_rows:
+		nav.insert(quit_i, row)
+		quit_i += 1
 	return nav
 
 func _move(dir: int) -> void:
@@ -98,12 +114,17 @@ func _refresh() -> void:
 	_exit.visible = exit_scene != ""
 	var nav := _nav()
 	for i in nav.size():
-		var name: String = NAMES[_options.find(nav[i])]
+		var name := ""
 		var bus := _vol_bus(nav[i])
 		if nav[i] == _toggle:
 			name = "%s: %s" % [toggle_name, "on" if toggle_on else "off"]
 		elif bus != "":
 			name = "%s vol: %d%%" % [bus, round(_bus_level(bus) * 100)]
+		elif _clear_ids.has(nav[i]):
+			var lid: String = _clear_ids[nav[i]]
+			name = "%s clear: %s" % [lid, "on" if Session.is_cleared(lid) else "off"]
+		else:
+			name = NAMES[_options.find(nav[i])]
 		nav[i].text = ("> " if i == _selected else "  ") + name
 
 func _activate(index: int) -> void:
@@ -115,6 +136,11 @@ func _activate(index: int) -> void:
 		return
 	if _vol_bus(nav[index]) != "":
 		return # volume rows adjust with left/right, not start
+	if _clear_ids.has(nav[index]):
+		var lid: String = _clear_ids[nav[index]]
+		Session.set_cleared(lid, not Session.is_cleared(lid))
+		_refresh()
+		return
 	match _options.find(nav[index]):
 		0:
 			close()

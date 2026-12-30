@@ -113,11 +113,14 @@ align = 1
 
 [node name="SFX" type="Node" parent="."]
 
-[node name="Paddle" type="AudioStreamPlayer" bus="sfx" parent="SFX"]
+[node name="Paddle" type="AudioStreamPlayer" parent="SFX"]
+bus = "sfx"
 stream = ExtResource( 5 )
 
-[node name="Wall" type="AudioStreamPlayer" bus="sfx" parent="SFX"]
+[node name="Wall" type="AudioStreamPlayer" parent="SFX"]
+bus = "sfx"
 stream = ExtResource( 6 )
 
-[node name="Score" type="AudioStreamPlayer" bus="sfx" parent="SFX"]
+[node name="Score" type="AudioStreamPlayer" parent="SFX"]
+bus = "sfx"
 stream = ExtResource( 7 )
