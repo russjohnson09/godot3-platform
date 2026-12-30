@@ -38,6 +38,14 @@ Timeline scenes are used for **preview-only choreography**:
 - a composition test for the anim data (registration, hit reach,
 frame timing) before it is exported to Godot. They are data
 validation, not game data: `characters.json` does not change.
+
+**The scene is the verification, not the GIF.** Open the project in
+MSE and play the Timeline tab - that is the same evaluation that
+exports use, so spacing, swaps and timing you see there are true.
+`scene.*.gif` output is the offline fallback (CI, diffs, no-GUI
+checks) and approximates: subset of easings, no spline paths, no
+attachments or palette swaps. If the two ever disagree, the editor
+is right - fix the renderer or the scene, not the data.
 Not used: mappings, palette swaps/cycles, nested
 frames, flips/rotations, and all console export machinery. The
 `console: megadrive`/`md_h40` fields are inert for us - they exist
@@ -85,7 +93,8 @@ ever export through MSE's console exporters.
   point (frame origin), event labels in `event_types` colours, and
   per-step timing. Scene rendering is a subset of MSE's timeline
   semantics: linear/step easing, stepped flips/source swaps, object
-  flips, `as_animated` playback (loop/ping_pong/backward/follow-ups).
+  flips, `as_animated` playback (loop/ping_pong/backward/follow-ups)
+  - the editor's Timeline tab is the authoritative scene preview.
   Quick sanity check after editing axes/boxes in MSE.
 - `characters.mse.json` smoke test: 5 expected failures,
   all artifacts of our project shape, not corruption - full sheet
