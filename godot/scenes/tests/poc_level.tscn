@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=2]
+[gd_scene load_steps=18 format=2]
 
 [ext_resource path="res://scenes/tests/poc_level.gd" type="Script" id=1]
 [ext_resource path="res://scenes/player.tscn" type="PackedScene" id=2]
@@ -7,27 +7,16 @@
 [ext_resource path="res://assets/environment/cemetery/background.png" type="Texture" id=5]
 [ext_resource path="res://assets/environment/cemetery/mountains.png" type="Texture" id=6]
 [ext_resource path="res://assets/environment/cemetery/graveyard.png" type="Texture" id=7]
-[ext_resource path="res://assets/environment/cemetery/tileset.png" type="Texture" id=8]
+[ext_resource path="res://assets/environment/cemetery/cemetery.tres" type="TileSet" id=18]
 [ext_resource path="res://assets/environment/cemetery/sliced-objects/statue.png" type="Texture" id=9]
 [ext_resource path="res://assets/environment/cemetery/sliced-objects/tree-1.png" type="Texture" id=10]
 [ext_resource path="res://assets/environment/cemetery/sliced-objects/stone-2.png" type="Texture" id=11]
 [ext_resource path="res://assets/environment/cemetery/sliced-objects/bush-large.png" type="Texture" id=12]
 [ext_resource path="res://assets/environment/cemetery/sliced-objects/tree-3.png" type="Texture" id=13]
 [ext_resource path="res://assets/environment/cemetery/sliced-objects/stone-4.png" type="Texture" id=14]
-[ext_resource path="res://assets/fonts/dogica_pixel_16.tres" type="Font" id=15]
-[ext_resource path="res://assets/fonts/early_gameboy_16.tres" type="Font" id=16]
-[ext_resource path="res://assets/fonts/anonymous_pro_12.tres" type="Font" id=17]
-
-[sub_resource type="RectangleShape2D" id=1]
-extents = Vector2( 360, 4 )
-
-[sub_resource type="RectangleShape2D" id=2]
-extents = Vector2( 55, 4 )
-
-[sub_resource type="AtlasTexture" id=3]
-flags = 4
-atlas = ExtResource( 8 )
-region = Rect2( 60, 45, 108, 45 )
+[ext_resource path="res://assets/fonts/dogica_pixel_16.tres" type="DynamicFont" id=15]
+[ext_resource path="res://assets/fonts/early_gameboy_16.tres" type="DynamicFont" id=16]
+[ext_resource path="res://assets/fonts/anonymous_pro_12.tres" type="DynamicFont" id=17]
 
 [node name="PocLevel" type="Node2D"]
 script = ExtResource( 1 )
@@ -61,62 +50,36 @@ texture = ExtResource( 7 )
 
 [node name="DirtFill" type="Polygon2D" parent="."]
 color = Color( 0.1, 0.07, 0.11, 1 )
-polygon = PoolVector2Array( 0, 196, 720, 196, 720, 220, 0, 220 )
+polygon = PoolVector2Array( 0, 185, 768, 185, 768, 220, 0, 220 )
 
-[node name="Tile1" type="Sprite" parent="."]
-position = Vector2( 54, 174 )
-texture = SubResource( 3 )
-
-[node name="Tile2" type="Sprite" parent="."]
-position = Vector2( 162, 174 )
-texture = SubResource( 3 )
-
-[node name="Tile3" type="Sprite" parent="."]
-position = Vector2( 270, 174 )
-texture = SubResource( 3 )
-
-[node name="Tile4" type="Sprite" parent="."]
-position = Vector2( 378, 174 )
-texture = SubResource( 3 )
-
-[node name="Tile5" type="Sprite" parent="."]
-position = Vector2( 486, 174 )
-texture = SubResource( 3 )
-
-[node name="Tile6" type="Sprite" parent="."]
-position = Vector2( 594, 174 )
-texture = SubResource( 3 )
-
-[node name="Tile7" type="Sprite" parent="."]
-position = Vector2( 702, 174 )
-texture = SubResource( 3 )
-
-[node name="CeilingVis" type="Sprite" parent="."]
-position = Vector2( 130, 144 )
-texture = SubResource( 3 )
+[node name="Ground" type="TileMap" parent="."]
+tile_set = ExtResource( 18 )
+cell_size = Vector2( 16, 16 )
+format = 1
+tile_data = PoolIntArray( 589824, 0, 0, 589830, 0, 0, 589836, 0, 0, 589842, 0, 0, 589848, 0, 0, 589854, 0, 0, 589860, 0, 0, 589866, 0, 0, 327685, 1, 0, 458782, 1, 0, 393239, 2, 0, 458763, 5, 0, 327722, 6, 0 )
 
 [node name="Statue" type="Sprite" parent="."]
-position = Vector2( 90, 115 )
+position = Vector2( 210, 123 )
 texture = ExtResource( 9 )
 
 [node name="Tree1" type="Sprite" parent="."]
-position = Vector2( 250, 94 )
+position = Vector2( 250, 102 )
 texture = ExtResource( 10 )
 
 [node name="Stone2" type="Sprite" parent="."]
-position = Vector2( 170, 132 )
+position = Vector2( 60, 140 )
 texture = ExtResource( 11 )
 
 [node name="BushLarge" type="Sprite" parent="."]
-position = Vector2( 420, 120 )
+position = Vector2( 420, 128 )
 texture = ExtResource( 12 )
 
 [node name="Tree3" type="Sprite" parent="."]
-position = Vector2( 580, 67 )
+position = Vector2( 580, 75 )
 texture = ExtResource( 13 )
 
 [node name="Stone4" type="Sprite" parent="."]
-position = Vector2( 340, 133 )
+position = Vector2( 340, 141 )
 texture = ExtResource( 14 )
 
 [node name="Player" parent="." instance=ExtResource( 2 )]
@@ -131,18 +94,18 @@ patrol_min = 240.0
 patrol_max = 340.0
 
 [node name="SkeletonClothed" parent="." instance=ExtResource( 3 )]
-position = Vector2( 450, 140 )
+position = Vector2( 440, 140 )
 character = "skeleton-clothed"
 speed = 15.0
-patrol_min = 410.0
-patrol_max = 530.0
+patrol_min = 415.0
+patrol_max = 475.0
 
 [node name="HellGato" parent="." instance=ExtResource( 3 )]
-position = Vector2( 170, 140 )
+position = Vector2( 260, 140 )
 character = "hell-gato"
 speed = 18.0
-patrol_min = 120.0
-patrol_max = 240.0
+patrol_min = 230.0
+patrol_max = 330.0
 
 [node name="GhostHalo" parent="." instance=ExtResource( 3 )]
 position = Vector2( 620, 110 )
@@ -152,14 +115,14 @@ patrol_min = 560.0
 patrol_max = 680.0
 
 [node name="Spider" parent="." instance=ExtResource( 3 )]
-position = Vector2( 540, 140 )
+position = Vector2( 650, 140 )
 character = "spider"
 speed = 20.0
-patrol_min = 520.0
-patrol_max = 590.0
+patrol_min = 620.0
+patrol_max = 660.0
 
 [node name="Thing" parent="." instance=ExtResource( 3 )]
-position = Vector2( 380, 140 )
+position = Vector2( 430, 140 )
 character = "thing"
 
 [node name="PlatformH" parent="." instance=ExtResource( 4 )]
@@ -168,22 +131,10 @@ offset = Vector2( 90, 0 )
 speed = 40.0
 
 [node name="PlatformV" parent="." instance=ExtResource( 4 )]
-position = Vector2( 610, 140 )
-offset = Vector2( 0, -60 )
+position = Vector2( 200, 140 )
+offset = Vector2( 0, -50 )
 speed = 50.0
 wait = 0.8
-
-[node name="Floor" type="StaticBody2D" parent="."]
-
-[node name="CollisionShape" type="CollisionShape2D" parent="Floor"]
-position = Vector2( 360, 156 )
-shape = SubResource( 1 )
-
-[node name="Ceiling" type="StaticBody2D" parent="."]
-
-[node name="CollisionShape" type="CollisionShape2D" parent="Ceiling"]
-position = Vector2( 130, 118 )
-shape = SubResource( 2 )
 
 [node name="HUD" type="CanvasLayer" parent="."]
 
@@ -200,8 +151,8 @@ margin_left = 190.0
 margin_top = 4.0
 margin_right = 238.0
 margin_bottom = 18.0
-custom_fonts/font = ExtResource( 16 )
 custom_colors/font_color = Color( 1, 1, 0.5, 1 )
+custom_fonts/font = ExtResource( 16 )
 text = "KILLS 0"
 align = 2
 

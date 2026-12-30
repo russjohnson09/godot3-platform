@@ -24,6 +24,7 @@ Small, single-topic files grouped by category. Update this index when adding or 
 | `development/conventions.md` | GDScript style and project layout |
 | `development/git-flow.md` | Branching + squash-merge rules; Rust crate dep discipline |
 | `development/moving-platforms.md` | Moving-platform body choice for Godot 3.x (StaticBody2D + constant_linear_velocity) |
+| `development/tilesets.md` | TileMap-driven environment collision; cemetery TileSet generator + tile_data format |
 | `platformer/todo.md` | Work items toward the playable hero platformer (damage loop, level 1, HUD, design debt) |
 | `platforms/android-emulator.md` | Build + boot + install + screenshot on the Android emulator |
 | `platforms/android-touch-controls.md` | Touch buttons in the pillarbox margins (plan) |
