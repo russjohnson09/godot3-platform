@@ -54,7 +54,10 @@ func _spawn(character: String, hp: int, pos: Vector2) -> KinematicBody2D:
 
 func test_player_does_not_collide_with_enemy():
 	# Player/enemy are on separate physics layers - bodies overlap
-	# freely; contact damage is rect data, not body physics.
+	# freely; contact damage is rect data, not body physics. This
+	# enemy is harmless so the walk-through isn't stopped by hurt
+	# knockback (contact damage itself is covered in test_combat).
+	_enemy.contact_damage = 0
 	yield(_settle(), "completed")
 	Input.action_press("move_right")
 	yield(_run_frames(60), "completed")

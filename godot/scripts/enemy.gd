@@ -22,6 +22,8 @@ export var speed := 12.0
 export var patrol_min := 0.0
 export var patrol_max := 0.0  # patrol_max <= patrol_min = stand still
 export var facing := -1
+export var contact_damage := 1  # hurt rect doubles as the contact box; 0 = harmless
+export var aggro_range := 0.0   # >0 = chase the player inside this radius
 
 var _velocity := Vector2.ZERO
 var _anim_offs := {}
@@ -72,15 +74,36 @@ func _physics_process(delta: float) -> void:
 		return
 	_velocity.y += GRAVITY * delta
 	var dir := 0
-	if not _rising and patrol_max > patrol_min:
+	if not _rising:
+		dir = _steer()
+	_velocity.x = dir * speed
+	_velocity = move_and_slide(_velocity, Vector2.UP)
+	_update_facing()
+
+# AI: chase the player when aggroed, else walk the patrol bounds.
+func _steer() -> int:
+	var player := _find_player()
+	if player != null and aggro_range > 0:
+		var d: Vector2 = player.global_position - global_position
+		if abs(d.x) <= aggro_range and abs(d.y) <= 64.0:
+			if abs(d.x) < 8.0:
+				return 0  # in contact range - hold position
+			facing = int(sign(d.x))
+			return facing
+	if patrol_max > patrol_min:
 		if position.x <= patrol_min:
 			facing = 1
 		elif position.x >= patrol_max:
 			facing = -1
-		dir = facing
-	_velocity.x = dir * speed
-	_velocity = move_and_slide(_velocity, Vector2.UP)
-	_update_facing()
+		return facing
+	return 0
+
+func _find_player() -> Node2D:
+	var group := get_tree().get_nodes_in_group("player")
+	return group[0] if not group.empty() else null
+
+func is_dead() -> bool:
+	return _dead
 
 func hurt_rect() -> Rect2:
 	# Hurt box for the current frame, in world space (authored +x

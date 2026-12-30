@@ -14,6 +14,8 @@ Small, single-topic files grouped by category. Update this index when adding or 
 | `assets/researched.md` | Evaluated external packs - picks and passes |
 | `design/art-direction.md` | Target visual fidelity (SNES 16-bit pixel art) |
 | `design/audio.md` | WAV SFX rules and playback nodes |
+| `design/backgrounds.md` | Parallax convention - default scene in wrappers, dev tweaks visuals |
+| `design/bosses.md` | Boss arenas: geometry-first lockdown, camera lock trigger, skull-lock idea |
 | `design/combat.md` | Health/damage model (integer-only values) |
 | `design/levels.md` | Overworld-as-level, door travel, exits, arrive-at-door state |
 | `design/movement.md` | Player movement decisions so far - run/jump/backdash-slide/attack feel, engine-independent |

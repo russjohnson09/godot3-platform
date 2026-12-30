@@ -3,6 +3,8 @@ extends KinematicBody2D
 # Platformer character: run/jump/dash/attack with AnimatedSprite anims + SFX.
 
 signal sfx(name)
+signal health_changed(hp, max_hp)
+signal died
 
 const FRAMES_BUILDER: Script = preload("res://scripts/player_frames.gd")
 const SFX := {
@@ -10,6 +12,7 @@ const SFX := {
 	"land": preload("res://audio/sfx/land.wav"),
 	"dash": preload("res://audio/sfx/dash.wav"),
 	"attack": preload("res://audio/sfx/gothicvania/attack.wav"),
+	"hurt": preload("res://audio/sfx/voice/grunt_1.wav"),
 	"death": preload("res://audio/sfx/voice/scream_1.wav"),
 }
 
@@ -23,15 +26,21 @@ const SLIDE_AIR_TIME := 0.5
 const FALL_MARGIN := 16.0
 const SPRINT_WINDOW := 0.3
 const SPRINT_MULT := 2.0
+const HURT_TIME := 0.35
+const HURT_KNOCK := 140.0
+const INVULN_TIME := 1.0
+const RESPAWN_INVULN := 1.5
 
 export var character := "hero"  # FRAMES_BUILDER.DEFAULT
 export var run_speed := 100.0
 export var dash_speed := 170.0
 export var dash_time := 0.18
 export var dash_min_time := 0.06
+export var max_hp := 10
 
 var velocity := Vector2.ZERO
 var facing := 1
+var hp := 0
 
 var _dash_timer := 0.0
 var _attack_timer := 0.0
@@ -54,15 +63,19 @@ var _respawn_point := Vector2.ZERO
 var _sprint_dir := 0   # 0 = off; -1/+1 = sprinting that way
 var _tap_dir := 0
 var _tap_time := 0.0
+var _hurt_timer := 0.0
+var _invuln := 0.0
 
 onready var _sprite: AnimatedSprite = $Sprite
 onready var _col: CollisionShape2D = $CollisionShape
 
 func _ready() -> void:
+	add_to_group("player")
 	_sprite.connect("frame_changed", self, "_on_frame_changed")
 	_apply_character()
 	_sprite.play("idle")
 	_respawn_point = global_position
+	hp = max_hp
 
 func set_respawn(point: Vector2) -> void:
 	_respawn_point = point
@@ -121,8 +134,10 @@ func _physics_process(delta: float) -> void:
 	elif _air_carry == Vector2.ZERO:
 		_air_carry = _floor_vel
 	_check_landed()
+	_check_enemy_contact()
 	_update_facing()
 	_update_animation()
+	_update_invuln_flash()
 	_check_fell()
 
 func _check_fell() -> void:
@@ -136,11 +151,7 @@ func _check_fell() -> void:
 	var view: Rect2 = xf.affine_inverse().xform(
 		Rect2(Vector2.ZERO, get_viewport().get_visible_rect().size))
 	if global_position.y > view.end.y + FALL_MARGIN:
-		_play_sfx("death")
-		global_position = _respawn_point
-		velocity = Vector2.ZERO
-		_air_carry = Vector2.ZERO
-		_floor_vel = Vector2.ZERO
+		_die()
 
 func get_state() -> String:
 	return String(_sprite.animation)
@@ -150,8 +161,17 @@ func _tick_timers(delta: float) -> void:
 	_attack_timer = max(0.0, _attack_timer - delta)
 	_jump_buffer = max(0.0, _jump_buffer - delta)
 	_tap_time = max(0.0, _tap_time - delta)
+	_hurt_timer = max(0.0, _hurt_timer - delta)
+	_invuln = max(0.0, _invuln - delta)
 
 func _update_velocity(delta: float) -> void:
+	if _hurt_timer > 0:
+		# Hit stun: input is dead while the knockback plays out.
+		if _sliding:
+			_sliding = false
+			_set_body(_stand_rect)
+		velocity.y += GRAVITY * delta
+		return
 	var dir := Input.get_axis("move_left", "move_right")
 	_track_sprint(dir)
 	if Input.is_action_just_pressed("jump"):
@@ -239,6 +259,74 @@ func _check_landed() -> void:
 		_play_sfx("land")
 	_was_on_floor = is_on_floor()
 
+# Damage model (docs/design/combat.md): integer HP, hurt rect from
+# the current anim frame. Enemy hurt rects double as contact
+# boxes - overlap tests run here each physics frame (rect
+# intersection, no Areas), gated by i-frames.
+func take_damage(dmg: int, from: Node2D = null) -> void:
+	if _invuln > 0.0 or hp <= 0:
+		return
+	hp = max(0, hp - dmg)
+	emit_signal("health_changed", hp, max_hp)
+	_invuln = INVULN_TIME
+	if hp <= 0:
+		_die()
+		return
+	_hurt_timer = HURT_TIME
+	_attack_timer = 0.0
+	_play_sfx("hurt")
+	var kdir := -facing if from == null else \
+		int(sign(global_position.x - from.global_position.x))
+	if kdir == 0:
+		kdir = -facing
+	velocity = Vector2(kdir * HURT_KNOCK, -120.0)
+
+# Death respawns at the last checkpoint with full HP - the
+# game-over / lives flow comes later (docs/platformer/todo.md).
+func _die() -> void:
+	hp = 0
+	emit_signal("health_changed", hp, max_hp)
+	_play_sfx("death")
+	emit_signal("died")
+	global_position = _respawn_point
+	velocity = Vector2.ZERO
+	_air_carry = Vector2.ZERO
+	_floor_vel = Vector2.ZERO
+	_hurt_timer = 0.0
+	_invuln = RESPAWN_INVULN
+	hp = max_hp
+	emit_signal("health_changed", hp, max_hp)
+
+func hurt_rect() -> Rect2:
+	var m: Dictionary = _anim_boxes.get(_sprite.animation, {}).get("hurt", {})
+	var r: Rect2 = m.get(_sprite.frame, m.get("default", _stand_rect))
+	if r.size == Vector2.ZERO:
+		r = _stand_rect
+	if facing < 0:
+		r = Rect2(-r.end.x, r.position.y, r.size.x, r.size.y)
+	return Rect2(r.position + position, r.size)
+
+func _check_enemy_contact() -> void:
+	if _invuln > 0.0 or hp <= 0:
+		return
+	var r := hurt_rect()
+	for e in get_tree().get_nodes_in_group("enemies"):
+		if not is_instance_valid(e) or not e.has_method("hurt_rect"):
+			continue
+		if e.has_method("is_dead") and e.is_dead():
+			continue
+		if r.intersects(e.hurt_rect()):
+			var dmg = e.get("contact_damage")
+			if dmg == null or dmg > 0:
+				take_damage(dmg if dmg != null else 1, e)
+			break
+
+func _update_invuln_flash() -> void:
+	if _invuln > 0.0:
+		_sprite.modulate.a = 0.4 if int(_invuln * 10.0) % 2 == 0 else 1.0
+	elif _sprite.modulate.a != 1.0:
+		_sprite.modulate.a = 1.0
+
 func _update_facing() -> void:
 	var dir := Input.get_axis("move_left", "move_right")
 	if dir != 0 and not _sliding:
@@ -247,7 +335,9 @@ func _update_facing() -> void:
 	_apply_frame_offset()
 
 func _update_animation() -> void:
-	if _attack_timer > 0:
+	if _hurt_timer > 0 and _sprite.frames.has_animation("hurt"):
+		_set_anim("hurt")
+	elif _attack_timer > 0:
 		_set_anim("attack")
 	elif _sliding:
 		_set_anim("crouch")

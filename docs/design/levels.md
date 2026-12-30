@@ -23,6 +23,11 @@ level (`levels/overworld.ldtk` -> `scenes/overworld.tscn`) with a
 - The pause menu on a level (`scenes/level.gd` on the wrapper)
   offers **exit stage** -> `exit_scene` (the overworld for
   levels); `exit_scene` empty hides the row (overworld itself).
+- `level.gd` also instances the HUD (`scenes/hud.tscn`) and wires
+  the Player's `health_changed` signal; `show_hud = false` opts
+  out. Backgrounds are a wrapper concern too - wrappers instance
+  `scenes/parallax_default.tscn` and tweak per level
+  (`design/backgrounds.md`).
 
 ## Cleared levels and the save file
 

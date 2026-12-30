@@ -11,21 +11,27 @@ sfx/bgm buses + pause-menu sliders + debug clear toggles.
 
 ## Damage loop (blocks a playable game)
 
-- [ ] Player HP + `take_damage` + `hurt` anim + death/game-over -
-  `player.gd` has no HP today; the authored `hurt` anim never plays.
-  Integer steps per `design/combat.md`. Deaths today = pit falls
-  only, which respawn at the last checkpoint.
-- [ ] Enemy contact damage - convention agreed: an enemy's `hurt`
-  rect doubles as its contact-damage box unless a `hit` rect is
-  authored for that frame. Add a `contact_damage` bool to
-  `characters.json` (gameplay constant - converter passes it through).
-- [ ] Enemy attacks - anims carrying `hit` rects + windup, aggro /
-  engage range. Enemies only patrol today; `rise`-on-spawn exists.
+- [x] Player HP + `take_damage` + `hurt` anim + knockback + i-frames -
+  `player.gd` has integer `max_hp`; hit = hurt anim + stun + knockback
+  + 1s i-frames with flicker; `health_changed`/`died` signals.
+- [x] Enemy contact damage - an enemy's `hurt` rect doubles as its
+  contact box; `contact_damage` export on `enemy.gd` (0 = harmless).
+  Player-side overlap test each physics frame.
+- [x] Enemy AI (basic) - `aggro_range` > 0 chases the player
+  horizontally in range, stops at contact distance, else patrols.
+- [ ] Enemy attacks - anims carrying `hit` rects + windup. Enemies
+  chase and touch today; authored attack frames don't exist yet
+  (MSE work + engage logic in `enemy.gd`).
+- [ ] `contact_damage` per character in `characters.json` - lives on
+  the enemy scene today; should become a gameplay constant the
+  converter passes through.
 - [ ] Spider/crawler reachability - the standing swing bottoms out at
   y=-20, spider's hurt top is -18 (asserted as an honest whiff in
   `test_melee.gd`). Needs a crouch attack or a lower authored hit box.
-- [ ] Game-over flow - HP death -> game over screen -> restart/exit;
-  voice barks exist (`you_lose`, `game_over`, `phrase_*`).
+- [ ] Game-over flow - HP death currently respawns at the last
+  checkpoint with full HP (same as pit falls). Needs lives -> game
+  over screen -> restart/exit; voice barks exist (`you_lose`,
+  `game_over`, `phrase_*`).
 
 ## Level structure
 
@@ -44,8 +50,12 @@ sfx/bgm buses + pause-menu sliders + debug clear toggles.
   the Pi perf baseline.
 - [ ] Wall mechanics - referenced by the level-1 design; nothing
   implemented (no wall slide/jump).
-- [ ] HUD - health display in integer steps (per `design/combat.md`);
-  only the test-lab fps line exists today.
+- [x] HUD - `scenes/hud.tscn` segmented bar (integer steps) wired by
+  `level.gd` to `health_changed`; boss bar reserved per
+  `design/bosses.md`.
+- [ ] Bosses + arena locks - `design/bosses.md`: geometry-first
+  lockdown (skull-lock pit/wall), `ArenaLock` camera-clamp trigger,
+  `Boss` entity, boss bar. Not started.
 - [ ] Real overworld content - `overworld_2` is a terrain clone with
   one return door; each overworld wants its own theme/levels, and
   `overworld` itself is bare (no NPCs, no decoration beyond doors).
