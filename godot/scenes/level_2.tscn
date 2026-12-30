@@ -7,6 +7,7 @@
 [node name="Level2" instance=ExtResource( 1 )]
 script = ExtResource( 2 )
 exit_scene = "res://scenes/overworld.tscn"
+level_id = "level_2"
 
 [node name="Music" type="AudioStreamPlayer" bus="bgm" parent="."]
 stream = ExtResource( 3 )

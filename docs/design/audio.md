@@ -35,9 +35,9 @@ buses feeding Master:
 
 Bus volume lives in `AudioServer`, which is engine-global, not
 per-scene - so `set_bus_volume_db` survives `change_scene` and one
-slider in the pause menu covers every scene. It is runtime-only;
-nothing is saved to disk, volumes reset each launch (a settings file
-is the follow-up if persistence is wanted).
+slider in the pause menu covers every scene. Levels persist via
+`Session` -> `user://save.cfg` `[audio]` section, loaded back onto
+the buses at startup (see `levels.md` for the save file).
 
 Pause menu rows `sfx vol` / `bgm vol`: selected row adjusts with
 `move_left`/`move_right` in 10% linear steps, stored as

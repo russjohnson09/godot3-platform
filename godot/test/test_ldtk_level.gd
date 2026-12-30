@@ -136,6 +136,13 @@ func test_level_exit_returns_to_its_overworld_door() -> void:
 	assert_eq(_scene.get_node("Door_1").id, "exit")
 	assert_eq(_scene.get_node("Door_1").to, "overworld/level_1")
 
+func test_door_lamp_lit_when_target_cleared() -> void:
+	Session.cleared["level_1"] = true
+	var ow: Node2D = add_child_autofree(load(OVERWORLD_SCENE).instance())
+	assert_eq(ow.get_node("Door_1/Lamp").animation, "burning")
+	assert_eq(ow.get_node("Door_2/Lamp").animation, "off")
+	Session.cleared.erase("level_1")
+
 func test_door_labels_target_name() -> void:
 	_scene.free()
 	var ow: Node2D = add_child_autofree(load(OVERWORLD_SCENE).instance())

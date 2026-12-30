@@ -149,5 +149,5 @@ func _adjust_vol(delta: float) -> void:
 	if i < 0:
 		return
 	var v := clamp(_bus_level(bus) + delta, 0.0, 1.0)
-	AudioServer.set_bus_volume_db(i, -80.0 if v <= 0.0 else linear2db(v))
+	Session.set_volume(bus, v) # applies the bus + persists to save.cfg
 	_refresh()

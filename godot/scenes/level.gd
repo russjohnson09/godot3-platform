@@ -8,10 +8,12 @@ extends Node2D
 const PAUSE_MENU := preload("res://scenes/pause_menu.tscn")
 
 export var exit_scene := ""
+export var level_id := "" # save-system key; exit-door travel marks it cleared
 
 var _pause: CanvasLayer = null
 
 func _ready() -> void:
+	Session.current_level = level_id
 	_pause = PAUSE_MENU.instance()
 	_pause.exit_scene = exit_scene
 	add_child(_pause)

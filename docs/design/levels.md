@@ -17,10 +17,23 @@ level (`levels/overworld.ldtk` -> `scenes/overworld.tscn`) with a
   `to="overworld/<level_id>"`) or the run dead-ends.
 - The overworld's doors are tagged by level id, so a level's exit
   returns you next to the door you came in - not the start.
-- A door statue labels its target (`to` uppercased) above it.
+- A door is a lamp (`scenes/lamp.tscn`, shared with checkpoints)
+  labeled with its target (`to` uppercased): **burning** = target
+  level cleared, **off** = not cleared yet.
 - The pause menu on a level (`scenes/level.gd` on the wrapper)
   offers **exit stage** -> `exit_scene` (the overworld for
   levels); `exit_scene` empty hides the row (overworld itself).
+
+## Cleared levels and the save file
+
+- The wrapper carries `level_id` (level_1, level_2 - overworld
+  leaves it empty). `level.gd` publishes it as
+  `Session.current_level` on load.
+- Taking a door whose `to` starts with `overworld/` marks
+  `Session.current_level` cleared - exit-door travel = clear.
+- `Session` persists to `user://save.cfg`: `[progress] cleared`
+  plus `[audio]` bus levels (see `audio.md`). Loaded once at
+  startup; every change rewrites the whole file.
 
 ## Why the overworld is just a level
 
@@ -34,7 +47,6 @@ title overlays) the same way levels do.
 
 - Door travel is `change_scene` - full scene unload/load, no
   transition anim yet.
-- Exit doesn't mark the level "cleared" - `Session` has room for
-  per-level flags (the design doc's persistence note) when needed.
-- Door art is a placeholder (cemetery `statue.png`); real door
-  tiles are an art task.
+- Cleared only persists - no reward/unlock hangs off it yet, and
+  there is no way to reset progress in-game (delete
+  `user://save.cfg`).
