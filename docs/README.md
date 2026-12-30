@@ -11,6 +11,7 @@ Small, single-topic files grouped by category. Update this index when adding or 
 | `architecture/characters.md` | Shared character body vs player/enemy brains |
 | `assets/licensing.md` | Allowed licenses, attribution rules |
 | `assets/manifest.md` | Registry of every shipped asset |
+| `assets/researched.md` | Evaluated external packs - picks and passes |
 | `design/art-direction.md` | Target visual fidelity (SNES 16-bit pixel art) |
 | `design/audio.md` | WAV SFX rules and playback nodes |
 | `design/combat.md` | Health/damage model (integer-only values) |
