@@ -21,7 +21,19 @@ things were picked or passed on.
 
 - **POC ground/terrain: SASET free taste** - only candidate that is 16x16
   pixel art in the gothic-graveyard direction AND built as a real
-  terrain system with machine-readable collision boxes.
+  terrain system with machine-readable collision boxes. Shipped: earth
+  fog sheet, checkpoint lamp strips, JSON mask/shape table
+  (`godot/assets/environment/saset/`), generated into `saset.tres` by
+  `godot/tools/gen_saset_tileset.gd`.
+- **SASET expansion path: paid full pack ($2.99)** - same page; 4
+  grounds, back-wall tiles, 6 moving parts, 32 decorations, 5 lights,
+  Aseprite sources + a Godot 4.7 example project. Buy when the POC
+  terrain proves out and more variety is needed.
+- **SASET companion packs** (same art family, worth grabbing when we
+  need them): free hero character at
+  [saset.itch.io/gothic-platformer-hero](https://saset.itch.io/gothic-platformer-hero)
+  (jumps 44px - matches our scale), free backgrounds at
+  [saset.itch.io/gothic-parallax-backgrounds](https://saset.itch.io/gothic-parallax-backgrounds).
 - **Backgrounds/props/enemies stay ansimuz cemetery** - same theme,
   already shipped, CC-BY-3.0.
 - Open-standard takeaway: "collision data" in the wild means Tiled

@@ -17,6 +17,10 @@ Industrial parallax background pack
   Luis Zuno (@ansimuz) - https://www.pixelgameart.org
   License: CC0
 
+Gothic Side-Scroller tileset, free demo (earth terrain, checkpoint lamp)
+  Tiles by SASET - https://saset.itch.io/gothic-side-scroller-tileset
+  License: royalty-free for games (credit appreciated)
+
 Touch control overlay (neo-retropad button sprites)
   sergio-br2 - libretro common-overlays (gamepads/neo-retropad),
   based on the PPSSPP standalone overlay
