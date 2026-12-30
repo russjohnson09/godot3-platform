@@ -20,6 +20,8 @@ const JUMP_CUT := 0.5
 const COYOTE_TIME := 0.1
 const SLIDE_AIR_TIME := 0.5
 const FALL_MARGIN := 16.0
+const SPRINT_WINDOW := 0.3
+const SPRINT_MULT := 2.0
 
 export var character := "hero"  # FRAMES_BUILDER.DEFAULT
 export var run_speed := 100.0
@@ -48,6 +50,9 @@ var _floor_vel := Vector2.ZERO
 var _stand_rect := Rect2(-8, -44, 8, 0)
 var _crouch_rect := Rect2()
 var _respawn_point := Vector2.ZERO
+var _sprint_dir := 0   # 0 = off; -1/+1 = sprinting that way
+var _tap_dir := 0
+var _tap_time := 0.0
 
 onready var _sprite: AnimatedSprite = $Sprite
 onready var _col: CollisionShape2D = $CollisionShape
@@ -142,9 +147,11 @@ func _tick_timers(delta: float) -> void:
 	_dash_timer = max(0.0, _dash_timer - delta)
 	_attack_timer = max(0.0, _attack_timer - delta)
 	_jump_buffer = max(0.0, _jump_buffer - delta)
+	_tap_time = max(0.0, _tap_time - delta)
 
 func _update_velocity(delta: float) -> void:
 	var dir := Input.get_axis("move_left", "move_right")
+	_track_sprint(dir)
 	if Input.is_action_just_pressed("jump"):
 		_jump_buffer = JUMP_BUFFER
 	if Input.is_action_just_pressed("dash") and _dash_timer <= 0 and not _sliding:
@@ -171,7 +178,8 @@ func _update_velocity(delta: float) -> void:
 			_sliding = false
 			_set_body(_stand_rect)
 		return
-	velocity.x = 0.0 if _attack_timer > 0 else dir * run_speed
+	velocity.x = 0.0 if _attack_timer > 0 else \
+		dir * (run_speed * SPRINT_MULT if _sprint_dir != 0 else run_speed)
 	velocity.y += GRAVITY * delta
 	if _jump_buffer > 0 and (is_on_floor() or _coyote > 0):
 		velocity.y = -JUMP_SPEED
@@ -180,6 +188,20 @@ func _update_velocity(delta: float) -> void:
 		_play_sfx("jump")
 	if Input.is_action_just_released("jump") and velocity.y < 0:
 		velocity.y *= JUMP_CUT
+
+# Sprint: a second tap in the same direction within SPRINT_WINDOW
+# latches sprint on; it stays until the direction is released or
+# reversed (MMX-style run button, retriggerable any time).
+func _track_sprint(dir: float) -> void:
+	for d in [-1, 1]:
+		var a := "move_right" if d > 0 else "move_left"
+		if Input.is_action_just_pressed(a):
+			if _tap_dir == d and _tap_time > 0:
+				_sprint_dir = d
+			_tap_dir = d
+			_tap_time = SPRINT_WINDOW
+	if _sprint_dir != 0 and dir != _sprint_dir:
+		_sprint_dir = 0
 
 func _attack() -> void:
 	var meta: Dictionary = FRAMES_BUILDER.char_meta(character)

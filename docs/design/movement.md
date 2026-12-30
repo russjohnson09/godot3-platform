@@ -11,6 +11,16 @@ will move as the game gets played; nothing below is a contract.
   to full speed instantly, release to dead stop.
 - One `facing` value flips the sprite and mirrors all combat rects.
 
+## Sprint
+
+- Double-tap a direction to sprint at 2x run speed; it latches on
+  the second press (~300 ms window today).
+- Sprint holds as long as that direction is held - releasing or
+  reversing drops back to run. It keeps through jumps; only the
+  direction release ends it.
+- It's a flat multiplier on the same instant-speed model - no
+  acceleration curve, same dead-stop release.
+
 ## Jump
 
 - Buffered press: jump queued a moment before touchdown still fires

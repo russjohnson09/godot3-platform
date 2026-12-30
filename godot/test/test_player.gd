@@ -53,6 +53,41 @@ func test_run_moves_and_anims():
 	assert_gt(_player.position.x, start_x, "player moved right")
 	assert_eq(_player.get_state(), "run")
 
+func _double_tap(action: String) -> void:
+	Input.action_press(action)
+	yield(get_tree(), "physics_frame")
+	Input.action_release(action)
+	yield(get_tree(), "physics_frame")
+	Input.action_press(action)
+
+func test_hold_direction_runs_at_1x():
+	yield(_settle(), "completed")
+	Input.action_press("move_right")
+	yield(_settle(), "completed")
+	assert_eq(_player._sprint_dir, 0)
+	assert_eq(_player.velocity.x, _player.run_speed)
+
+func test_double_tap_sprints_at_2x_until_release():
+	yield(_settle(), "completed")
+	yield(_double_tap("move_right"), "completed")
+	yield(_settle(), "completed")
+	assert_eq(_player._sprint_dir, 1)
+	assert_eq(_player.velocity.x, _player.run_speed * 2)
+	Input.action_release("move_right")
+	yield(get_tree(), "physics_frame")
+	assert_eq(_player._sprint_dir, 0)
+	assert_eq(_player.velocity.x, 0.0)
+
+func test_sprint_cancelled_on_direction_change():
+	yield(_settle(), "completed")
+	yield(_double_tap("move_right"), "completed")
+	yield(_settle(), "completed")
+	Input.action_release("move_right")
+	Input.action_press("move_left")
+	yield(get_tree(), "physics_frame")
+	assert_eq(_player._sprint_dir, 0)
+	assert_eq(_player.velocity.x, -_player.run_speed)
+
 func test_jump_leaves_floor():
 	yield(_settle(), "completed")
 	watch_signals(_player)
