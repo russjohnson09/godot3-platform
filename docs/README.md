@@ -18,6 +18,7 @@ Small, single-topic files grouped by category. Update this index when adding or 
 | `design/movement.md` | Player movement decisions so far - run/jump/backdash-slide/attack feel, engine-independent |
 | `carbon_footprint/README.md` | Devin CLI CO2e estimate from measured token usage (+ methodology, results) |
 | `data/characters-json.md` | characters.json / characters.mse.json schema, coordinates, registry |
+| `development/artifacts.md` | Artifact chain: design -> source -> builds; reproducibility rule |
 | `development/builds.md` | Export/verify commands per platform |
 | `development/ci.md` | GitHub Actions workflow (tests + exports) |
 | `development/toolchain.md` | Pinned Godot/FRT/GUT versions and coupling rules |
