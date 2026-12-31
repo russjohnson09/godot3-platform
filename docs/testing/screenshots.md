@@ -13,6 +13,8 @@ same tolerant diff.
 - `godot/screenshots/gamehat/` - committed baselines. Only ever
   written by the pinned image (or update-snapshots CI) - a native
   GPU/FreeType capture is not byte-stable, never commit local output.
+  `screenshots/.gdignore` keeps the PNGs out of the import cache
+  and the export bundles - they are test artifacts, not assets.
 - `godot/screenshots/local/` - gitignored; `--local` previews land
   here for eyeballing.
 - `godot/tools/image_diff.gd` - tolerant pixel compare (per-channel
