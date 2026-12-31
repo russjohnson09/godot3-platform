@@ -51,16 +51,21 @@ transform itself.
   Anim entries carry optional `axes` `{frame: Vector2}`; runtime
   converts axis -> `sprite.offset` (`cell_center - axis`), applied
   on `frame_changed` and mirrored by facing on `flip_h` (same as
-  MUGEN's facing-relative element offsets). Table defaults live in
-  `characters.json`; `assets/characters/anim_offsets.json`
-  overrides them. Tune in `anim_editor.tscn` (test-lab 8): ,/. anim,
-  space frame, arrows nudge, W saves. Offsets are the layer between
+  MUGEN's facing-relative element offsets). Defaults + per-frame
+  axes live in `characters.mse.json` (authored in MSE) and are
+  regenerated into `characters.json` by `mse-to-characters.sh`.
+  Offsets are the layer between
   stitch-time recentering (fixes whole-anim bias) and art edits
   (fixes bad poses) - keep them small; a large offset usually means
   the strip or the art needs rework instead.
 - **Per-sprite axes** (MUGEN-style, axis stored per frame) are only
   needed if we adopt irregular-frame sheets - that is the `.tres`
   SpriteFrames path in `architecture/animation.md`.
+- **A rotation hinge other than the axis** (e.g. spin around the
+  torso, not the feet) is data too: a named `control_point` on the
+  frame in `characters.mse.json` (`ptype_*` + `role`, same pattern
+  as `muzzle` - see `tooling/mse.md`). Runtime picks the point by
+  role; the axis stays the default.
 
 ## Sources
 
@@ -77,5 +82,5 @@ transform itself.
 
 ## See also
 
-- `architecture/animation.md` - anchoring measurements (hunter vs
-  hero offsets) and the anim/gameplay split
+- `architecture/animation.md` - anchoring measurements (hero
+  offsets) and the anim/gameplay split

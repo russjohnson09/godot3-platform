@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/grenade.ogg-19d9d7a576a10424613a7829e89fd4c1.oggstr"
+
+[deps]
+
+source_file="res://audio/sfx/voice/trooper/grenade.ogg"
+dest_files=[ "res://.import/grenade.ogg-19d9d7a576a10424613a7829e89fd4c1.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

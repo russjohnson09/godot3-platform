@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/hurry.ogg-57d902d2c11453cf2b7ae4b5b55ed7b6.oggstr"
+
+[deps]
+
+source_file="res://audio/sfx/voice/trooper/hurry.ogg"
+dest_files=[ "res://.import/hurry.ogg-57d902d2c11453cf2b7ae4b5b55ed7b6.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

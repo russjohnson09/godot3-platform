@@ -33,6 +33,8 @@ run/main_scene="res://scenes/raspberry_pi_startup.tscn"
 [autoload]
 
 Pi="*res://autoload/pi.gd"
+WinSnap="*res://autoload/window_snap.gd"
+Session="*res://autoload/session.gd"
 
 [display]
 
@@ -119,6 +121,12 @@ start={
 [input_devices]
 
 pointing/emulate_touch_from_mouse=true
+
+[layer_names]
+
+2d_physics/layer_1="world"
+2d_physics/layer_2="player"
+2d_physics/layer_3="enemies"
 
 [rendering]
 

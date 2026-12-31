@@ -22,7 +22,7 @@ Both a player character and an enemy need:
 
 Things only a player needs - none belong on an enemy:
 
-- Input actions (`move_left`, `jump`, `dash`, `fire`, `swap_character`)
+- Input actions (`move_left`, `jump`, `dash`, `fire`)
 - Jump buffering, coyote time, dash/attack action locks
 - Camera focus, checkpoint respawn
 

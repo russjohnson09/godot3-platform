@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://assets/parallax/industrial/bg.png" type="Texture" id=1]
+[ext_resource path="res://assets/parallax/industrial/far.png" type="Texture" id=2]
+[ext_resource path="res://assets/parallax/industrial/mid.png" type="Texture" id=3]
+[ext_resource path="res://assets/parallax/industrial/fg.png" type="Texture" id=4]
+
+[node name="Parallax" type="ParallaxBackground"]
+
+[node name="Bg" type="ParallaxLayer" parent="."]
+motion_scale = Vector2( 0.2, 0.2 )
+motion_mirroring = Vector2( 272, 0 )
+
+[node name="Sprite" type="Sprite" parent="Bg"]
+texture = ExtResource( 1 )
+centered = false
+
+[node name="Far" type="ParallaxLayer" parent="."]
+motion_scale = Vector2( 0.45, 0.45 )
+motion_mirroring = Vector2( 213, 0 )
+
+[node name="Sprite" type="Sprite" parent="Far"]
+texture = ExtResource( 2 )
+centered = false
+
+[node name="Mid" type="ParallaxLayer" parent="."]
+motion_scale = Vector2( 0.7, 0.7 )
+motion_mirroring = Vector2( 272, 0 )
+
+[node name="Sprite" type="Sprite" parent="Mid"]
+texture = ExtResource( 3 )
+centered = false
+
+[node name="Fg" type="ParallaxLayer" parent="."]
+motion_scale = Vector2( 0.9, 0.9 )
+motion_mirroring = Vector2( 272, 0 )
+
+[node name="Sprite" type="Sprite" parent="Fg"]
+position = Vector2( 0, 56 )
+texture = ExtResource( 4 )
+centered = false

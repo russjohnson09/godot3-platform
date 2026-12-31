@@ -73,19 +73,25 @@ align = 1
 [node name="SFX" type="Node" parent="."]
 
 [node name="Wakka" type="AudioStreamPlayer" parent="SFX"]
+bus = "sfx"
 stream = ExtResource( 8 )
 
 [node name="GhostEaten" type="AudioStreamPlayer" parent="SFX"]
+bus = "sfx"
 stream = ExtResource( 9 )
 
 [node name="Fruit" type="AudioStreamPlayer" parent="SFX"]
+bus = "sfx"
 stream = ExtResource( 10 )
 
 [node name="Death" type="AudioStreamPlayer" parent="SFX"]
+bus = "sfx"
 stream = ExtResource( 11 )
 
 [node name="ExtraLife" type="AudioStreamPlayer" parent="SFX"]
+bus = "sfx"
 stream = ExtResource( 12 )
 
 [node name="Start" type="AudioStreamPlayer" parent="SFX"]
+bus = "sfx"
 stream = ExtResource( 13 )

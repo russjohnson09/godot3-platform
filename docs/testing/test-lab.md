@@ -29,13 +29,15 @@ a standalone test scene has no quit key):
 | 1 | `graphics_test.tscn` | N scripted sprites bouncing | Up/Down = +/-50 |
 | 2 | `physics_test.tscn` | N `RigidBody2D` balls in a walled box | Up/Down = +/-10 |
 | 3 | `audio_test.tscn` | WAV voices, overlap, positional pan | A = beep, S = x10, L = loop |
-| 4 | `character_test.tscn` | Player anim/SFX example (`scenes/player.tscn`) | arrows/A,D move, Z/Space jump, X fire/attack, C/Shift dash, V swap character |
+| 4 | `character_test.tscn` | Player anim/SFX example (`scenes/player.tscn`) | arrows/A,D move, Z/Space jump, X attack, C/Shift dash |
 | 5 | `anim_viewer.tscn` | Player animation viewer (1x + 2x preview) | <-/-> cycle anim, Space replay, F flip, S sfx |
 | 6 | `credits.tscn` | CREDITS.txt slow vertical scroll | - |
 | 7 | `sprite_gallery.tscn` | All asset strips/images on one pannable canvas | arrows pan, ,/. zoom, R reset |
-| 8 | `anim_editor.tscn` | Per-frame axis + frame-event editor (saves `anim_offsets.json` + `characters.json`; dirty edits autosave on exit so 8<->4 round-trips stay live). Widens the window - left 240x160 is the exact in-game render, right panel holds the UI | ,/. anim, Space frame, arrows nudge (Shift x5), A play, R reset, E edit frame event (Enter commit, Esc cancel), F flip, V char, W save |
-| 9 | `hitbox_editor.tscn` | Mouse-driven hit/hurt box + event workbench (writes `characters.json`). Standalone-friendly: opens its own 900x720 window at native UI resolution with a 240x160-accurate preview viewport | drag empty = draw box, drag inside box = move, panel: char/anim/frame pickers, hit/hurt kind, apply-to-all-frames, clear, event assign; W save |
+| 8 | ~~`anim_editor.tscn`~~ | **Removed** - axis/event authoring lives in Modular Sprite Editor (`characters.mse.json` -> `mse-to-characters.sh`) | - |
+| 9 | ~~`hitbox_editor.tscn`~~ | **Removed** - box/event authoring lives in Modular Sprite Editor | - |
 | 0 | `bitmap_font_test.tscn` | BitmapFont (.fnt) preview: gradient score-red/score-blue | arrows/dpad cycle font, q/sel quit |
+| P | `poc_level.tscn` | Dressed POC of the platformer loop - cemetery parallax, tiled ground, prop sprites, six enemy types, moving platforms, mixed BitmapFont/DynamicFont HUD (font coverage) | same as melee arena |
+| M | `melee_arena.tscn` | Hero vs a killable enemy placed in the scene - no spawn script; attack `hit` rects vs enemy `hurt` rects (one hit per swing, integer HP). Enemies are `enemy.tscn` instances with `character`/`hp`/`patrol_*` exports. Low ceiling mid-floor: standing can't fit - dash to slide under (slide continues until there's headroom) | arrows/A,D move, Z/Space jump, X attack, C/Shift dash (slide) |
 
 HUD shows live fps + worst fps per 0.5 s window.
 

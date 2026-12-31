@@ -14,9 +14,6 @@ const ZOOM_DEFAULT := 2
 # Groups: "cell" = strip frame size (null -> static image). Frame counts
 # are derived from texture width / cell width.
 const GROUPS := [
-	{"title": "HUNTER (GothicVania Swamp)", "dir": "res://assets/characters/hunter",
-	 "cell": Vector2(62, 54),
-	 "strips": ["idle", "stand", "run", "jump", "fall", "crouch", "crouch-shoot", "shoot", "hurt"]},
 	{"title": "HERO (GothicVania Cemetery)", "dir": "res://assets/characters/hero",
 	 "cell": Vector2(100, 59),
 	 "strips": ["idle", "run", "jump", "attack", "crouch", "hurt"]},

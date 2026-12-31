@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/weve_been_hit.ogg-1765cb01680a89e2248aaaaff279e8f4.oggstr"
+
+[deps]
+
+source_file="res://audio/sfx/voice/trooper/weve_been_hit.ogg"
+dest_files=[ "res://.import/weve_been_hit.ogg-1765cb01680a89e2248aaaaff279e8f4.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

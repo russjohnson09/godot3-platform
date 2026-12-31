@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/affirmative.ogg-41e40d40cce2d9e162a42e9c3cea4d32.oggstr"
+
+[deps]
+
+source_file="res://audio/sfx/voice/trooper/affirmative.ogg"
+dest_files=[ "res://.import/affirmative.ogg-41e40d40cce2d9e162a42e9c3cea4d32.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

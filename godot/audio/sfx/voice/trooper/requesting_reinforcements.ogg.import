@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/requesting_reinforcements.ogg-d184cb551e5005f9d95230b56b793316.oggstr"
+
+[deps]
+
+source_file="res://audio/sfx/voice/trooper/requesting_reinforcements.ogg"
+dest_files=[ "res://.import/requesting_reinforcements.ogg-d184cb551e5005f9d95230b56b793316.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/phrase_hurry_up.ogg-9ae948aa16103b0acbae7fd006b14041.oggstr"
+
+[deps]
+
+source_file="res://audio/sfx/voice/phrase_hurry_up.ogg"
+dest_files=[ "res://.import/phrase_hurry_up.ogg-9ae948aa16103b0acbae7fd006b14041.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

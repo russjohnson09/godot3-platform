@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/hundred.ogg-bfb30a0d4e644c3eaea2fdc236989ce5.oggstr"
+
+[deps]
+
+source_file="res://audio/sfx/voice/trooper/hundred.ogg"
+dest_files=[ "res://.import/hundred.ogg-bfb30a0d4e644c3eaea2fdc236989ce5.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

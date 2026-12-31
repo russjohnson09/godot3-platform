@@ -1,6 +1,11 @@
 # CI (GitHub Actions)
 
 `.github/workflows/build.yml` runs on every push, PR, and manual dispatch.
+`.github/workflows/rust-tools.yml` builds `rust/tools` on PRs and pushes
+to `main` that touch it (windows-latest + ubuntu-latest, debug + release);
+`rust/pi-tools` is aarch64-only and not built in CI yet. Its `regen` job
+also reruns `mse-to-characters.sh` and fails if the checked-in
+`characters.json` is stale (MSE project edited, script not run).
 
 ## Jobs
 
@@ -8,7 +13,10 @@
   build doesn't dispatch `Input.parse_input_event` events, which breaks
   input-simulation tests), one editor import pass (`.import/` isn't
   committed; the 3.x editor ignores `-q` so the step runs under `timeout`
-  and accepts exit 124), then `xvfb-run -a ./scripts/run-tests.sh`.
+  and accepts exit 124), a generated-artifact check
+  (`scripts/ldtk-to-level.sh` + `git diff --exit-code` on
+  `scenes/ldtk_generated/` - fails on stale converter output), then
+  `xvfb-run -a ./scripts/run-tests.sh`.
 - **Export all presets** - Godot 3.6.3 editor + official export templates
   (`~/.local/share/godot/templates/3.6.3.stable`), `scripts/fetch-frt.sh`
   for the Pi template, then `./scripts/build-all.sh`. The editor binary

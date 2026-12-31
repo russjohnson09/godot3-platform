@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/die_die_die.ogg-15a79ac9ad029015fc5b5470f6b9392f.oggstr"
+
+[deps]
+
+source_file="res://audio/sfx/voice/trooper/die_die_die.ogg"
+dest_files=[ "res://.import/die_die_die.ogg-15a79ac9ad029015fc5b5470f6b9392f.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

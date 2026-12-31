@@ -1,0 +1,6304 @@
+{
+  "format_version": 9,
+  "name": "Platform characters",
+  "images": [
+    {
+      "id": "img_hero_idle",
+      "file_path": "hero\\idle.png",
+      "width": 400,
+      "height": 59,
+      "transparent_color": null,
+      "palette_id": "pal_hero"
+    },
+    {
+      "id": "img_hero_run",
+      "file_path": "hero\\run.png",
+      "width": 600,
+      "height": 59,
+      "transparent_color": null,
+      "palette_id": "pal_hero"
+    },
+    {
+      "id": "img_hero_jump",
+      "file_path": "hero\\jump.png",
+      "width": 400,
+      "height": 59,
+      "transparent_color": null,
+      "palette_id": "pal_hero"
+    },
+    {
+      "id": "img_hero_crouch",
+      "file_path": "hero\\crouch.png",
+      "width": 100,
+      "height": 59,
+      "transparent_color": null,
+      "palette_id": "pal_hero"
+    },
+    {
+      "id": "img_hero_attack",
+      "file_path": "hero\\attack.png",
+      "width": 500,
+      "height": 59,
+      "transparent_color": null,
+      "palette_id": "pal_hero"
+    },
+    {
+      "id": "img_hero_hurt",
+      "file_path": "hero\\hurt.png",
+      "width": 100,
+      "height": 59,
+      "transparent_color": null,
+      "palette_id": "pal_hero"
+    },
+    {
+      "id": "img_enemies_skeleton",
+      "file_path": "enemies\\skeleton.png",
+      "width": 352,
+      "height": 52,
+      "transparent_color": null,
+      "palette_id": "pal_skeleton"
+    },
+    {
+      "id": "img_enemies_skeleton_rise",
+      "file_path": "enemies\\skeleton-rise.png",
+      "width": 264,
+      "height": 52,
+      "transparent_color": null,
+      "palette_id": "pal_skeleton"
+    },
+    {
+      "id": "img_enemies_skeleton_clothed",
+      "file_path": "enemies\\skeleton-clothed.png",
+      "width": 352,
+      "height": 52,
+      "transparent_color": null,
+      "palette_id": "pal_skeleton_clothed"
+    },
+    {
+      "id": "img_enemies_skeleton_rise_clothed",
+      "file_path": "enemies\\skeleton-rise-clothed.png",
+      "width": 264,
+      "height": 52,
+      "transparent_color": null,
+      "palette_id": "pal_skeleton_clothed"
+    },
+    {
+      "id": "img_enemies_ghost",
+      "file_path": "enemies\\ghost.png",
+      "width": 124,
+      "height": 44,
+      "transparent_color": null,
+      "palette_id": "pal_ghost"
+    },
+    {
+      "id": "img_enemies_ghost_cemetery",
+      "file_path": "enemies\\ghost-cemetery.png",
+      "width": 148,
+      "height": 65,
+      "transparent_color": null,
+      "palette_id": "pal_ghost_cemetery"
+    },
+    {
+      "id": "img_enemies_ghost_halo",
+      "file_path": "enemies\\ghost-halo.png",
+      "width": 148,
+      "height": 65,
+      "transparent_color": null,
+      "palette_id": "pal_ghost_halo"
+    },
+    {
+      "id": "img_enemies_hell_gato",
+      "file_path": "enemies\\hell-gato.png",
+      "width": 384,
+      "height": 53,
+      "transparent_color": null,
+      "palette_id": "pal_hell_gato"
+    },
+    {
+      "id": "img_enemies_spider",
+      "file_path": "enemies\\spider.png",
+      "width": 128,
+      "height": 21,
+      "transparent_color": null,
+      "palette_id": "pal_spider"
+    },
+    {
+      "id": "img_enemies_thing",
+      "file_path": "enemies\\thing.png",
+      "width": 132,
+      "height": 45,
+      "transparent_color": null,
+      "palette_id": "pal_thing"
+    }
+  ],
+  "modules": [
+    {
+      "id": "mod_hero_idle_00",
+      "name": "hero/idle.png 0",
+      "image_id": "img_hero_idle",
+      "rect": [
+        0,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_idle_01",
+      "name": "hero/idle.png 1",
+      "image_id": "img_hero_idle",
+      "rect": [
+        100,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_idle_02",
+      "name": "hero/idle.png 2",
+      "image_id": "img_hero_idle",
+      "rect": [
+        200,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_idle_03",
+      "name": "hero/idle.png 3",
+      "image_id": "img_hero_idle",
+      "rect": [
+        300,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_run_00",
+      "name": "hero/run.png 0",
+      "image_id": "img_hero_run",
+      "rect": [
+        0,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_run_01",
+      "name": "hero/run.png 1",
+      "image_id": "img_hero_run",
+      "rect": [
+        100,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_run_02",
+      "name": "hero/run.png 2",
+      "image_id": "img_hero_run",
+      "rect": [
+        200,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_run_03",
+      "name": "hero/run.png 3",
+      "image_id": "img_hero_run",
+      "rect": [
+        300,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_run_04",
+      "name": "hero/run.png 4",
+      "image_id": "img_hero_run",
+      "rect": [
+        400,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_run_05",
+      "name": "hero/run.png 5",
+      "image_id": "img_hero_run",
+      "rect": [
+        500,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_jump_00",
+      "name": "hero/jump.png 0",
+      "image_id": "img_hero_jump",
+      "rect": [
+        0,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_jump_01",
+      "name": "hero/jump.png 1",
+      "image_id": "img_hero_jump",
+      "rect": [
+        100,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_jump_02",
+      "name": "hero/jump.png 2",
+      "image_id": "img_hero_jump",
+      "rect": [
+        200,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_jump_03",
+      "name": "hero/jump.png 3",
+      "image_id": "img_hero_jump",
+      "rect": [
+        300,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_crouch_00",
+      "name": "hero/crouch.png 0",
+      "image_id": "img_hero_crouch",
+      "rect": [
+        0,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_attack_00",
+      "name": "hero/attack.png 0",
+      "image_id": "img_hero_attack",
+      "rect": [
+        0,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_attack_01",
+      "name": "hero/attack.png 1",
+      "image_id": "img_hero_attack",
+      "rect": [
+        100,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_attack_02",
+      "name": "hero/attack.png 2",
+      "image_id": "img_hero_attack",
+      "rect": [
+        200,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_attack_03",
+      "name": "hero/attack.png 3",
+      "image_id": "img_hero_attack",
+      "rect": [
+        300,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_attack_04",
+      "name": "hero/attack.png 4",
+      "image_id": "img_hero_attack",
+      "rect": [
+        400,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_hero_hurt_00",
+      "name": "hero/hurt.png 0",
+      "image_id": "img_hero_hurt",
+      "rect": [
+        0,
+        0,
+        100,
+        59
+      ],
+      "pivot": [
+        50,
+        59
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_00",
+      "name": "enemies/skeleton.png 0",
+      "image_id": "img_enemies_skeleton",
+      "rect": [
+        0,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_01",
+      "name": "enemies/skeleton.png 1",
+      "image_id": "img_enemies_skeleton",
+      "rect": [
+        44,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_02",
+      "name": "enemies/skeleton.png 2",
+      "image_id": "img_enemies_skeleton",
+      "rect": [
+        88,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_03",
+      "name": "enemies/skeleton.png 3",
+      "image_id": "img_enemies_skeleton",
+      "rect": [
+        132,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_04",
+      "name": "enemies/skeleton.png 4",
+      "image_id": "img_enemies_skeleton",
+      "rect": [
+        176,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_05",
+      "name": "enemies/skeleton.png 5",
+      "image_id": "img_enemies_skeleton",
+      "rect": [
+        220,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_06",
+      "name": "enemies/skeleton.png 6",
+      "image_id": "img_enemies_skeleton",
+      "rect": [
+        264,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_07",
+      "name": "enemies/skeleton.png 7",
+      "image_id": "img_enemies_skeleton",
+      "rect": [
+        308,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_rise_00",
+      "name": "enemies/skeleton-rise.png 0",
+      "image_id": "img_enemies_skeleton_rise",
+      "rect": [
+        0,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_rise_01",
+      "name": "enemies/skeleton-rise.png 1",
+      "image_id": "img_enemies_skeleton_rise",
+      "rect": [
+        44,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_rise_02",
+      "name": "enemies/skeleton-rise.png 2",
+      "image_id": "img_enemies_skeleton_rise",
+      "rect": [
+        88,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_rise_03",
+      "name": "enemies/skeleton-rise.png 3",
+      "image_id": "img_enemies_skeleton_rise",
+      "rect": [
+        132,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_rise_04",
+      "name": "enemies/skeleton-rise.png 4",
+      "image_id": "img_enemies_skeleton_rise",
+      "rect": [
+        176,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_rise_05",
+      "name": "enemies/skeleton-rise.png 5",
+      "image_id": "img_enemies_skeleton_rise",
+      "rect": [
+        220,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_clothed_00",
+      "name": "enemies/skeleton-clothed.png 0",
+      "image_id": "img_enemies_skeleton_clothed",
+      "rect": [
+        0,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_clothed_01",
+      "name": "enemies/skeleton-clothed.png 1",
+      "image_id": "img_enemies_skeleton_clothed",
+      "rect": [
+        44,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_clothed_02",
+      "name": "enemies/skeleton-clothed.png 2",
+      "image_id": "img_enemies_skeleton_clothed",
+      "rect": [
+        88,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_clothed_03",
+      "name": "enemies/skeleton-clothed.png 3",
+      "image_id": "img_enemies_skeleton_clothed",
+      "rect": [
+        132,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_clothed_04",
+      "name": "enemies/skeleton-clothed.png 4",
+      "image_id": "img_enemies_skeleton_clothed",
+      "rect": [
+        176,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_clothed_05",
+      "name": "enemies/skeleton-clothed.png 5",
+      "image_id": "img_enemies_skeleton_clothed",
+      "rect": [
+        220,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_clothed_06",
+      "name": "enemies/skeleton-clothed.png 6",
+      "image_id": "img_enemies_skeleton_clothed",
+      "rect": [
+        264,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_clothed_07",
+      "name": "enemies/skeleton-clothed.png 7",
+      "image_id": "img_enemies_skeleton_clothed",
+      "rect": [
+        308,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_rise_clothed_00",
+      "name": "enemies/skeleton-rise-clothed.png 0",
+      "image_id": "img_enemies_skeleton_rise_clothed",
+      "rect": [
+        0,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_rise_clothed_01",
+      "name": "enemies/skeleton-rise-clothed.png 1",
+      "image_id": "img_enemies_skeleton_rise_clothed",
+      "rect": [
+        44,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_rise_clothed_02",
+      "name": "enemies/skeleton-rise-clothed.png 2",
+      "image_id": "img_enemies_skeleton_rise_clothed",
+      "rect": [
+        88,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_rise_clothed_03",
+      "name": "enemies/skeleton-rise-clothed.png 3",
+      "image_id": "img_enemies_skeleton_rise_clothed",
+      "rect": [
+        132,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_rise_clothed_04",
+      "name": "enemies/skeleton-rise-clothed.png 4",
+      "image_id": "img_enemies_skeleton_rise_clothed",
+      "rect": [
+        176,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_skeleton_rise_clothed_05",
+      "name": "enemies/skeleton-rise-clothed.png 5",
+      "image_id": "img_enemies_skeleton_rise_clothed",
+      "rect": [
+        220,
+        0,
+        44,
+        52
+      ],
+      "pivot": [
+        22,
+        52
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_ghost_00",
+      "name": "enemies/ghost.png 0",
+      "image_id": "img_enemies_ghost",
+      "rect": [
+        0,
+        0,
+        31,
+        44
+      ],
+      "pivot": [
+        15,
+        44
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_ghost_01",
+      "name": "enemies/ghost.png 1",
+      "image_id": "img_enemies_ghost",
+      "rect": [
+        31,
+        0,
+        31,
+        44
+      ],
+      "pivot": [
+        15,
+        44
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_ghost_02",
+      "name": "enemies/ghost.png 2",
+      "image_id": "img_enemies_ghost",
+      "rect": [
+        62,
+        0,
+        31,
+        44
+      ],
+      "pivot": [
+        15,
+        44
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_ghost_03",
+      "name": "enemies/ghost.png 3",
+      "image_id": "img_enemies_ghost",
+      "rect": [
+        93,
+        0,
+        31,
+        44
+      ],
+      "pivot": [
+        15,
+        44
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_ghost_cemetery_00",
+      "name": "enemies/ghost-cemetery.png 0",
+      "image_id": "img_enemies_ghost_cemetery",
+      "rect": [
+        0,
+        0,
+        37,
+        65
+      ],
+      "pivot": [
+        18,
+        65
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_ghost_cemetery_01",
+      "name": "enemies/ghost-cemetery.png 1",
+      "image_id": "img_enemies_ghost_cemetery",
+      "rect": [
+        37,
+        0,
+        37,
+        65
+      ],
+      "pivot": [
+        18,
+        65
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_ghost_cemetery_02",
+      "name": "enemies/ghost-cemetery.png 2",
+      "image_id": "img_enemies_ghost_cemetery",
+      "rect": [
+        74,
+        0,
+        37,
+        65
+      ],
+      "pivot": [
+        18,
+        65
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_ghost_cemetery_03",
+      "name": "enemies/ghost-cemetery.png 3",
+      "image_id": "img_enemies_ghost_cemetery",
+      "rect": [
+        111,
+        0,
+        37,
+        65
+      ],
+      "pivot": [
+        18,
+        65
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_ghost_halo_00",
+      "name": "enemies/ghost-halo.png 0",
+      "image_id": "img_enemies_ghost_halo",
+      "rect": [
+        0,
+        0,
+        37,
+        65
+      ],
+      "pivot": [
+        18,
+        65
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_ghost_halo_01",
+      "name": "enemies/ghost-halo.png 1",
+      "image_id": "img_enemies_ghost_halo",
+      "rect": [
+        37,
+        0,
+        37,
+        65
+      ],
+      "pivot": [
+        18,
+        65
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_ghost_halo_02",
+      "name": "enemies/ghost-halo.png 2",
+      "image_id": "img_enemies_ghost_halo",
+      "rect": [
+        74,
+        0,
+        37,
+        65
+      ],
+      "pivot": [
+        18,
+        65
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_ghost_halo_03",
+      "name": "enemies/ghost-halo.png 3",
+      "image_id": "img_enemies_ghost_halo",
+      "rect": [
+        111,
+        0,
+        37,
+        65
+      ],
+      "pivot": [
+        18,
+        65
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_hell_gato_00",
+      "name": "enemies/hell-gato.png 0",
+      "image_id": "img_enemies_hell_gato",
+      "rect": [
+        0,
+        0,
+        96,
+        53
+      ],
+      "pivot": [
+        48,
+        53
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_hell_gato_01",
+      "name": "enemies/hell-gato.png 1",
+      "image_id": "img_enemies_hell_gato",
+      "rect": [
+        96,
+        0,
+        96,
+        53
+      ],
+      "pivot": [
+        48,
+        53
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_hell_gato_02",
+      "name": "enemies/hell-gato.png 2",
+      "image_id": "img_enemies_hell_gato",
+      "rect": [
+        192,
+        0,
+        96,
+        53
+      ],
+      "pivot": [
+        48,
+        53
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_hell_gato_03",
+      "name": "enemies/hell-gato.png 3",
+      "image_id": "img_enemies_hell_gato",
+      "rect": [
+        288,
+        0,
+        96,
+        53
+      ],
+      "pivot": [
+        48,
+        53
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_spider_00",
+      "name": "enemies/spider.png 0",
+      "image_id": "img_enemies_spider",
+      "rect": [
+        0,
+        0,
+        32,
+        21
+      ],
+      "pivot": [
+        16,
+        21
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_spider_01",
+      "name": "enemies/spider.png 1",
+      "image_id": "img_enemies_spider",
+      "rect": [
+        32,
+        0,
+        32,
+        21
+      ],
+      "pivot": [
+        16,
+        21
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_spider_02",
+      "name": "enemies/spider.png 2",
+      "image_id": "img_enemies_spider",
+      "rect": [
+        64,
+        0,
+        32,
+        21
+      ],
+      "pivot": [
+        16,
+        21
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_spider_03",
+      "name": "enemies/spider.png 3",
+      "image_id": "img_enemies_spider",
+      "rect": [
+        96,
+        0,
+        32,
+        21
+      ],
+      "pivot": [
+        16,
+        21
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_thing_00",
+      "name": "enemies/thing.png 0",
+      "image_id": "img_enemies_thing",
+      "rect": [
+        0,
+        0,
+        33,
+        45
+      ],
+      "pivot": [
+        16,
+        45
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_thing_01",
+      "name": "enemies/thing.png 1",
+      "image_id": "img_enemies_thing",
+      "rect": [
+        33,
+        0,
+        33,
+        45
+      ],
+      "pivot": [
+        16,
+        45
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_thing_02",
+      "name": "enemies/thing.png 2",
+      "image_id": "img_enemies_thing",
+      "rect": [
+        66,
+        0,
+        33,
+        45
+      ],
+      "pivot": [
+        16,
+        45
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    },
+    {
+      "id": "mod_enemies_thing_03",
+      "name": "enemies/thing.png 3",
+      "image_id": "img_enemies_thing",
+      "rect": [
+        99,
+        0,
+        33,
+        45
+      ],
+      "pivot": [
+        16,
+        45
+      ],
+      "type": "MD_IMAGE",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "rotated": false,
+      "params": []
+    }
+  ],
+  "frames": [
+    {
+      "id": "frm_hero_idle_00",
+      "name": "hero.idle.1",
+      "group": "hero",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_hero_idle_00",
+          "ref_type": "module",
+          "ref_id": "mod_hero_idle_00",
+          "position": [
+            -13,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_idle_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_hero_idle_01",
+      "name": "hero.idle.2",
+      "group": "hero",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_hero_idle_01",
+          "ref_type": "module",
+          "ref_id": "mod_hero_idle_01",
+          "position": [
+            -13,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_idle_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_hero_idle_02",
+      "name": "hero.idle.3",
+      "group": "hero",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_hero_idle_02",
+          "ref_type": "module",
+          "ref_id": "mod_hero_idle_02",
+          "position": [
+            -13,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_idle_02_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_hero_idle_03",
+      "name": "hero.idle.4",
+      "group": "hero",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_hero_idle_03",
+          "ref_type": "module",
+          "ref_id": "mod_hero_idle_03",
+          "position": [
+            -13,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_idle_03_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_hero_run_00",
+      "name": "hero.run.1",
+      "group": "hero",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_hero_run_00",
+          "ref_type": "module",
+          "ref_id": "mod_hero_run_00",
+          "position": [
+            -17,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_run_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_hero_run_01",
+      "name": "hero.run.2",
+      "group": "hero",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_hero_run_01",
+          "ref_type": "module",
+          "ref_id": "mod_hero_run_01",
+          "position": [
+            -19,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_run_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_hero_run_02",
+      "name": "hero.run.3",
+      "group": "hero",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_hero_run_02",
+          "ref_type": "module",
+          "ref_id": "mod_hero_run_02",
+          "position": [
+            -19,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_run_02_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_hero_run_03",
+      "name": "hero.run.4",
+      "group": "hero",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_hero_run_03",
+          "ref_type": "module",
+          "ref_id": "mod_hero_run_03",
+          "position": [
+            -18,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_run_03_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_hero_run_04",
+      "name": "hero.run.5",
+      "group": "hero",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_hero_run_04",
+          "ref_type": "module",
+          "ref_id": "mod_hero_run_04",
+          "position": [
+            -19,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_run_04_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_hero_run_05",
+      "name": "hero.run.6",
+      "group": "hero",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_hero_run_05",
+          "ref_type": "module",
+          "ref_id": "mod_hero_run_05",
+          "position": [
+            -17,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_run_05_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_hero_jump_00",
+      "name": "hero.jump.1",
+      "group": "hero",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_hero_jump_00",
+          "ref_type": "module",
+          "ref_id": "mod_hero_jump_00",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_jump_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_hero_jump_01",
+      "name": "hero.jump.2",
+      "group": "hero",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_hero_jump_01",
+          "ref_type": "module",
+          "ref_id": "mod_hero_jump_01",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_jump_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_hero_fall_00",
+      "name": "hero.fall.1",
+      "group": "hero",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_hero_fall_00",
+          "ref_type": "module",
+          "ref_id": "mod_hero_jump_02",
+          "position": [
+            -3,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_fall_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_hero_fall_01",
+      "name": "hero.fall.2",
+      "group": "hero",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_hero_fall_01",
+          "ref_type": "module",
+          "ref_id": "mod_hero_jump_03",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_fall_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_hero_dash_00",
+      "name": "hero.dash.1",
+      "group": "hero",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_hero_dash_00",
+          "ref_type": "module",
+          "ref_id": "mod_hero_crouch_00",
+          "position": [
+            -15,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_dash_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_hero_crouch_00",
+      "name": "hero.crouch.1",
+      "group": "hero",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_hero_crouch_00",
+          "ref_type": "module",
+          "ref_id": "mod_hero_crouch_00",
+          "position": [
+            -15,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_crouch_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -24,
+            23,
+            24
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_hero_attack_00",
+      "name": "hero.attack.1",
+      "group": "hero",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_hero_attack_00",
+          "ref_type": "module",
+          "ref_id": "mod_hero_attack_00",
+          "position": [
+            13,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_attack_00_hit",
+          "type_id": "ctype_hit",
+          "rect": [
+            -1,
+            -37,
+            2,
+            4
+          ],
+          "role": ""
+        },
+        {
+          "id": "crect_hero_attack_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_hero_attack_01",
+      "name": "hero.attack.2",
+      "group": "hero",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_hero_attack_01",
+          "ref_type": "module",
+          "ref_id": "mod_hero_attack_01",
+          "position": [
+            13,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_attack_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_hero_attack_02",
+      "name": "hero.attack.3",
+      "group": "hero",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_hero_attack_02",
+          "ref_type": "module",
+          "ref_id": "mod_hero_attack_02",
+          "position": [
+            13,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_attack_02_hit",
+          "type_id": "ctype_hit",
+          "rect": [
+            5,
+            -50,
+            40,
+            30
+          ],
+          "role": ""
+        },
+        {
+          "id": "crect_hero_attack_02_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_hero_attack_03",
+      "name": "hero.attack.4",
+      "group": "hero",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_hero_attack_03",
+          "ref_type": "module",
+          "ref_id": "mod_hero_attack_03",
+          "position": [
+            13,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_attack_03_hit",
+          "type_id": "ctype_hit",
+          "rect": [
+            5,
+            -50,
+            40,
+            30
+          ],
+          "role": ""
+        },
+        {
+          "id": "crect_hero_attack_03_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_hero_attack_04",
+      "name": "hero.attack.5",
+      "group": "hero",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_hero_attack_04",
+          "ref_type": "module",
+          "ref_id": "mod_hero_attack_04",
+          "position": [
+            13,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_attack_04_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_hero_hurt_00",
+      "name": "hero.hurt.1",
+      "group": "hero",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_hero_hurt_00",
+          "ref_type": "module",
+          "ref_id": "mod_hero_hurt_00",
+          "position": [
+            -1,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hero_hurt_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -55,
+            24,
+            55
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_skeleton_walk_00",
+      "name": "skeleton.walk.1",
+      "group": "skeleton",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_walk_00",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_00",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_walk_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_skeleton_walk_01",
+      "name": "skeleton.walk.2",
+      "group": "skeleton",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_walk_01",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_01",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_walk_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_skeleton_walk_02",
+      "name": "skeleton.walk.3",
+      "group": "skeleton",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_walk_02",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_02",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_walk_02_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_skeleton_walk_03",
+      "name": "skeleton.walk.4",
+      "group": "skeleton",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_walk_03",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_03",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_walk_03_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_skeleton_walk_04",
+      "name": "skeleton.walk.5",
+      "group": "skeleton",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_walk_04",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_04",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_walk_04_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_skeleton_walk_05",
+      "name": "skeleton.walk.6",
+      "group": "skeleton",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_walk_05",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_05",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_walk_05_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_skeleton_walk_06",
+      "name": "skeleton.walk.7",
+      "group": "skeleton",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_walk_06",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_06",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_walk_06_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_skeleton_walk_07",
+      "name": "skeleton.walk.8",
+      "group": "skeleton",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_walk_07",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_07",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_walk_07_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_skeleton_rise_00",
+      "name": "skeleton.rise.1",
+      "group": "skeleton",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_rise_00",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_rise_00",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_rise_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_skeleton_rise_01",
+      "name": "skeleton.rise.2",
+      "group": "skeleton",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_rise_01",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_rise_01",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_rise_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_skeleton_rise_02",
+      "name": "skeleton.rise.3",
+      "group": "skeleton",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_rise_02",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_rise_02",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_rise_02_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_skeleton_rise_03",
+      "name": "skeleton.rise.4",
+      "group": "skeleton",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_rise_03",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_rise_03",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_rise_03_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_skeleton_rise_04",
+      "name": "skeleton.rise.5",
+      "group": "skeleton",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_rise_04",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_rise_04",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_rise_04_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_skeleton_rise_05",
+      "name": "skeleton.rise.6",
+      "group": "skeleton",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_rise_05",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_rise_05",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_rise_05_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_skeleton_clothed_walk_00",
+      "name": "skeleton-clothed.walk.1",
+      "group": "skeleton-clothed",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_clothed_walk_00",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_clothed_00",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_clothed_walk_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_skeleton_clothed_walk_01",
+      "name": "skeleton-clothed.walk.2",
+      "group": "skeleton-clothed",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_clothed_walk_01",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_clothed_01",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_clothed_walk_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_skeleton_clothed_walk_02",
+      "name": "skeleton-clothed.walk.3",
+      "group": "skeleton-clothed",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_clothed_walk_02",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_clothed_02",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_clothed_walk_02_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_skeleton_clothed_walk_03",
+      "name": "skeleton-clothed.walk.4",
+      "group": "skeleton-clothed",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_clothed_walk_03",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_clothed_03",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_clothed_walk_03_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_skeleton_clothed_walk_04",
+      "name": "skeleton-clothed.walk.5",
+      "group": "skeleton-clothed",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_clothed_walk_04",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_clothed_04",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_clothed_walk_04_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_skeleton_clothed_walk_05",
+      "name": "skeleton-clothed.walk.6",
+      "group": "skeleton-clothed",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_clothed_walk_05",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_clothed_05",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_clothed_walk_05_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_skeleton_clothed_walk_06",
+      "name": "skeleton-clothed.walk.7",
+      "group": "skeleton-clothed",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_clothed_walk_06",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_clothed_06",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_clothed_walk_06_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_skeleton_clothed_walk_07",
+      "name": "skeleton-clothed.walk.8",
+      "group": "skeleton-clothed",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_clothed_walk_07",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_clothed_07",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_clothed_walk_07_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_skeleton_clothed_rise_00",
+      "name": "skeleton-clothed.rise.1",
+      "group": "skeleton-clothed",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_clothed_rise_00",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_rise_clothed_00",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_clothed_rise_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_skeleton_clothed_rise_01",
+      "name": "skeleton-clothed.rise.2",
+      "group": "skeleton-clothed",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_clothed_rise_01",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_rise_clothed_01",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_clothed_rise_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_skeleton_clothed_rise_02",
+      "name": "skeleton-clothed.rise.3",
+      "group": "skeleton-clothed",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_clothed_rise_02",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_rise_clothed_02",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_clothed_rise_02_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_skeleton_clothed_rise_03",
+      "name": "skeleton-clothed.rise.4",
+      "group": "skeleton-clothed",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_clothed_rise_03",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_rise_clothed_03",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_clothed_rise_03_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_skeleton_clothed_rise_04",
+      "name": "skeleton-clothed.rise.5",
+      "group": "skeleton-clothed",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_clothed_rise_04",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_rise_clothed_04",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_clothed_rise_04_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_skeleton_clothed_rise_05",
+      "name": "skeleton-clothed.rise.6",
+      "group": "skeleton-clothed",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_skeleton_clothed_rise_05",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_skeleton_rise_clothed_05",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_skeleton_clothed_rise_05_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -46,
+            20,
+            46
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_ghost_float_00",
+      "name": "ghost.float.1",
+      "group": "ghost",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_ghost_float_00",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_ghost_00",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_ghost_float_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -8,
+            -40,
+            16,
+            40
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_ghost_float_01",
+      "name": "ghost.float.2",
+      "group": "ghost",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_ghost_float_01",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_ghost_01",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_ghost_float_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -8,
+            -40,
+            16,
+            40
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_ghost_float_02",
+      "name": "ghost.float.3",
+      "group": "ghost",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_ghost_float_02",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_ghost_02",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_ghost_float_02_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -8,
+            -40,
+            16,
+            40
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_ghost_float_03",
+      "name": "ghost.float.4",
+      "group": "ghost",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_ghost_float_03",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_ghost_03",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_ghost_float_03_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -8,
+            -40,
+            16,
+            40
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_ghost_cemetery_float_00",
+      "name": "ghost-cemetery.float.1",
+      "group": "ghost-cemetery",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_ghost_cemetery_float_00",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_ghost_cemetery_00",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_ghost_cemetery_float_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -9,
+            -58,
+            18,
+            58
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_ghost_cemetery_float_01",
+      "name": "ghost-cemetery.float.2",
+      "group": "ghost-cemetery",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_ghost_cemetery_float_01",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_ghost_cemetery_01",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_ghost_cemetery_float_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -9,
+            -58,
+            18,
+            58
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_ghost_cemetery_float_02",
+      "name": "ghost-cemetery.float.3",
+      "group": "ghost-cemetery",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_ghost_cemetery_float_02",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_ghost_cemetery_02",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_ghost_cemetery_float_02_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -9,
+            -58,
+            18,
+            58
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_ghost_cemetery_float_03",
+      "name": "ghost-cemetery.float.4",
+      "group": "ghost-cemetery",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_ghost_cemetery_float_03",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_ghost_cemetery_03",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_ghost_cemetery_float_03_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -9,
+            -58,
+            18,
+            58
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_ghost_halo_float_00",
+      "name": "ghost-halo.float.1",
+      "group": "ghost-halo",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_ghost_halo_float_00",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_ghost_halo_00",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_ghost_halo_float_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -9,
+            -58,
+            18,
+            58
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_ghost_halo_float_01",
+      "name": "ghost-halo.float.2",
+      "group": "ghost-halo",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_ghost_halo_float_01",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_ghost_halo_01",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_ghost_halo_float_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -9,
+            -58,
+            18,
+            58
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_ghost_halo_float_02",
+      "name": "ghost-halo.float.3",
+      "group": "ghost-halo",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_ghost_halo_float_02",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_ghost_halo_02",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_ghost_halo_float_02_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -9,
+            -58,
+            18,
+            58
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_ghost_halo_float_03",
+      "name": "ghost-halo.float.4",
+      "group": "ghost-halo",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_ghost_halo_float_03",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_ghost_halo_03",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_ghost_halo_float_03_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -9,
+            -58,
+            18,
+            58
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_hell_gato_walk_00",
+      "name": "hell-gato.walk.1",
+      "group": "hell-gato",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_hell_gato_walk_00",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_hell_gato_00",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hell_gato_walk_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -28,
+            -40,
+            56,
+            40
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_hell_gato_walk_01",
+      "name": "hell-gato.walk.2",
+      "group": "hell-gato",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_hell_gato_walk_01",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_hell_gato_01",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hell_gato_walk_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -28,
+            -40,
+            56,
+            40
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_hell_gato_walk_02",
+      "name": "hell-gato.walk.3",
+      "group": "hell-gato",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_hell_gato_walk_02",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_hell_gato_02",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hell_gato_walk_02_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -28,
+            -40,
+            56,
+            40
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_hell_gato_walk_03",
+      "name": "hell-gato.walk.4",
+      "group": "hell-gato",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_hell_gato_walk_03",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_hell_gato_03",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_hell_gato_walk_03_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -28,
+            -40,
+            56,
+            40
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_spider_walk_00",
+      "name": "spider.walk.1",
+      "group": "spider",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_spider_walk_00",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_spider_00",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_spider_walk_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -18,
+            24,
+            18
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_spider_walk_01",
+      "name": "spider.walk.2",
+      "group": "spider",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_spider_walk_01",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_spider_01",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_spider_walk_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -18,
+            24,
+            18
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_spider_walk_02",
+      "name": "spider.walk.3",
+      "group": "spider",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_spider_walk_02",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_spider_02",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_spider_walk_02_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -18,
+            24,
+            18
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_spider_walk_03",
+      "name": "spider.walk.4",
+      "group": "spider",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_spider_walk_03",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_spider_03",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_spider_walk_03_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -12,
+            -18,
+            24,
+            18
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_thing_walk_00",
+      "name": "thing.walk.1",
+      "group": "thing",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_thing_walk_00",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_thing_00",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_thing_walk_00_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -42,
+            20,
+            42
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_thing_walk_01",
+      "name": "thing.walk.2",
+      "group": "thing",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_thing_walk_01",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_thing_01",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_thing_walk_01_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -42,
+            20,
+            42
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_thing_walk_02",
+      "name": "thing.walk.3",
+      "group": "thing",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_thing_walk_02",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_thing_02",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_thing_walk_02_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -42,
+            20,
+            42
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    },
+    {
+      "id": "frm_thing_walk_03",
+      "name": "thing.walk.4",
+      "group": "thing",
+      "store_whole": false,
+      "fmodules": [
+        {
+          "id": "fmod_thing_walk_03",
+          "ref_type": "module",
+          "ref_id": "mod_enemies_thing_03",
+          "position": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0
+        }
+      ],
+      "collision_rects": [
+        {
+          "id": "crect_thing_walk_03_hurt",
+          "type_id": "ctype_hurt",
+          "rect": [
+            -10,
+            -42,
+            20,
+            42
+          ],
+          "role": ""
+        }
+      ],
+      "control_points": []
+    }
+  ],
+  "animations": [
+    {
+      "id": "anim_hero_idle",
+      "name": "hero.idle",
+      "group": "hero",
+      "playback_type": "loop",
+      "loop_count": 0,
+      "fps": 6,
+      "aframes": [
+        {
+          "frame_id": "frm_hero_idle_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_crouch_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_crouch_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_crouch_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_idle_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_idle_02",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_idle_03",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
+    },
+    {
+      "id": "anim_hero_run",
+      "name": "hero.run",
+      "group": "hero",
+      "playback_type": "loop",
+      "loop_count": 0,
+      "fps": 10,
+      "aframes": [
+        {
+          "frame_id": "frm_hero_run_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_run_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_run_02",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_run_03",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_run_04",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_run_05",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
+    },
+    {
+      "id": "anim_hero_jump",
+      "name": "hero.jump",
+      "group": "hero",
+      "playback_type": "forward",
+      "loop_count": 0,
+      "fps": 8,
+      "aframes": [
+        {
+          "frame_id": "frm_hero_jump_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_jump_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
+    },
+    {
+      "id": "anim_hero_fall",
+      "name": "hero.fall",
+      "group": "hero",
+      "playback_type": "loop",
+      "loop_count": 0,
+      "fps": 4,
+      "aframes": [
+        {
+          "frame_id": "frm_hero_fall_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_fall_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
+    },
+    {
+      "id": "anim_hero_dash",
+      "name": "hero.dash",
+      "group": "hero",
+      "playback_type": "loop",
+      "loop_count": 0,
+      "fps": 8,
+      "aframes": [
+        {
+          "frame_id": "frm_hero_dash_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
+    },
+    {
+      "id": "anim_hero_crouch",
+      "name": "hero.crouch",
+      "group": "hero",
+      "playback_type": "loop",
+      "loop_count": 0,
+      "fps": 6,
+      "aframes": [
+        {
+          "frame_id": "frm_hero_crouch_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
+    },
+    {
+      "id": "anim_hero_attack",
+      "name": "hero.attack",
+      "group": "hero",
+      "playback_type": "forward",
+      "loop_count": 0,
+      "fps": 12,
+      "aframes": [
+        {
+          "frame_id": "frm_hero_attack_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_attack_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_attack_02",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": [
+            {
+              "type_id": "evt_melee_contact",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "frame_id": "frm_hero_attack_03",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hero_attack_04",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
+    },
+    {
+      "id": "anim_hero_hurt",
+      "name": "hero.hurt",
+      "group": "hero",
+      "playback_type": "forward",
+      "loop_count": 0,
+      "fps": 8,
+      "aframes": [
+        {
+          "frame_id": "frm_hero_hurt_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
+    },
+    {
+      "id": "anim_skeleton_walk",
+      "name": "skeleton.walk",
+      "group": "skeleton",
+      "playback_type": "loop",
+      "loop_count": 0,
+      "fps": 8,
+      "aframes": [
+        {
+          "frame_id": "frm_skeleton_walk_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_walk_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_walk_02",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_walk_03",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_walk_04",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_walk_05",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_walk_06",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_walk_07",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
+    },
+    {
+      "id": "anim_skeleton_rise",
+      "name": "skeleton.rise",
+      "group": "skeleton",
+      "playback_type": "forward",
+      "loop_count": 0,
+      "fps": 8,
+      "aframes": [
+        {
+          "frame_id": "frm_skeleton_rise_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_rise_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_rise_02",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_rise_03",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_rise_04",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_rise_05",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
+    },
+    {
+      "id": "anim_skeleton_clothed_walk",
+      "name": "skeleton-clothed.walk",
+      "group": "skeleton-clothed",
+      "playback_type": "loop",
+      "loop_count": 0,
+      "fps": 8,
+      "aframes": [
+        {
+          "frame_id": "frm_skeleton_clothed_walk_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_clothed_walk_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_clothed_walk_02",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_clothed_walk_03",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_clothed_walk_04",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_clothed_walk_05",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_clothed_walk_06",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_clothed_walk_07",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
+    },
+    {
+      "id": "anim_skeleton_clothed_rise",
+      "name": "skeleton-clothed.rise",
+      "group": "skeleton-clothed",
+      "playback_type": "forward",
+      "loop_count": 0,
+      "fps": 8,
+      "aframes": [
+        {
+          "frame_id": "frm_skeleton_clothed_rise_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_clothed_rise_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_clothed_rise_02",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_clothed_rise_03",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_clothed_rise_04",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_skeleton_clothed_rise_05",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
+    },
+    {
+      "id": "anim_ghost_float",
+      "name": "ghost.float",
+      "group": "ghost",
+      "playback_type": "loop",
+      "loop_count": 0,
+      "fps": 6,
+      "aframes": [
+        {
+          "frame_id": "frm_ghost_float_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_ghost_float_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_ghost_float_02",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_ghost_float_03",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
+    },
+    {
+      "id": "anim_ghost_cemetery_float",
+      "name": "ghost-cemetery.float",
+      "group": "ghost-cemetery",
+      "playback_type": "loop",
+      "loop_count": 0,
+      "fps": 6,
+      "aframes": [
+        {
+          "frame_id": "frm_ghost_cemetery_float_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_ghost_cemetery_float_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_ghost_cemetery_float_02",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_ghost_cemetery_float_03",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
+    },
+    {
+      "id": "anim_ghost_halo_float",
+      "name": "ghost-halo.float",
+      "group": "ghost-halo",
+      "playback_type": "loop",
+      "loop_count": 0,
+      "fps": 6,
+      "aframes": [
+        {
+          "frame_id": "frm_ghost_halo_float_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_ghost_halo_float_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_ghost_halo_float_02",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_ghost_halo_float_03",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
+    },
+    {
+      "id": "anim_hell_gato_walk",
+      "name": "hell-gato.walk",
+      "group": "hell-gato",
+      "playback_type": "loop",
+      "loop_count": 0,
+      "fps": 8,
+      "aframes": [
+        {
+          "frame_id": "frm_hell_gato_walk_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hell_gato_walk_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hell_gato_walk_02",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_hell_gato_walk_03",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
+    },
+    {
+      "id": "anim_spider_walk",
+      "name": "spider.walk",
+      "group": "spider",
+      "playback_type": "loop",
+      "loop_count": 0,
+      "fps": 8,
+      "aframes": [
+        {
+          "frame_id": "frm_spider_walk_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_spider_walk_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_spider_walk_02",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_spider_walk_03",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
+    },
+    {
+      "id": "anim_thing_walk",
+      "name": "thing.walk",
+      "group": "thing",
+      "playback_type": "loop",
+      "loop_count": 0,
+      "fps": 6,
+      "aframes": [
+        {
+          "frame_id": "frm_thing_walk_00",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_thing_walk_01",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_thing_walk_02",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        },
+        {
+          "frame_id": "frm_thing_walk_03",
+          "duration_frames": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "flip_x": false,
+          "flip_y": false,
+          "rotation_degrees": 0.0,
+          "events": []
+        }
+      ],
+      "loop_start": 0,
+      "next_animation_id": null
+    }
+  ],
+  "timeline_scenes": [
+    {
+      "id": "scene_hero_vs_skeleton",
+      "name": "hero_vs_skeleton",
+      "fps": 10,
+      "duration_seconds": 4.0,
+      "duration_frames": 40,
+      "loop": true,
+      "background_color": [
+        32,
+        32,
+        32
+      ],
+      "objects": [
+        {
+          "id": "tlo_skeleton",
+          "name": "Skeleton",
+          "parent_id": null,
+          "source_type": "animation",
+          "source_id": "anim_skeleton_rise",
+          "mapping_id": null,
+          "palette_swap_id": null,
+          "attach_point_role": "",
+          "attach_point_type": null,
+          "draw_order": 0,
+          "playback_offset": 0.0,
+          "playback_speed": 1.0,
+          "playback_mode": "as_animated",
+          "path_mode": "linear",
+          "use_source_root_motion": true,
+          "keyframes": [
+            {
+              "id": "tlk_skel_0",
+              "time": 0.0,
+              "x": 80.0,
+              "y": 0.0,
+              "rotation_degrees": 0.0,
+              "scale_x": 1.0,
+              "scale_y": 1.0,
+              "flip_x": false,
+              "flip_y": false,
+              "visible": true,
+              "opacity": 1.0,
+              "easing": "step",
+              "path_in": null,
+              "path_out": null,
+              "source_type": "animation",
+              "source_id": "anim_skeleton_rise",
+              "source_offset": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "tlk_skel_1",
+              "time": 0.8,
+              "x": 80.0,
+              "y": 0.0,
+              "rotation_degrees": 0.0,
+              "scale_x": 1.0,
+              "scale_y": 1.0,
+              "flip_x": false,
+              "flip_y": false,
+              "visible": true,
+              "opacity": 1.0,
+              "easing": "step",
+              "path_in": null,
+              "path_out": null,
+              "source_type": "animation",
+              "source_id": "anim_skeleton_walk",
+              "source_offset": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "tlk_skel_2",
+              "time": 1.9,
+              "x": 75.0,
+              "y": 0.0,
+              "rotation_degrees": 0.0,
+              "scale_x": 1.0,
+              "scale_y": 1.0,
+              "flip_x": false,
+              "flip_y": false,
+              "visible": true,
+              "opacity": 1.0,
+              "easing": "linear",
+              "path_in": null,
+              "path_out": null,
+              "source_type": null,
+              "source_id": null,
+              "source_offset": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "tlk_skel_3",
+              "time": 2.1,
+              "x": 85.0,
+              "y": 0.0,
+              "rotation_degrees": 0.0,
+              "scale_x": 1.0,
+              "scale_y": 1.0,
+              "flip_x": false,
+              "flip_y": false,
+              "visible": true,
+              "opacity": 1.0,
+              "easing": "step",
+              "path_in": null,
+              "path_out": null,
+              "source_type": null,
+              "source_id": null,
+              "source_offset": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "tlk_skel_4",
+              "time": 3.2,
+              "x": 79.0,
+              "y": 0.0,
+              "rotation_degrees": 0.0,
+              "scale_x": 1.0,
+              "scale_y": 1.0,
+              "flip_x": false,
+              "flip_y": false,
+              "visible": true,
+              "opacity": 1.0,
+              "easing": "linear",
+              "path_in": null,
+              "path_out": null,
+              "source_type": null,
+              "source_id": null,
+              "source_offset": [
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tlo_hero",
+          "name": "Hero",
+          "parent_id": null,
+          "source_type": "animation",
+          "source_id": "anim_hero_run",
+          "mapping_id": null,
+          "palette_swap_id": null,
+          "attach_point_role": "",
+          "attach_point_type": null,
+          "draw_order": 1,
+          "playback_offset": 0.0,
+          "playback_speed": 1.0,
+          "playback_mode": "as_animated",
+          "path_mode": "linear",
+          "use_source_root_motion": true,
+          "keyframes": [
+            {
+              "id": "tlk_hero_0",
+              "time": 0.0,
+              "x": -130.0,
+              "y": 0.0,
+              "rotation_degrees": 0.0,
+              "scale_x": 1.0,
+              "scale_y": 1.0,
+              "flip_x": false,
+              "flip_y": false,
+              "visible": true,
+              "opacity": 1.0,
+              "easing": "step",
+              "path_in": null,
+              "path_out": null,
+              "source_type": "animation",
+              "source_id": "anim_hero_run",
+              "source_offset": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "tlk_hero_1",
+              "time": 1.9,
+              "x": 28.0,
+              "y": 0.0,
+              "rotation_degrees": 0.0,
+              "scale_x": 1.0,
+              "scale_y": 1.0,
+              "flip_x": false,
+              "flip_y": false,
+              "visible": true,
+              "opacity": 1.0,
+              "easing": "linear",
+              "path_in": null,
+              "path_out": null,
+              "source_type": "animation",
+              "source_id": "anim_hero_attack",
+              "source_offset": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "tlk_hero_2",
+              "time": 2.5,
+              "x": 28.0,
+              "y": 0.0,
+              "rotation_degrees": 0.0,
+              "scale_x": 1.0,
+              "scale_y": 1.0,
+              "flip_x": false,
+              "flip_y": false,
+              "visible": true,
+              "opacity": 1.0,
+              "easing": "step",
+              "path_in": null,
+              "path_out": null,
+              "source_type": "animation",
+              "source_id": "anim_hero_idle",
+              "source_offset": [
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "mappings": [],
+  "collision_types": [
+    {
+      "id": "ctype_hit",
+      "name": "Hit",
+      "color": [
+        255,
+        40,
+        40
+      ]
+    },
+    {
+      "id": "ctype_hurt",
+      "name": "Hurt",
+      "color": [
+        70,
+        130,
+        255
+      ]
+    }
+  ],
+  "point_types": [
+    {
+      "id": "ptype_muzzle",
+      "name": "Muzzle",
+      "color": [
+        255,
+        220,
+        60
+      ]
+    }
+  ],
+  "event_types": [
+    {
+      "id": "evt_fire_projectile",
+      "name": "fire_projectile",
+      "color": [
+        255,
+        140,
+        40
+      ]
+    },
+    {
+      "id": "evt_melee_contact",
+      "name": "melee_contact",
+      "color": [
+        255,
+        80,
+        80
+      ]
+    }
+  ],
+  "console": "megadrive",
+  "console_setup": "md_h40",
+  "palettes": [
+    {
+      "id": "pal_hero",
+      "name": "hero",
+      "colours": [
+        [
+          26,
+          24,
+          52
+        ],
+        [
+          58,
+          27,
+          99
+        ],
+        [
+          43,
+          20,
+          113
+        ],
+        [
+          138,
+          121,
+          112
+        ],
+        [
+          213,
+          182,
+          162
+        ],
+        [
+          255,
+          217,
+          185
+        ],
+        [
+          96,
+          33,
+          128
+        ],
+        [
+          187,
+          110,
+          62
+        ],
+        [
+          156,
+          5,
+          101
+        ],
+        [
+          152,
+          62,
+          29
+        ],
+        [
+          58,
+          47,
+          155
+        ],
+        [
+          225,
+          146,
+          77
+        ],
+        [
+          140,
+          36,
+          139
+        ],
+        [
+          213,
+          9,
+          100
+        ]
+      ],
+      "cycles": []
+    },
+    {
+      "id": "pal_skeleton",
+      "name": "skeleton",
+      "colours": [
+        [
+          51,
+          26,
+          25
+        ],
+        [
+          92,
+          55,
+          71
+        ],
+        [
+          137,
+          65,
+          77
+        ],
+        [
+          184,
+          89,
+          62
+        ],
+        [
+          197,
+          120,
+          90
+        ],
+        [
+          128,
+          68,
+          77
+        ],
+        [
+          0,
+          0,
+          34
+        ]
+      ],
+      "cycles": []
+    },
+    {
+      "id": "pal_skeleton_clothed",
+      "name": "skeleton-clothed",
+      "colours": [
+        [
+          51,
+          26,
+          25
+        ],
+        [
+          92,
+          55,
+          71
+        ],
+        [
+          137,
+          65,
+          77
+        ],
+        [
+          138,
+          11,
+          65
+        ],
+        [
+          184,
+          89,
+          62
+        ],
+        [
+          206,
+          32,
+          56
+        ],
+        [
+          197,
+          120,
+          90
+        ],
+        [
+          128,
+          68,
+          77
+        ],
+        [
+          0,
+          0,
+          34
+        ]
+      ],
+      "cycles": []
+    },
+    {
+      "id": "pal_ghost",
+      "name": "ghost",
+      "colours": [
+        [
+          50,
+          34,
+          46
+        ],
+        [
+          0,
+          185,
+          255
+        ],
+        [
+          0,
+          141,
+          240
+        ],
+        [
+          140,
+          76,
+          53
+        ],
+        [
+          92,
+          55,
+          71
+        ],
+        [
+          0,
+          255,
+          240
+        ],
+        [
+          179,
+          128,
+          74
+        ],
+        [
+          206,
+          175,
+          71
+        ]
+      ],
+      "cycles": []
+    },
+    {
+      "id": "pal_ghost_cemetery",
+      "name": "ghost-cemetery",
+      "colours": [
+        [
+          26,
+          24,
+          52
+        ],
+        [
+          64,
+          32,
+          106
+        ],
+        [
+          43,
+          20,
+          113
+        ],
+        [
+          96,
+          33,
+          128
+        ],
+        [
+          92,
+          55,
+          71
+        ],
+        [
+          51,
+          26,
+          25
+        ],
+        [
+          137,
+          65,
+          77
+        ],
+        [
+          206,
+          32,
+          56
+        ],
+        [
+          124,
+          26,
+          157
+        ],
+        [
+          229,
+          99,
+          53
+        ]
+      ],
+      "cycles": []
+    },
+    {
+      "id": "pal_ghost_halo",
+      "name": "ghost-halo",
+      "colours": [
+        [
+          26,
+          24,
+          52
+        ],
+        [
+          0,
+          98,
+          124
+        ],
+        [
+          64,
+          32,
+          106
+        ],
+        [
+          0,
+          174,
+          215
+        ],
+        [
+          43,
+          20,
+          113
+        ],
+        [
+          96,
+          33,
+          128
+        ],
+        [
+          96,
+          221,
+          243
+        ],
+        [
+          92,
+          55,
+          71
+        ],
+        [
+          51,
+          26,
+          25
+        ],
+        [
+          137,
+          65,
+          77
+        ],
+        [
+          206,
+          32,
+          56
+        ],
+        [
+          124,
+          26,
+          157
+        ],
+        [
+          229,
+          99,
+          53
+        ]
+      ],
+      "cycles": []
+    },
+    {
+      "id": "pal_hell_gato",
+      "name": "hell-gato",
+      "colours": [
+        [
+          64,
+          32,
+          106
+        ],
+        [
+          26,
+          24,
+          52
+        ],
+        [
+          96,
+          33,
+          128
+        ],
+        [
+          43,
+          20,
+          113
+        ],
+        [
+          97,
+          28,
+          70
+        ],
+        [
+          124,
+          26,
+          157
+        ],
+        [
+          92,
+          55,
+          71
+        ],
+        [
+          144,
+          26,
+          168
+        ],
+        [
+          184,
+          89,
+          62
+        ],
+        [
+          171,
+          9,
+          112
+        ]
+      ],
+      "cycles": []
+    },
+    {
+      "id": "pal_spider",
+      "name": "spider",
+      "colours": [
+        [
+          138,
+          11,
+          54
+        ],
+        [
+          206,
+          175,
+          71
+        ],
+        [
+          88,
+          86,
+          81
+        ],
+        [
+          50,
+          34,
+          46
+        ],
+        [
+          206,
+          32,
+          56
+        ],
+        [
+          149,
+          119,
+          87
+        ],
+        [
+          255,
+          34,
+          69
+        ],
+        [
+          136,
+          140,
+          120
+        ],
+        [
+          92,
+          55,
+          71
+        ],
+        [
+          255,
+          143,
+          143
+        ],
+        [
+          252,
+          252,
+          252
+        ],
+        [
+          252,
+          233,
+          69
+        ]
+      ],
+      "cycles": []
+    },
+    {
+      "id": "pal_thing",
+      "name": "thing",
+      "colours": [
+        [
+          1,
+          147,
+          63
+        ],
+        [
+          10,
+          93,
+          69
+        ],
+        [
+          74,
+          185,
+          7
+        ],
+        [
+          50,
+          55,
+          81
+        ],
+        [
+          167,
+          237,
+          0
+        ]
+      ],
+      "cycles": []
+    }
+  ],
+  "palette_swaps": []
+}

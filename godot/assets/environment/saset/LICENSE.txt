@@ -1,0 +1,14 @@
+LICENSE for JUST ADD GROUND by SASET
+
+You may
+- use the art and the code in any number of your own projects, free or paid: video games, prototypes, videos, websites, printed games
+- change it: recolour, cut, add frames, combine it with other art
+- hand the files to people who work on your project, for that project
+
+You may not
+- sell, share or give away the files as assets, changed or not, alone or in a collection
+- claim that you drew the art
+
+Credit is welcome and not required. If you want to add it: "Tiles by SASET".
+
+The art comes as it is, without a guarantee that it fits every engine or purpose.

@@ -1,24 +1,30 @@
 # Character data files
 
-All character animation data lives in two JSON files under
-`godot/assets/characters/` - the `.air`-style split: structure in
-data, semantics referenced by name only (see
-`tooling/anim-formats.md` for the MUGEN comparison).
+All character data lives under `godot/assets/characters/` - the
+`.air`-style split: structure in data, semantics referenced by
+name only (see `tooling/anim-formats.md` for the MUGEN comparison).
 
 | File | Owned by | Holds |
 |---|---|---|
-| `characters.json` | human-authored | character table: cells, anims, events, hit/hurt boxes |
-| `anim_offsets.json` | tool-written | per-frame axis overrides (anim_editor `W` save) |
+| `characters.mse.json` | authored in MSE | art data: axes, boxes, events, strips, fps/loop |
+| `characters.json` | generated | runtime table: art fields regenerated, gameplay constants passed through |
 
-Both are written with `json_pretty()` (2-space indent, scalar
-arrays inline) so they stay diff- and hand-editable. `W` in either
-editor does read-modify-write on its own keys only.
+`scripts/mse-to-characters.sh` regenerates `characters.json` from
+the MSE project: it rewrites **only the art fields** (`anims`
+contents + char-level `hit`/`hurt` + `shot_offset`) and passes
+everything else through untouched (`cell`, `playable`, `sprite_y`,
+`melee`, `attack_time`, `order`, and any future constants like
+`contact_damage`). Rule: edit art data in MSE, edit constants in
+the JSON, then run the script.
+
+`characters.json` uses `json_pretty()` (2-space indent, scalar
+arrays inline) so it stays diff-readable.
 
 ## characters.json
 
 ```json
 {
-  "order": ["hunter", "hero", "skeleton", ...],
+  "order": ["hero", "skeleton", ...],
   "characters": {
     "<id>": {
       "cell": [62, 54],
@@ -39,7 +45,7 @@ Character-level keys:
 |---|---|---|
 | `cell` | yes | `[w, h]` - uniform frame size for all strips of this character |
 | `sprite_y` | yes | sprite Y offset (feet-origin); convention: `-cell_h / 2` |
-| `playable` | no | `true` = included in the player's V-swap cycle (hunter, hero) |
+| `playable` | no | `true` = a player-controlled character (hero) |
 | `shot_offset` | ranged only | muzzle position relative to origin, `[x, y]` |
 | `attack_time` | no | seconds the attack lock holds (default `ATTACK_TIME` in player.gd) |
 | `hit` / `hurt` | no | char-level box defaults, `{frame|"default": [x1,y1,x2,y2]}` |
@@ -53,7 +59,7 @@ Per-anim keys (`anims.<name>`):
 | `frames` | yes | ordered cell indices - reuse/reorder freely |
 | `fps` | yes | frames per second |
 | `loop` | yes | bool |
-| `axes` | no | `{frame: [x, y]}` - in-cell pivot px from top-left (baseline; `anim_offsets.json` overrides) |
+| `axes` | no | `{frame: [x, y]}` - in-cell pivot px from top-left (non-default frames only) |
 | `events` | no | `{frame: "method"}` - dispatched on `frame_changed` |
 | `hit` / `hurt` | no | anim-level boxes, override char defaults |
 
@@ -68,21 +74,18 @@ Per-anim keys (`anims.<name>`):
 - **Merge order for boxes**: char-level -> anim `"default"` ->
   per-frame.
 
-## anim_offsets.json
+## anim_offsets.json (retired)
 
-```json
-{ "hunter": { "idle": { "0": [37, 59] } } }
-```
-
-Same axis units and per-frame addressing as `axes` above; values
-here *override* `characters.json`. Written only by the anim_editor
-- treat it as generated output (revert via git), don't hand-edit.
+Per-frame axis overrides previously lived in `anim_offsets.json`,
+written by the (since removed) anim_editor test scene. Its values are folded into
+`characters.json` `axes` at regeneration time, so the file is
+gone; `player_frames.gd` still accepts it (a `user://`-style
+override layer) if one reappears.
 
 ## Registered characters
 
 | id | role | anims |
 |---|---|---|
-| `hunter` | player (ranged) | idle, stand, run, jump, fall, dash, crouch, crouch-shoot, attack, hurt |
 | `hero` | player (melee) | idle, run, jump, fall, dash, crouch, attack, hurt |
 | `skeleton`, `skeleton-clothed` | enemy | walk, rise |
 | `ghost`, `ghost-cemetery`, `ghost-halo` | enemy | float |

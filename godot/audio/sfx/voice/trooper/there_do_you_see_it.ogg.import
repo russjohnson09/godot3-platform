@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/there_do_you_see_it.ogg-8088ff5c1d8689fe93ab3f35a0665899.oggstr"
+
+[deps]
+
+source_file="res://audio/sfx/voice/trooper/there_do_you_see_it.ogg"
+dest_files=[ "res://.import/there_do_you_see_it.ogg-8088ff5c1d8689fe93ab3f35a0665899.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

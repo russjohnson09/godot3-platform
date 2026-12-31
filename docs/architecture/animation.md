@@ -23,22 +23,23 @@ Damage, i-frames, commit windows live in gameplay timers.
    Revisit if future art arrives as non-uniform sheets.
    Per-frame `axes` ({frame: Vector2}, MUGEN-style axis points)
    fine-tune registration in context - see `architecture/pivot.md`;
-   edited via `anim_editor.tscn`, overrides in `anim_offsets.json`.
+   authored in Modular Sprite Editor, regenerated into
+   `characters.json` by `mse-to-characters.sh`.
 3. **Frame-keyed events** (only accepted exception). Effects that must
    fire on a frame live in `characters.json` as data
    (`"events": {frame: "method"}`), dispatched on
-   `AnimatedSprite.frame_changed` - hunter `fire_projectile` on the
-   muzzle frame, hero `melee_contact` on the strike frame.
-   Editable in `anim_editor.tscn` (E key on the target frame);
-   names resolve via `has_method` at dispatch time - the editor
-   warns on unknown methods but still saves them (validating
-   against `player.gd`, the current dispatch target).
+   `AnimatedSprite.frame_changed` - hero `melee_contact` on the
+   strike frame (swing SFX timed to the contact frame).
+   Authored in MSE (`aframes[].events`), regenerated into
+   `characters.json` by `mse-to-characters.sh`; names resolve via
+   `has_method` at dispatch time.
    Per-frame `hit`/`hurt` boxes (MUGEN Clsn1/Clsn2) live in the
    same file as geometry - char-level `{"default": rect}` plus
    per-anim/per-frame rects, `anim_boxes()` resolves the merge.
-   Ownership boundary: **events are gameplay constants** - they stay
-   in `characters.json`, never in `anim_offsets.json` (art data,
-   editor-writable). Next tier if per-frame hitboxes get complex:
+   Ownership boundary: **events are art data** - authored in MSE
+   (`aframes[].events` by type name), regenerated into
+   `characters.json` alongside the boxes and axes. Next tier if
+   per-frame hitboxes get complex:
    `AnimationPlayer` call-method tracks.
 
 ## Anchoring / pivot
@@ -59,8 +60,6 @@ convention puts it), and bottom-anchored feet are what let one
 origin (sprite cell center). Feet are bottom-anchored inside each
 cell. Per-frame content offsets measured against cell center:
 
-- hunter: 0..+8px across anims - pose intent (rifle forward, lunges);
-  acceptable.
 - hero: ~-12px mean bias in the source canvas - fixed by re-stitching
   with a constant per-anim X shift (`local/recenter-hero.py`). Strips
   now measure ~0 mean; remaining spread is pose intent (attack
