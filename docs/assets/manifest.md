@@ -41,6 +41,7 @@ not later.
 | `godot/assets/environment/saset/LICENSE.txt` | bundled `LICENSE.txt` from the pack | SASET | license text | n/a |
 | `godot/assets/environment/gate/stone_gate.png` | [Animated Pixel Art Stone Gate](https://opengameart.org/content/animated-pixel-art-stone-gate) (`stone_gate.png`, 4x4 160px frames - we use the closed + open frames) | Sevarihk | CC-BY 4.0 | **yes** - credit "Sevarihk" + link |
 | `godot/assets/environment/gate/gem_{green,blue,red}.png` | [CC0 Gem Icons](https://opengameart.org/content/cc0-gem-icons) -> software_atelier set (`gem-software_atelier.zip`, 32x32 jewels) | software_atelier | CC0 | no |
+| `godot/icon.png`, `godot/assets/ui/icon_192.png`, `godot/assets/ui/icon_adaptive_{fg,bg}_432.png` | derived in-repo: ghost-halo.png frame (GothicVania Cemetery pack) upscaled on a solid backdrop | Luis Zuno (ansimuz) | CC-BY-3.0 | **yes** - credit "Luis Zuno (@ansimuz)" |
 | `godot/audio/sfx/{jump,land,dash,shoot,hit}.wav` | [OpenGameArt 512 Sound Effects (8-bit style)](https://opengameart.org/content/512-sound-effects-8-bit-style) | Juhani Junkala (SubspaceAudio) | CC0 | no |
 | `godot/audio/sfx/gothicvania/{attack,hurt,jump,kill,rise}.wav` | GothicVania Cemetery pack bundled SFX (bfxr, OGG->WAV 22050Hz mono) | Luis Zuno (ansimuz) | CC-BY-3.0 | **yes** - credit "Luis Zuno (@ansimuz)" |
 | `godot/audio/music/sci_fi_platformer04_main_loop.ogg` | GothicVania Cemetery pack bundled demo music | Pascal Belisle | free for commercial projects (bundled `music-credits.txt`) | appreciated - credit "Pascal Belisle" |

@@ -1,0 +1,277 @@
+name: Export all presets
+
+# Reusable export job, called by build.yml (PR verification) and
+# release.yml (main merges). Builds every committed preset (Windows
+# Desktop, Linux/X11, Raspberry Pi, Android) and uploads the outputs
+# as per-platform artifacts plus a flat "exports" bundle for the
+# release job.
+#
+# version input: stamped into the Android preset's version/name +
+# version/code before export (export_presets.cfg stays committed with
+# placeholders). Callers leave it empty for non-release builds - the
+# APK then reports version "dev".
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        description: "Version override (release auto-bump); empty = 'dev'"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  # Must match the FRT version pinned in scripts/fetch-frt.sh (3.6.3 -> 3.6.3-1-trixie).
+  GODOT_VERSION: "3.6.3"
+  GODOT_DL: "https://github.com/godotengine/godot/releases/download/3.6.3-stable"
+
+jobs:
+  exports:
+    name: Export all presets
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      # The official editor binary needs X even for --no-window exports;
+      # build-all.sh wraps it in xvfb-run automatically. makensis builds the
+      # Windows installer.
+      - name: Install xvfb + NSIS
+        run: sudo apt-get update && sudo apt-get install -y xvfb nsis
+
+      - name: Cache Godot toolchain
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.local/share/godot-ci
+            ~/.local/share/godot/templates
+            templates/frt
+          key: godot-${{ env.GODOT_VERSION }}-${{ runner.os }}-${{ hashFiles('scripts/fetch-frt.sh') }}
+
+      - name: Install Godot editor
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.local/share/godot-ci ~/.local/bin
+          if [ ! -x ~/.local/share/godot-ci/godot ]; then
+            curl -fSL -o /tmp/godot.zip "$GODOT_DL/Godot_v${GODOT_VERSION}-stable_x11.64.zip"
+            unzip -o /tmp/godot.zip -d /tmp/godot
+            mv "/tmp/godot/Godot_v${GODOT_VERSION}-stable_x11.64" ~/.local/share/godot-ci/godot
+            chmod +x ~/.local/share/godot-ci/godot
+          fi
+          ln -sf ~/.local/share/godot-ci/godot ~/.local/bin/godot
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          godot --version
+
+      - name: Install export templates
+        run: |
+          set -euo pipefail
+          dir="$HOME/.local/share/godot/templates/${GODOT_VERSION}.stable"
+          if [ ! -f "$dir/version.txt" ]; then
+            curl -fSL -o /tmp/templates.tpz "$GODOT_DL/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+            mkdir -p "$HOME/.local/share/godot/templates"
+            unzip -o /tmp/templates.tpz -d "$HOME/.local/share/godot/templates"
+            mv "$HOME/.local/share/godot/templates/templates" "$dir"
+          fi
+          ls "$dir"
+
+      - name: Fetch FRT templates (Raspberry Pi)
+        run: ./scripts/fetch-frt.sh
+
+      # Every .gdnlib entry is a pack dependency — exports fail if any
+      # referenced lib is missing. Build every platform variant: host
+      # .so (X11.64), windows dll (Windows.64), linux arm64 .so
+      # (FRT/arm64 for the Pi preset), and the two Android bionic .so
+      # files (arm64-v8a + armeabi-v7a from the preset).
+      - name: Install cross toolchains
+        run: |
+          sudo apt-get update && sudo apt-get install -y \
+            gcc-mingw-w64-x86-64 gcc-aarch64-linux-gnu
+          rustup target add x86_64-pc-windows-gnu aarch64-unknown-linux-gnu \
+            aarch64-linux-android armv7-linux-androideabi
+
+      # Android sims link through the NDK's clang wrappers (bionic, not
+      # gnu). The runner's SDK has several NDK versions - take the newest.
+      - name: Build GDNative libraries (all targets)
+        env:
+          CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER: x86_64-w64-mingw32-gcc
+          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
+        run: |
+          set -euo pipefail
+          ndkbin="$(dirname "$(find "$ANDROID_SDK_ROOT/ndk" -name 'aarch64-linux-android21-clang' | sort -V | tail -1)")"
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$ndkbin/aarch64-linux-android21-clang"
+          export CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_LINKER="$ndkbin/armv7a-linux-androideabi21-clang"
+          bash scripts/build-sims.sh \
+            x86_64-pc-windows-gnu aarch64-unknown-linux-gnu \
+            aarch64-linux-android armv7-linux-androideabi
+
+      # Runs the editor once: generates a complete editor_settings-3.tres and
+      # imports assets (.import/ isn't committed) before the exports. The 3.x
+      # editor ignores -q and never exits — timeout kills it (exit 124 is OK).
+      - name: Import project assets
+        run: |
+          cd godot
+          xvfb-run -a timeout -k 10 120 godot -e --no-window || [ $? -eq 124 ]
+          [ -n "$(ls -A .import)" ]
+
+      # The runner already has the Android SDK at $ANDROID_SDK_ROOT, but Godot 3
+      # only reads the SDK path from editor settings. A throwaway debug keystore
+      # is required for the --export-debug APK signing.
+      - name: Configure Android SDK + debug keystore
+        run: |
+          set -euo pipefail
+          cfg="$HOME/.config/godot/editor_settings-3.tres"
+          if [ ! -f "$cfg" ]; then
+            mkdir -p "$(dirname "$cfg")"
+            printf '[gd_resource type="EditorSettings" format=2]\n\n[resource]\n' > "$cfg"
+          fi
+          mkdir -p "$HOME/.android"
+          keytool -genkeypair -keystore "$HOME/.android/debug.keystore" \
+            -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10950 \
+            -storepass android -keypass android \
+            -dname "CN=Android Debug,O=Android,C=US"
+          # Godot 3 validates the debug keystore even for release exports, and
+          # only reads it from editor settings or the preset — not the default
+          # ~/.android/debug.keystore path.
+          printf 'export/android/android_sdk_path = "%s"\n' "$ANDROID_SDK_ROOT" >> "$cfg"
+          printf 'export/android/java_sdk_path = "%s"\n' "$JAVA_HOME" >> "$cfg"
+          printf 'export/android/debug_keystore = "%s"\n' "$HOME/.android/debug.keystore" >> "$cfg"
+          printf 'export/android/debug_user = "androiddebugkey"\n' >> "$cfg"
+          printf 'export/android/debug_password = "android"\n' >> "$cfg"
+
+      # CI always runs the release export and needs the real signing
+      # key: ANDROID_KEYSTORE_BASE64 / ANDROID_KEY_ALIAS /
+      # ANDROID_KEY_PASSWORD repo secrets -> keystores/release.keystore
+      # + injected preset credentials. Missing secrets fail loudly.
+      - name: Configure release signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "${ANDROID_KEYSTORE_BASE64:-}" ] || \
+             [ -z "${ANDROID_KEY_ALIAS:-}" ] || \
+             [ -z "${ANDROID_KEY_PASSWORD:-}" ]; then
+            echo "::error::ANDROID_KEYSTORE_BASE64 / ANDROID_KEY_ALIAS / ANDROID_KEY_PASSWORD secrets are not set - the release export needs the real signing key (see docs/development/ci.md)"
+            exit 1
+          fi
+          mkdir -p keystores
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > keystores/release.keystore
+          cfg=godot/export_presets.cfg
+          sed -i 's|^keystore/release=""|keystore/release="../keystores/release.keystore"|' "$cfg"
+          sed -i "s|^keystore/release_user=\"\"|keystore/release_user=\"$ANDROID_KEY_ALIAS\"|" "$cfg"
+          sed -i "s|^keystore/release_password=\"\"|keystore/release_password=\"$ANDROID_KEY_PASSWORD\"|" "$cfg"
+          echo "ANDROID_EXPORT_MODE=--export" >> "$GITHUB_ENV"
+
+      # version/name + version/code are stamped into the Android preset
+      # per run (export_presets.cfg keeps committed placeholders); the
+      # git tag is the version's source of truth. version/code must
+      # increase release-over-release or Android refuses update
+      # installs: semver -> M*10000+m*100+p. Non-release runs -> "dev".
+      - name: Stamp version into Android preset
+        run: |
+          set -euo pipefail
+          version="${{ inputs.version }}"
+          if [ -z "$version" ]; then
+            version="dev"
+          fi
+          cfg=godot/export_presets.cfg
+          sed -i 's|^version/name=".*"|version/name="'"$version"'"|' "$cfg"
+          code=1
+          if echo "$version" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            IFS=. read -r major minor patch <<< "$version"
+            code=$((major * 10000 + minor * 100 + patch))
+          fi
+          sed -i 's|^version/code=.*|version/code='"$code"'|' "$cfg"
+
+      - name: Build all presets
+        run: ./scripts/build-all.sh
+
+      - name: Build Windows installer
+        run: ./scripts/build-windows-installer.sh
+
+      - name: Build Linux installer
+        run: ./scripts/build-linux-installer.sh
+
+      # Stage dist/ for the release job: flat per-platform names (the
+      # .pck sidecars must ship next to their binaries or the exports
+      # don't run). release.yml attaches these to the GitHub release.
+      - name: Stage release files
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          cp godot/builds/windows/godot3-platform.exe         dist/godot3-platform-windows.exe
+          cp godot/builds/windows/godot3-platform.pck         dist/godot3-platform-windows.pck
+          cp godot/builds/windows/godot3-platform-setup.exe   dist/godot3-platform-windows-setup.exe
+          cp godot/builds/linux/godot3-platform.x86_64        dist/godot3-platform-linux-x86_64
+          cp godot/builds/linux/godot3-platform.pck           dist/godot3-platform-linux-x86_64.pck
+          cp godot/builds/linux/godot3-platform-installer.run dist/godot3-platform-linux-installer.run
+          cp godot/builds/rpi/godot3-platform.arm64           dist/godot3-platform-rpi-arm64
+          cp godot/builds/rpi/godot3-platform.pck             dist/godot3-platform-rpi-arm64.pck
+          cp godot/builds/android/godot3-platform.apk         dist/godot3-platform.apk
+
+      - name: Upload release staging
+        uses: actions/upload-artifact@v4
+        with:
+          name: exports
+          path: dist/
+          if-no-files-found: error
+
+      - name: Print export logs on failure
+        if: failure()
+        run: find godot/builds -name '*.log' -print -exec cat {} +
+
+      - name: Upload Windows build
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot3-platform-windows
+          path: |
+            godot/builds/windows/
+            !godot/builds/**/*.log
+            !godot/builds/windows/godot3-platform-setup.exe
+          if-no-files-found: error
+
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot3-platform-windows-installer
+          path: godot/builds/windows/godot3-platform-setup.exe
+          if-no-files-found: error
+
+      - name: Upload Linux build
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot3-platform-linux
+          path: |
+            godot/builds/linux/
+            !godot/builds/**/*.log
+            !godot/builds/linux/godot3-platform-installer.run
+          if-no-files-found: error
+
+      - name: Upload Linux installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot3-platform-linux-installer
+          path: godot/builds/linux/godot3-platform-installer.run
+          if-no-files-found: error
+
+      - name: Upload Raspberry Pi build
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot3-platform-rpi
+          path: |
+            godot/builds/rpi/
+            !godot/builds/**/*.log
+          if-no-files-found: error
+
+      - name: Upload Android build
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot3-platform-android
+          path: |
+            godot/builds/android/
+            !godot/builds/**/*.log
+          if-no-files-found: error
