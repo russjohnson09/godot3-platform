@@ -36,13 +36,14 @@ CI writes `export/android/android_sdk_path` into
 `~/.config/godot/editor_settings-3.tres` (the runner's preinstalled SDK at
 `$ANDROID_SDK_ROOT`) and generates a throwaway `~/.android/debug.keystore`.
 
-When the repo secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEY_ALIAS`, and
-`ANDROID_KEY_PASSWORD` are set, the workflow decodes the release keystore
-to `keystores/release.keystore`, patches the preset's `keystore/release*`
-fields, and exports with `--export` instead of `--export-debug` - a
-**release-signed APK**. Without the secrets it falls back to debug
-signing. The local keystore is made by `scripts/create-release-keystore.sh`;
-re-upload all three secrets if it is ever regenerated.
+The repo secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEY_ALIAS`, and
+`ANDROID_KEY_PASSWORD` are **required**: the workflow decodes the release
+keystore to `keystores/release.keystore`, patches the preset's
+`keystore/release*` fields, and exports with `--export` - a
+**release-signed APK**. If any of the three is missing the job fails; a
+debug-signed APK should never pass for a release. The local keystore is
+made by `scripts/create-release-keystore.sh`; re-upload all three secrets
+if it is ever regenerated.
 
 ## Version pinning
 
