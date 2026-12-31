@@ -132,7 +132,12 @@ jobs:
             echo "::error::screenshot baselines added or deleted - commit regenerated baselines"
             exit 1
           fi
-          docker run --rm -v "$PWD:/work" \
+          # --init: without it xvfb-run becomes the container's PID 1;
+          # Ubuntu 24.04 xvfb-run waits for Xvfb's SIGUSR1 readiness
+          # signal, and as PID 1 that delivery is unreliable (observed
+          # hang under Docker Desktop). An init layer keeps xvfb-run a
+          # normal child so the signal path works.
+          docker run --rm --init -v "$PWD:/work" \
             -v "$RUNNER_TEMP/baseline:/baseline:ro" \
             --entrypoint xvfb-run "$VISUAL_IMAGE" \
             -a godot --path /work/godot \
