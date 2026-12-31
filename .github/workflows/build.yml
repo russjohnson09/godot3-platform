@@ -190,9 +190,10 @@ jobs:
           printf 'export/android/debug_user = "androiddebugkey"\n' >> "$cfg"
           printf 'export/android/debug_password = "android"\n' >> "$cfg"
 
-      # Optional: when ANDROID_KEYSTORE_BASE64 / ANDROID_KEY_ALIAS /
-      # ANDROID_KEY_PASSWORD secrets exist, patch the Android preset to
-      # release-sign with keystores/release.keystore.
+      # CI always runs the release export and needs the real signing
+      # key: ANDROID_KEYSTORE_BASE64 / ANDROID_KEY_ALIAS /
+      # ANDROID_KEY_PASSWORD repo secrets -> keystores/release.keystore
+      # + injected preset credentials. Missing secrets fail loudly.
       - name: Configure release signing
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -200,9 +201,11 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           set -euo pipefail
-          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
-            echo "== no signing secrets — Android stays debug-signed"
-            exit 0
+          if [ -z "${ANDROID_KEYSTORE_BASE64:-}" ] || \
+             [ -z "${ANDROID_KEY_ALIAS:-}" ] || \
+             [ -z "${ANDROID_KEY_PASSWORD:-}" ]; then
+            echo "::error::ANDROID_KEYSTORE_BASE64 / ANDROID_KEY_ALIAS / ANDROID_KEY_PASSWORD secrets are not set - the release export needs the real signing key (see docs/development/ci.md)"
+            exit 1
           fi
           mkdir -p keystores
           echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > keystores/release.keystore
