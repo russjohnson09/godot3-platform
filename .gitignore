@@ -29,3 +29,4 @@ rust/*/target/
 # GDNative build outputs (rebuilt by scripts/build-pong-sim.sh)
 godot/gdnative/bin/
 *.bak
+godot/screenshots/local/

@@ -43,6 +43,7 @@ Small, single-topic files grouped by category. Update this index when adding or 
 | `reports/2026-12-28-pi-playtest-monitor.md` | Playtest log findings: undervolt throttling, monitor PID fix, graphics_test benchmark (+ full logs) |
 | `testing/gut.md` | GUT test framework, layout, commands |
 | `testing/test-lab.md` | Graphics/physics/audio capability scenes |
+| `testing/screenshots.md` | Game HAT screenshot baselines + CI visual diff |
 | `tooling/anim-formats.md` | Sprite anim data formats + open-source editor survey |
 | `tooling/ldtk.md` | LDtk map editor decision: layer convention + .ldtk -> .tscn converter |
 | `tooling/ldtk-features.md` | What LDtk does/doesn't provide toward the final game |
