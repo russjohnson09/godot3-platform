@@ -8,6 +8,7 @@
 - `docs/README.md` is the index - update it when adding/moving docs.
 - Link the project/release page for every pinned tool or extension (see `docs/development/toolchain.md`).
 - ASCII only in code and documentation - no unicode punctuation (`->` not an arrow char, `x` not a multiplication sign, `-` not an em/en dash).
+- TODO items (e.g. `docs/platformer/todo.md`): record the **original prompt** that asked for the work alongside the entry - whoever picks it up gets the user's words, not a paraphrase. Commit the entry immediately, and remove it when the work is complete.
 
 ## Project
 
