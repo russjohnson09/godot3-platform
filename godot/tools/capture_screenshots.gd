@@ -47,12 +47,15 @@ const DEFAULT_DIR := "res://screenshots/gamehat"
 const SETTLE_PHYSICS := 120
 const SETTLE_IDLE := 4
 
+# Per entry: shot name, scene, physics settle frames, freeze _process.
+# game_start scrolls its parallax by wall-clock delta in _process;
+# freezing it before the first rendered frame pins _scroll at 0.
 const SCENES := [
-	["01-game-start", "res://scenes/game_start.tscn", 0],
-	["02-overworld", "res://scenes/overworld.tscn", SETTLE_PHYSICS],
-	["03-level-1", "res://scenes/level_1.tscn", SETTLE_PHYSICS],
-	["04-level-1-pause", "res://scenes/level_1.tscn", SETTLE_PHYSICS],
-	["05-level-2", "res://scenes/level_2.tscn", SETTLE_PHYSICS],
+	["01-game-start", "res://scenes/game_start.tscn", 0, true],
+	["02-overworld", "res://scenes/overworld.tscn", SETTLE_PHYSICS, false],
+	["03-level-1", "res://scenes/level_1.tscn", SETTLE_PHYSICS, false],
+	["04-level-1-pause", "res://scenes/level_1.tscn", SETTLE_PHYSICS, false],
+	["05-level-2", "res://scenes/level_2.tscn", SETTLE_PHYSICS, false],
 ]
 
 var target_size: Vector2 = DEFAULT_SIZE
@@ -110,14 +113,20 @@ func _run() -> void:
 		return
 	print("capture_screenshots: window=%s -> %s" % [OS.window_size, abs_dir])
 	for entry in SCENES:
-		yield(_capture_scene(entry[0], entry[1], entry[2]), "completed")
+		yield(_capture_scene(entry[0], entry[1], entry[2], entry[3]),
+			"completed")
 	get_tree().quit(1 if failures > 0 else 0)
 
 func _capture_scene(shot: String, scene_path: String,
-		physics_frames: int) -> void:
+		physics_frames: int, freeze_process: bool) -> void:
 	var scene: Node = (load(scene_path) as PackedScene).instance()
 	add_child(scene)
+	if freeze_process:
+		scene.set_process(false)
 	yield(_settle(physics_frames), "completed")
+	# AnimatedSprite frames advance on wall-clock delta; stop() pins
+	# every sprite to frame 0 so the shot cannot race anim boundaries.
+	_freeze_sprites(scene)
 	if shot == "04-level-1-pause":
 		scene._pause.open()
 		yield(_settle(SETTLE_IDLE), "completed")
@@ -137,6 +146,12 @@ func _settle(frames: int) -> void:
 		yield(get_tree(), "physics_frame")
 	for _i in SETTLE_IDLE:
 		yield(get_tree(), "idle_frame")
+
+func _freeze_sprites(root: Node) -> void:
+	for child in root.get_children():
+		if child is AnimatedSprite:
+			child.stop()
+		_freeze_sprites(child)
 
 func _capture(file_name: String) -> void:
 	var image := get_viewport().get_texture().get_data()
