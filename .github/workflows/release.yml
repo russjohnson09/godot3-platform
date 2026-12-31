@@ -1,0 +1,85 @@
+name: Release
+
+# On every merge to main: take the latest remote v* tag, bump the
+# patch, and create the new tag + a GitHub release carrying all
+# export presets - so every merge releases; real errors still fail
+# the workflow. The resolved version flows into the export job,
+# which stamps the Android preset's version/name + version/code.
+# To raise the floor (e.g. a 1.1.0 milestone), push a v* tag by hand.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  version:
+    name: Resolve release version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.read.outputs.version }}
+      tag: ${{ steps.read.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: read
+        run: |
+          set -euo pipefail
+          # Tags are the single source of truth. Latest remote v*
+          # tag wins; bump its patch. No tags yet -> start at 0.0.1.
+          # ls-remote patterns match only the ref's tail component -
+          # 'v*' matches refs/tags/v1.0.0; 'refs/tags/v*' matches
+          # nothing.
+          version="$(
+            git ls-remote --tags origin 'v*' \
+              | awk '{print $2}' \
+              | sed 's|refs/tags/v||' \
+              | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' \
+              | sort -V | tail -1 || true
+          )"
+          if [ -z "$version" ]; then
+            version="0.0.0"
+          fi
+          IFS=. read -r major minor patch <<< "$version"
+          version="$major.$minor.$((patch + 1))"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+
+  exports:
+    name: Export all presets
+    needs: version
+    uses: ./.github/workflows/export-all.yml
+    secrets: inherit
+    with:
+      version: ${{ needs.version.outputs.version }}
+
+  release:
+    name: Tag + publish GitHub release
+    needs: [version, exports]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: exports
+          path: dist
+
+      - name: Create tag + release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          ls -la dist/
+          # No checkout in this job: --repo tells gh which repo owns
+          # the release (otherwise it fails resolving a git remote).
+          gh release create "$TAG" dist/* \
+            --repo "${{ github.repository }}" \
+            --title "$TAG" \
+            --target "${{ github.sha }}" \
+            --generate-notes

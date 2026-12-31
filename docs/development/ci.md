@@ -1,6 +1,8 @@
 # CI (GitHub Actions)
 
 `.github/workflows/build.yml` runs on every push, PR, and manual dispatch.
+`.github/workflows/export-all.yml` is a reusable `workflow_call` job -
+`build.yml` calls it for PR verification, `release.yml` for main merges.
 `.github/workflows/rust-tools.yml` builds `rust/tools` on PRs and pushes
 to `main` that touch it (windows-latest + ubuntu-latest, debug + release);
 `rust/pi-tools` is aarch64-only and not built in CI yet. Its `regen` job
@@ -17,7 +19,8 @@ also reruns `mse-to-characters.sh` and fails if the checked-in
   (`scripts/ldtk-to-level.sh` + `git diff --exit-code` on
   `scenes/ldtk_generated/` - fails on stale converter output), then
   `xvfb-run -a ./scripts/run-tests.sh`.
-- **Export all presets** - Godot 3.6.3 editor + official export templates
+- **Export all presets** (`export-all.yml`, reusable) - Godot 3.6.3 editor
+  + official export templates
   (`~/.local/share/godot/templates/3.6.3.stable`), `scripts/fetch-frt.sh`
   for the Pi template, then `./scripts/build-all.sh`. The editor binary
   needs X even for `--no-window`, so exports go through `xvfb-run`
@@ -28,7 +31,8 @@ artifact (binary + `.pck` sidecar, logs excluded). The Windows NSIS
 installer (`builds/windows/godot3-platform-setup.exe`) uploads as
 `godot3-platform-windows-installer`; the self-extracting Linux
 installer (`builds/linux/godot3-platform-installer.run`) uploads as
-`godot3-platform-linux-installer`.
+`godot3-platform-linux-installer`. A flat `dist/` bundle (renamed
+per-platform, everything the release attaches) uploads as `exports`.
 
 ## Android
 
@@ -44,6 +48,20 @@ keystore to `keystores/release.keystore`, patches the preset's
 debug-signed APK should never pass for a release. The local keystore is
 made by `scripts/create-release-keystore.sh`; re-upload all three secrets
 if it is ever regenerated.
+
+## Releases
+
+`.github/workflows/release.yml` runs on every push to `main` (and manual
+dispatch): every merge releases. It takes the latest remote `v*` tag,
+bumps the patch (no tags -> `v0.0.1`; push a `v*` tag by hand to raise
+the floor), calls `export-all.yml` with the resolved version, then
+publishes a GitHub release with generated notes carrying the `dist/`
+bundle: the APK plus every platform binary with its `.pck` sidecar and
+the two installers. The version stamps the Android preset's
+`version/name` + `version/code` per run (`export_presets.cfg` keeps
+committed placeholders); `version/code` must increase release-over-
+release or Android refuses update installs - the semver ->
+`M*10000+m*100+p` mapping guarantees that.
 
 ## Version pinning
 
